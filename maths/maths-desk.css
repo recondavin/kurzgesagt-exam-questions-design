@@ -47,3 +47,23 @@ body.maths-desk .hf-guide .mx-try__lead b { color: #FFC800; }
 }
 /* Topic titles can be long ("Back-to-back stem-and-leaf plot, correlation and a two-way table"): a size that fits two lines. */
 body.maths-desk .hf-guide .hf-guide__title:not(#hf-weight) { font-size: calc(22px * var(--hf-s, 1)); line-height: 1.2; }
+
+/* Fix it before you move on (maths-desk.js fixPanel; the Computer Science desk too): under the answer of a part you
+   got wrong, "cover it and do it yourself"; covered, only the question and the answer box show. */
+body.maths-desk .hf-guide :is(.mx-fix, .mx-fix p, .mx-donecard__fix) { font-family: Nunito, system-ui, sans-serif !important; }
+body.maths-desk .hf-guide .mx-fix { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #13294A; color: #F1F7FB; font-size: calc(15px * var(--hf-s, 1)); line-height: 1.45; }
+body.maths-desk .hf-guide .mx-fix[hidden] { display: none; }
+body.maths-desk .hf-guide .mx-fix__ask, body.maths-desk .hf-guide .mx-fix__done, body.maths-desk .hf-guide .mx-fix__nudge { margin: 0; }
+body.maths-desk .hf-guide .mx-fix__ask b, body.maths-desk .hf-guide .mx-fix__nudge { color: #FFC800; }
+body.maths-desk .hf-guide .mx-fix__nudge { margin: 0 0 8px; font-weight: 800; }
+body.maths-desk .hf-guide .mx-fix__done { color: #A5ED6E; font-weight: 700; }
+body.maths-desk .hf-guide .mx-fix__row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
+body.maths-desk .hf-guide .mx-fix .mx-try { margin: 0; }
+body.maths-desk .hf-guide .mx-fix.is-nudged { animation: mx-nudge .5s ease; }
+@keyframes mx-nudge { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { body.maths-desk .hf-guide .mx-fix.is-nudged { animation: none; } }
+body.maths-desk .hf-guide .hf-guide__visual.is-redo > :is(.mx-try, .mx-stage, .mx-steps) { display: none !important; }
+body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-end > :not(.mx-fix) { display: none !important; }
+body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-end { padding: 0; background: none; box-shadow: none; }
+body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-fix { margin: 0; }
+.mx-donecard__fix { margin: -4px 0 12px; color: #FFC800; font: 700 16px/1.4 Nunito, sans-serif !important; }

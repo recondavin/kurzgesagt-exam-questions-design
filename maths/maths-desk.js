@@ -4,11 +4,12 @@
 // it), then "Show me how": the working builds up line by line on a board, the pieces that carry over sliding into
 // place, an animated scene of the situation (maths/maths-scenes.js: a graph, a solid filling, a bag of balls, dice,
 // counting boxes...) that builds up step by step, and one short sentence per step saying what to do and why.
-// It ends on the answer, what the marking scheme gives the marks for, and a tip. Results save per part.
+// It ends on the answer, what the marking scheme gives the marks for, and a tip. Results save per part. A part you
+// got wrong ends with "cover it and do it yourself" before you move on (see fixPanel).
 (function () {
   'use strict';
   var PAGE = 'maths.html';
-  var V = 'maths-7';
+  var V = 'maths-8';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -121,14 +122,19 @@
   }
 
   // The answer box for one part: what the student types (or the options to pick), then right or not.
-  function tryHtml(p, k) {
-    var a = p.answer || { type: 'none' };
+  // redo: the same box again, under the end card, once the working is covered (cover). again: the part was wrong and
+  // isn't fixed yet, so its box, fresh with the working out of sight, is the go that fixes it.
+  function tryHtml(p, k, redo) {
+    var a = p.answer || { type: 'none' }, again = !redo && needsFix(k);
     if (a.type === 'none') return '';
     var body = a.type === 'choice'
       ? '<div class="mx-try__choices">' + a.options.map(function (o, i) { return '<button type="button" class="mx-btn" data-mx-pick="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div>'
       : '<div class="mx-try__row"><input class="mx-try__in" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="' +
         esc({ expr: 'e.g. 6x − 4', point: 'e.g. (2, −5)', equation: 'e.g. y = 2x + 1', numbers: 'e.g. 1, 3' }[a.type] || 'Your answer') + '"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
-    return '<div class="mx-try" data-hf-still data-mx-try="' + k + '"><p class="mx-try__lead"><b>Have a go.</b> ' + (a.type === 'choice' ? 'Pick one.' : 'Type your answer.') + '</p>' + body +
+    var lead = redo ? '<b>Your turn.</b> Work it out on paper from the start, then type your answer.'
+      : again ? '<b>Do it yourself now.</b> You got this wrong before. Work it out, then type your answer.'
+      : '<b>Have a go.</b> ' + (a.type === 'choice' ? 'Pick one.' : 'Type your answer.');
+    return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + '</p>' + body +
       '<p class="mx-try__say" hidden></p></div>';
   }
   // The steps of one part: the idea (when the part needs one), then the method a step at a time.
@@ -155,19 +161,24 @@
         (p.marks ? '<span class="mx-end__marks">' + p.marks + ' marks</span>' : '') +
         '<p class="mx-end__ans">' + (ans ? 'Answer: ' + R().inline(ans) : 'Model answer') + '</p>' +
         (p.scheme ? '<p class="mx-end__scheme"><b>The marks go for:</b> ' + R().inline(p.scheme) + '</p>' : '') +
-        (p.tip ? '<p class="mx-end__tip"><b>Tip:</b> ' + R().inline(p.tip) + '</p>' : '') + '</div>';
+        (p.tip ? '<p class="mx-end__tip"><b>Tip:</b> ' + R().inline(p.tip) + '</p>' : '') + '<div class="mx-fix" data-mx-fix="' + k + '" hidden></div></div>';
       var step = {
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
-        enter: function () { part(k); },
+        // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
+        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); },
         motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
-        // What you have to do, in one plain line (the question itself is on the paper beside it, lit up); a part
-        // without its short line shows the question as printed.
-        visual: (p.ask ? '<div class="mx-q mx-q--ask" data-hf-still>' + R().inline(p.ask) + (p.marks ? ' <span class="mx-q__marks">' + p.marks + ' marks</span>' : '') + '</div>'
+        visual: ''
+      };
+      // What you have to do, in one plain line (the question itself is on the paper beside it, lit up); a part
+      // without its short line shows the question as printed.
+      function visual() {
+        return (p.ask ? '<div class="mx-q mx-q--ask" data-hf-still>' + R().inline(p.ask) + (p.marks ? ' <span class="mx-q__marks">' + p.marks + ' marks</span>' : '') + '</div>'
           : '<div class="mx-q" data-hf-still>' + R().inline(p.q) + (p.marks ? ' <b>(' + p.marks + ')</b>' : '') + '</div>') + tryHtml(p, k) +
           (n ? '<div class="mx-stage" data-hf-still data-hf-gate="Show me how" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
             return '<span class="mx-pace__seg' + (i ? '' : ' is-now') + '" data-mx-seg="' + i + '"></span>';
-          }).join('') + '</div><div class="mx-visbox"></div><div class="mx-boardhost"></div></div>' + steps : '') + end
-      };
+          }).join('') + '</div><div class="mx-visbox"></div><div class="mx-boardhost"></div></div>' + steps : '') + end;
+      }
+      step.visual = visual();
       if (k === parts.length - 1) step.finish = function (rect, exit) { exit(); done(); };
       return step;
     });
@@ -201,10 +212,15 @@
     if (content && i === 0) content.scrollTop = 0;
   }
   function check(box, pick) {
-    var k = +box.getAttribute('data-mx-try'), p = current.q.parts[k], a = p.answer, say = box.querySelector('.mx-try__say');
+    var redo = box.hasAttribute('data-mx-redo'), k = +box.getAttribute(redo ? 'data-mx-redo' : 'data-mx-try'), p = current.q.parts[k], a = p.answer, say = box.querySelector('.mx-try__say');
     var input = box.querySelector('.mx-try__in'), res = R().check(a, pick != null ? pick : input && input.value);
     if (res.error) { say.hidden = false; say.innerHTML = esc(res.error); return; }
     if (res.ok == null) return;
+    if (redo) { redone(box, k, res); return; }
+    // Wrong: the part waits to be fixed. Right in a fresh box while it waits (you came back to it): that's the fix.
+    var fixedNow = res.ok && box.hasAttribute('data-mx-again-go') && needsFix(k);
+    if (!res.ok && a.type !== 'choice') current.short[k] = true;
+    if (fixedNow) current.fixed[k] = true;
     save(current.ch, current.qid, k, res.ok, current.q.parts.length);
     remember(current.qid, p.l, k, res.ok);
     box.classList.add('is-done');
@@ -215,9 +231,89 @@
       b.classList.toggle('is-wrong', i === pick && i !== a.value);
     });
     say.hidden = false;
-    say.innerHTML = res.ok ? '<b class="is-right">Right!</b> ' + (res.show ? R().inline(res.show) + '. ' : '') + 'Press Show me how to see the method the examiner wants.'
+    say.innerHTML = res.ok ? '<b class="is-right">Right!</b> ' + (res.show ? R().inline(res.show) + '. ' : '') + (fixedNow ? '<b class="is-right">✓ Fixed: you did it yourself.</b> ' : '') + 'Press Show me how to see the method the examiner wants.'
       : '<b class="is-wrong">Not quite.</b> ' + esc(res.note || '') + ' Press Show me how and follow it step by step.';
     if (window.ExamHyperFocus && window.ExamHyperFocus.follow) window.ExamHyperFocus.follow(say);
+  }
+
+  // ---------- fix it before you move on ----------
+  // The user, after a wrong part: "i dont feel confident just moving on to the next question after i got it wrong".
+  // A part with a typed answer that was wrong ends, under the answer, with "cover it and do it yourself": the
+  // working, the answer and the scheme go out of sight and the answer box comes back, till you get it right from
+  // your own working ("Show me again" puts the working back). Next waits once there ("Move on anyway"), and the done
+  // card lists what's still to fix. It's practice: the saved result stays your first go, and the games still bring
+  // the part back (remember) till it's right twice there.
+  function needsFix(k) {
+    var p = current && current.q.parts[k], a = p && p.answer;
+    return Boolean(a && a.type !== 'none' && a.type !== 'choice' && current.short[k] && !current.fixed[k]);
+  }
+  function fixBox(k) { return document.querySelector('.hf-guide [data-mx-fix="' + k + '"]'); }
+  function follow(node) { if (node && window.ExamHyperFocus && window.ExamHyperFocus.follow) window.ExamHyperFocus.follow(node); }
+  function fixPanel(k) {
+    var box = fixBox(k);
+    if (!box) return;
+    box.hidden = !(current.fixed[k] || needsFix(k));
+    box.classList.remove('is-nudged');
+    box.innerHTML = current.fixed[k] ? '<p class="mx-fix__done">✓ Fixed. You did it yourself. It still comes back in the games, so it sticks.</p>'
+      : '<p class="mx-fix__ask"><b>Not sure of it yet?</b> You got this part wrong. Before you move on, cover the working and do it yourself.</p>' +
+        '<div class="mx-fix__row"><button type="button" class="mx-btn mx-btn--go" data-mx-cover>Cover it and do it myself</button></div>';
+  }
+  function cover(k) {
+    var box = fixBox(k), card = box && box.closest('.hf-guide__visual');
+    if (!card) return;
+    card.classList.add('is-redo');
+    box.hidden = false;
+    box.classList.remove('is-nudged');
+    box.innerHTML = tryHtml(current.q.parts[k], k, true);
+    var content = card.closest('.hf-guide__content');
+    if (content) content.scrollTop = 0;
+    var first = box.querySelector('input, textarea');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function uncover(k) {
+    var box = fixBox(k), card = box && box.closest('.hf-guide__visual'), stage = card && card.querySelector('.mx-stage');
+    if (!card) return;
+    card.classList.remove('is-redo');
+    fixPanel(k);
+    var content = card.closest('.hf-guide__content');
+    if (content && stage) content.scrollTop = Math.max(0, stage.offsetTop - 8);
+  }
+  function redone(box, k, res) {
+    var say = box.querySelector('.mx-try__say'), card = box.closest('.hf-guide__visual');
+    if (res.ok) {
+      current.fixed[k] = true;
+      if (card) card.classList.remove('is-redo');
+      fixPanel(k);
+      unhold(k);
+      follow(fixBox(k));
+      return;
+    }
+    say.hidden = false;
+    say.innerHTML = '<b class="is-wrong">Not yet.</b> ' + esc(res.note || '') + ' Look at the working again, or try once more.' +
+      '<span class="mx-fix__row"><button type="button" class="mx-btn" data-mx-uncover>Show me again</button><button type="button" class="mx-btn mx-btn--go" data-mx-cover>Try again</button></span>';
+    follow(say);
+  }
+  // Next (or Finish) pressed on a part still to fix: once, it takes you to the fix instead.
+  function hold() {
+    var k = current && current.at;
+    if (k == null || !current.ended[k] || !needsFix(k) || current.nudged[k]) return false;
+    var box = fixBox(k), btn = document.querySelector('.hf-guide [data-hf-next]');
+    if (!box) return false;
+    current.nudged[k] = true;
+    if (btn) { current.nextWas = btn.textContent; btn.textContent = 'Move on anyway'; }
+    box.hidden = false;
+    var nudge = box.querySelector('.mx-fix__nudge') || el('p', 'mx-fix__nudge');
+    nudge.textContent = 'Not so fast. Do part ' + current.q.parts[k].l + ' yourself first, or press Move on anyway.';
+    box.insertBefore(nudge, box.firstChild);
+    box.classList.remove('is-nudged');
+    void box.offsetWidth;
+    box.classList.add('is-nudged');
+    follow(box);
+    return true;
+  }
+  function unhold(k) {
+    var btn = document.querySelector('.hf-guide [data-hf-next]');
+    if (current.nudged[k] && btn && current.nextWas && btn.textContent === 'Move on anyway') btn.textContent = current.nextWas;
   }
 
   // The last part done: how it went, and the next question.
@@ -230,9 +326,13 @@
     var card = el('div', 'mx-donecard');
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', 'Question done');
+    var left = current.q.parts.map(function (p, k) { return k; }).filter(needsFix);
     card.innerHTML = '<p class="mx-donecard__title">' + (tried ? right + ' of ' + n + ' parts right first time' : 'Question explained') + '</p>' +
-      '<div class="mx-donecard__row"><button type="button" class="mx-btn" data-mx-again>Go through it again</button>' +
-      (next ? '<a class="mx-btn mx-btn--go" href="#maths/' + current.ch + '/' + encodeURIComponent(next.id) + '">Next question</a>' : '<a class="mx-btn mx-btn--go" href="' + PAGE + '#ch' + current.ch + '">Back to the chapter</a>') + '</div>';
+      (left.length ? '<p class="mx-donecard__fix">Not fixed yet: ' + left.map(function (k) { return 'part ' + current.q.parts[k].l; }).join(', ') + '. Do ' + (left.length > 1 ? 'them' : 'it') + ' yourself before you move on.</p>' : '') +
+      '<div class="mx-donecard__row">' + left.map(function (k) { return '<button type="button" class="mx-btn mx-btn--go" data-mx-fixgo="' + k + '">Fix ' + esc(current.q.parts[k].l) + '</button>'; }).join('') +
+      '<button type="button" class="mx-btn" data-mx-again>Go through it again</button>' +
+      (next ? '<a class="mx-btn' + (left.length ? '' : ' mx-btn--go') + '" href="#maths/' + current.ch + '/' + encodeURIComponent(next.id) + '">' + (left.length ? 'Move on anyway' : 'Next question') + '</a>'
+        : '<a class="mx-btn' + (left.length ? '' : ' mx-btn--go') + '" href="' + PAGE + '#ch' + current.ch + '">Back to the chapter</a>') + '</div>';
     document.body.appendChild(card);
   }
   function show(ch, qid) {
@@ -242,7 +342,7 @@
     var dc = document.querySelector('.mx-donecard');
     if (dc) dc.remove();
     var img = document.querySelector('.geography-page-image');
-    current = { ch: ch, qid: qid, q: q, P: P };
+    current = { ch: ch, qid: qid, q: q, P: P, short: {}, fixed: {}, ended: {}, nudged: {}, at: null };
     if (window.ExamHyperFocus) window.ExamHyperFocus.exit();
     document.body.classList.add('maths-desk');
     document.title = 'Maths ' + q.year + ' Paper ' + q.paper + ' Q' + q.q + ' | Leaving Cert revision';
@@ -298,14 +398,35 @@
       // Showing the method: the answer box has done its job, so the question stays in view above the working.
       if (t.hasAttribute && t.hasAttribute('data-mx-stage')) { var vis = t.closest('.hf-guide__visual'), box = vis && vis.querySelector('.mx-try'); if (box) box.classList.add('is-put-away'); showStep(t, 0); }
       else if (t.hasAttribute && t.hasAttribute('data-mx-step')) showStep(stageFor(t), +t.getAttribute('data-mx-step'));
-      else if (t.hasAttribute && t.hasAttribute('data-mx-end')) { var st = stageFor(t); if (st) st.querySelectorAll('[data-mx-seg]').forEach(function (g) { g.classList.remove('is-now'); g.classList.add('is-done'); }); }
+      else if (t.hasAttribute && t.hasAttribute('data-mx-end')) {
+        var st = stageFor(t), k = +t.getAttribute('data-mx-end');
+        if (st) st.querySelectorAll('[data-mx-seg]').forEach(function (g) { g.classList.remove('is-now'); g.classList.add('is-done'); });
+        current.ended[k] = true;
+        fixPanel(k);
+      }
     });
+    // Next pressed (or the right arrow) on a part still to fix: the fix first, once.
+    document.addEventListener('click', function (e) {
+      if (current && e.target.closest('.hf-guide [data-hf-next]') && hold()) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (current && e.key === 'ArrowRight' && !/INPUT|TEXTAREA/.test(e.target.tagName) && !e.altKey && !e.ctrlKey && !e.metaKey && hold()) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
     document.addEventListener('click', function (e) {
       if (!current) return;
       var c = e.target.closest('[data-mx-check]');
       if (c) check(c.closest('.mx-try'));
       var pick = e.target.closest('[data-mx-pick]');
       if (pick && !pick.closest('.mx-try').classList.contains('is-done')) check(pick.closest('.mx-try'), +pick.getAttribute('data-mx-pick'));
+      var fx = e.target.closest('[data-mx-fix]');
+      if (fx && e.target.closest('[data-mx-cover]')) cover(+fx.getAttribute('data-mx-fix'));
+      if (fx && e.target.closest('[data-mx-uncover]')) uncover(+fx.getAttribute('data-mx-fix'));
+      var go = e.target.closest('[data-mx-fixgo]');
+      if (go) {
+        var d = document.querySelector('.mx-donecard');
+        if (d) d.remove();
+        window.ExamHyperFocus.start('question-maths-' + go.getAttribute('data-mx-fixgo'));
+      }
       if (e.target.closest('[data-mx-again]')) {
         var dc = document.querySelector('.mx-donecard');
         if (dc) dc.remove();
