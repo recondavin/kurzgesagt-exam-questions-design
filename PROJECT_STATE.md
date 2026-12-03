@@ -140,6 +140,31 @@ No session files need to be deleted. Project history and assets live in this pro
 
 Continue from the screenshot-based question block. Do not return to the rejected hand-built CSS version unless the user explicitly asks.
 
+## The whole site on exam paper (paper/, 2026-12-03)
+
+The user, showing English's Compare it page: "to get away fromt he hold dark blue and yellow make EVERYTHING thats dark blue and the yellow style change to this one with THIS font also dont change the ui or the layout of things just that design", then "same color tones as well". So every page that was dark blue and yellow now has Compare it's look: cream paper (#F7F2E4), cards #FFFDF8, the ink #13233A, the red pen #BF1A2C, the highlighter #FFE45C, Outfit. Layout and UI are unchanged; only colours and fonts.
+
+- How: `tools/paper/build_paper.py` writes `paper/paper.css`. It reads the dark stylesheets (bio-shell, bio, bio-sheet, ch28-32, maths, maths-hub, cs-hub, orals) and the styles answer-mode.js injects (the game menus, writing mode, finish card; read out of its `var css = [...]` with node). Every rule that sets a colour or font is written again under `html.paper`, with the colours mapped. Change the source stylesheets, then run `python3 tools/paper/build_paper.py`. Don't edit paper.css by hand; hand rules go in `tools/paper/paper-hand.css`.
+- The mapping:
+  - Dark blue-greys and navy become the paper's tones, rules and edges.
+  - Dark tinted panels become a light tint of their colour.
+  - White and grey text becomes the ink and its greys.
+  - The site's yellow (#FFC800) becomes the ink for fills (picked chips, yellow buttons) and the red pen for words. The light highlighter yellow (a sticky note, a marked word) stays, because the exam paper has it too.
+  - Bright colours (the green buttons, the chapters' colours, game pinks and blues) become the same hue, deep and muted: lightness .22 to .42, saturation at most .6.
+  - A chapter's colour behind dark text (a card's band, the Points Grid heads) uses a pale wash of it (`--c-wash`).
+- `paper/paper.js` does the same for colours pages set inline: a chapter's `--c`, swatches and bars. It also tones the chapters' colours where a game draws them in svg, so the trivia board matches its key. A chapter colour that was yellow becomes a mustard, not the ink, so it stays distinct.
+- Pages with `<html class="paper">`, paper.css and paper.js: biology, maths, computer-science, every golf/pool/play page, irish, german, english.
+  - English was already on paper (eng/eng-paper.css). Only its bright colours are toned (the green buttons), under `:where(html.paper)`, so eng-paper's rules stay on top.
+  - Compare it, the scene board, the cinema, the pause screen and the phone feed are untouched. English's own text and theme colours (`--t-*`, `--m-*`) stay.
+- Kept as they were:
+  - The 3D worlds and canvases (golf course, pool table, the Irish village).
+  - Pictures, the examiner drawing, the maths/CS scenes.
+  - The desk scene and its guide/spotlight (AGENTS.md: focus animation). On the desk only the subject switch, the question bar and the done card are paper (hand rules in paper-hand.css, no class).
+- Checked:
+  - Screenshots at 1440x900 and 390x844 of hubs, chapter pages, progress, Exam drill, Make your own games, every hub game, golf, pool, the trivia board, Irish, English and the desk.
+  - A contrast audit (scratch audit.cjs) over 29 page states: no text under 3:1 against what's behind it.
+  - The fix-it and hammer tests still pass.
+
 ## Answer mode (answer-mode.js)
 - Colours (chosen by the user from three mock-ups): slate like Duolingo's dark mode, used by `answer-mode.js`, the Biology CSS and the Biology scripts (not by generated art: diagrams, mini-games art, Draw it). Page #131F24, panels #18272D, cards #202F36, raised #2B3B42, lines #37464F; text #F1F7FB / #DCE6EC / #B9C7CF / #93A5AE / #7C8F98 / #5D7079; yellow #FFC800 (edge #E0A000), green #58CC02 (edge #58A700, light #89E219 / #A5ED6E), red #FF4B4B (#EA2B2B), blue #1CB0F6 (#1899D6), orange #FF9600 (#E08500). The exam paper keeps its cream #FFFEF8 and navy ink #13294A, so it matches the diagrams. The desk scene is unchanged; only the guide's green Next button and step bars on the desk page follow the new green.
 
