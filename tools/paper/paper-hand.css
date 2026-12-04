@@ -29,10 +29,36 @@ html .bio-deskbar__btn { background: #ECE5D1; color: #13233A; }
 html .bio-deskbar a:hover, html .bio-deskbar__btn:hover { background: #E3DAC2; }
 html .bio-deskbar a:focus-visible, html .bio-deskbar button:focus-visible { outline-color: #13233A; }
 /* When the last part is done (Maths, Computer Science): a card of paper. */
-html .mx-donecard { background: #FFFDF8; color: #13233A; box-shadow: 0 0 0 1px #D6CDB5, 0 18px 44px rgba(19, 35, 58, .26); }
+html .mx-donecard { background: #F7F2E4; border-radius: 6px; color: #13233A; box-shadow: 0 0 0 1px #D6CDB5, 0 18px 44px rgba(19, 35, 58, .26); }
 html .mx-donecard__title { font-family: Outfit, system-ui, sans-serif !important; font-weight: 800; }
 html .mx-donecard__fix { color: #BF1A2C; font-family: Outfit, system-ui, sans-serif !important; }
-html .mx-donecard .mx-btn { border-color: #C8BFA8; background: #FFFDF8; box-shadow: 0 4px 0 #C8BFA8; color: #13233A; font-family: Outfit, system-ui, sans-serif; }
+html .mx-donecard .mx-btn { border-color: #13233A; border-radius: 4px; background: none; box-shadow: none; color: #13233A; font-family: Outfit, system-ui, sans-serif; }
 html .mx-donecard .mx-btn:hover { background: #ECE5D1; }
-html .mx-donecard .mx-btn--go { border-color: #53821E; background: #4F8D21; box-shadow: 0 4px 0 #3F6A1A; color: #FFFDF8; }
-html .mx-donecard .mx-btn--go:hover { background: #529322; }
+html .mx-donecard .mx-btn--go { border-color: #BF1A2C; background: #BF1A2C; box-shadow: none; color: #F7F2E4; }
+html .mx-donecard .mx-btn--go:hover { background: #A81726; }
+
+/* ---------- the games' boards: squared paper and flat tiles, not blocks of ink ---------- */
+/* The trivia board (Points Grid, the board on the game pages): tiles outlined in ink like every other tile. */
+html.paper .pts-cell, html.paper .pts-zoom { border: 2px solid #13233A; background: #F7F2E4; color: #13233A; }
+html.paper button.pts-cell:hover { background: #ECE5D1; box-shadow: none; }
+/* The sea battle's sea: squared paper. A miss is a grey dot on the tone step, a wreck the darker step. */
+html.paper .sea-grid { background: #D6CDB5; color: #13233A; }
+html.paper .sea-c { background: #F7F2E4; color: #13233A; }
+html.paper .sea-c.is-wave::before { border-top-color: rgba(19, 35, 58, .14); }
+html.paper .sea-c.is-clear { background: #ECE5D1; color: #13233A; }
+html.paper .sea-c.is-clear i::before { background: #858A8F; }
+html.paper .sea-c.is-wreck { background: #E3DAC2; }
+html.paper .sea-side--his.is-aiming button.sea-c:not(:disabled):hover, html.paper .sea-side--his.is-aiming button.sea-c:not(:disabled):focus-visible { background: #ECE5D1; box-shadow: none; }
+html.paper .sea-shadow { background: rgba(19, 35, 58, .22); }
+
+/* The one thing to do now on a page (Answer a question, Start the next question, Start Exam drill): the red pen, as
+   Compare it's Next. */
+html.paper .btn-primary { background: #BF1A2C; color: #F7F2E4; }
+html.paper .btn-primary:hover { background: #A81726; box-shadow: none; }
+
+/* English, How it's marked: the P, C, L and M bar in the paper's two tone steps, not four colours. */
+html.paper .eng-pclm i { background: #ECE5D1 !important; color: #13233A; }
+html.paper .eng-pclm i:nth-child(even) { background: #E3DAC2 !important; }
+/* Words on a filled button or tag whose page forces its words dark (!important): paper. */
+html.paper .mx-game__btn.is-exam { color: #F7F2E4 !important; }
+html.paper body:not(.eng-papertop) .eng-part.is-ready .eng-part__s { background: #13233A; color: #F7F2E4 !important; }

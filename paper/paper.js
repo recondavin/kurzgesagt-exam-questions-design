@@ -1,18 +1,23 @@
-// The paper look for colours a page sets in its own style attributes (paper/paper.css does the stylesheets): a
-// chapter's colour (--c), a bar's or a swatch's background. Only on <html class="paper">. The same mapping as
-// tools/paper/build_paper.py: dark blue-greys become the paper's tones, yellow the ink, bright colours the same hue
-// deep and muted; a colour token also gets a pale wash of its hue (--c-wash) for where it sits behind dark text.
+// The paper look (Compare it's) for colours a page sets in its own style attributes; paper/paper.css does the
+// stylesheets. Only on <html class="paper">. The same mapping as tools/paper/build_paper.py, one tone:
+//   - a colour token (a chapter's --c): the ink (red the red pen); --c-wash, for where it sits behind dark text, the
+//     paper's tone step; --c-key, for a key's swatch, the chapter's muted colour (every chapter the same tone);
+//   - a fill: dark blue-greys the paper, the navy the ink, a bright colour the ink (red the pen), a pale wash the
+//     tone step; yellow under dark text the highlighter, otherwise the ink;
+//   - text: the ink and its greys, the red pen for red and yellow, the tick's green for green;
+//   - edges: the rule, or the ink.
 // Drawings (svg), canvases and the examiner keep their colours, except the chapters' colours where a game draws them
-// (the trivia board's squares and wedges match its key). A chapter's colour that was yellow becomes a mustard of
-// it rather than the ink, so it stays a colour among the others.
+// (the trivia board's squares and wedges): their muted colours, matching the key. The game maker's own colour
+// swatches keep theirs (they show the colour you're picking).
 (function () {
   'use strict';
   var root = document.documentElement;
   if (!root.classList.contains('paper')) return;
-  var PAPER = '#F7F2E4', CARD = '#FFFDF8', PAPER2 = '#ECE5D1', PAPER3 = '#E3DAC2', RULE = '#D6CDB5', EDGE = '#C8BFA8';
-  var INK = '#13233A', INK2 = '#515D6E', INK3 = '#6B7480', PEN = '#BF1A2C';
+  var PAPER = '#F7F2E4', PAPER2 = '#ECE5D1', PAPER3 = '#E3DAC2', RULE = '#D6CDB5', DONE = '#858A8F';
+  var INK = '#13233A', INK2 = '#515D6E', INK3 = '#6B7480', PEN = '#BF1A2C', OK = '#1E7A34';
   var COLOR = /#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b|rgba?\([^)]*\)|\bwhite\b|\bblack\b/g;
-  var made = {};   // colours this file wrote, so a style written again isn't toned twice
+  var KEEP = 'svg, canvas, .tch, .hf-guide, [data-paper-keep], .mk-swatch, .mk-chip--sw, .mk-start';
+  var made = {};   // colours this file wrote, so a style written again isn't mapped twice
 
   function rgb(c) {
     c = c.trim().toLowerCase();
@@ -41,51 +46,35 @@
     function f(n) { var k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }
     return '#' + [f(0), f(8), f(4)].map(function (x) { return ('0' + Math.round(x * 255).toString(16)).slice(-2); }).join('').toUpperCase();
   }
-  function alpha(hex, a) {
-    if (a >= 1) return hex;
-    var v = rgb(hex);
-    return 'rgba(' + v[0] + ', ' + v[1] + ', ' + v[2] + ', ' + (+a.toFixed(2)) + ')';
-  }
   function kind(c) {
     var x = hls(c), h = x[0], l = x[1], ch = x[4];
     if (h >= 42 && h <= 58 && ch > .5 && l > .45) return 'yellow';
     if (l < .34 && (ch < .06 || (h >= 185 && h <= 240) || l < .06)) return 'dark';
     if (l < .3) return 'tint';
     if (ch < .2 && l >= .45) return 'pale';
-    if (ch >= .2) return 'bright';
-    return 'other';
+    return ch >= .2 ? 'colour' : 'pale';
   }
-  function surface(c) {
-    var l = hls(c)[1];
-    return l < .1 ? PAPER : l < .16 ? CARD : l < .22 ? PAPER2 : l < .3 ? PAPER3 : RULE;
-  }
-  function deep(c, text) {
-    var x = hls(c), t = text ? fromHls(x[0], .3, Math.min(x[2], .6)) : fromHls(x[0], Math.min(.42, Math.max(.24, .2 + x[1] * .3)), Math.min(x[2], .6));
-    return alpha(t, x[3]);
-  }
-  function inkFor(c) {
-    var l = hls(c)[1];
-    return l >= .93 ? INK : l >= .85 ? '#2E3A4A' : l >= .8 ? '#3E4A5A' : l >= .66 ? INK2 : INK3;
-  }
-  // one colour, by what it paints
+  function fam(c) { var h = hls(c)[0]; return h < 14 || h >= 338 ? 'red' : h >= 62 && h <= 165 ? 'green' : 'other'; }
+  function navy(c) { var x = hls(c); return x[0] >= 200 && x[0] <= 232 && x[2] >= .45 && x[1] < .34; }
+  function inkFor(c) { var l = hls(c)[1]; return l >= .85 ? INK : l >= .66 ? INK2 : INK3; }
+  // a chapter's muted colour: its hue, every one at the same lightness and strength
+  function keyTone(c) { var k = kind(c); return k === 'pale' || k === 'dark' ? DONE : fromHls(hls(c)[0], .4, .4); }
   function map(c, role, darkText) {
     var k = kind(c), x = hls(c);
-    if (role === 'token') return k === 'dark' ? surface(c) : k === 'tint' ? fromHls(x[0], .92, Math.min(x[2], .6)) : k === 'yellow' ? deep(c) : k === 'pale' ? (x[3] < 1 ? c : inkFor(c)) : k === 'bright' ? deep(c) : c;
-    if (role === 'wash') return k === 'pale' || k === 'dark' ? PAPER2 : fromHls(x[0], .84, Math.min(x[2], .55));
-    if (role === 'text') return k === 'yellow' ? PEN : k === 'pale' ? inkFor(c) : k === 'bright' ? deep(c, true) : c;
+    if (role === 'token') return k === 'dark' ? PAPER : k === 'tint' ? PAPER2 : k === 'yellow' && x[1] >= .64 ? '#FFE45C' : k === 'pale' ? (x[3] < 1 ? c : inkFor(c)) : k === 'colour' && fam(c) === 'red' ? PEN : INK;
+    if (role === 'text') return k === 'yellow' ? PEN : k === 'pale' ? inkFor(c) : k === 'colour' ? (fam(c) === 'red' ? PEN : fam(c) === 'green' ? OK : INK) : INK;
     if (role === 'fill') {
-      if (k === 'dark') return alpha(surface(c), Math.max(x[3], .6));
-      if (k === 'tint') return alpha(fromHls(x[0], .92, Math.min(x[2], .6)), x[3]);
-      // yellow under dark text is the highlighter (a marks bar, a key word); otherwise the ink, like a yellow button
+      if (k === 'dark') return x[3] < 1 ? 'rgba(247, 242, 228, ' + Math.max(x[3], .6) + ')' : navy(c) ? INK : x[1] < .16 ? PAPER : x[1] < .24 ? PAPER2 : PAPER3;
+      if (k === 'tint') return PAPER2;
       if (k === 'yellow') return darkText || x[1] >= .64 ? c : INK;
-      if (k === 'bright') return x[1] > .72 && x[3] >= 1 ? fromHls(x[0], .9, Math.min(x[2], .55)) : deep(c);
+      if (k === 'colour') return x[3] < .5 ? 'rgba(19, 35, 58, .1)' : x[1] > .72 ? PAPER2 : fam(c) === 'red' ? PEN : INK;
       return c;
     }
     // edges: borders, outlines, shadows
-    if (k === 'dark') return x[3] < 1 ? 'rgba(19, 35, 58, ' + Math.min(x[3] * .5, .2).toFixed(2) + ')' : RULE;
-    if (k === 'tint') return fromHls(x[0], .72, Math.min(x[2], .45));
+    if (k === 'dark') return x[3] < 1 ? 'rgba(19, 35, 58, .15)' : RULE;
+    if (k === 'tint') return RULE;
     if (k === 'yellow') return INK;
-    if (k === 'bright') return deep(c);
+    if (k === 'colour') return x[1] > .72 ? RULE : fam(c) === 'red' ? PEN : INK;
     return c;
   }
   function mapValue(v, role, darkText) {
@@ -96,13 +85,6 @@
       return out;
     });
   }
-  function darkBehind(el) {
-    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
-      var bg = getComputedStyle(n).backgroundColor, v = rgb(bg);
-      if (v[3] > .5) return hls(bg)[1] < .5;
-    }
-    return false;
-  }
   function role(p) {
     if (p.indexOf('--') === 0) return 'token';
     if (p === 'color' || p === '-webkit-text-fill-color') return 'text';
@@ -111,17 +93,22 @@
     return null;
   }
   function tone(el) {
-    if (el.closest('svg, canvas, .tch, .hf-guide, [data-paper-keep]')) return;
+    if (!root.classList.contains('paper') || el.closest(KEEP)) return;
     var st = el.style, todo = [];
     for (var i = 0; i < st.length; i++) {
       var p = st[i], r = role(p), v = st.getPropertyValue(p);
+      if (/^--.*-(wash|key)$/.test(p)) continue;   // this file wrote them: already the paper's
+      COLOR.lastIndex = 0;
       if (!r || !v || !COLOR.test(v)) { COLOR.lastIndex = 0; continue; }
       COLOR.lastIndex = 0;
-      if (r === 'text' && darkBehind(el)) continue;
       var nv = mapValue(v, r, r === 'fill' && hls(getComputedStyle(el).color)[1] < .5);
       if (nv === v) continue;
       todo.push([p, nv, st.getPropertyPriority(p)]);
-      if (r === 'token' && !/-wash$/.test(p) && !/paper|bg|card|surface/.test(p)) todo.push([p + '-wash', mapValue(v, 'wash'), '']);
+      if (r === 'token' && !/paper|bg|card|surface/.test(p)) {
+        var c0 = (v.match(COLOR) || [])[0];
+        todo.push([p + '-wash', PAPER2, '']);
+        if (c0) { var kt = keyTone(c0); made[key(kt)] = 1; todo.push([p + '-key', kt, '']); }
+      }
     }
     for (var j = 0; j < todo.length; j++) st.setProperty(todo[j][0], todo[j][1], todo[j][2]);
   }
@@ -132,12 +119,12 @@
     var col = window.BioBoard && window.BioBoard.colours;
     if (!col) return null;
     chapters = {};
-    for (var k in col) if (typeof col[k] === 'string') chapters[key(col[k])] = map(col[k], 'token');
+    for (var k in col) if (typeof col[k] === 'string') chapters[key(col[k])] = keyTone(col[k]);
     return chapters;
   }
   function toneSvg(el) {
     var set = chapterSet();
-    if (!set || el.closest('.tch')) return;
+    if (!set || !root.classList.contains('paper') || el.closest('.tch')) return;
     ['fill', 'stroke'].forEach(function (a) {
       var v = el.getAttribute(a);
       if (v && v[0] === '#' && set[key(v)]) el.setAttribute(a, set[key(v)]);
@@ -164,6 +151,19 @@
       } else for (var j = 0; j < m.addedNodes.length; j++) sweep(m.addedNodes[j]);
     }
   }).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'fill', 'stroke'] });
-  if (document.body) sweep(document.body);
-  else document.addEventListener('DOMContentLoaded', function () { sweep(document.body); });
+  // Compare it (English, body.eng-papertop) is already Compare it's paper: none of this there, so it stays exactly as
+  // it was made. English adds and takes away that class as you move between its pages.
+  function compareIt() {
+    var cp = document.body.classList.contains('eng-papertop');
+    if (root.classList.contains('paper') === !cp) return;
+    root.classList.toggle('paper', !cp);
+    if (!cp) sweep(document.body);
+  }
+  function start() {
+    compareIt();
+    new MutationObserver(compareIt).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    sweep(document.body);
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
 })();

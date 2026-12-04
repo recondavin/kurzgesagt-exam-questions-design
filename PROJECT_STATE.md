@@ -140,30 +140,40 @@ No session files need to be deleted. Project history and assets live in this pro
 
 Continue from the screenshot-based question block. Do not return to the rejected hand-built CSS version unless the user explicitly asks.
 
-## The whole site on exam paper (paper/, 2026-12-03)
+## The whole site on exam paper (paper/, 2026-12-03, v2 2026-12-04)
 
-The user, showing English's Compare it page: "to get away fromt he hold dark blue and yellow make EVERYTHING thats dark blue and the yellow style change to this one with THIS font also dont change the ui or the layout of things just that design", then "same color tones as well". So every page that was dark blue and yellow now has Compare it's look: cream paper (#F7F2E4), cards #FFFDF8, the ink #13233A, the red pen #BF1A2C, the highlighter #FFE45C, Outfit. Layout and UI are unchanged; only colours and fonts.
+The user, showing English's Compare it page: "to get away fromt he hold dark blue and yellow make EVERYTHING thats dark blue and the yellow style change to this one with THIS font also dont change the ui or the layout of things just that design", then "same color tones as well". After v1: "more like this" (Compare it again) and "the boxes too and there should be a consistent color tone". So every page that was dark blue and yellow now uses Compare it's system, not just its colours. Layout and UI are unchanged.
 
-- How: `tools/paper/build_paper.py` writes `paper/paper.css`. It reads the dark stylesheets (bio-shell, bio, bio-sheet, ch28-32, maths, maths-hub, cs-hub, orals) and the styles answer-mode.js injects (the game menus, writing mode, finish card; read out of its `var css = [...]` with node). Every rule that sets a colour or font is written again under `html.paper`, with the colours mapped. Change the source stylesheets, then run `python3 tools/paper/build_paper.py`. Don't edit paper.css by hand; hand rules go in `tools/paper/paper-hand.css`.
-- The mapping:
-  - Dark blue-greys and navy become the paper's tones, rules and edges.
-  - Dark tinted panels become a light tint of their colour.
-  - White and grey text becomes the ink and its greys.
-  - The site's yellow (#FFC800) becomes the ink for fills (picked chips, yellow buttons) and the red pen for words. The light highlighter yellow (a sticky note, a marked word) stays, because the exam paper has it too.
-  - Bright colours (the green buttons, the chapters' colours, game pinks and blues) become the same hue, deep and muted: lightness .22 to .42, saturation at most .6.
-  - A chapter's colour behind dark text (a card's band, the Points Grid heads) uses a pale wash of it (`--c-wash`).
-- `paper/paper.js` does the same for colours pages set inline: a chapter's `--c`, swatches and bars. It also tones the chapters' colours where a game draws them in svg, so the trivia board matches its key. A chapter colour that was yellow becomes a mustard, not the ink, so it stays distinct.
-- Pages with `<html class="paper">`, paper.css and paper.js: biology, maths, computer-science, every golf/pool/play page, irish, german, english.
-  - English was already on paper (eng/eng-paper.css). Only its bright colours are toned (the green buttons), under `:where(html.paper)`, so eng-paper's rules stay on top.
-  - Compare it, the scene board, the cinema, the pause screen and the phone feed are untouched. English's own text and theme colours (`--t-*`, `--m-*`) stay.
+- Compare it's system, as applied everywhere:
+  - One tone. Paper #F7F2E4, its tone steps #ECE5D1 and #E3DAC2, the rule #D6CDB5. Ink #13233A with greys #515D6E and #6B7480. The red pen #BF1A2C for "do this now" and for wrong. The highlighter #FFE45C only for a sticky note or a marked word. A muted green #1E7A34 only for right.
+  - Chapter and game colours are not colours any more: a chapter's `--c` is the ink. Its `--c-wash` (behind dark text) is the tone step. Its `--c-key` (a key's swatch, the trivia board's squares and wedges) is its hue muted, every chapter at the same lightness .4 and saturation .4.
+  - Flat boxes: no floating white cards, 3D button edges, glows or text shadows. A box is paper with a 1px rule round it, or a tone step. Corners 4px, round things stay round. Only a dialog or dropdown that floats keeps a soft shadow.
+  - Buttons are outlined in ink (2px). The page's one "do this now" is filled with the red pen: `.btn-primary` (Answer the next question, Start the next question), am-btn--ok (Tee off, Continue), Exam questions, Roll. Quiet buttons (Close, Warm-up) have a 1px grey outline.
+  - Picked: a picked chip is filled with ink and has paper words. A picked card is the tone step with an ink rule.
+  - Dialog scrims are a paper veil, not dark.
+  - Outfit at Compare it's weights: 800 for big headings, 700/600 for labels, 400/500 for body.
+  - The trivia board's tiles are outlined like every other tile. The sea battle's sea is squared paper. Both are hand rules in paper-hand.css.
+- How: `tools/paper/build_paper.py` writes `paper/paper.css`.
+  - It reads the dark stylesheets (bio-shell, bio, bio-sheet, ch28-32, maths, maths-hub, cs-hub, orals), the styles answer-mode.js injects, and English's eng.css.
+  - Every rule that sets a colour, shadow, radius or font is written again under `html.paper`, with the values mapped.
+  - English's rules are scoped `html.paper body:not(.eng-papertop)`.
+  - Change the source stylesheets, then run `python3 tools/paper/build_paper.py`. Don't edit paper.css by hand; hand rules go in `tools/paper/paper-hand.css`, appended at the end.
+  - Lists are split at their own commas only (`top_split`). Splitting inside `color-mix(in srgb, ...)` once left a bracket open, and the browser silently dropped every rule after it, including all the hand rules. To check, the browser's rule count for paper.css must equal the file's (2,532 + hand rules today).
+- `paper/paper.js` does the same for colours pages set inline (a chapter's `--c`, swatches, bars) and for the chapters' colours in game svgs. It never maps its own `--x-wash`/`--x-key` again; doing so once turned the washes into ink.
+- Pages with `<html class="paper">`, paper.css and paper.js: biology, maths, computer-science, every golf/pool/play page, irish, german, english. The cache version is `?v=paper-3`.
+- English:
+  - Compare it is exactly as it was made. paper.js takes the `paper` class off `<html>` while `body.eng-papertop` is on, and puts it back on English's other pages. It is checked pixel for pixel against screenshots from before the paper theme: 0% changed.
+  - The scene board keeps its cork board (eng-board.css is not read; eng-paper.css already skins it).
+  - The PACE washes and the P/C/L/M marks bar are the tone steps; the "line of argument" sticky note stays the highlighter.
+  - Words written in a token that became light are the ink.
 - Kept as they were:
-  - The 3D worlds and canvases (golf course, pool table, the Irish village).
+  - The 3D worlds and canvases (golf course, pool table, the Irish and German villages).
   - Pictures, the examiner drawing, the maths/CS scenes.
-  - The desk scene and its guide/spotlight (AGENTS.md: focus animation). On the desk only the subject switch, the question bar and the done card are paper (hand rules in paper-hand.css, no class).
-- Checked:
-  - Screenshots at 1440x900 and 390x844 of hubs, chapter pages, progress, Exam drill, Make your own games, every hub game, golf, pool, the trivia board, Irish, English and the desk.
+  - The desk scene and its guide/spotlight (AGENTS.md: focus animation). On the desk only the subject switch, the question bar and the done card are paper (hand rules, no class).
+- Checked (v2):
+  - Screenshots at 1440x900 and 390x844: hubs, chapter pages, progress, Exam drill, Make your own games, every hub game, golf menu and play, pool, the trivia board, the CS board game, Irish and its oral menu, German, English's ten pages and the desk.
   - A contrast audit (scratch audit.cjs) over 29 page states: no text under 3:1 against what's behind it.
-  - The fix-it and hammer tests still pass.
+  - The hammer, drill, fix-it, maths, maths fix and CS fix tests pass.
 
 ## Answer mode (answer-mode.js)
 - Colours (chosen by the user from three mock-ups): slate like Duolingo's dark mode, used by `answer-mode.js`, the Biology CSS and the Biology scripts (not by generated art: diagrams, mini-games art, Draw it). Page #131F24, panels #18272D, cards #202F36, raised #2B3B42, lines #37464F; text #F1F7FB / #DCE6EC / #B9C7CF / #93A5AE / #7C8F98 / #5D7079; yellow #FFC800 (edge #E0A000), green #58CC02 (edge #58A700, light #89E219 / #A5ED6E), red #FF4B4B (#EA2B2B), blue #1CB0F6 (#1899D6), orange #FF9600 (#E08500). The exam paper keeps its cream #FFFEF8 and navy ink #13294A, so it matches the diagrams. The desk scene is unchanged; only the guide's green Next button and step bars on the desk page follow the new green.
