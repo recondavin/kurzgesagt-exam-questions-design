@@ -1,0 +1,283 @@
+{
+ "chapter": 9,
+ "cards": [
+  {
+   "id": "sample-Q1::1",
+   "from": "sample-Q1",
+   "q": "Which of these JavaScript Boolean expressions evaluates to false?",
+   "right": "(!false) && (!true)",
+   "wrong": [
+    "(7 != 5) || false",
+    "(7 == 5) || true",
+    "7 > 5"
+   ],
+   "why": "!false is true and !true is false, so it is true && false, which is false. The other three are all true: 7 != 5 is true, || true is always true, and 7 is greater than 5.",
+   "hook": "! flips first, then && needs BOTH sides true.",
+   "keys": [
+    "true && false, which is false"
+   ]
+  },
+  {
+   "id": "sample-Q1::2",
+   "from": "sample-Q1",
+   "q": "In JavaScript, what do (7 > 5) && false and (7 == 5) || true evaluate to?",
+   "right": "false, then true",
+   "wrong": [
+    "true, then true",
+    "false, then false",
+    "true, then false"
+   ],
+   "why": "&& is AND: true && false is false. || is OR: false || true is true, because one side is true.",
+   "hook": "&& = both must be true. || = one true is enough.",
+   "keys": [
+    "true && false is false",
+    "false || true is true"
+   ]
+  },
+  {
+   "id": "sample-Q5:(a):1",
+   "from": "sample-Q5",
+   "q": "function mystery(n) { if (n == 0) return 1; return n * mystery(n-1); } What does alert(mystery(4)) display?",
+   "right": "24",
+   "wrong": [
+    "12",
+    "4",
+    "1"
+   ],
+   "why": "mystery(4) = 4 × mystery(3) = 4 × 3 × mystery(2) = ... down to mystery(0), which returns 1. So 4 × 3 × 2 × 1 × 1 = 24.",
+   "hook": "Trace all the way down to the base case, then multiply back up.",
+   "keys": [
+    "4 × 3 × 2 × 1 × 1 = 24"
+   ]
+  },
+  {
+   "id": "sample-Q5:(a):2",
+   "from": "sample-Q5",
+   "q": "mystery(n) returns 1 when n == 0, and otherwise returns n * mystery(n-1). What does mystery(4) work out?",
+   "right": "4 × 3 × 2 × 1",
+   "wrong": [
+    "4 × 3",
+    "4 + 3 + 2 + 1",
+    "4 × 3 × 2 × 1 × 0"
+   ],
+   "why": "Each call multiplies n by the next call's answer: 4, 3, 2, 1. mystery(0) is the base case and returns 1, not 0, so the product is 4! = 24.",
+   "hook": "Base case returns 1, so the chain is a factorial: 4! = 24.",
+   "keys": [
+    "returns 1, not 0"
+   ]
+  },
+  {
+   "id": "sample-Q5:(b):1",
+   "from": "sample-Q5",
+   "q": "What makes this JavaScript function recursive? function mystery(n) { if (n == 0) return 1; return n * mystery(n-1); }",
+   "right": "It calls itself inside its own body",
+   "wrong": [
+    "It has an if statement that stops it",
+    "It returns a value to the caller",
+    "It repeats its code using a loop"
+   ],
+   "why": "Line 6, return n * mystery(n-1), calls mystery from inside mystery. A function that calls itself is recursive; the if is its base case, which stops it.",
+   "hook": "Recursive = the function's own name appears inside its body.",
+   "keys": [
+    "calls mystery from inside mystery"
+   ]
+  },
+  {
+   "id": "sample-Q5:(b):2",
+   "from": "sample-Q5",
+   "q": "In the recursive function mystery(n), what is the job of the base case if (n == 0) return 1;?",
+   "right": "It answers directly, so the calls stop",
+   "wrong": [
+    "It makes the function call itself",
+    "It checks that n is a number",
+    "It repeats the function n times"
+   ],
+   "why": "Each call has a smaller n (n-1), so n reaches 0. There the base case returns 1 without calling mystery again, which stops the recursion.",
+   "hook": "No base case = calls go on forever.",
+   "keys": [
+    "without calling mystery again"
+   ]
+  },
+  {
+   "id": "sample-Q6:(a)(i):1",
+   "from": "sample-Q6",
+   "q": "maxNum(x, y, z) returns x if (x>y) && (x>z), else y if (y>x) && (y>z), else z. Which call is a test case that triggers return x?",
+   "right": "maxNum(5, 2, 1)",
+   "wrong": [
+    "maxNum(2, 4, 1)",
+    "maxNum(1, 2, 5)",
+    "maxNum(5, 5, 1)"
+   ],
+   "why": "return x needs x bigger than both: 5 > 2 and 5 > 1, so it displays 5. (2, 4, 1) reaches return y, (1, 2, 5) return z, and the tie (5, 5, 1) fails x>y and reaches return z.",
+   "hook": "To test a path, make its condition true: x must beat BOTH others.",
+   "keys": [
+    "x bigger than both"
+   ]
+  },
+  {
+   "id": "sample-Q6:(a)(ii):1",
+   "from": "sample-Q6",
+   "q": "maxNum(x, y, z) returns x if (x>y) && (x>z), else y if (y>x) && (y>z), else z. Which call is a test case that triggers return z?",
+   "right": "maxNum(1, 2, 5)",
+   "wrong": [
+    "maxNum(5, 2, 1)",
+    "maxNum(2, 4, 1)",
+    "maxNum(2, 5, 3)"
+   ],
+   "why": "return z is the else: both conditions must be false. With 1, 2, 5, x>y is false and y>z is false, so z runs and 5 is displayed.",
+   "hook": "The else path runs when every condition above it is false.",
+   "keys": [
+    "both conditions must be false"
+   ]
+  },
+  {
+   "id": "sample-Q6:(a)(ii):2",
+   "from": "sample-Q6",
+   "q": "maxNum(x, y, z) returns x if (x>y) && (x>z), else y if (y>x) && (y>z), else z. What happens with maxNum(3, 3, 1)?",
+   "right": "return z runs and 1 is displayed",
+   "wrong": [
+    "return x runs and 3 is displayed",
+    "return y runs and 3 is displayed",
+    "return z runs and 3 is displayed"
+   ],
+   "why": "3 > 3 is false, so both conditions are false and the else returns z, which is 1: the wrong answer. A tie is a good test case because it finds this bug.",
+   "hook": "Test the ties: equal values often slip through > tests.",
+   "keys": [
+    "both conditions are false",
+    "finds this bug"
+   ]
+  },
+  {
+   "id": "sample-Q6:(b):1",
+   "from": "sample-Q6",
+   "q": "maxNum(x, y, z) finds the largest of 3 numbers with if/else if conditions comparing each value with the others. Why does this not suit many arguments?",
+   "right": "Each extra value needs more comparisons",
+   "wrong": [
+    "A function can only have 3 parameters",
+    "&& cannot join more than two tests",
+    "else if can only be used once"
+   ],
+   "why": "Each extra value needs another else if and another comparison in each condition, so the code grows long and error prone. A loop over an array works for any number.",
+   "hook": "Hard-coded comparisons don't scale; a loop over a list does.",
+   "keys": [
+    "another comparison in each condition",
+    "A loop over an array"
+   ]
+  },
+  {
+   "id": "sample-Q6:(b):2",
+   "from": "sample-Q6",
+   "q": "Finding the largest of n values with one condition per value takes (n − 1)² comparisons. How many comparisons for 10 values?",
+   "right": "81",
+   "wrong": [
+    "100",
+    "9",
+    "90"
+   ],
+   "why": "n − 1 conditions of n − 1 comparisons each: (10 − 1)² = 9² = 81. For 3 values it is 2² = 4.",
+   "hook": "n − 1 rivals for each of n − 1 conditions: square it.",
+   "keys": [
+    "(10 − 1)² = 9² = 81"
+   ]
+  },
+  {
+   "id": "sample-Q7::1",
+   "from": "sample-Q7",
+   "q": "An HTML form has <fieldset><legend>Do you wear glasses?</legend> with two radio buttons inside. How does a browser draw it?",
+   "right": "A border round it, the caption in its top edge",
+   "wrong": [
+    "A bold heading above, with no border",
+    "A drop-down list of the two options",
+    "A text box labelled with the question"
+   ],
+   "why": "<fieldset> draws a thin border round the controls it holds, and <legend> sets its caption into the top edge of that border: Do you wear glasses? with ○ Yes ○ No inside.",
+   "hook": "fieldset = the frame, legend = the label on the frame.",
+   "keys": [
+    "thin border round the controls",
+    "top edge of that border"
+   ]
+  },
+  {
+   "id": "sample-Q7::2",
+   "from": "sample-Q7",
+   "q": "How does a browser show <input type=\"text\" value=\"Enter name\">?",
+   "right": "A text box with Enter name inside it",
+   "wrong": [
+    "The words Enter name, with no box",
+    "A button labelled Enter name",
+    "An empty box with Enter name above it"
+   ],
+   "why": "type=\"text\" draws a one-line text box, and value puts that text inside the box when the page loads. On a submit button, value is the text on the button instead.",
+   "hook": "value = what is already in the box when the page opens.",
+   "keys": [
+    "value puts that text inside the box"
+   ]
+  },
+  {
+   "id": "sample-Q8:(a):1",
+   "from": "sample-Q8",
+   "q": "A fitness club stores Member ID (e.g. 1754), Member Name (e.g. Mary Murphy) and Amount Paid (e.g. 45.50). Which data types suit them, in that order?",
+   "right": "Integer, String, Float",
+   "wrong": [
+    "Integer, String, Integer",
+    "Float, String, Integer",
+    "Integer, Float, String"
+   ],
+   "why": "1754 is a whole number: integer. Mary Murphy is text, letters and a space: string. 45.50 has a decimal point (euro and cent): float.",
+   "hook": "Whole number → int, text → string, decimal point → float.",
+   "keys": [
+    "whole number: integer",
+    "decimal point (euro and cent): float"
+   ]
+  },
+  {
+   "id": "sample-Q8:(a):2",
+   "from": "sample-Q8",
+   "q": "Why should an amount paid such as 45.50 be stored as a float rather than an integer?",
+   "right": "It has a decimal part, the cent",
+   "wrong": [
+    "It is bigger than an integer can hold",
+    "Money must always be stored as text",
+    "Integers cannot be negative numbers"
+   ],
+   "why": "An integer holds only whole numbers, so 45.50 would lose its 50 cent. A float (real number) keeps the part after the decimal point.",
+   "hook": "A decimal point in the value means float.",
+   "keys": [
+    "would lose its 50 cent"
+   ]
+  },
+  {
+   "id": "sample-Q8:(b):1",
+   "from": "sample-Q8",
+   "q": "A fitness club wants one more variable about each member, and it must be a Boolean. Which suits?",
+   "right": "feesPaid: has the member paid?",
+   "wrong": [
+    "memberAge: how old they are",
+    "lastVisit: the date of their last visit",
+    "lockerNumber: their locker's number"
+   ],
+   "why": "A Boolean holds only true or false, so it suits a yes/no fact: feesPaid is true if the member has paid and false if not. Age, a date and a locker number have many values.",
+   "hook": "Boolean = a yes/no question; name it like one: isStudent, hasPaid.",
+   "keys": [
+    "only true or false",
+    "a yes/no fact"
+   ]
+  },
+  {
+   "id": "sample-Q8:(b):2",
+   "from": "sample-Q8",
+   "q": "The Boolean variable feesPaid is false for one fitness club member. What does that mean?",
+   "right": "The member has not paid the fee",
+   "wrong": [
+    "The member has paid the fee",
+    "Their fee record is missing",
+    "The member paid €0.00"
+   ],
+   "why": "A Boolean answers a yes/no question. feesPaid = true means yes, they have paid; false means no, they have not, so the club can see who still owes money.",
+   "hook": "true = yes, false = no: read the name as a question.",
+   "keys": [
+    "false means no, they have not"
+   ]
+  }
+ ]
+}

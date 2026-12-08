@@ -1,0 +1,168 @@
+{
+ "chapter": 10,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:10:s7-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does `print(round(3.14159, 2))` print?",
+   "right": "3.14",
+   "wrong": [
+    "3.1",
+    "3.142",
+    "3"
+   ],
+   "why": "round(x, 2) keeps 2 decimal places: 3.14159 has 1 after the 4, so it rounds down to 3.14.",
+   "hook": "The second number in round() is how many decimal places.",
+   "keys": [
+    "keeps 2 decimal places"
+   ]
+  },
+  {
+   "id": "warm:10:s7-2",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does `print(len([4, 8, 15, 16]))` print?",
+   "right": "4",
+   "wrong": [
+    "3",
+    "16",
+    "43"
+   ],
+   "why": "len counts the items in the list: 4. 3 is the last index, 16 the last value and 43 the sum.",
+   "hook": "len counts items, not their values.",
+   "keys": [
+    "len counts the items"
+   ]
+  },
+  {
+   "id": "warm:10:s7-3",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does `print(\"banana\".count(\"a\"))` print?",
+   "right": "3",
+   "wrong": [
+    "1",
+    "2",
+    "6"
+   ],
+   "why": "count gives how many times \"a\" appears in banana: b-a-n-a-n-a has 3. 1 is the first a's position and 6 is the length.",
+   "hook": "text.count(x): how many times x appears in text.",
+   "keys": [
+    "how many times \"a\" appears"
+   ]
+  },
+  {
+   "id": "warm:10:s7-4",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does `print(\"abc1\".isalpha())` print?",
+   "right": "False",
+   "wrong": [
+    "True",
+    "abc",
+    "Error"
+   ],
+   "why": "isalpha() is True only when every character is a letter. The 1 is not a letter, so it is False.",
+   "hook": "One digit, space or symbol makes isalpha() False.",
+   "keys": [
+    "every character is a letter"
+   ]
+  },
+  {
+   "id": "warm:10:s7-5",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does `print(\"Score:\", 7)` print?",
+   "right": "Score: 7",
+   "wrong": [
+    "Score:, 7",
+    "\"Score:\" 7",
+    "\"Score:\", 7"
+   ],
+   "why": "print separates its items with one space; the comma itself is not printed, and a string shows without its quotes: Score: 7.",
+   "hook": "Commas in print become spaces in the output.",
+   "keys": [
+    "separates its items with one space"
+   ]
+  },
+  {
+   "id": "warm:10:s7-6",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "What does `x = 7; print(x % 2, x // 2)` print?",
+   "right": "1 3",
+   "wrong": [
+    "3 1",
+    "1 3.5",
+    "0.5 3"
+   ],
+   "why": "7 = 2 × 3 + 1. % gives the remainder, 1, and // the whole number of times 2 goes in, 3.",
+   "hook": "% is the remainder; // is division without the decimal part.",
+   "keys": [
+    "% gives the remainder, 1"
+   ]
+  },
+  {
+   "id": "warm:10:s7-7",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "What does `nums = [5, 1, 4]; nums.sort(); print(nums[0], nums[-1])` print?",
+   "right": "1 5",
+   "wrong": [
+    "5 4",
+    "1 4",
+    "5 1"
+   ],
+   "why": "sort() puts the list in order, [1, 4, 5]. Index 0 is the first item, 1, and index -1 the last, 5.",
+   "hook": "After sort(): [0] is the smallest, [-1] the largest.",
+   "keys": [
+    "[1, 4, 5]"
+   ]
+  },
+  {
+   "id": "warm:10:s7-8",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "What does `word = \"exam\"; word.upper(); print(word == \"exam\")` print?",
+   "right": "True",
+   "wrong": [
+    "False",
+    "EXAM",
+    "Error"
+   ],
+   "why": "upper() returns a new string and leaves word unchanged, so word is still \"exam\": True. To keep the capitals, write word = word.upper().",
+   "hook": "String methods hand back a new string: store it.",
+   "keys": [
+    "returns a new string"
+   ]
+  },
+  {
+   "id": "warm:10:s7-9",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "What does `print(max([3, 9, 2]) - min([3, 9, 2]))` print?",
+   "right": "7",
+   "wrong": [
+    "6",
+    "-7",
+    "11"
+   ],
+   "why": "max gives 9 and min gives 2, so 9 - 2 = 7. 6 takes the first value, 3, as the smallest; -7 is the wrong way round.",
+   "hook": "The range of a list is max(list) − min(list).",
+   "keys": [
+    "9 - 2 = 7"
+   ]
+  }
+ ]
+}

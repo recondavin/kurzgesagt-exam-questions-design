@@ -1,0 +1,677 @@
+{
+ "chapter": 10,
+ "cards": [
+  {
+   "id": "2025-Q16:(a)(i):1",
+   "from": "2025-Q16",
+   "q": "A program works out arithmetic_mean = total/9, which is 61.77777777777778. Which line, added straight after it, makes the program print the mean as 61.78?",
+   "right": "arithmetic_mean = round(arithmetic_mean, 2)",
+   "wrong": [
+    "round(arithmetic_mean, 2)",
+    "arithmetic_mean = round(arithmetic_mean)",
+    "arithmetic_mean = round(2, arithmetic_mean)"
+   ],
+   "why": "round(x, 2) returns a new value rounded to 2 decimal places, so it must be stored back. On its own line it changes nothing; round(x) gives 62; round(2, x) is an error.",
+   "hook": "round(value, places): the value first, then the places, and store it back.",
+   "keys": [
+    "stored back"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(i):2",
+   "from": "2025-Q16",
+   "q": "What does `x = 61.77777; print(round(x, 2))` print?",
+   "right": "61.78",
+   "wrong": [
+    "61.77",
+    "61.8",
+    "62"
+   ],
+   "why": "The third decimal place is 7, so the second rounds up: 61.78. round does not just chop off (61.77); the 2 asks for two places, not one (61.8) or none (62).",
+   "hook": "Look one place past where you stop: 5 or more rounds up.",
+   "keys": [
+    "the second rounds up"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(ii):1",
+   "from": "2025-Q16",
+   "q": "results is a list of percentage marks and total is their sum. Which line works out the mean correctly however many marks the list holds?",
+   "right": "arithmetic_mean = total/len(results)",
+   "wrong": [
+    "arithmetic_mean = total/9",
+    "arithmetic_mean = total/len(total)",
+    "arithmetic_mean = total/(len(results) - 1)"
+   ],
+   "why": "len(results) is the number of marks, so it stays right if the list grows or shrinks. 9 is hard-coded, len(total) fails on a number, and - 1 divides by one too few.",
+   "hook": "Never hard-code a size: let len() count the list.",
+   "keys": [
+    "len(results) is the number of marks"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(ii):2",
+   "from": "2025-Q16",
+   "q": "What does `results = [39,32,62,88,51,62,64,81,77]; print(len(results))` print?",
+   "right": "9",
+   "wrong": [
+    "8",
+    "77",
+    "556"
+   ],
+   "why": "len gives how many items the list holds: 9. 8 is the last index (counting from 0), 77 is the last value and 556 is the sum.",
+   "hook": "len counts items; the last index is len − 1.",
+   "keys": [
+    "how many items the list holds: 9"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(iii):1",
+   "from": "2025-Q16",
+   "q": "get_grade(result) tests: if result >= 80 Distinction, elif result >= 65 Upper Merit, elif result >= 50 Lower Merit, elif result >= 40 Pass; grade starts as Unsuccessful. What does get_grade(70) return?",
+   "right": "Upper Merit",
+   "wrong": [
+    "Lower Merit",
+    "Pass",
+    "Unsuccessful"
+   ],
+   "why": "70 >= 80 is False, 70 >= 65 is True, so Upper Merit is set and the rest of the chain is skipped. Separate ifs would go on and end at Pass.",
+   "hook": "An if/elif chain stops at the first True test.",
+   "keys": [
+    "the rest of the chain is skipped"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(iii):2",
+   "from": "2025-Q16",
+   "q": "A grade chain already has if result >= 80 (Distinction) and elif result >= 65 (Upper Merit). Lower Merit is 50 to 64 and Pass is 40 to 49. Which branch comes next?",
+   "right": "elif result >= 50: grade = \"Lower Merit\"",
+   "wrong": [
+    "elif result >= 40: grade = \"Pass\"",
+    "elif result <= 50: grade = \"Lower Merit\"",
+    "elif result > 50: grade = \"Lower Merit\""
+   ],
+   "why": "Go down the grades in order: >= 50 next, then >= 40. Pass first would catch 55; <= 50 points the wrong way; > 50 leaves a mark of exactly 50 as a Pass.",
+   "hook": "Highest grade first, then step down: 80, 65, 50, 40.",
+   "keys": [
+    "Go down the grades in order"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(iv):1",
+   "from": "2025-Q16",
+   "q": "get_grade(result) returns a grade such as \"Lower Merit\". Which line calls it with the mean, arithmetic_mean, and keeps the grade it returns?",
+   "right": "grade = get_grade(arithmetic_mean)",
+   "wrong": [
+    "get_grade(arithmetic_mean)",
+    "grade = get_grade(result)",
+    "grade = get_grade"
+   ],
+   "why": "The mean goes in as result and the returned grade is stored in grade. A call on its own throws the grade away, result only exists inside the function, and no brackets is no call.",
+   "hook": "Call it, pass the value in, and catch what comes back in a variable.",
+   "keys": [
+    "the returned grade is stored in grade"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(iv):2",
+   "from": "2025-Q16",
+   "q": "grade holds \"Lower Merit\". What does `print(\"The grade for the average result is\", grade)` print?",
+   "right": "The grade for the average result is Lower Merit",
+   "wrong": [
+    "The grade for the average result is, Lower Merit",
+    "The grade for the average result is grade",
+    "The grade for the average result is \"Lower Merit\""
+   ],
+   "why": "print puts a space between the things separated by commas (the comma is not printed), prints the value in grade, not its name, and leaves out a string's quotes.",
+   "hook": "A comma in print gives a space; a variable prints its value.",
+   "keys": [
+    "a space between the things separated by commas"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(v):1",
+   "from": "2025-Q16",
+   "q": "What does `results = [39,32,62,88,51,62,64,81,77]; print(min(results), max(results))` print?",
+   "right": "32 88",
+   "wrong": [
+    "39 77",
+    "88 32",
+    "1 3"
+   ],
+   "why": "min gives the smallest value in the list, 32, and max the largest, 88: values, not positions (1 and 3), and not the first and last items (39 and 77).",
+   "hook": "min and max look at every value and return a value, not a position.",
+   "keys": [
+    "min gives the smallest value"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(v):2",
+   "from": "2025-Q16",
+   "q": "Without min(), a loop finds the lowest score in results with: if result < lowest: lowest = result. Which start value always works?",
+   "right": "lowest = results[0]",
+   "wrong": [
+    "lowest = 0",
+    "lowest = len(results)",
+    "lowest = results"
+   ],
+   "why": "Start at a real score, the first one, then keep anything smaller. 0 is already lower than every mark, len(results) is 9, and results is the whole list, not a number.",
+   "hook": "Start the lowest (or highest) so far at the first item.",
+   "keys": [
+    "Start at a real score"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vi):1",
+   "from": "2025-Q16",
+   "q": "A program counts the scores from 50 to 79 inclusive. Which condition is True for exactly those scores?",
+   "right": "result >= 50 and result <= 79",
+   "wrong": [
+    "result >= 50 or result <= 79",
+    "result > 50 and result < 79",
+    "result >= 50 and <= 79"
+   ],
+   "why": "Both limits must hold, so join them with and; inclusive means >= and <=. With or every score passes, > and < miss 50 and 79, and and <= 79 needs the variable again.",
+   "hook": "Between two limits: and, with the variable written in both tests.",
+   "keys": [
+    "join them with and"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vi):2",
+   "from": "2025-Q16",
+   "q": "results = [39,32,62,88,51,62,64,81,77]. How many of the scores are from 50 to 79 inclusive?",
+   "right": "5",
+   "wrong": [
+    "4",
+    "7",
+    "2"
+   ],
+   "why": "62, 51, 62, 64 and 77: 5 scores. 62 counts twice because it is in the list twice; 7 forgets the 79 limit (88 and 81); 2 is the count below 40.",
+   "hook": "Count every item that passes, repeats included.",
+   "keys": [
+    "62, 51, 62, 64 and 77: 5 scores"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vi):3",
+   "from": "2025-Q16",
+   "q": "A counter count1 counts the scores below 40 in a for loop over results. Where does count1 = 0 go?",
+   "right": "Before the loop, once",
+   "wrong": [
+    "Inside the loop, before the if",
+    "Inside the if, before adding 1",
+    "After the loop, before printing"
+   ],
+   "why": "A counter starts at 0 once, before the loop, then the loop adds 1 for each find. Inside the loop it is reset every pass; after the loop it wipes out the count.",
+   "hook": "Set to 0 outside, add 1 inside, print after.",
+   "keys": [
+    "starts at 0 once, before the loop"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vii):1",
+   "from": "2025-Q16",
+   "q": "A program finds runs of rising results with for i in range(1, N). Which test means results[i] carries the run on?",
+   "right": "results[i] > results[i - 1]",
+   "wrong": [
+    "results[i] > results[i + 1]",
+    "results[i] >= results[i - 1]",
+    "results[i] > results[0]"
+   ],
+   "why": "Each result is compared with the one just before it. i + 1 looks ahead and runs off the end, >= counts an equal mark as an increase, and results[0] is always the first mark.",
+   "hook": "A run rises step by step: compare each value with its neighbour before it.",
+   "keys": [
+    "compared with the one just before it"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vii):2",
+   "from": "2025-Q16",
+   "q": "While tracking runs of increases, results[i] is not bigger than results[i - 1]. What should current_run become?",
+   "right": "[results[i]]",
+   "wrong": [
+    "[]",
+    "[results[i - 1]]",
+    "results[i]"
+   ],
+   "why": "The run is broken, so a new run starts with this result in it. [] loses the result, results[i - 1] belongs to the old run, and results[i] alone is a number, not a list.",
+   "hook": "A break starts a new run from the value that broke it.",
+   "keys": [
+    "a new run starts with this result"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vii):3",
+   "from": "2025-Q16",
+   "q": "A program keeps a copy of current_run in longest_run as it walks the list. When should it do that?",
+   "right": "When len(current_run) > len(longest_run)",
+   "wrong": [
+    "When current_run[-1] > longest_run[-1]",
+    "Every time a run is broken",
+    "When sum(current_run) > sum(longest_run)"
+   ],
+   "why": "The longest run is the one with the most values, so compare lengths with len. The last value or the sum says nothing about length, and copying at every break keeps the latest run.",
+   "hook": "Longest means most items: compare len.",
+   "keys": [
+    "compare lengths with len"
+   ]
+  },
+  {
+   "id": "2025-Q16:(a)(vii):4",
+   "from": "2025-Q16",
+   "q": "results = [39,32,62,88,51,62,64,81,77]. What is the longest run of consecutive increases?",
+   "right": "[51, 62, 64, 81]",
+   "wrong": [
+    "[32, 62, 88]",
+    "[51, 62, 64, 81, 77]",
+    "[62, 64, 81]"
+   ],
+   "why": "51 < 62 < 64 < 81 is 4 rises in a row; 77 breaks it. [32, 62, 88] is only 3 long, and a new run that starts empty instead of at 51 gives [62, 64, 81].",
+   "hook": "Write the runs out: [39] [32, 62, 88] [51, 62, 64, 81] [77].",
+   "keys": [
+    "77 breaks it"
+   ]
+  },
+  {
+   "id": "2025-Q16:(b):1",
+   "from": "2025-Q16",
+   "q": "values = [13, 16, 27, 32, 50] is sorted and n = len(values) is 5. Which index holds the median?",
+   "right": "n // 2 = 2",
+   "wrong": [
+    "(n + 1) // 2 = 3",
+    "n / 2 = 2.5",
+    "n - 1 = 4"
+   ],
+   "why": "The middle of 5 values is the 3rd, and indexes start at 0, so it is index 5 // 2 = 2, which holds 27. (n + 1) / 2 counts from 1; / gives 2.5, not an index.",
+   "hook": "Middle index = n // 2, because indexes start at 0.",
+   "keys": [
+    "index 5 // 2 = 2"
+   ]
+  },
+  {
+   "id": "2025-Q16:(b):2",
+   "from": "2025-Q16",
+   "q": "What does `values = [13, 16, 27, 29, 32, 50]; n = len(values); print((values[n // 2 - 1] + values[n // 2]) / 2)` print?",
+   "right": "28.0",
+   "wrong": [
+    "28",
+    "30.5",
+    "21.5"
+   ],
+   "why": "n // 2 - 1 = 2 and n // 2 = 3 hold 27 and 29; (27 + 29) / 2 = 28.0. / always gives a float, so not 28. 30.5 and 21.5 use the pair one place too far right or left.",
+   "hook": "Even length: the two middle values are at n // 2 − 1 and n // 2.",
+   "keys": [
+    "(27 + 29) / 2 = 28.0"
+   ]
+  },
+  {
+   "id": "2025-Q16:(b):3",
+   "from": "2025-Q16",
+   "q": "A median program must decide whether values has an odd number of items. Which test is True exactly when it is odd?",
+   "right": "len(values) % 2 == 1",
+   "wrong": [
+    "len(values) / 2 == 1",
+    "len(values) // 2 == 1",
+    "values % 2 == 1"
+   ],
+   "why": "% gives the remainder: 1 for an odd length, 0 for an even one. / 2 == 1 is only True for 2 items, // 2 == 1 for 2 or 3, and % cannot be used on a list.",
+   "hook": "Odd or even? Look at the remainder: n % 2.",
+   "keys": [
+    "% gives the remainder"
+   ]
+  },
+  {
+   "id": "2025-Q16:(b):4",
+   "from": "2025-Q16",
+   "q": "Why must a median program check if len(values) == 0 before working out the median?",
+   "right": "An empty list has no middle: indexing it fails",
+   "wrong": [
+    "sort() crashes on an empty list",
+    "len() crashes on an empty list",
+    "0 % 2 gives an error"
+   ],
+   "why": "An empty list sorts fine, len gives 0 and 0 % 2 is 0, but values[n // 2] then asks for an item that does not exist: an IndexError. So print the error message instead.",
+   "hook": "Test the empty case first: [] has no middle value.",
+   "keys": [
+    "an item that does not exist"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(i):1",
+   "from": "2026-Q16",
+   "q": "After printing Readability Score 1: 9, the program runs `print()` with nothing in the brackets. What does that print?",
+   "right": "An empty line",
+   "wrong": [
+    "Nothing at all",
+    "The word None",
+    "An error: print needs a value"
+   ],
+   "why": "print() with nothing in the brackets prints just the end of a line, so the output gets one blank line. print needs no value, and it only shows None when given None.",
+   "hook": "Empty brackets, empty line: print().",
+   "keys": [
+    "one blank line"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(i):2",
+   "from": "2026-Q16",
+   "q": "A function splits text1 = \"Elaborate sentences influence readability in subtle and unpredictable ways.\" into words, counts its full stops and returns word_count * sentence_count. What does it return?",
+   "right": "9",
+   "wrong": [
+    "10",
+    "75",
+    "8"
+   ],
+   "why": "split() gives 9 words and there is 1 full stop: 9 × 1 = 9. 10 adds instead of multiplying, 75 counts characters, not words, and 8 counts the spaces between the words.",
+   "hook": "split() makes a list of words; len of that list is the word count.",
+   "keys": [
+    "9 × 1 = 9"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(ii):1",
+   "from": "2026-Q16",
+   "q": "The function calculate_readability_score(text) returns a score. Which line works out the score for text2 and stores it in score2?",
+   "right": "score2 = calculate_readability_score(text2)",
+   "wrong": [
+    "calculate_readability_score(text2) = score2",
+    "score2 = calculate_readability_score(text1)",
+    "score2 = calculate_readability_score"
+   ],
+   "why": "The variable goes on the left of =, the call on the right with text2 in the brackets. The other way round is an error, text1 scores the wrong text, no brackets is no call.",
+   "hook": "Same function, new argument: score2 = f(text2).",
+   "keys": [
+    "the call on the right with text2 in the brackets"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(ii):2",
+   "from": "2026-Q16",
+   "q": "text2 = \"I do not like green eggs and ham! I do not like them Sam I am!\" has 16 words. Its score is word_count * text.count(\".\"). What is the score?",
+   "right": "0",
+   "wrong": [
+    "32",
+    "16",
+    "2"
+   ],
+   "why": "text2 has no full stops, so text.count(\".\") is 0 and 16 × 0 = 0. 32 would count the two ! marks as sentences too; 16 is the word count alone and 2 the ! marks alone.",
+   "hook": "count() counts exactly the character you give it, nothing else.",
+   "keys": [
+    "16 × 0 = 0"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(iii):1",
+   "from": "2026-Q16",
+   "q": "Which line counts both the full stops and the exclamation marks in the string text?",
+   "right": "sentence_count = text.count(\".\") + text.count(\"!\")",
+   "wrong": [
+    "sentence_count = text.count(\".!\")",
+    "sentence_count = text.count(\".\") or text.count(\"!\")",
+    "sentence_count = text.count(\".\", \"!\")"
+   ],
+   "why": "Each count() counts one character, so add the two counts. count(\".!\") looks for the two together, or gives just one of the counts, and a second argument must be a start position.",
+   "hook": "Two characters to count? Two count() calls, added.",
+   "keys": [
+    "add the two counts"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(iii):2",
+   "from": "2026-Q16",
+   "q": "text2 has 16 words, no full stops and 2 exclamation marks. With sentence_count = text.count(\".\") + text.count(\"!\") and score = word_count * sentence_count, what is the score?",
+   "right": "32",
+   "wrong": [
+    "0",
+    "18",
+    "8"
+   ],
+   "why": "sentence_count is 0 + 2 = 2, so the score is 16 × 2 = 32. 0 is the old score counting only full stops; 18 adds instead of multiplying; 8 divides.",
+   "hook": "Work out sentence_count first, then the formula.",
+   "keys": [
+    "16 × 2 = 32"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(iv):1",
+   "from": "2026-Q16",
+   "q": "A chain tests if score1 == score2 (\"Both scores are the same.\"), elif score1 < score2 (\"The first text is easier to read.\"), else (\"The second text is easier to read.\"). score1 = 39.16 and score2 = 30.7. What prints?",
+   "right": "The second text is easier to read.",
+   "wrong": [
+    "The first text is easier to read.",
+    "Both scores are the same.",
+    "Nothing: no test is True"
+   ],
+   "why": "39.16 == 30.7 and 39.16 < 30.7 are both False, so the else branch runs. An if/elif/else chain always runs exactly one branch.",
+   "hook": "if/elif/else: one branch runs, and else is the last resort.",
+   "keys": [
+    "the else branch runs"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(iv):2",
+   "from": "2026-Q16",
+   "q": "Why does the comparison use `if score1 == score2:` and not `if score1 = score2:`?",
+   "right": "== compares; = assigns, an error in an if",
+   "wrong": [
+    "= compares numbers, == compares text",
+    "They do the same thing in an if",
+    "== checks they are the same variable"
+   ],
+   "why": "== asks whether two values are equal and gives True or False. = stores a value in a variable, so if score1 = score2: is a syntax error.",
+   "hook": "One = stores, two == compare.",
+   "keys": [
+    "== asks whether two values are equal"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(iv):3",
+   "from": "2026-Q16",
+   "q": "Comparing score1 and score2, why can the last branch be a plain else with no test?",
+   "right": "Not equal and score1 not smaller: score2 is smaller",
+   "wrong": [
+    "else runs after every if/elif chain",
+    "else catches any errors in the tests",
+    "else runs only when both scores are 0"
+   ],
+   "why": "There are only three cases. If the scores are not equal and score1 is not the smaller, score2 must be smaller, so else covers it. else runs only when every test before it is False.",
+   "hook": "List the cases; the last one left over is the else.",
+   "keys": [
+    "else runs only when every test before it is False"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(v):1",
+   "from": "2026-Q16",
+   "q": "words = ['I', 'do', 'not', 'like', 'green', 'eggs', 'and', 'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I', 'am!']. How many words have two characters or fewer?",
+   "right": "5",
+   "wrong": [
+    "6",
+    "3",
+    "2"
+   ],
+   "why": "'I', 'do', 'I', 'do' and 'I': 5. 'am!' has 3 characters, as ! counts (6 counts it). < 2 instead of <= 2 finds only the three I's; 2 counts I and do once each.",
+   "hook": "len counts every character, punctuation too.",
+   "keys": [
+    "'am!' has 3 characters"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(v):2",
+   "from": "2026-Q16",
+   "q": "A loop for word in words counts short words: words with two characters or fewer. Which test picks them out?",
+   "right": "len(word) <= 2",
+   "wrong": [
+    "len(word) < 2",
+    "word <= 2",
+    "len(words) <= 2"
+   ],
+   "why": "len(word) is the number of characters in this word, and two or fewer means <= 2. < 2 misses 'do', a word can't be compared with a number, and len(words) is the length of the list.",
+   "hook": "Fewer than or equal: <=. One word is word; the list is words.",
+   "keys": [
+    "two or fewer means <= 2"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(vi):1",
+   "from": "2026-Q16",
+   "q": "Which Python matches 100 × (total words − short words) ÷ total words, with word_count and short_word_count?",
+   "right": "100 * (word_count - short_word_count) / word_count",
+   "wrong": [
+    "100 * word_count - short_word_count / word_count",
+    "100 * (word_count - short_word_count / word_count)",
+    "100 * (word_count - short_word_count) // word_count"
+   ],
+   "why": "The subtraction on top of the fraction needs its own brackets, then / divides. Without them / goes first; // would throw away the decimal part.",
+   "hook": "A sum or difference on top of a fraction: put it in brackets.",
+   "keys": [
+    "needs its own brackets"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(vi):2",
+   "from": "2026-Q16",
+   "q": "word_count = 9, sentence_count = 1, short_word_count = 1. What is round(0.4 * (word_count / sentence_count + 100 * (word_count - short_word_count) / word_count), 2)?",
+   "right": "39.16",
+   "wrong": [
+    "39.15",
+    "97.89",
+    "363.56"
+   ],
+   "why": "9 / 1 + 100 × 8 / 9 = 97.89, and 0.4 × 97.89 = 39.16 to 2 places. 97.89 forgets the 0.4; 363.56 leaves out the brackets round 9 − 1; 39.15 chops instead of rounding.",
+   "hook": "Brackets first, then × and ÷, then + and −.",
+   "keys": [
+    "0.4 × 97.89 = 39.16"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(vii):1",
+   "from": "2026-Q16",
+   "q": "Syllables are estimated by counting the vowels a, e, i, o, u, then taking 1 off if the word ends in e. How many syllables does Elaborate have?",
+   "right": "4",
+   "wrong": [
+    "5",
+    "3",
+    "9"
+   ],
+   "why": "E, a, o, a, e are 5 vowels; it ends in e, so 5 − 1 = 4. 5 forgets the silent e, 3 misses the capital E (no lower()), and 9 counts every letter.",
+   "hook": "Make the word lower case first, then count the vowels.",
+   "keys": [
+    "5 − 1 = 4"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(vii):2",
+   "from": "2026-Q16",
+   "q": "A syllable counter uses `for letter in word.lower():` and tests if letter in \"aeiou\". Why lower()?",
+   "right": "So the capital E of Elaborate counts as a vowel",
+   "wrong": [
+    "It changes the word in the list for good",
+    "Python cannot loop over capital letters",
+    "So the full stop in 'ways.' is left out"
+   ],
+   "why": "\"aeiou\" holds only lower-case vowels, so E would be missed. lower() returns a new lower-case copy; the word in the list is not changed, and the full stop stays.",
+   "hook": "Strings don't change: lower() hands back a new copy.",
+   "keys": [
+    "returns a new lower-case copy"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(vii):3",
+   "from": "2026-Q16",
+   "q": "Which test applies the silent e rule: the word ends with the letter e?",
+   "right": "word.lower().endswith(\"e\")",
+   "wrong": [
+    "\"e\" in word",
+    "word[0] == \"e\"",
+    "word[len(word)] == \"e\""
+   ],
+   "why": "endswith checks only the very end of the string. \"e\" in word is True for an e anywhere, word[0] is the first letter, and word[len(word)] is one past the last index: an IndexError.",
+   "hook": "The last character is word[-1] or word[len(word) − 1], never word[len(word)].",
+   "keys": [
+    "endswith checks only the very end"
+   ]
+  },
+  {
+   "id": "2026-Q16:(a)(vii):4",
+   "from": "2026-Q16",
+   "q": "A nested loop counts the syllables of each word: for word in words, then for letter in word.lower(). Where does syllables = 0 go?",
+   "right": "Inside the word loop, before the letter loop",
+   "wrong": [
+    "Before the word loop, once",
+    "Inside the letter loop",
+    "After the letter loop"
+   ],
+   "why": "Each word is counted from scratch, so reset it for every word, before its letters are counted. Once, the counts pile up; inside the letter loop it never passes 1.",
+   "hook": "Reset a counter at the start of the loop it belongs to.",
+   "keys": [
+    "reset it for every word"
+   ]
+  },
+  {
+   "id": "2026-Q16:(b):1",
+   "from": "2026-Q16",
+   "q": "A word game scores 1 point for each A, E, I, O or U, 5 points for each V, W, X, Y or Z and 3 points for every other letter. What does EXAM score?",
+   "right": "10",
+   "wrong": [
+    "8",
+    "12",
+    "14"
+   ],
+   "why": "E 1 + X 5 + A 1 + M 3 = 10. 8 scores X as an other letter, 12 gives every letter 3, and 14 gives the vowels 3 instead of 1.",
+   "hook": "Score letter by letter, checking the vowel list first.",
+   "keys": [
+    "E 1 + X 5 + A 1 + M 3 = 10"
+   ]
+  },
+  {
+   "id": "2026-Q16:(b):2",
+   "from": "2026-Q16",
+   "q": "A word must contain only letters: test123, testing 1 2 3 and test@ing! are all invalid. Which test is True only for a valid word?",
+   "right": "word.isalpha()",
+   "wrong": [
+    "not word.isdigit()",
+    "word.isalnum()",
+    "word != \"\""
+   ],
+   "why": "isalpha() is True only when every character is a letter. not isdigit() lets test@ing! through, isalnum() allows digits (test123), and != \"\" lets anything typed through.",
+   "hook": "Letters only: isalpha. Letters or digits: isalnum. Digits only: isdigit.",
+   "keys": [
+    "every character is a letter"
+   ]
+  },
+  {
+   "id": "2026-Q16:(b):3",
+   "from": "2026-Q16",
+   "q": "The prompt is Play again? [Y/N]: and the game repeats for Y or y. Which while condition does that?",
+   "right": "play_again == \"Y\" or play_again == \"y\"",
+   "wrong": [
+    "play_again == \"Y\" and play_again == \"y\"",
+    "play_again == \"Y\" or \"y\"",
+    "play_again == \"Y\""
+   ],
+   "why": "Either answer keeps it going, so or, with the variable in both tests. and can never be True, or \"y\" on its own is always True, and only \"Y\" ignores a lower-case y.",
+   "hook": "Write the full test on both sides of or.",
+   "keys": [
+    "with the variable in both tests"
+   ]
+  },
+  {
+   "id": "2026-Q16:(b):4",
+   "from": "2026-Q16",
+   "q": "A game run: the player enters python (18 points), plays again, enters exam (10 points) and stops. What is the last line printed?",
+   "right": "The highest scoring word was PYTHON, 18 points",
+   "wrong": [
+    "The highest scoring word was EXAM, 10 points",
+    "The highest scoring word was PYTHON, 28 points",
+    "The highest scoring word was PYTHON, 10 points"
+   ],
+   "why": "The best word and its score only change when a score beats the best so far: 10 < 18, so PYTHON and 18 stay. 28 is the total score.",
+   "hook": "Keep the best so far: replace it only when the new one beats it.",
+   "keys": [
+    "10 < 18, so PYTHON and 18 stay"
+   ]
+  }
+ ]
+}

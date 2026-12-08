@@ -1,0 +1,39 @@
+{
+ "chapter": 6,
+ "cards": [
+  {
+   "id": "sample-Q3::1",
+   "from": "sample-Q3",
+   "q": "Input A goes through a NOT gate to give Q. Q and input B go into an AND gate to give P. What are Q and P when A = 0 and B = 1?",
+   "right": "Q = 1, P = 1",
+   "wrong": [
+    "Q = 0, P = 0",
+    "Q = 1, P = 0",
+    "Q = 0, P = 1"
+   ],
+   "why": "The NOT gate flips A = 0 to Q = 1. The AND gate then has Q = 1 and B = 1, both 1, so P = 1.",
+   "hook": "Work gate by gate: the NOT first, then use its output in the AND.",
+   "keys": [
+    "flips A = 0 to Q = 1",
+    "both 1, so P = 1"
+   ]
+  },
+  {
+   "id": "sample-Q3::2",
+   "from": "sample-Q3",
+   "q": "A circuit gives Q = NOT A and P = Q AND B. For which inputs is P = 1?",
+   "right": "A = 0, B = 1 only",
+   "wrong": [
+    "A = 1, B = 1 only",
+    "A = 0, B = 0 and A = 0, B = 1",
+    "A = 1, B = 0 only"
+   ],
+   "why": "P needs Q = 1 and B = 1. Q = 1 only when A = 0. So P = 1 only for A = 0, B = 1: the circuit means 'B but not A'.",
+   "hook": "AND is 1 in one row only: where both of its inputs are 1.",
+   "keys": [
+    "P needs Q = 1 and B = 1",
+    "'B but not A'"
+   ]
+  }
+ ]
+}

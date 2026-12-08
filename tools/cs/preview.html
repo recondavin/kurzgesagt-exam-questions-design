@@ -25,6 +25,7 @@
   .none { color: #6B7F88; font-style: italic; margin: 0 0 8px; }
   .end { color: #A5ED6E; margin: 8px 0 0; }
   .err { color: #FF9C9C; }
+  pre.code { background: #0F191D; border: 1px solid #26353C; border-radius: 8px; padding: 8px 10px; font: 13px/1.4 "DejaVu Sans Mono", Menlo, monospace; white-space: pre; overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -44,21 +45,23 @@
   var data = (window.CsQuestions || {})[ch], q = data && data.questions.filter(function (x) { return x.id === qid; })[0];
   if (!q) { out.innerHTML = '<p class="err">No question ' + R.esc(qid) + ' in chapter ' + ch + '.</p>'; return; }
   var problems = [];
-  out.innerHTML = '<h1>' + R.esc(q.topic || '') + '</h1><p class="meta">' + q.year + ' Q' + q.q + (q.stem ? ' · ' + R.inline(q.stem) : '') + '</p>';
+  // ```code``` in a question shows as a block (the desk does the same); the rest goes through R.inline.
+  function rich(t) { return String(t == null ? '' : t).split(/```(?:\w+)?\n?([\s\S]*?)```/).map(function (b, i) { return i % 2 ? '<pre class="code">' + R.esc(b.replace(/\n$/, '')) + '</pre>' : R.inline(b); }).join(''); }
+  out.innerHTML = '<h1>' + R.esc(q.topic || '') + '</h1><p class="meta">' + q.year + ' Q' + q.q + (q.stem ? ' · ' + rich(q.stem) : '') + '</p>';
   q.parts.forEach(function (p, k) {
     if (only != null && +only !== k) return;
     var sec = document.createElement('section'), grid = document.createElement('div'), seen = {};
     sec.className = 'part';
-    sec.innerHTML = '<h2>' + R.esc(p.l) + ' ' + R.inline(p.q) + '</h2>';
+    sec.innerHTML = '<h2>' + R.esc(p.l) + '</h2><div class="q">' + rich(p.q) + '</div>';
     grid.className = 'steps';
     sec.appendChild(grid);
     out.appendChild(sec);
-    var list = (p.idea ? [{ say: '<b>' + R.esc(p.idea.title) + '.</b> ' + p.idea.text, vis: p.idea.vis, idea: true, math: [] }] : []).concat(p.steps || []);
+    var list = (p.idea ? [{ say: p.idea.text, title: p.idea.title, vis: p.idea.vis, idea: true, math: [] }] : []).concat(p.steps || []);
     var last = null;
     list.forEach(function (s, i) {
       var d = document.createElement('div');
       d.className = 'step';
-      d.innerHTML = '<p class="say">' + (s.idea ? '' : '<b class="n">' + (i + 1 - (p.idea ? 1 : 0)) + '</b>') + (s.idea ? s.say.replace(/(\$[^$]+\$)/g, function (m) { return R.inline(m); }) : R.inline(s.say)) + '</p>';
+      d.innerHTML = '<p class="say">' + (s.idea ? '' : '<b class="n">' + (i + 1 - (p.idea ? 1 : 0)) + '</b>') + (s.idea ? '<b>' + R.esc(s.title || '') + '.</b> ' + R.inline(s.say) : R.inline(s.say)) + '</p>';
       grid.appendChild(d);
       var v = s.vis || last;
       if (s.vis) {
@@ -75,7 +78,7 @@
       }
     });
     var a = p.answer || {};
-    sec.insertAdjacentHTML('beforeend', '<p class="end">Full-marks answer: ' + R.inline(String(p.model || a.show || (a.value != null ? a.value : ''))) + '</p>');
+    sec.insertAdjacentHTML('beforeend', '<p class="end">Full-marks answer: ' + (a.type === 'code' ? '<pre class="code">' + R.esc(String(p.model || '')) + '</pre>' : R.inline(String(p.model || a.show || (a.value != null ? a.value : '')))) + '</p>');
   });
   window.PREVIEW_PROBLEMS = problems;
   if (problems.length) out.insertAdjacentHTML('afterbegin', '<p class="err">' + problems.map(R.esc).join('<br>') + '</p>');

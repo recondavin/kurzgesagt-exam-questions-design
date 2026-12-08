@@ -91,32 +91,256 @@
           "idea": {
             "title": "Gate by gate",
             "text": "Fill in a circuit's truth table one gate at a time, from the inputs to the output: first the column for the first gate, then use that column as an input to the next gate.",
-            "vis": null
+            "vis": {
+              "t": "gates",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "gates": [
+                {
+                  "id": "q",
+                  "type": "NOT",
+                  "in": [
+                    "A"
+                  ]
+                },
+                {
+                  "id": "p",
+                  "type": "AND",
+                  "in": [
+                    "q",
+                    "B"
+                  ]
+                }
+              ],
+              "out": [
+                "q",
+                "p"
+              ],
+              "outName": [
+                "Q",
+                "P"
+              ],
+              "cap": "First Q = NOT A, then P = Q AND B"
+            }
           },
           "steps": [
             {
               "say": "Q = NOT A: the NOT gate flips its input. Where A is 0, Q is 1; where A is 1, Q is 0. So Q is 1, 0, 0 for the last three rows.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "A",
+                  "B",
+                  "Q = NOT A",
+                  "P = Q AND B"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "1",
+                    ""
+                  ],
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    ""
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "0",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "P = Q AND B: the AND gate gives 1 only when both its inputs are 1.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "A",
+                  "B",
+                  "Q = NOT A",
+                  "P = Q AND B"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "1",
+                    ""
+                  ],
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    ""
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "0",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "Row A = 0, B = 1: Q = 1 and B = 1, so P = 1.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": {
+                  "A": 0,
+                  "B": 1
+                },
+                "gates": [
+                  {
+                    "id": "q",
+                    "type": "NOT",
+                    "in": [
+                      "A"
+                    ]
+                  },
+                  {
+                    "id": "p",
+                    "type": "AND",
+                    "in": [
+                      "q",
+                      "B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "q",
+                  "p"
+                ],
+                "outName": [
+                  "Q",
+                  "P"
+                ],
+                "cap": "A = 0, B = 1: Q = 1 and B = 1, so P = 1"
+              }
             },
             {
               "say": "Rows A = 1, B = 0 and A = 1, B = 1: Q is 0, so P is 0 whatever B is.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "A",
+                  "B",
+                  "Q = NOT A",
+                  "P = Q AND B"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "0",
+                    "0"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              }
             }
           ],
           "tip": "P is 1 in just one row (A = 0, B = 1): this circuit outputs 1 for 'B but not A'."

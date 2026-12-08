@@ -38,26 +38,319 @@
           "idea": {
             "title": "Binary addition",
             "text": "Add column by column from the right, as in denary, carrying into the next column: 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 10 (write 0, carry 1) and 1 + 1 + 1 = 11 (write 1, carry 1).",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Add",
+                "Write",
+                "Carry"
+              ],
+              "rows": [
+                [
+                  "0 + 0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0 + 1",
+                  "1",
+                  "0"
+                ],
+                [
+                  "1 + 1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1 + 1 + 1",
+                  "1",
+                  "1"
+                ]
+              ],
+              "hl": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "Line the numbers up and add each column from the right, carrying a 1 whenever a column adds up to 2 or 3.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "128",
+                  "64",
+                  "32",
+                  "16",
+                  "8",
+                  "4",
+                  "2",
+                  "1"
+                ],
+                "rows": [
+                  [
+                    "carry",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  [
+                    "",
+                    "0",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "+",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "=",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                "hl": []
+              }
             },
             {
               "say": "The three right-hand columns have no carries: 0 + 1 = 1, 1 + 0 = 1, 0 + 0 = 0.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "128",
+                  "64",
+                  "32",
+                  "16",
+                  "8",
+                  "4",
+                  "2",
+                  "1"
+                ],
+                "rows": [
+                  [
+                    "carry",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  [
+                    "",
+                    "0",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "+",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "=",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "0",
+                    "1",
+                    "1"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    6
+                  ],
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    8
+                  ]
+                ]
+              }
             },
             {
               "say": "The fourth column is 1 + 1 = 10: write 0 and carry 1. The fifth is 0 + 1 + the carried 1 = 10: write 0 and carry 1 again.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "128",
+                  "64",
+                  "32",
+                  "16",
+                  "8",
+                  "4",
+                  "2",
+                  "1"
+                ],
+                "rows": [
+                  [
+                    "carry",
+                    "",
+                    "",
+                    "1",
+                    "1",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  [
+                    "",
+                    "0",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "+",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "=",
+                    "",
+                    "",
+                    "",
+                    "0",
+                    "0",
+                    "0",
+                    "1",
+                    "1"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              }
             },
             {
               "say": "The sixth column is 0 + 0 + the carried 1 = 1. The last two are 1 + 0 = 1 and 0 + 1 = 1.",
@@ -65,7 +358,109 @@
                 "\\begin{array}{r} \\texttt{01001010} \\\\ +\\ \\texttt{10011001} \\\\ \\hline \\texttt{11100011} \\end{array}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "128",
+                  "64",
+                  "32",
+                  "16",
+                  "8",
+                  "4",
+                  "2",
+                  "1"
+                ],
+                "rows": [
+                  [
+                    "carry",
+                    "",
+                    "",
+                    "1",
+                    "1",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  [
+                    "",
+                    "0",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "+",
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "=",
+                    "1",
+                    "1",
+                    "1",
+                    "0",
+                    "0",
+                    "0",
+                    "1",
+                    "1"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "cap": "01001010 + 10011001 = 11100011"
+              }
             }
           ],
           "tip": "Check by converting: 74 + 153 = 227, and 11100011 is 227."
@@ -87,7 +482,11 @@
           "idea": {
             "title": "Place values",
             "text": "Each bit is worth twice the bit to its right: 128, 64, 32, 16, 8, 4, 2, 1 for 8 bits. A binary number's value is the sum of the place values that have a 1.",
-            "vis": null
+            "vis": {
+              "t": "bits",
+              "value": 10,
+              "n": 8
+            }
           },
           "steps": [
             {
@@ -96,7 +495,11 @@
                 "\\begin{array}{cccccccc} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ 1 & 1 & 1 & 0 & 0 & 0 & 1 & 1 \\end{array}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "11100011",
+                "show": false
+              }
             },
             {
               "say": "Add the place values that have a 1 under them.",
@@ -104,7 +507,10 @@
                 "128 + 64 + 32 + 2 + 1 = 227"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "11100011"
+              }
             },
             {
               "say": "Check with the two numbers you added: they are 74 and 153, and 74 + 153 = 227.",
@@ -113,7 +519,37 @@
                 "\\texttt{10011001} = 128 + 16 + 8 + 1 = 153"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Binary",
+                  "Denary"
+                ],
+                "rows": [
+                  [
+                    "first",
+                    "01001010",
+                    "64 + 8 + 2 = 74"
+                  ],
+                  [
+                    "second",
+                    "10011001",
+                    "128 + 16 + 8 + 1 = 153"
+                  ],
+                  [
+                    "sum",
+                    "11100011",
+                    "74 + 153 = 227"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              }
             }
           ],
           "tip": null
@@ -179,26 +615,177 @@
           "idea": {
             "title": "Keep only what matters",
             "text": "An abstraction is a simplified version of something, with the details that don't matter for the problem left out. A metro map is a classic one: it keeps the stations and the lines between them and drops the real distances and streets.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "h": 230,
+              "nodes": [
+                {
+                  "id": "a",
+                  "kind": "node",
+                  "name": "1",
+                  "x": 0,
+                  "y": 50
+                },
+                {
+                  "id": "b",
+                  "kind": "node",
+                  "name": "2",
+                  "x": 35,
+                  "y": 50
+                },
+                {
+                  "id": "c",
+                  "kind": "node",
+                  "name": "3",
+                  "x": 70,
+                  "y": 50
+                },
+                {
+                  "id": "e",
+                  "kind": "node",
+                  "name": "5",
+                  "x": 100,
+                  "y": 50
+                },
+                {
+                  "id": "d",
+                  "kind": "node",
+                  "name": "4",
+                  "x": 70,
+                  "y": 0
+                },
+                {
+                  "id": "f",
+                  "kind": "node",
+                  "name": "6",
+                  "x": 70,
+                  "y": 100
+                }
+              ],
+              "links": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c"
+                ],
+                [
+                  "c",
+                  "e"
+                ],
+                [
+                  "d",
+                  "c"
+                ],
+                [
+                  "c",
+                  "f"
+                ]
+              ],
+              "cap": "A metro map: stations and lines, no streets"
+            }
           },
           "steps": [
             {
               "say": "Abstraction is about detail: which details does the problem actually need?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🚉",
+                    "title": "Stations",
+                    "text": "Where you can get on and off."
+                  },
+                  {
+                    "icon": "🛤️",
+                    "title": "Lines",
+                    "text": "Which stations connect to which."
+                  },
+                  {
+                    "icon": "🏙️",
+                    "title": "Streets, buildings",
+                    "text": "What is above ground."
+                  },
+                  {
+                    "icon": "📏",
+                    "title": "Real distances",
+                    "text": "How far apart stations really are."
+                  }
+                ]
+              }
             },
             {
               "say": "Remove (or hide) the details that are irrelevant to the problem.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🚉",
+                    "title": "Stations",
+                    "text": "Where you can get on and off."
+                  },
+                  {
+                    "icon": "🛤️",
+                    "title": "Lines",
+                    "text": "Which stations connect to which."
+                  },
+                  {
+                    "icon": "🏙️",
+                    "title": "Streets, buildings",
+                    "text": "What is above ground.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📏",
+                    "title": "Real distances",
+                    "text": "How far apart stations really are.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "What is left is a simpler model that keeps the important parts, like a metro map that shows the stations and connections but not the streets.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🚉",
+                    "title": "Stations",
+                    "text": "Where you can get on and off.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🛤️",
+                    "title": "Lines",
+                    "text": "Which stations connect to which.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🏙️",
+                    "title": "Streets, buildings",
+                    "text": "What is above ground.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📏",
+                    "title": "Real distances",
+                    "text": "How far apart stations really are.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Add a one-line example: it shows you understand the term, not just the words."
@@ -248,20 +835,85 @@
           "idea": {
             "title": "A function as a black box",
             "text": "When you call a function you only see its name, what goes in (the arguments) and what comes out (the return value). How it does its job is hidden inside it: that is abstraction.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "i",
+                  "type": "io",
+                  "text": "Arguments go in"
+                },
+                {
+                  "id": "f",
+                  "type": "process",
+                  "text": "Hidden code runs"
+                },
+                {
+                  "id": "o",
+                  "type": "io",
+                  "text": "Return value out"
+                }
+              ],
+              "edges": [
+                [
+                  "i",
+                  "f"
+                ],
+                [
+                  "f",
+                  "o"
+                ]
+              ],
+              "hl": "f",
+              "cap": "You only need the name, the inputs and the output"
+            }
           },
           "steps": [
             {
               "say": "Think of a function you use without knowing how it works, such as alert() or Math.max() in JavaScript.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let biggest = Math.max(4, 9);",
+                  "alert(biggest);"
+                ],
+                "at": 2,
+                "vars": {
+                  "biggest": 9
+                },
+                "out": [
+                  "9"
+                ]
+              }
             },
             {
               "say": "The code for the task is written once, inside the function, and hidden behind its name.",
               "math": [],
               "code": "// the details are written once, inside the function\nfunction area(width, height) {\n  return width * height;\n}\n\n// the caller only needs the name, the inputs and the result\nalert(area(3, 4));   // 12",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "// the details are written once, inside the function",
+                  "function area(width, height) {",
+                  "  return width * height;",
+                  "}",
+                  "",
+                  "// the caller only needs the name, the inputs and the result",
+                  "alert(area(3, 4));   // 12"
+                ],
+                "hl": [
+                  2,
+                  3,
+                  4
+                ],
+                "at": 3,
+                "vars": {
+                  "width": 3,
+                  "height": 4
+                }
+              },
               "codeHl": [
                 2,
                 3,
@@ -272,7 +924,29 @@
               "say": "A programmer calling it only needs to know what it does: its name, the arguments to pass in and what it returns.",
               "math": [],
               "code": "// the details are written once, inside the function\nfunction area(width, height) {\n  return width * height;\n}\n\n// the caller only needs the name, the inputs and the result\nalert(area(3, 4));   // 12",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "// the details are written once, inside the function",
+                  "function area(width, height) {",
+                  "  return width * height;",
+                  "}",
+                  "",
+                  "// the caller only needs the name, the inputs and the result",
+                  "alert(area(3, 4));   // 12"
+                ],
+                "hl": [
+                  7
+                ],
+                "at": 7,
+                "vars": {
+                  "width": 3,
+                  "height": 4
+                },
+                "out": [
+                  "12"
+                ]
+              },
               "codeHl": [
                 7
               ]
@@ -281,7 +955,24 @@
               "say": "So the programmer can ignore how the task is done and think at a higher level, and can reuse the function anywhere: that is abstraction.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🙈",
+                    "title": "Details hidden",
+                    "text": "The caller never needs to read width * height.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "♻️",
+                    "title": "Reused",
+                    "text": "area() can be called again anywhere: area(5, 2) gives 10.",
+                    "tone": "good"
+                  }
+                ]
+              }
             }
           ],
           "tip": null

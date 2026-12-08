@@ -780,7 +780,7 @@
               ]
             },
             {
-              "say": "The tab pushes every password into the column under Password, whatever the length of the score: 1 sun, 6 Sun, 11 Sunshine, 0 12345, 5 123456789.",
+              "say": "The tab pushes every password into the column under Password, whatever the length of the score: 1 sun, 6 Sun, 11 Sunshine, 0 12345, 5 123456789. (print puts a space either side of the tab, so each password sits one space right of the heading; that still earns the marks, and print(str(pass_score) + \"\\t\" + password) lines them up exactly.)",
               "math": [],
               "code": "",
               "vis": null

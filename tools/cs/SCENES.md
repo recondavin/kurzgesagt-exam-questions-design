@@ -107,7 +107,10 @@ cell values short (long tables shrink to fit).
 `at`). `at`: the line running now (from 1), with an arrow. `hl`: lines lit. `bad`: lines with the bug (red). `fix`:
 `{line: new text}`, that line replaced (green, it pops in). `vars`: `{name: value}`, the variables now; a value that
 changed since the last step pops. `quote: true` shows string values in quotes. `out`: the lines printed so far (a
-new one types in). Lines longer than about 45 characters put the variables and output under the code. One step per
+new one types in). Lines longer than about 45 characters, or an output line over 24, put the variables and output
+under the code; `stack: true` puts them there anyway, so a part's steps keep one layout. `from`: the paper's number for
+the first line shown (a run of lines from the middle of a program); `at`, `hl`, `bad` and `fix` then use the paper's
+numbers too. A long variable name goes above its value. Write a Python flag as the string "True". One step per
 line run (or per loop pass) shows a trace; use it for "what does this print", trace tables, fixing a bug, and the
 Section C programs (the lines around the change, the new lines in `fix` or `hl`).
 

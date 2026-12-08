@@ -1,0 +1,742 @@
+{
+ "chapter": 10,
+ "cards": [
+  {
+   "id": "2020-Q16:(a)(i):1",
+   "from": "2020-Q16",
+   "q": "A Python program sets score = 0 before adding points. Which line adds the comment 'initialise score' and still sets score to 0?",
+   "right": "`score = 0 # initialise score`",
+   "wrong": [
+    "`# score = 0 initialise score`",
+    "`score = 0 // initialise score`",
+    "`score = 0 <!-- initialise score -->`"
+   ],
+   "why": "In Python a comment starts with # and runs to the end of the line, so the code before it still runs. A # at the start switches score = 0 off.",
+   "hook": "# to the end of the line: Python skips it.",
+   "keys": [
+    "starts with # and runs to the end of the line"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(i):2",
+   "from": "2020-Q16",
+   "q": "The password sunshine scored 6. Then the comment # initialise score is added at the end of the line score = 0. What does sunshine score now?",
+   "right": "6, the same as before",
+   "wrong": [
+    "An error: the words are not code",
+    "0: the comment resets the score",
+    "Nothing is printed any more"
+   ],
+   "why": "Python ignores everything from # to the end of the line, so a comment never changes what a program does: sunshine still scores 6.",
+   "hook": "Comments are for people; Python never runs them.",
+   "keys": [
+    "Python ignores everything from # to the end of the line"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(ii):1",
+   "from": "2020-Q16",
+   "q": "score holds 6. Which line prints exactly: Score: 6",
+   "right": "`print(\"Score:\", score)`",
+   "wrong": [
+    "`print(\"Score:\", \"score\")`",
+    "`print(\"Score:\" + score)`",
+    "`print(\"Score: score\")`"
+   ],
+   "why": "The label goes in quotes and the variable does not, so its value is shown; the comma adds the space. \"Score:\" + score fails: text and a number can't be added.",
+   "hook": "Quotes print the words; no quotes print the value.",
+   "keys": [
+    "the variable does not, so its value is shown"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(ii):2",
+   "from": "2020-Q16",
+   "q": "password = \"sunshine\" and score = 6. The program runs print(\"Password:\", password) and then print(\"Score:\", score). What is shown? (/ marks a new line)",
+   "right": "Password: sunshine / Score: 6",
+   "wrong": [
+    "Password:, sunshine / Score:, 6",
+    "Password: sunshine Score: 6",
+    "Password: password / Score: score"
+   ],
+   "why": "print() puts a space between values separated by commas, and each print() starts a new line. password has no quotes, so its value is shown.",
+   "hook": "One print, one line; each comma, one space.",
+   "keys": [
+    "each print() starts a new line"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(iii):1",
+   "from": "2020-Q16",
+   "q": "A loop checks if character in \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\":. You add UPPER_CASE_LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" at the top. What should the if become?",
+   "right": "`if character in UPPER_CASE_LETTERS:`",
+   "wrong": [
+    "`if character in \"UPPER_CASE_LETTERS\":`",
+    "`if character == UPPER_CASE_LETTERS:`",
+    "`if UPPER_CASE_LETTERS in character:`"
+   ],
+   "why": "in checks whether the character is one of the 26 capitals the name holds. In quotes it tests the letters of the name itself; == compares one letter with the whole string.",
+   "hook": "A name in quotes is just text; without quotes it means its value.",
+   "keys": [
+    "one of the 26 capitals the name holds"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(iii):2",
+   "from": "2020-Q16",
+   "q": "Why store the 26 capital letters in a variable UPPER_CASE_LETTERS instead of typing the string inside the if statement?",
+   "right": "The code is easier to read and change",
+   "wrong": [
+    "The program runs much faster",
+    "It uses far less memory",
+    "It changes which letters are found"
+   ],
+   "why": "A well-named constant says what the string is for and keeps it in one place to change. The same 26 letters are checked, so the output is unchanged.",
+   "hook": "Name it once, use the name everywhere.",
+   "keys": [
+    "keeps it in one place to change"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(iv):1",
+   "from": "2020-Q16",
+   "q": "A loop has set the flag uppercase to True if the password has a capital letter. Which code adds 2 points to score for that, as a new rule?",
+   "right": "`if uppercase: score = score + 2`",
+   "wrong": [
+    "`if uppercase: score = 2`",
+    "`if uppercase == \"True\": score = score + 2`",
+    "`if lowercase and uppercase: score = score + 2`"
+   ],
+   "why": "The flag is already True or False, so if uppercase: tests it. score = score + 2 adds to the total; score = 2 would wipe out the other rules' points.",
+   "hook": "Add to a total with score = score + n, never score = n.",
+   "keys": [
+    "score = score + 2 adds to the total"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(iv):2",
+   "from": "2020-Q16",
+   "q": "Rules: more than 7 characters +5, a lowercase letter +1, both lowercase and uppercase +5, an uppercase letter +2. What does the password Sunshine score?",
+   "right": "13",
+   "wrong": [
+    "11",
+    "8",
+    "12"
+   ],
+   "why": "Sunshine has 8 characters, more than 7: 5. Small letters: 1. Both cases: 5. A capital S: 2. 5 + 1 + 5 + 2 = 13.",
+   "hook": "Go down the rules one by one and add every one that is True.",
+   "keys": [
+    "5 + 1 + 5 + 2 = 13"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(v):1",
+   "from": "2020-Q16",
+   "q": "Which test is True when the single character stored in character is a digit 0 to 9?",
+   "right": "`character in \"0123456789\"`",
+   "wrong": [
+    "`character == \"0123456789\"`",
+    "`character in range(10)`",
+    "`character.isalpha()`"
+   ],
+   "why": "in checks whether the character is one of the ten digits in the string. == compares it with the whole string, and range(10) holds numbers, not the text \"3\".",
+   "hook": "Characters are text: test them against a string of the allowed ones.",
+   "keys": [
+    "one of the ten digits in the string"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(v):2",
+   "from": "2020-Q16",
+   "q": "A flag digits records whether a password has at least one digit. Where is it set to False, and where to True?",
+   "right": "False before the loop, True inside it",
+   "wrong": [
+    "False inside the loop, True after it",
+    "True before the loop, False inside it",
+    "Both inside the loop, on every pass"
+   ],
+   "why": "Start at False (no digit found yet) once, before the loop. Inside the loop set it to True when a character is a digit; resetting it each pass forgets earlier digits.",
+   "hook": "Set the flag down once before the loop; raise it inside.",
+   "keys": [
+    "once, before the loop"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(v):3",
+   "from": "2020-Q16",
+   "q": "A rule should add 5 points if a password contains at least one digit. Why is if password.isdigit(): wrong for this rule?",
+   "right": "It is True only if every character is a digit",
+   "wrong": [
+    "It is True only if the first character is",
+    "isdigit() only works on numbers",
+    "It counts the digits instead"
+   ],
+   "why": "isdigit() asks whether the whole string is digits, so 3Sunshine gives False. Check each character in a loop and set a flag instead.",
+   "hook": "isdigit() is about the whole string, not one character in it.",
+   "keys": [
+    "whether the whole string is digits"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(vi):1",
+   "from": "2020-Q16",
+   "q": "password = \"3Sunshine7\". What are password[0] and password[-1]?",
+   "right": "3 and 7",
+   "wrong": [
+    "S and 7",
+    "3 and an error",
+    "S and e"
+   ],
+   "why": "Indexes count from 0, so password[0] is the first character, 3. Negative indexes count back from the end: password[-1] is the last, 7.",
+   "hook": "[0] is the first, [-1] is the last.",
+   "keys": [
+    "Indexes count from 0",
+    "password[-1] is the last"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(vi):2",
+   "from": "2020-Q16",
+   "q": "A rule gives +1 if the first character is a digit, +1 if the last is, and 2 extra if both are. The other rules give 3Sunshine7 18 points. What is its total?",
+   "right": "22",
+   "wrong": [
+    "20",
+    "21",
+    "19"
+   ],
+   "why": "Both ends of 3Sunshine7 are digits: 1 for the 3, 1 for the 7, and 2 extra for both. 18 + 1 + 1 + 2 = 22. With elif only one end would score.",
+   "hook": "Separate ifs can all run; an elif runs only if the ones above did not.",
+   "keys": [
+    "18 + 1 + 1 + 2 = 22"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(vii):1",
+   "from": "2020-Q16",
+   "q": "After a loop, the flags digits, lowercase and uppercase say what a password contains. Which condition is True only for a password of digits alone?",
+   "right": "`digits and not lowercase and not uppercase`",
+   "wrong": [
+    "`digits or not lowercase or not uppercase`",
+    "`not digits and lowercase and uppercase`",
+    "`digits and not (lowercase and uppercase)`"
+   ],
+   "why": "Only digits means a digit was found and no letter of either case: all three must hold, so and. The or version and not (lowercase and uppercase) let sun2 through.",
+   "hook": "and needs every part True; not flips one flag.",
+   "keys": [
+    "all three must hold, so and"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(vii):2",
+   "from": "2020-Q16",
+   "q": "Scoring: +5 for more than 7 characters, +5 for a digit, +1 if the first character is a digit, +1 if the last is, +2 more if both are, −10 if it is only digits. What does 1234 score?",
+   "right": "−1",
+   "wrong": [
+    "4",
+    "9",
+    "−10"
+   ],
+   "why": "1234 is not longer than 7, so no 5 for length. A digit: 5. First and last are digits: 1 + 1 + 2. Only digits: −10. 5 + 1 + 1 + 2 − 10 = −1.",
+   "hook": "Check every rule in order; a minus rule can take the total below 0.",
+   "keys": [
+    "5 + 1 + 1 + 2 − 10 = −1"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(viii):1",
+   "from": "2020-Q16",
+   "q": "Rule 1 starts if len(password) > 7: and adds 5. The next case should add 2 for 4 to 7 characters. Which line comes next?",
+   "right": "`elif len(password) >= 4:`",
+   "wrong": [
+    "`elif len(password) > 4:`",
+    "`if len(password) >= 4:`",
+    "`elif len(password) <= 7:`"
+   ],
+   "why": "An elif is only tried when the length is not more than 7, so >= 4 gives exactly 4 to 7. > 4 misses a length of 4; a new if also runs for long passwords.",
+   "hook": "After an if, an elif only sees what the if let through.",
+   "keys": [
+    ">= 4 gives exactly 4 to 7"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(viii):2",
+   "from": "2020-Q16",
+   "q": "After if len(password) > 7: (+5) and elif len(password) >= 4: (+2), which branch takes 2 off every password shorter than 4 characters?",
+   "right": "`else: score = score - 2`",
+   "wrong": [
+    "`else: score = -2`",
+    "`else: score - 2`",
+    "`elif len(password) > 4: score = score - 2`"
+   ],
+   "why": "Whatever the if and elif let through is under 4 characters, so else catches it. score = score - 2 takes 2 off; score - 2 alone works it out but never stores it.",
+   "hook": "else catches whatever is left; store the change in score.",
+   "keys": [
+    "else catches it"
+   ]
+  },
+  {
+   "id": "2020-Q16:(a)(viii):3",
+   "from": "2020-Q16",
+   "q": "Rule 1 now gives +5 for more than 7 characters, +2 for 4 to 7 and −2 for fewer than 4. The password sun also gets +1 for a lowercase letter, and nothing else. What does it score?",
+   "right": "−1",
+   "wrong": [
+    "1",
+    "−2",
+    "3"
+   ],
+   "why": "sun has 3 characters, fewer than 4, so rule 1 takes 2 off. Its lowercase letters add 1. −2 + 1 = −1, as in the paper's test table.",
+   "hook": "Test each branch with a password that takes it.",
+   "keys": [
+    "−2 + 1 = −1"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(i):1",
+   "from": "2020-Q16",
+   "q": "A test driver loops through five passwords printing each score. The headings Score and Password must appear once, above the results. Where do the heading prints go?",
+   "right": "Before the for loop",
+   "wrong": [
+    "Inside the for loop",
+    "After the for loop",
+    "Inside the calculate_score function"
+   ],
+   "why": "Code inside the loop runs once per password, so headings there would print five times. Before the loop they print once, above the rows.",
+   "hook": "Once: outside the loop. Once per item: inside it.",
+   "keys": [
+    "runs once per password"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(i):2",
+   "from": "2020-Q16",
+   "q": "What does `\\t` do inside a string such as `\"Score\\tPassword\"`?",
+   "right": "Moves on to the next tab stop",
+   "wrong": [
+    "Prints the letters \\ and t",
+    "Starts a new line",
+    "Adds exactly one space"
+   ],
+   "why": "`\\t` is the tab character: the text after it starts at the next tab stop (every 8 characters), so columns line up. `\\n` would start a new line.",
+   "hook": "`\\t` is a tab, `\\n` a new line.",
+   "keys": [
+    "the next tab stop"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(ii):1",
+   "from": "2020-Q16",
+   "q": "test_passwords = [\"sun\", \"Sun\", \"Sunshine\", \"12345\", \"123456789\"]. Which line changes 123456789 to Moonlight?",
+   "right": "`test_passwords[4] = \"Moonlight\"`",
+   "wrong": [
+    "`test_passwords[5] = \"Moonlight\"`",
+    "`test_passwords[4] == \"Moonlight\"`",
+    "`test_passwords.append(\"Moonlight\")`"
+   ],
+   "why": "Indexes count from 0, so 123456789 is at index 4. One = puts the new value in its place; == only compares, and append adds a sixth item.",
+   "hook": "Fifth item, index 4: list[i] = value replaces it.",
+   "keys": [
+    "123456789 is at index 4"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(ii):2",
+   "from": "2020-Q16",
+   "q": "test_passwords holds 5 passwords. After test_passwords[4] = \"Moonlight\", what is len(test_passwords)?",
+   "right": "5",
+   "wrong": [
+    "6",
+    "4",
+    "9"
+   ],
+   "why": "Assigning to index 4 replaces the item there; it doesn't add one. The list still holds 5 passwords, the last now Moonlight.",
+   "hook": "Assign to an index to replace; append to add.",
+   "keys": [
+    "replaces the item there"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(iii):1",
+   "from": "2020-Q16",
+   "q": "A loop finds the lowest of the scores 1, 6, 11, 0 and 11, keeping lowest_score and weakest_password. What should lowest_score start at, before the loop?",
+   "right": "999",
+   "wrong": [
+    "0",
+    "−999",
+    "None"
+   ],
+   "why": "Start higher than any score so the first password beats it. Starting at 0 or below, no score is ever lower, so the weakest password is never recorded.",
+   "hook": "Looking for the smallest? Start bigger than anything you'll see.",
+   "keys": [
+    "Start higher than any score"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(iii):2",
+   "from": "2020-Q16",
+   "q": "Inside the loop, which test decides that the current password is the weakest so far?",
+   "right": "`if pass_score < lowest_score:`",
+   "wrong": [
+    "`if pass_score > lowest_score:`",
+    "`if pass_score == lowest_score:`",
+    "`if pass_score < 999:`"
+   ],
+   "why": "A score lower than the lowest so far is a new weakest: store pass_score and its password. > tracks the strongest instead; < 999 is True for every password.",
+   "hook": "Weakest so far: smaller than the smallest so far.",
+   "keys": [
+    "A score lower than the lowest so far"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(iv):1",
+   "from": "2020-Q16",
+   "q": "Which first line defines a function is_strong that is given a password?",
+   "right": "`def is_strong(password):`",
+   "wrong": [
+    "`def is_strong(password)`",
+    "`def is_strong():`",
+    "`is_strong(password):`"
+   ],
+   "why": "def, the name, the parameter in brackets, then a colon. Without the colon it is a syntax error; without the parameter it can't be given a password.",
+   "hook": "def name(parameter): and never forget the colon.",
+   "keys": [
+    "the parameter in brackets, then a colon"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(iv):2",
+   "from": "2020-Q16",
+   "q": "Which test is True for a password with more than seven characters?",
+   "right": "`len(password) > 7`",
+   "wrong": [
+    "`len(password) >= 7`",
+    "`password > 7`",
+    "`len(password) > 8`"
+   ],
+   "why": "len gives the number of characters. More than seven means 8 or more: > 7 (or >= 8). >= 7 would let a 7-character password through.",
+   "hook": "\"More than 7\" is > 7; \"at least 7\" is >= 7.",
+   "keys": [
+    "More than seven means 8 or more"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(iv):3",
+   "from": "2020-Q16",
+   "q": "is_strong(password) has set flags lowercase and uppercase. Strong means more than 7 characters and both cases. Which last line is right?",
+   "right": "`return len(password) > 7 and lowercase and uppercase`",
+   "wrong": [
+    "`print(len(password) > 7 and lowercase and uppercase)`",
+    "`return len(password) > 7 or lowercase or uppercase`",
+    "`return len(password) >= 7 and lowercase and uppercase`"
+   ],
+   "why": "Strong needs all three, so join them with and. The result is already True or False, so return it; print would show it but give back None.",
+   "hook": "A function gives its answer back with return, not print.",
+   "keys": [
+    "so return it"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(iv):4",
+   "from": "2020-Q16",
+   "q": "A password is strong if it has more than 7 characters and both lowercase and uppercase letters. Which of these is strong?",
+   "right": "Moonlight",
+   "wrong": [
+    "moonlight7",
+    "MOONLIGHT1",
+    "Moon"
+   ],
+   "why": "Moonlight has 9 characters, small letters and a capital M. moonlight7 has no capital, MOONLIGHT1 no small letter, and Moon only 4 characters.",
+   "hook": "Strong needs all three: long, small letters, capitals.",
+   "keys": [
+    "small letters and a capital M"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(v):1",
+   "from": "2020-Q16",
+   "q": "In the loop for password in test_passwords:, which line decides whether to print the password, using the function is_strong?",
+   "right": "`if is_strong(password):`",
+   "wrong": [
+    "`if is_strong:`",
+    "`if is_strong(password) == \"True\":`",
+    "`if is_strong(test_passwords):`"
+   ],
+   "why": "Call is_strong with the password in brackets; its True or False decides. Without brackets the function itself counts as True, and \"True\" in quotes is text.",
+   "hook": "Call it with brackets, then test the True it gives back.",
+   "keys": [
+    "Call is_strong with the password in brackets"
+   ]
+  },
+  {
+   "id": "2020-Q16:(b)(v):2",
+   "from": "2020-Q16",
+   "q": "test_passwords = [\"sun\", \"Sun\", \"Sunshine\", \"12345\", \"Moonlight\"]. A loop prints each one for which is_strong (more than 7 characters, both cases) is True. What does it print?",
+   "right": "Sunshine and Moonlight",
+   "wrong": [
+    "Moonlight only",
+    "Sunshine only",
+    "Sun, Sunshine and Moonlight"
+   ],
+   "why": "Sunshine has 8 characters and Moonlight 9, both with a capital and small letters. Sun is too short; sun and 12345 have no capital.",
+   "hook": "Check each item against every part of the rule.",
+   "keys": [
+    "Sunshine has 8 characters"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(i):1",
+   "from": "2021-Q16",
+   "q": "A program has word2 = \"SILENT\". Which line asks the user for word2 instead, with the prompt Enter the second word: ?",
+   "right": "`word2 = input(\"Enter the second word: \")`",
+   "wrong": [
+    "`input(\"Enter the second word: \")`",
+    "`word2 = print(\"Enter the second word: \")`",
+    "`word2 == input(\"Enter the second word: \")`"
+   ],
+   "why": "input() shows the prompt and gives back what the user types; word2 = stores it. On its own the answer is lost, print only shows text, and == compares.",
+   "hook": "Read and keep: variable = input(\"prompt\").",
+   "keys": [
+    "gives back what the user types"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(i):2",
+   "from": "2021-Q16",
+   "q": "The user types LISTEN, then SILENT. The program tests sorted(word1) == sorted(word2) and prints YES. Why is YES printed?",
+   "right": "Both sort to the letters E I L N S T",
+   "wrong": [
+    "Both words have six letters",
+    "SILENT is still fixed in the code",
+    "Python compares words ignoring case"
+   ],
+   "why": "sorted() puts each word's letters in order: both give E, I, L, N, S, T, so the lists are equal. Six letters isn't enough: SILVER has six too.",
+   "hook": "Anagrams: sort the letters and compare.",
+   "keys": [
+    "both give E, I, L, N, S, T"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(ii):1",
+   "from": "2021-Q16",
+   "q": "word1 = \"LISTEN\" and word2 = \"SILENT\". Which line prints LISTEN is an anagram of SILENT?",
+   "right": "`print(word1, \"is an anagram of\", word2)`",
+   "wrong": [
+    "`print(\"word1 is an anagram of word2\")`",
+    "`print(word1 + \"is an anagram of\" + word2)`",
+    "`print(word1, is an anagram of, word2)`"
+   ],
+   "why": "The phrase goes in quotes, the variables don't, and the commas add the spaces. With + and no spaces in the quotes the words run together.",
+   "hook": "Commas add spaces; + glues text together.",
+   "keys": [
+    "the commas add the spaces"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(ii):2",
+   "from": "2021-Q16",
+   "q": "word1 = \"LISTEN\" and word2 = \"SILENT\". Which line uses + to print LISTEN is an anagram of SILENT?",
+   "right": "`print(word1 + \" is an anagram of \" + word2)`",
+   "wrong": [
+    "`print(word1 + is an anagram of + word2)`",
+    "`print(\"word1 + is an anagram of + word2\")`",
+    "`print(word1 + \" is an anagram of \" + \"word2\")`"
+   ],
+   "why": "+ joins strings with nothing between them, so the spaces go inside the quotes. The variables have no quotes, or their names print instead of LISTEN and SILENT.",
+   "hook": "With +, you type every space yourself.",
+   "keys": [
+    "+ joins strings with nothing between them"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(iii):1",
+   "from": "2021-Q16",
+   "q": "if (sorted(word1) == sorted(word2)): prints \"is an anagram of\". Which line starts the code that runs when the words are NOT anagrams?",
+   "right": "`else:`",
+   "wrong": [
+    "`elif:`",
+    "`else if:`",
+    "`if not:`"
+   ],
+   "why": "else: takes no condition and runs only when the if's test is False. elif needs a test of its own, and else if is not Python.",
+   "hook": "if ... else: one or the other, never both.",
+   "keys": [
+    "runs only when the if's test is False"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(iii):2",
+   "from": "2021-Q16",
+   "q": "An if prints \"is an anagram of\" when the sorted words match; its else prints \"is NOT an anagram of\". The user types LIST and ARRAY. What is printed?",
+   "right": "LIST is NOT an anagram of ARRAY",
+   "wrong": [
+    "LIST is an anagram of ARRAY",
+    "Nothing at all",
+    "Both messages, one after the other"
+   ],
+   "why": "LIST sorts to I L S T and ARRAY to A A R R Y: not equal, so the if is False and only the else runs.",
+   "hook": "A False test skips the if's lines and runs the else's.",
+   "keys": [
+    "only the else runs"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(iv):1",
+   "from": "2021-Q16",
+   "q": "Without any change, what does sorted(\"Listen\") == sorted(\"Silent\") give, and why?",
+   "right": "False: L and l are different characters",
+   "wrong": [
+    "True: they use the same letters",
+    "False: they are different lengths",
+    "An error: strings can't be sorted"
+   ],
+   "why": "To Python a capital L and a small l are different characters, so the sorted lists differ: L e i n s t and S e i l n t.",
+   "hook": "Case counts: \"L\" == \"l\" is False.",
+   "keys": [
+    "different characters"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(iv):2",
+   "from": "2021-Q16",
+   "q": "Listen and Silent should count as anagrams. Which test ignores the case of the letters?",
+   "right": "`sorted(word1.upper()) == sorted(word2.upper())`",
+   "wrong": [
+    "`sorted(word1.upper()) == sorted(word2)`",
+    "`sorted(word1).upper() == sorted(word2).upper()`",
+    "`sorted(word1) == sorted(word2.lower())`"
+   ],
+   "why": "Both words must be in one case before sorting: L and l differ. Converting only one gets half marks, and a sorted list has no .upper().",
+   "hook": "Same case on both sides, then compare.",
+   "keys": [
+    "Both words must be in one case before sorting"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(iv):3",
+   "from": "2021-Q16",
+   "q": "word1 = \"Listen\". After sorted(word1.upper()) runs in a test, what does word1 hold?",
+   "right": "Listen, as the user typed it",
+   "wrong": [
+    "LISTEN, now in capitals",
+    "['E', 'I', 'L', 'N', 'S', 'T']",
+    "Nothing: it has been used up"
+   ],
+   "why": ".upper() gives back a new string in capitals and sorted() a new list; word1 itself is not changed, so the message still shows Listen.",
+   "hook": "String methods hand back a copy: the original never changes.",
+   "keys": [
+    "word1 itself is not changed"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(v):1",
+   "from": "2021-Q16",
+   "q": "A function is_anagram(w1, w2) returns True or False. Which line uses it to test the program's variables word1 and word2?",
+   "right": "`if is_anagram(word1, word2):`",
+   "wrong": [
+    "`if is_anagram(w1, w2):`",
+    "`def is_anagram(word1, word2):`",
+    "`if is_anagram:`"
+   ],
+   "why": "Call it with the program's own variables, word1 and word2; they go into w1 and w2, which exist only inside the function. def would define it again, not run it.",
+   "hook": "def makes a function; name(arguments) runs it.",
+   "keys": [
+    "which exist only inside the function"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(v):2",
+   "from": "2021-Q16",
+   "q": "is_anagram(w1, w2) returns True when sorted(w1) == sorted(w2), and False otherwise. What does is_anagram(\"ELVIS\", \"LIVES\") return?",
+   "right": "True",
+   "wrong": [
+    "False",
+    "None",
+    "EILSV"
+   ],
+   "why": "ELVIS and LIVES both sort to E I L S V, so the test is True and the function returns True. It hands back the result; it prints nothing.",
+   "hook": "return hands the answer back to the line that called it.",
+   "keys": [
+    "both sort to E I L S V"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(v):3",
+   "from": "2021-Q16",
+   "q": "An earlier test used sorted(word1.upper()). Now is_anagram(word1, word2) is called with no .upper(). For Listen and Silent, what does the new check print?",
+   "right": "Listen is NOT an anagram of Silent",
+   "wrong": [
+    "Listen is an anagram of Silent",
+    "Nothing at all",
+    "An error: word1 is already used"
+   ],
+   "why": "The first test used .upper() only inside its own condition, so word1 and word2 are unchanged. is_anagram compares L with l and returns False.",
+   "hook": "Each test needs its own .upper(): nothing carries over.",
+   "keys": [
+    "word1 and word2 are unchanged"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(vi):1",
+   "from": "2021-Q16",
+   "q": "phrase = \"moon starer\". Which gives the phrase without any of its spaces?",
+   "right": "`phrase.replace(\" \", \"\")`",
+   "wrong": [
+    "`phrase.strip()`",
+    "`phrase.split()`",
+    "`phrase.remove(\" \")`"
+   ],
+   "why": "replace(\" \", \"\") swaps every space for nothing: moonstarer. strip() only trims the ends, split() gives a list, and strings have no remove().",
+   "hook": "replace(old, new): old first, new second.",
+   "keys": [
+    "swaps every space for nothing"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(vi):2",
+   "from": "2021-Q16",
+   "q": "What is len(\"voices rant on\".replace(\" \", \"\"))?",
+   "right": "12",
+   "wrong": [
+    "14",
+    "13",
+    "3"
+   ],
+   "why": "replace swaps every match, not just the first: the 14 characters lose both spaces, leaving the 12 letters of voicesranton, the same letters as conversation.",
+   "hook": "replace changes every match unless you give it a count.",
+   "keys": [
+    "every match, not just the first"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(vi):3",
+   "from": "2021-Q16",
+   "q": "word1 = \"Astronomer\", phrase = \"moon starer\" and phrase_no_spaces = \"moonstarer\". is_anagram compares sorted letters. Which call returns True?",
+   "right": "`is_anagram(word1.upper(), phrase_no_spaces.upper())`",
+   "wrong": [
+    "`is_anagram(word1.upper(), phrase.upper())`",
+    "`is_anagram(word1, phrase_no_spaces)`",
+    "`is_anagram(word1.upper(), phrase_no_spaces)`"
+   ],
+   "why": "Both sides need one case and no spaces: ASTRONOMER and MOONSTARER sort to the same letters. Keep the space, or one side in small letters, and it is False.",
+   "hook": "Strip the spaces, match the case, then compare.",
+   "keys": [
+    "one case and no spaces"
+   ]
+  },
+  {
+   "id": "2021-Q16:(a)(vi):4",
+   "from": "2021-Q16",
+   "q": "word2 = \"Moon\" and phrase = \"moon starer\". The program checks whether word2 is an anagram of the phrase and prints the phrase as typed. What does it print?",
+   "right": "Moon is NOT an anagram of moon starer",
+   "wrong": [
+    "Moon is an anagram of moon starer",
+    "Nothing: Moon is part of the phrase",
+    "An error: the phrase has a space"
+   ],
+   "why": "An anagram uses exactly the same letters: MOON has 4 and MOONSTARER 10, so it is False. The message shows phrase as typed, with its space.",
+   "hook": "Anagram means all the same letters, no more, no fewer.",
+   "keys": [
+    "exactly the same letters"
+   ]
+  }
+ ]
+}

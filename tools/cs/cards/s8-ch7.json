@@ -1,0 +1,135 @@
+{
+ "chapter": 7,
+ "cards": [
+  {
+   "id": "sample-Q2:(a):1",
+   "from": "sample-Q2",
+   "q": "Add the 8-bit binary numbers 01001010 and 10011001.",
+   "right": "11100011",
+   "wrong": [
+    "11010011",
+    "11000011",
+    "11011011"
+   ],
+   "why": "From the right: 1, 1, 0, then 1 + 1 = 10 (write 0, carry 1), 0 + 1 + 1 = 10 (write 0, carry 1), 0 + 0 + 1 = 1, then 1 and 1: 11100011.",
+   "hook": "1 + 1 = 10 in binary: write 0, carry 1, and don't drop the carry.",
+   "keys": [
+    "write 0, carry 1"
+   ]
+  },
+  {
+   "id": "sample-Q2:(a):2",
+   "from": "sample-Q2",
+   "q": "In binary addition, one column has 1 + 1 and a 1 carried in from the right. What do you write and carry?",
+   "right": "Write 1, carry 1",
+   "wrong": [
+    "Write 0, carry 1",
+    "Write 1, carry 0",
+    "Write 11, carry 0"
+   ],
+   "why": "1 + 1 + 1 = 3, which is 11 in binary: write the 1 in this column and carry the other 1 into the next column on the left.",
+   "hook": "1 + 1 = 10, 1 + 1 + 1 = 11: right digit stays, left digit carries.",
+   "keys": [
+    "1 + 1 + 1 = 3, which is 11 in binary"
+   ]
+  },
+  {
+   "id": "sample-Q2:(b):1",
+   "from": "sample-Q2",
+   "q": "Convert the binary number 11100011 to decimal.",
+   "right": "227",
+   "wrong": [
+    "199",
+    "454",
+    "163"
+   ],
+   "why": "Place values 128, 64, 32, 16, 8, 4, 2, 1: the 1s are under 128, 64, 32, 2 and 1, and 128 + 64 + 32 + 2 + 1 = 227.",
+   "hook": "Write 128 64 32 16 8 4 2 1 over the bits, add where there's a 1.",
+   "keys": [
+    "128 + 64 + 32 + 2 + 1 = 227"
+   ]
+  },
+  {
+   "id": "sample-Q2:(b):2",
+   "from": "sample-Q2",
+   "q": "01001010 + 10011001 = 11100011 in binary. 01001010 is 74 in decimal. What is 10011001 in decimal?",
+   "right": "153",
+   "wrong": [
+    "137",
+    "145",
+    "152"
+   ],
+   "why": "10011001 has 1s under 128, 16, 8 and 1: 128 + 16 + 8 + 1 = 153. Check: 74 + 153 = 227, which is 11100011.",
+   "hook": "Check binary sums by converting: the decimal totals must match.",
+   "keys": [
+    "128 + 16 + 8 + 1 = 153"
+   ]
+  },
+  {
+   "id": "sample-Q4:(a):1",
+   "from": "sample-Q4",
+   "q": "A metro map shows the stations and the lines between them, but not the streets or the real distances. Which idea from computational thinking is this?",
+   "right": "Abstraction",
+   "wrong": [
+    "Decomposition",
+    "Pattern recognition",
+    "Algorithm design"
+   ],
+   "why": "Abstraction removes the details that don't matter for the problem (streets, distances) and keeps what does (stations, connections), giving a simpler model.",
+   "hook": "Abstraction = leave out what doesn't matter.",
+   "keys": [
+    "removes the details that don't matter"
+   ]
+  },
+  {
+   "id": "sample-Q4:(a):2",
+   "from": "sample-Q4",
+   "q": "Which is the best definition of abstraction in computational thinking?",
+   "right": "Filtering out details that aren't needed",
+   "wrong": [
+    "Breaking a problem into smaller parts",
+    "Spotting similarities between problems",
+    "Writing the steps of a solution in order"
+   ],
+   "why": "Abstraction filters out the details that are not needed, so you can focus on what is important and work with a simpler model of the problem.",
+   "hook": "Abstraction removes detail; decomposition breaks it down.",
+   "keys": [
+    "filters out the details that are not needed",
+    "simpler model"
+   ]
+  },
+  {
+   "id": "sample-Q4:(b):1",
+   "from": "sample-Q4",
+   "q": "How can a programmer use functions to achieve abstraction?",
+   "right": "A function hides how a task is done",
+   "wrong": [
+    "A function makes the program run faster",
+    "A function splits code into separate files",
+    "A function lets variables be used anywhere"
+   ],
+   "why": "The code for the task is written once, inside the function, and hidden behind its name. A caller only needs the name, the arguments and the result, and can reuse it.",
+   "hook": "A function is a black box: inputs in, result out, the how hidden.",
+   "keys": [
+    "hidden behind its name"
+   ]
+  },
+  {
+   "id": "sample-Q4:(b):2",
+   "from": "sample-Q4",
+   "q": "function area(width, height) { return width * height; } What does a programmer need to know to use area(3, 4)?",
+   "right": "Its name, its inputs and what it returns",
+   "wrong": [
+    "How width * height is worked out",
+    "Every line of the code inside it",
+    "The names it uses inside, width and height"
+   ],
+   "why": "To call it you only need what it does: its name, the arguments to pass in and what it returns (12 here). How it works stays hidden: that is abstraction.",
+   "hook": "Know WHAT a function does, not HOW it does it.",
+   "keys": [
+    "what it does",
+    "How it works stays hidden"
+   ]
+  }
+ ]
+}

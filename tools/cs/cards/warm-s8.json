@@ -1,0 +1,186 @@
+{
+ "chapter": 9,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:9:s8-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "Which of these JavaScript expressions is true?",
+   "right": "true || false",
+   "wrong": [
+    "true && false",
+    "!true",
+    "false || false"
+   ],
+   "why": "|| (OR) is true when at least one side is true. && (AND) needs both sides true, ! (NOT) flips true to false, and false || false has no true side.",
+   "hook": "|| = at least one; && = both; ! = flip.",
+   "keys": [
+    "at least one side is true"
+   ]
+  },
+  {
+   "id": "warm:9:s8-2",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "In Python the user types 42 at an input() prompt. What does input() return?",
+   "right": "The string \"42\"",
+   "wrong": [
+    "The integer 42",
+    "The float 42.0",
+    "Nothing until int() is used"
+   ],
+   "why": "input() always returns text, a string, even when digits are typed. Use int(input(...)) to get the number 42.",
+   "hook": "input() gives a string, always.",
+   "keys": [
+    "input() always returns text"
+   ]
+  },
+  {
+   "id": "warm:9:s8-3",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does round(3.14159, 2) give in Python?",
+   "right": "3.14",
+   "wrong": [
+    "3.1",
+    "3.15",
+    "3"
+   ],
+   "why": "round(x, 2) keeps two decimal places. The third decimal place is 1, less than 5, so it rounds down to 3.14.",
+   "hook": "round(x, n): n decimal places; look at the next digit.",
+   "keys": [
+    "keeps two decimal places"
+   ]
+  },
+  {
+   "id": "warm:9:s8-4",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "Which Python expression gives 5 squared (25)?",
+   "right": "5 ** 2",
+   "wrong": [
+    "5 ^ 2",
+    "pow(2, 5)",
+    "5 * 2"
+   ],
+   "why": "** is Python's power operator: 5 ** 2 = 25. 5 ^ 2 is XOR (7), pow(2, 5) is 2 to the power 5 (32) and 5 * 2 is 10.",
+   "hook": "Power: ** or pow(base, power). ^ is not a power in Python.",
+   "keys": [
+    "** is Python's power operator"
+   ]
+  },
+  {
+   "id": "warm:9:s8-5",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "Which line is a comment in Python?",
+   "right": "# total of the marks",
+   "wrong": [
+    "// total of the marks",
+    "/* total of the marks */",
+    "<!-- total of the marks -->"
+   ],
+   "why": "Python comments start with #. // and /* */ are comments in JavaScript, and <!-- --> is a comment in HTML.",
+   "hook": "Python #, JavaScript //, HTML <!-- -->.",
+   "keys": [
+    "Python comments start with #"
+   ]
+  },
+  {
+   "id": "warm:9:s8-6",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "for i in range(4): print(i). How many numbers are printed, and which is the last?",
+   "right": "4 numbers, the last is 3",
+   "wrong": [
+    "4 numbers, the last is 4",
+    "3 numbers, the last is 3",
+    "5 numbers, the last is 4"
+   ],
+   "why": "range(4) gives 0, 1, 2, 3: it starts at 0 and stops before 4. So 4 numbers are printed and the last is 3.",
+   "hook": "range(n): n values, 0 up to n − 1.",
+   "keys": [
+    "starts at 0 and stops before 4"
+   ]
+  },
+  {
+   "id": "warm:9:s8-7",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "x = [5, 8, 8, 2]; print(len(set(x))). What is printed?",
+   "right": "3",
+   "wrong": [
+    "4",
+    "2",
+    "[5, 8, 2]"
+   ],
+   "why": "set(x) keeps one copy of each value, {2, 5, 8}, so the repeated 8 counts once. len() of it is 3.",
+   "hook": "set() removes repeats; len() counts what's left.",
+   "keys": [
+    "keeps one copy of each value"
+   ]
+  },
+  {
+   "id": "warm:9:s8-8",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "function f(n) { if (n == 0) return 0; return n + f(n-1); } What does f(3) return?",
+   "right": "6",
+   "wrong": [
+    "3",
+    "0",
+    "5"
+   ],
+   "why": "f(3) = 3 + f(2) = 3 + 2 + f(1) = 3 + 2 + 1 + f(0), and the base case f(0) returns 0: 3 + 2 + 1 + 0 = 6.",
+   "hook": "Unwind the calls down to the base case, then add back up.",
+   "keys": [
+    "3 + 2 + 1 + 0 = 6"
+   ]
+  },
+  {
+   "id": "warm:9:s8-9",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "A loop counts the values in [31, 12, 30, 29] that pass the test v >= 30. What is the count?",
+   "right": "2",
+   "wrong": [
+    "1",
+    "3",
+    "61"
+   ],
+   "why": "31 and 30 pass (>= includes 30 itself), so the count is 2. > 30 would give 1, and 61 is their total, not how many there are.",
+   "hook": "Count adds 1 per pass; a total adds the value.",
+   "keys": [
+    ">= includes 30 itself"
+   ]
+  },
+  {
+   "id": "warm:9:s8-10",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "A function returns 'pass' if mark >= 40, else 'fail'. Which pair of test cases makes both paths run?",
+   "right": "45 and 30",
+   "wrong": [
+    "45 and 60",
+    "30 and 20",
+    "40 and 50"
+   ],
+   "why": "45 is at least 40, so it returns 'pass'; 30 is not, so it returns 'fail'. Each other pair tests only one path twice.",
+   "hook": "One test case per path: make each condition true once.",
+   "keys": [
+    "Each other pair tests only one path"
+   ]
+  }
+ ]
+}

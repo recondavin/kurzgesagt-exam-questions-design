@@ -81,38 +81,268 @@
           "idea": {
             "title": "&&, || and !",
             "text": "In JavaScript && is AND (true only when both sides are true), || is OR (true when at least one side is true) and ! is NOT (it flips true and false). Work out each bracket first, then combine.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "a",
+                "b",
+                "a && b",
+                "a || b",
+                "!a"
+              ],
+              "rows": [
+                [
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false"
+                ],
+                [
+                  "true",
+                  "false",
+                  "false",
+                  "true",
+                  "false"
+                ],
+                [
+                  "false",
+                  "true",
+                  "false",
+                  "true",
+                  "true"
+                ],
+                [
+                  "false",
+                  "false",
+                  "false",
+                  "false",
+                  "true"
+                ]
+              ],
+              "cap": "&& needs both true; || needs one; ! flips"
+            }
           },
           "steps": [
             {
               "say": "Start with the plain comparison: 7 > 5 asks 'is 7 greater than 5?'. It is, so the result is true.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Boolean Expression",
+                  "Result"
+                ],
+                "rows": [
+                  [
+                    "7 > 5",
+                    "true"
+                  ],
+                  [
+                    "(7 > 5) && false",
+                    ""
+                  ],
+                  [
+                    "(7 == 5) || true",
+                    ""
+                  ],
+                  [
+                    "(7 != 5) || false",
+                    ""
+                  ],
+                  [
+                    "(!false) && (!true)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "&& is AND: true only if both sides are true. (7 > 5) is true but the right side is false, so the whole expression is false.",
               "math": [],
               "code": "(7 > 5) && false\ntrue && false\nfalse",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Boolean Expression",
+                  "Result"
+                ],
+                "rows": [
+                  [
+                    "7 > 5",
+                    "true"
+                  ],
+                  [
+                    "(7 > 5) && false",
+                    "false"
+                  ],
+                  [
+                    "(7 == 5) || true",
+                    ""
+                  ],
+                  [
+                    "(7 != 5) || false",
+                    ""
+                  ],
+                  [
+                    "(!false) && (!true)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "|| is OR: true if at least one side is true. 7 == 5 is false, but the right side is true, so the result is true.",
               "math": [],
               "code": "(7 == 5) || true\nfalse || true\ntrue",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Boolean Expression",
+                  "Result"
+                ],
+                "rows": [
+                  [
+                    "7 > 5",
+                    "true"
+                  ],
+                  [
+                    "(7 > 5) && false",
+                    "false"
+                  ],
+                  [
+                    "(7 == 5) || true",
+                    "true"
+                  ],
+                  [
+                    "(7 != 5) || false",
+                    ""
+                  ],
+                  [
+                    "(!false) && (!true)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "!= means 'is not equal to'. 7 != 5 is true, and true || false is true.",
               "math": [],
               "code": "(7 != 5) || false\ntrue || false\ntrue",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Boolean Expression",
+                  "Result"
+                ],
+                "rows": [
+                  [
+                    "7 > 5",
+                    "true"
+                  ],
+                  [
+                    "(7 > 5) && false",
+                    "false"
+                  ],
+                  [
+                    "(7 == 5) || true",
+                    "true"
+                  ],
+                  [
+                    "(7 != 5) || false",
+                    "true"
+                  ],
+                  [
+                    "(!false) && (!true)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "! is NOT: !false is true and !true is false. Then true && false is false.",
               "math": [],
               "code": "(!false) && (!true)\ntrue && false\nfalse",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Boolean Expression",
+                  "Result"
+                ],
+                "rows": [
+                  [
+                    "7 > 5",
+                    "true"
+                  ],
+                  [
+                    "(7 > 5) && false",
+                    "false"
+                  ],
+                  [
+                    "(7 == 5) || true",
+                    "true"
+                  ],
+                  [
+                    "(7 != 5) || false",
+                    "true"
+                  ],
+                  [
+                    "(!false) && (!true)",
+                    "false"
+                  ]
+                ],
+                "hl": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ]
+              }
             }
           ],
           "tip": "== compares two values; != is its opposite. Don't mix == up with =, which stores a value."
@@ -158,7 +388,29 @@
           "idea": {
             "title": "Recursion unwinds",
             "text": "Each call waits for the answer of a smaller call. When n reaches 0 the base case returns 1, and the waiting calls then multiply their way back up.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "⬇️",
+                  "title": "Calls go down",
+                  "text": "Each call waits for the answer of a smaller call."
+                },
+                {
+                  "icon": "🛑",
+                  "title": "Base case",
+                  "text": "When n reaches 0 it returns 1 without calling again.",
+                  "tone": "hl"
+                },
+                {
+                  "icon": "⬆️",
+                  "title": "Answers come up",
+                  "text": "Each waiting call multiplies by the answer it gets back.",
+                  "tone": "good"
+                }
+              ]
+            }
           },
           "steps": [
             {
@@ -167,7 +419,31 @@
                 "\\text{mystery}(4) = 4 \\times \\text{mystery}(3)"
               ],
               "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Call",
+                  "Waits for",
+                  "Returns"
+                ],
+                "rows": [
+                  [
+                    "mystery(4)",
+                    "4 × mystery(3)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 6
               ]
@@ -180,13 +456,100 @@
                 "\\text{mystery}(1) = 1 \\times \\text{mystery}(0)"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Call",
+                  "Waits for",
+                  "Returns"
+                ],
+                "rows": [
+                  [
+                    "mystery(4)",
+                    "4 × mystery(3)",
+                    ""
+                  ],
+                  [
+                    "mystery(3)",
+                    "3 × mystery(2)",
+                    ""
+                  ],
+                  [
+                    "mystery(2)",
+                    "2 × mystery(1)",
+                    ""
+                  ],
+                  [
+                    "mystery(1)",
+                    "1 × mystery(0)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "mystery(0) reaches the base case on lines 3 and 4 and returns 1 without calling itself.",
               "math": [],
               "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Call",
+                  "Waits for",
+                  "Returns"
+                ],
+                "rows": [
+                  [
+                    "mystery(4)",
+                    "4 × mystery(3)",
+                    ""
+                  ],
+                  [
+                    "mystery(3)",
+                    "3 × mystery(2)",
+                    ""
+                  ],
+                  [
+                    "mystery(2)",
+                    "2 × mystery(1)",
+                    ""
+                  ],
+                  [
+                    "mystery(1)",
+                    "1 × mystery(0)",
+                    ""
+                  ],
+                  [
+                    "mystery(0)",
+                    "base case",
+                    "1"
+                  ]
+                ],
+                "hl": [
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ]
+              },
               "codeHl": [
                 3,
                 4
@@ -201,7 +564,60 @@
                 "\\text{mystery}(4) = 4 \\times 6 = 24"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Call",
+                  "Waits for",
+                  "Returns"
+                ],
+                "rows": [
+                  [
+                    "mystery(4)",
+                    "4 × mystery(3)",
+                    "4 × 6 = 24"
+                  ],
+                  [
+                    "mystery(3)",
+                    "3 × mystery(2)",
+                    "3 × 2 = 6"
+                  ],
+                  [
+                    "mystery(2)",
+                    "2 × mystery(1)",
+                    "2 × 1 = 2"
+                  ],
+                  [
+                    "mystery(1)",
+                    "1 × mystery(0)",
+                    "1 × 1 = 1"
+                  ],
+                  [
+                    "mystery(0)",
+                    "base case",
+                    "1"
+                  ]
+                ],
+                "hl": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "cap": "alert(mystery(4)) shows 24"
+              }
             }
           ],
           "tip": "4 is just n and 12 is 4 × 3: trace all the way down to the base case before you multiply."
@@ -252,14 +668,79 @@
           "idea": {
             "title": "Recursion",
             "text": "A recursive function solves a problem by calling itself on a smaller version of the same problem. It needs a base case, simple enough to answer directly, or it would call itself forever.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Call f(n)"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "Base case?"
+                },
+                {
+                  "id": "r",
+                  "type": "process",
+                  "text": "Call f on smaller n"
+                },
+                {
+                  "id": "b",
+                  "type": "end",
+                  "text": "Return the answer"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "d"
+                ],
+                [
+                  "d",
+                  "r",
+                  "no"
+                ],
+                [
+                  "r",
+                  "s"
+                ],
+                [
+                  "d",
+                  "b",
+                  "yes"
+                ]
+              ],
+              "hl": "r"
+            }
           },
           "steps": [
             {
               "say": "Look for the function's own name inside its body: line 6 is return n * mystery(n-1);",
               "math": [],
               "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function mystery(n) {",
+                  "",
+                  "    if (n == 0)",
+                  "        return 1;",
+                  "",
+                  "    return n * mystery(n-1);",
+                  "}",
+                  "",
+                  "alert(mystery(4));"
+                ],
+                "at": 6,
+                "hl": [
+                  6
+                ],
+                "vars": {
+                  "n": 4
+                }
+              },
               "codeHl": [
                 6
               ]
@@ -274,7 +755,28 @@
               "say": "For full marks add how it stops: each call has a smaller n (n-1), so it reaches the base case n == 0 on line 3, which returns 1 without calling itself.",
               "math": [],
               "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function mystery(n) {",
+                  "",
+                  "    if (n == 0)",
+                  "        return 1;",
+                  "",
+                  "    return n * mystery(n-1);",
+                  "}",
+                  "",
+                  "alert(mystery(4));"
+                ],
+                "at": 4,
+                "hl": [
+                  3,
+                  4
+                ],
+                "vars": {
+                  "n": 0
+                }
+              },
               "codeHl": [
                 3,
                 4
@@ -317,14 +819,98 @@
           "idea": {
             "title": "A test case for each path",
             "text": "Good test cases make every path through the code run at least once. maxNum has three paths, return x, return y and return z, so it needs at least three test cases.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "maxNum(x, y, z)"
+                },
+                {
+                  "id": "d1",
+                  "type": "decision",
+                  "text": "x>y && x>z?"
+                },
+                {
+                  "id": "x",
+                  "type": "end",
+                  "text": "return x"
+                },
+                {
+                  "id": "d2",
+                  "type": "decision",
+                  "text": "y>x && y>z?"
+                },
+                {
+                  "id": "y",
+                  "type": "end",
+                  "text": "return y"
+                },
+                {
+                  "id": "z",
+                  "type": "end",
+                  "text": "return z"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "d1"
+                ],
+                [
+                  "d1",
+                  "x",
+                  "yes"
+                ],
+                [
+                  "d1",
+                  "d2",
+                  "no"
+                ],
+                [
+                  "d2",
+                  "y",
+                  "yes"
+                ],
+                [
+                  "d2",
+                  "z",
+                  "no"
+                ]
+              ],
+              "hl": [
+                "x",
+                "y",
+                "z"
+              ],
+              "cap": "Three paths: one test case for each"
+            }
           },
           "steps": [
             {
               "say": "return x runs only when (x>y) && (x>z) is true: x must be bigger than both y and z.",
               "math": [],
               "code": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function maxNum(x, y, z) {",
+                  "  if ((x>y) && (x>z))",
+                  "     return x;",
+                  "  else if ((y>x) && (y>z))",
+                  "     return y;",
+                  "  else",
+                  "    return z;",
+                  "}",
+                  "",
+                  "alert(maxNum(2,4,1));"
+                ],
+                "hl": [
+                  2,
+                  3
+                ]
+              },
               "codeHl": [
                 2,
                 3
@@ -334,13 +920,66 @@
               "say": "So make the first argument the biggest, for example 5, 2, 1: 5 > 2 and 5 > 1.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function maxNum(x, y, z) {",
+                  "  if ((x>y) && (x>z))",
+                  "     return x;",
+                  "  else if ((y>x) && (y>z))",
+                  "     return y;",
+                  "  else",
+                  "    return z;",
+                  "}",
+                  "",
+                  "alert(maxNum(5,2,1));"
+                ],
+                "hl": [
+                  2,
+                  3,
+                  10
+                ],
+                "at": 2,
+                "vars": {
+                  "x": 5,
+                  "y": 2,
+                  "z": 1
+                }
+              }
             },
             {
               "say": "Give the expected result too: maxNum(5, 2, 1) should display 5.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function maxNum(x, y, z) {",
+                  "  if ((x>y) && (x>z))",
+                  "     return x;",
+                  "  else if ((y>x) && (y>z))",
+                  "     return y;",
+                  "  else",
+                  "    return z;",
+                  "}",
+                  "",
+                  "alert(maxNum(5,2,1));"
+                ],
+                "hl": [
+                  2,
+                  3,
+                  10
+                ],
+                "at": 3,
+                "vars": {
+                  "x": 5,
+                  "y": 2,
+                  "z": 1
+                },
+                "out": [
+                  "5"
+                ]
+              }
             }
           ],
           "tip": "A test case is the input and the result you expect, so say what it should display."
@@ -362,7 +1001,25 @@
               "say": "return z is in the else: it runs when the conditions on lines 2 and 4 are both false.",
               "math": [],
               "code": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function maxNum(x, y, z) {",
+                  "  if ((x>y) && (x>z))",
+                  "     return x;",
+                  "  else if ((y>x) && (y>z))",
+                  "     return y;",
+                  "  else",
+                  "    return z;",
+                  "}",
+                  "",
+                  "alert(maxNum(2,4,1));"
+                ],
+                "hl": [
+                  6,
+                  7
+                ]
+              },
               "codeHl": [
                 6,
                 7
@@ -372,13 +1029,66 @@
               "say": "The clear way to do that is to make z the biggest, for example 1, 2, 5: x > y is false and y > z is false.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function maxNum(x, y, z) {",
+                  "  if ((x>y) && (x>z))",
+                  "     return x;",
+                  "  else if ((y>x) && (y>z))",
+                  "     return y;",
+                  "  else",
+                  "    return z;",
+                  "}",
+                  "",
+                  "alert(maxNum(1,2,5));"
+                ],
+                "hl": [
+                  6,
+                  7,
+                  10
+                ],
+                "at": 4,
+                "vars": {
+                  "x": 1,
+                  "y": 2,
+                  "z": 5
+                }
+              }
             },
             {
               "say": "Expected result: maxNum(1, 2, 5) should display 5.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function maxNum(x, y, z) {",
+                  "  if ((x>y) && (x>z))",
+                  "     return x;",
+                  "  else if ((y>x) && (y>z))",
+                  "     return y;",
+                  "  else",
+                  "    return z;",
+                  "}",
+                  "",
+                  "alert(maxNum(1,2,5));"
+                ],
+                "hl": [
+                  6,
+                  7,
+                  10
+                ],
+                "at": 7,
+                "vars": {
+                  "x": 1,
+                  "y": 2,
+                  "z": 5
+                },
+                "out": [
+                  "5"
+                ]
+              }
             }
           ],
           "tip": "Ties are worth testing too: maxNum(3, 3, 1) also reaches return z but displays 1, which is wrong. A test like that finds a bug."
@@ -422,14 +1132,56 @@
           "idea": {
             "title": "Code that scales",
             "text": "Writing one comparison per value works for three values but not for thirty. A loop over a list does the same job for any number of values with the same few lines.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "📝",
+                  "title": "One test per value",
+                  "text": "3 values need 4 comparisons; 30 values would need 841.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "🔁",
+                  "title": "A loop over a list",
+                  "text": "The same few lines work for 3 values or 30.",
+                  "tone": "good"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Count the comparisons: each condition compares one value with the other two, so there are 4 comparisons in all.",
               "math": [],
               "code": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
-              "vis": null,
+              "vis": {
+                "t": "list",
+                "rows": [
+                  [
+                    "x",
+                    ">",
+                    "y"
+                  ],
+                  [
+                    "x",
+                    ">",
+                    "z"
+                  ],
+                  [
+                    "y",
+                    ">",
+                    "x"
+                  ],
+                  [
+                    "y",
+                    ">",
+                    "z"
+                  ]
+                ],
+                "count": " comparisons for 3 values"
+              },
               "codeHl": [
                 2,
                 4
@@ -442,19 +1194,77 @@
                 "n = 3:\\ 2^2 = 4 \\qquad n = 10:\\ 9^2 = 81"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  4,
+                  9,
+                  16,
+                  81
+                ],
+                "labels": [
+                  "3",
+                  "4",
+                  "5",
+                  "10"
+                ],
+                "xlab": "values",
+                "ylab": "comparisons",
+                "hl": [
+                  3
+                ]
+              }
             },
             {
               "say": "So the code gets long, hard to read and easy to get wrong, and has to be rewritten whenever the number of values changes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📜",
+                    "title": "Long",
+                    "text": "Every extra value adds another else if and more comparisons.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🐛",
+                    "title": "Error prone",
+                    "text": "Hard to read, and easy to get one comparison wrong.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "✏️",
+                    "title": "Rewritten",
+                    "text": "A new number of values means rewriting the function.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "A better solution: pass the values in an array and loop through it, keeping the largest so far.",
               "math": [],
               "code": "function maxOf(values) {\n  let max = values[0];\n  for (let i = 1; i < values.length; i++)\n    if (values[i] > max)\n      max = values[i];\n  return max;\n}\n\nalert(maxOf([2, 4, 1, 9, 7]));   // 9",
-              "vis": null,
+              "vis": {
+                "t": "array",
+                "vals": [
+                  2,
+                  4,
+                  1,
+                  9,
+                  7
+                ],
+                "ptr": {
+                  "i": 4
+                },
+                "hl": [
+                  3
+                ],
+                "label": "maxOf([2, 4, 1, 9, 7]): largest so far = 9"
+              },
               "codeHl": [
                 3,
                 4,
@@ -498,20 +1308,141 @@
           "idea": {
             "title": "What tags look like",
             "text": "Each tag tells the browser what to draw: <h1> a big bold heading, <input type=\"text\"> a text box, <input type=\"radio\"> a round option button, <input type=\"submit\"> a button, <fieldset> a border round a group, <legend> its caption and <p> a paragraph.",
-            "vis": null
+            "vis": {
+              "t": "browser",
+              "url": "tags.html",
+              "items": [
+                [
+                  "h1",
+                  "<h1> A heading"
+                ],
+                [
+                  "input",
+                  "<input type=\"text\">"
+                ],
+                [
+                  "radio",
+                  "<input type=\"radio\">"
+                ],
+                [
+                  "button",
+                  "<input type=\"submit\">"
+                ],
+                [
+                  "p",
+                  "<p> A paragraph of ordinary text."
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "Read the HTML in order: the browser draws the elements from top to bottom in the order they appear.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Lines",
+                  "The browser draws"
+                ],
+                "rows": [
+                  [
+                    "4  <h1>",
+                    ""
+                  ],
+                  [
+                    "6–7  <label>, <input>",
+                    ""
+                  ],
+                  [
+                    "8–12  <fieldset>, <legend>",
+                    ""
+                  ],
+                  [
+                    "10–11  radio inputs",
+                    ""
+                  ],
+                  [
+                    "13–14  submit inputs",
+                    ""
+                  ],
+                  [
+                    "16  <p>",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ]
+              }
             },
             {
               "say": "<h1>Survey</h1> is a top-level heading: 'Survey' in large bold text at the top.",
               "math": [],
               "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Lines",
+                  "The browser draws"
+                ],
+                "rows": [
+                  [
+                    "4  <h1>",
+                    "Survey  (large, bold)"
+                  ],
+                  [
+                    "6–7  <label>, <input>",
+                    ""
+                  ],
+                  [
+                    "8–12  <fieldset>, <legend>",
+                    ""
+                  ],
+                  [
+                    "10–11  radio inputs",
+                    ""
+                  ],
+                  [
+                    "13–14  submit inputs",
+                    ""
+                  ],
+                  [
+                    "16  <p>",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 4
               ]
@@ -520,7 +1451,45 @@
               "say": "Lines 6 and 7: the label 'Name:' and, beside it, a text box. value=\"Enter name\" puts that text inside the box.",
               "math": [],
               "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Lines",
+                  "The browser draws"
+                ],
+                "rows": [
+                  [
+                    "4  <h1>",
+                    "Survey  (large, bold)"
+                  ],
+                  [
+                    "6–7  <label>, <input>",
+                    "Name: [ Enter name ]"
+                  ],
+                  [
+                    "8–12  <fieldset>, <legend>",
+                    ""
+                  ],
+                  [
+                    "10–11  radio inputs",
+                    ""
+                  ],
+                  [
+                    "13–14  submit inputs",
+                    ""
+                  ],
+                  [
+                    "16  <p>",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 6,
                 7
@@ -530,7 +1499,49 @@
               "say": "Lines 8 to 12: the fieldset draws a border round the radio buttons and the legend puts 'Do you wear glasses?' in its top edge. checked means No is already selected.",
               "math": [],
               "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Lines",
+                  "The browser draws"
+                ],
+                "rows": [
+                  [
+                    "4  <h1>",
+                    "Survey  (large, bold)"
+                  ],
+                  [
+                    "6–7  <label>, <input>",
+                    "Name: [ Enter name ]"
+                  ],
+                  [
+                    "8–12  <fieldset>, <legend>",
+                    "a border, 'Do you wear glasses?' in its top edge"
+                  ],
+                  [
+                    "10–11  radio inputs",
+                    "○ Yes  ● No   (No is checked)"
+                  ],
+                  [
+                    "13–14  submit inputs",
+                    ""
+                  ],
+                  [
+                    "16  <p>",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 8,
                 9,
@@ -543,7 +1554,45 @@
               "say": "Lines 13 and 14: type=\"submit\" inputs are buttons, and their value is the text on them: Back and Next, side by side.",
               "math": [],
               "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Lines",
+                  "The browser draws"
+                ],
+                "rows": [
+                  [
+                    "4  <h1>",
+                    "Survey  (large, bold)"
+                  ],
+                  [
+                    "6–7  <label>, <input>",
+                    "Name: [ Enter name ]"
+                  ],
+                  [
+                    "8–12  <fieldset>, <legend>",
+                    "a border, 'Do you wear glasses?' in its top edge"
+                  ],
+                  [
+                    "10–11  radio inputs",
+                    "○ Yes  ● No   (No is checked)"
+                  ],
+                  [
+                    "13–14  submit inputs",
+                    "[ Back ]  [ Next ]"
+                  ],
+                  [
+                    "16  <p>",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    4,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 13,
                 14
@@ -553,7 +1602,45 @@
               "say": "Line 16: the paragraph 'Thank you for taking part.' in ordinary text below the form.",
               "math": [],
               "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Lines",
+                  "The browser draws"
+                ],
+                "rows": [
+                  [
+                    "4  <h1>",
+                    "Survey  (large, bold)"
+                  ],
+                  [
+                    "6–7  <label>, <input>",
+                    "Name: [ Enter name ]"
+                  ],
+                  [
+                    "8–12  <fieldset>, <legend>",
+                    "a border, 'Do you wear glasses?' in its top edge"
+                  ],
+                  [
+                    "10–11  radio inputs",
+                    "○ Yes  ● No   (No is checked)"
+                  ],
+                  [
+                    "13–14  submit inputs",
+                    "[ Back ]  [ Next ]"
+                  ],
+                  [
+                    "16  <p>",
+                    "Thank you for taking part."
+                  ]
+                ],
+                "hl": [
+                  [
+                    5,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 16
               ]
@@ -656,26 +1743,178 @@
           "idea": {
             "title": "Choosing a data type",
             "text": "Choose the type that matches the values: whole numbers are integers, text (letters, spaces) is a string, numbers with a decimal point are floats, and yes/no values are Booleans.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Type",
+                "Holds",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Integer",
+                  "a whole number",
+                  "42"
+                ],
+                [
+                  "String",
+                  "text: letters, spaces",
+                  "\"hello\""
+                ],
+                [
+                  "Float",
+                  "a number with a decimal point",
+                  "3.5"
+                ],
+                [
+                  "Boolean",
+                  "true or false",
+                  "true"
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "1754 is a whole number with no decimal point: an integer.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "member_id",
+                      "name",
+                      "amount_paid"
+                    ],
+                    "rows": [
+                      [
+                        "1754",
+                        "Mary Murphy",
+                        "45.50"
+                      ]
+                    ]
+                  }
+                ],
+                "hl": {
+                  "MEMBERS": {
+                    "cols": [
+                      "member_id"
+                    ]
+                  }
+                },
+                "result": {
+                  "name": "Data type",
+                  "cols": [
+                    "member_id",
+                    "name",
+                    "amount_paid"
+                  ],
+                  "rows": [
+                    [
+                      "Integer",
+                      "",
+                      ""
+                    ]
+                  ]
+                }
+              }
             },
             {
               "say": "Mary Murphy is text, letters and a space: a string.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "member_id",
+                      "name",
+                      "amount_paid"
+                    ],
+                    "rows": [
+                      [
+                        "1754",
+                        "Mary Murphy",
+                        "45.50"
+                      ]
+                    ]
+                  }
+                ],
+                "hl": {
+                  "MEMBERS": {
+                    "cols": [
+                      "name"
+                    ]
+                  }
+                },
+                "result": {
+                  "name": "Data type",
+                  "cols": [
+                    "member_id",
+                    "name",
+                    "amount_paid"
+                  ],
+                  "rows": [
+                    [
+                      "Integer",
+                      "String",
+                      ""
+                    ]
+                  ]
+                }
+              }
             },
             {
               "say": "45.50 has a decimal point (euro and cent): a float (a real number).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "member_id",
+                      "name",
+                      "amount_paid"
+                    ],
+                    "rows": [
+                      [
+                        "1754",
+                        "Mary Murphy",
+                        "45.50"
+                      ]
+                    ]
+                  }
+                ],
+                "hl": {
+                  "MEMBERS": {
+                    "cols": [
+                      "amount_paid"
+                    ]
+                  }
+                },
+                "result": {
+                  "name": "Data type",
+                  "cols": [
+                    "member_id",
+                    "name",
+                    "amount_paid"
+                  ],
+                  "rows": [
+                    [
+                      "Integer",
+                      "String",
+                      "Float"
+                    ]
+                  ]
+                }
+              }
             }
           ],
           "tip": null
@@ -740,26 +1979,111 @@
           "idea": {
             "title": "Booleans",
             "text": "A Boolean variable holds one of only two values, true or false, so it suits any yes/no fact. Good Boolean names read like a question: isStudent, hasPaid.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Boolean",
+                "Question it answers",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "isStudent",
+                  "Is this member a student?",
+                  "true"
+                ],
+                [
+                  "hasPaid",
+                  "Has this member paid?",
+                  "false"
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "A Boolean holds true or false, so think of a yes/no fact about a member.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "✅",
+                    "title": "true",
+                    "text": "Yes: the fact holds for this member.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "❌",
+                    "title": "false",
+                    "text": "No: it does not.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "For example: has the member paid? Is the member a student? Do they have a locker?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "💶",
+                    "title": "Paid?",
+                    "text": "Has the member paid this year's fee?"
+                  },
+                  {
+                    "icon": "🎓",
+                    "title": "Student?",
+                    "text": "Is the member a student?"
+                  },
+                  {
+                    "icon": "🔑",
+                    "title": "Locker?",
+                    "text": "Does the member have a locker?"
+                  }
+                ]
+              }
             },
             {
               "say": "Give it a clear name that reads like that question, such as feesPaid, and say what true and false mean.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "member_id",
+                      "name",
+                      "amount_paid",
+                      "feesPaid"
+                    ],
+                    "rows": [
+                      [
+                        "1754",
+                        "Mary Murphy",
+                        "45.50",
+                        "true"
+                      ]
+                    ]
+                  }
+                ],
+                "hl": {
+                  "MEMBERS": {
+                    "cols": [
+                      "feesPaid"
+                    ]
+                  }
+                },
+                "cap": "feesPaid: true = paid this year's fee, false = still owes it"
+              }
             }
           ],
           "tip": "A name and age are not Booleans: the value must be one of just two answers."

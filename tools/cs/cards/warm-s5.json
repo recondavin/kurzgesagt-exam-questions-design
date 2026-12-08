@@ -1,0 +1,186 @@
+{
+ "chapter": 10,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:10:s5-1",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "The user types 7 at n = input(\"Number: \"). What does print(n + n) show?",
+   "right": "77",
+   "wrong": [
+    "14",
+    "An error",
+    "\"77\""
+   ],
+   "why": "input() always gives back a string, so n is \"7\" and + joins the two strings: 77, shown without quotes. int(n) + int(n) would give 14.",
+   "hook": "input() gives text: wrap it in int() to do maths.",
+   "keys": [
+    "input() always gives back a string"
+   ]
+  },
+  {
+   "id": "warm:10:s5-2",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does sorted(\"SILENT\") give in Python?",
+   "right": "['E', 'I', 'L', 'N', 'S', 'T']",
+   "wrong": [
+    "'EILNST'",
+    "['S', 'I', 'L', 'E', 'N', 'T']",
+    "['T', 'S', 'N', 'L', 'I', 'E']"
+   ],
+   "why": "sorted() takes the characters of a string and gives back a new list of them in order, A to Z. It never gives a string.",
+   "hook": "sorted() always hands back a list.",
+   "keys": [
+    "a new list of them in order"
+   ]
+  },
+  {
+   "id": "warm:10:s5-3",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "word = \"Python\". What is word[-1]?",
+   "right": "n",
+   "wrong": [
+    "P",
+    "o",
+    "An error"
+   ],
+   "why": "Negative indexes count back from the end: word[-1] is the last character, n, and word[-2] is o. word[0] is P.",
+   "hook": "[-1] is always the last one.",
+   "keys": [
+    "word[-1] is the last character"
+   ]
+  },
+  {
+   "id": "warm:10:s5-4",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "s = \"Sun\". What happens when s[0] = \"R\" runs?",
+   "right": "An error: strings can't be changed",
+   "wrong": [
+    "s becomes Run",
+    "s becomes R",
+    "s becomes RSun"
+   ],
+   "why": "Strings are immutable: no character of one can be replaced. Make a new string instead, as .upper() and .replace() do: s = \"R\" + s[1:] gives Run.",
+   "hook": "A string never changes; you make a new one.",
+   "keys": [
+    "Strings are immutable"
+   ]
+  },
+  {
+   "id": "warm:10:s5-5",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does print(\"Score:\", 6) show?",
+   "right": "Score: 6",
+   "wrong": [
+    "Score:, 6",
+    "\"Score:\" 6",
+    "('Score:', 6)"
+   ],
+   "why": "print() shows each value separated by commas with one space between them, and no quotes round the text.",
+   "hook": "Each comma in print() becomes one space.",
+   "keys": [
+    "one space between them"
+   ]
+  },
+  {
+   "id": "warm:10:s5-6",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does \"3\" in \"0123456789\" give in Python?",
+   "right": "True",
+   "wrong": [
+    "False",
+    "3",
+    "An error: 3 is a number"
+   ],
+   "why": "in checks whether the text on the left appears in the string on the right. \"3\" is one of the digits in it, so the answer is True.",
+   "hook": "x in s: is x somewhere inside s?",
+   "keys": [
+    "appears in the string on the right"
+   ]
+  },
+  {
+   "id": "warm:10:s5-7",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "An if tests x > 7 and prints A, an elif tests x > 3 and prints B, and an else prints C. x is 9. What is printed?",
+   "right": "A",
+   "wrong": [
+    "A and B",
+    "B",
+    "A, B and C"
+   ],
+   "why": "9 > 7 is True, so the if prints A and the rest of the chain is skipped, even though 9 > 3 is also True. Only one branch runs.",
+   "hook": "if/elif/else: the first True branch runs, then the chain is done.",
+   "keys": [
+    "Only one branch runs"
+   ]
+  },
+  {
+   "id": "warm:10:s5-8",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "What does this print? names = [\"Aoife\", \"Cian\", \"Dara\"]; names[1] = \"Eve\"; print(names)",
+   "right": "['Aoife', 'Eve', 'Dara']",
+   "wrong": [
+    "['Eve', 'Cian', 'Dara']",
+    "['Aoife', 'Cian', 'Eve']",
+    "['Aoife', 'Eve', 'Cian', 'Dara']"
+   ],
+   "why": "Indexes count from 0, so names[1] is the second item, Cian. Assigning to it replaces Cian with Eve; the list keeps its 3 items.",
+   "hook": "Index 1 is the second item; = replaces, it never inserts.",
+   "keys": [
+    "names[1] is the second item"
+   ]
+  },
+  {
+   "id": "warm:10:s5-9",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "def double(n): return n * 2. What does x = double(4) store in x?",
+   "right": "8",
+   "wrong": [
+    "None",
+    "4",
+    "44"
+   ],
+   "why": "The function works out 4 * 2 = 8 and return hands it back, so x = 8. A function that printed instead of returning would give None.",
+   "hook": "return hands the value back to whoever called.",
+   "keys": [
+    "return hands it back"
+   ]
+  },
+  {
+   "id": "warm:10:s5-10",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does len(\"Sunshine\") give?",
+   "right": "8",
+   "wrong": [
+    "7",
+    "9",
+    "Sunshine"
+   ],
+   "why": "len counts the characters: S u n s h i n e is 8. The last index is 7, one less, because indexes count from 0.",
+   "hook": "len counts from 1; indexes count from 0.",
+   "keys": [
+    "len counts the characters"
+   ]
+  }
+ ]
+}

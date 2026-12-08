@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-5';
+  var V = 'cs-all-6';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -238,6 +238,9 @@
       // Code or pseudocode the step talks about, its lines numbered; the ones it's about (codeHl) glow.
       var hlL = (s.codeHl || []).map(Number), pre = el('pre', 'cs-code');
       pre.innerHTML = String(s.code).replace(/\s+$/, '').split('\n').map(function (ln, j) { return '<span class="cs-code__ln' + (hlL.indexOf(j + 1) >= 0 ? ' is-hl' : '') + '"><i>' + (j + 1) + '</i>' + esc(ln) + '</span>'; }).join('');
+      // Long lines (Section C) get smaller letters so a line fits the board (down to 60%; past that it scrolls).
+      var widest = Math.max.apply(null, String(s.code).split('\n').map(function (ln) { return ln.replace(/\s+$/, '').length + 3; }));
+      if (widest > 38) pre.style.fontSize = 'calc(15px * var(--hf-s, 1) * ' + Math.max(.6, 38 / widest).toFixed(3) + ')';
       stage.board.host.appendChild(pre);
       if (pre.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) pre.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 380, fill: 'backwards' });
     }

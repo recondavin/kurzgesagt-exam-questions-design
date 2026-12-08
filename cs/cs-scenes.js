@@ -532,10 +532,15 @@
   // vars ({name: value}: a value that changes pops), out (what it has printed so far: new lines type in).
   function code(v, q) {
     var L = (v.lines || []).map(String), W = 520, side = v.vars || v.out ? 190 : 0, LH = 19, top = 14;
-    var fix = v.fix || {}, hl = list(v.hl).map(Number), bad = list(v.bad).map(Number), at = +v.at || 0;
+    // from: the paper's number for the first line shown; at, hl, bad and fix then use the paper's numbers too.
+    var off = Math.max(0, Math.round(+v.from || 1) - 1), fix = {};
+    Object.keys(v.fix || {}).forEach(function (k) { fix[+k - off] = v.fix[k]; });
+    var hl = list(v.hl).map(function (n) { return +n - off; }), bad = list(v.bad).map(function (n) { return +n - off; }), at = +v.at ? +v.at - off : 0;
     var maxLen = Math.max.apply(null, L.map(function (l, i) { return Math.max(l.length, fix[i + 1] != null ? String(fix[i + 1]).length : 0); }).concat([10]));
     // Long lines take the whole width: the variables and the output go underneath.
-    var stack = side && (W - side - 22 - 40) / (maxLen * .61) < 11;
+    // stack: true keeps one layout through a part's steps; an output line too long for the side panel stacks too.
+    var maxOut = Math.max.apply(null, list(v.out).map(function (o) { return String(o).length; }).concat([0]));
+    var stack = side && (v.stack || (W - side - 22 - 40) / (maxLen * .61) < 11 || maxOut > 24);
     var codeW = stack || !side ? W - 8 : W - side - 22, fs = clamp((codeW - 40) / (maxLen * .61), 8.5, 13.5);
     var shown = L.map(function (l, i) { return i; });
     if (L.length > 16) { var from = clamp((at || 1) - 8, 0, L.length - 16); shown = shown.slice(from, from + 16); }
@@ -551,7 +556,7 @@
     shown.forEach(function (i, row) {
       var n = i + 1, y = top + row * LH, isAt = n === at, g = el('g', { class: 'cs-codeln' + (isAt ? ' is-at' : '') + (hl.indexOf(n) >= 0 ? ' is-hl' : '') + (bad.indexOf(n) >= 0 ? ' is-bad' : '') + (fix[n] != null ? ' is-fix' : '') }, s);
       el('rect', { x: 8, y: y, width: codeW - 8, height: LH - 1, rx: 4, class: 'cs-codebar' }, g);
-      txt(g, 30, y + 13.5, n, 'cs-codeno', 'end');
+      txt(g, 30, y + 13.5, n + off, 'cs-codeno', 'end');
       var t = txt(g, 38, y + 13.5, fix[n] != null ? fix[n] : L[i], 'cs-codet', 'start');
       t.style.fontSize = fs + 'px';
       t.setAttribute('xml:space', 'preserve');
