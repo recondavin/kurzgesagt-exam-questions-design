@@ -109,7 +109,7 @@
   function tile(n, q, c) {
     var r = result(n, q), done = 0, got = 0, max = 0, total = (q.parts || []).length;
     if (r && r.parts) Object.keys(r.parts).forEach(function (k) { done++; got += r.parts[k].got || 0; max += r.parts[k].max || 0; });
-    return '<li><a class="bio-q mx-q-tile" href="' + deskLink(n, q) + '" style="--c:' + c.c + '"><span class="bio-q__src">' + q.year + '<em>Section ' + esc(q.section || '') + ' · Q' + q.q + '</em></span>' +
+    return '<li><a class="bio-q mx-q-tile" href="' + deskLink(n, q) + '" style="--c:' + c.c + '"><span class="bio-q__src">' + (q.sample ? 'Sample' : q.year) + '<em>Section ' + esc(q.section || '') + ' · Q' + q.q + '</em></span>' +
       '<span class="mx-q-tile__topic">' + esc(q.topic || '') + '</span>' +
       '<span class="bio-q__meta">' + (done && max ? '<b class="bio-q__score num">' + Math.round(got) + '<span class="of">/' + Math.round(max) + '</span></b>' : '<span>' + (q.total ? q.total + ' marks' : total + ' parts') + '</span>') + '</span></a></li>';
   }
