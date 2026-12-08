@@ -1,0 +1,3512 @@
+{
+  "chapter": 10,
+  "title": "Section C: programming",
+  "questions": [
+    {
+      "id": "2024-Q16",
+      "year": 2024,
+      "q": 16,
+      "section": "C",
+      "total": 80,
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "topic": "Fruit machine: random choices, conditions and loops",
+      "sub": "program",
+      "stem": "(a) Open the program called Question16_A.py from your device. The source code is shown below.\n\nBefore making any changes, you should save your working copy of the file using the format ExaminationNumberQuestion16_A.py. For example, you would save the file as 123456Question16_A.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nThe program initialises a list called fruits with three elements – apple, cherry and orange. Line 7 of the program is an assignment statement in which a random fruit is selected from the list and assigned to the variable called random_fruit_1.\nThe program does not display any output.\n\nMake the following changes to the program:",
+      "fig": "Question16_A.py (7 lines): from random import choice, fruits = ['apple', 'cherry', 'orange'] and random_fruit_1 = choice(fruits); pictures of a fruit machine; part (b) shows two sample runs of the fruit machine program.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Write a line of code to display the value of the variable random_fruit_1 in a message.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: cherry\n```",
+          "ask": "Print random_fruit_1 in a message, like Random Fruit 1: cherry",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(a)\n# Examination Number:\nfrom random import choice\n\nfruits = ['apple', 'cherry', 'orange']\n\nrandom_fruit_1 = choice(fruits)",
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints the value of random_fruit_1",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print(",
+                    "random_fruit_1"
+                  ]
+                ]
+              },
+              {
+                "text": "Shows it in a message: a label in quotes, such as Random Fruit 1:",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(\""
+                  ],
+                  [
+                    "print(f\""
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, print(\"Random Fruit 1:\", random_fruit_1), or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "print(\"Random Fruit 1:\", random_fruit_1)",
+          "idea": {
+            "title": "print() with a label",
+            "text": "print() can show several things separated by commas: a label in quotes, then a variable. Python puts a space between them, so the value appears after the label.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 7 picks a random fruit and stores it in random_fruit_1, but nothing prints it yet.",
+              "math": [],
+              "code": "fruits = ['apple', 'cherry', 'orange']\n\nrandom_fruit_1 = choice(fruits)",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Add a print() on the next line: the label in quotes, a comma, then the variable name with no quotes.",
+              "math": [],
+              "code": "random_fruit_1 = choice(fruits)\nprint(\"Random Fruit 1:\", random_fruit_1)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Run it: it prints the label and then the fruit, for example Random Fruit 1: cherry. Run it again and the fruit can change, because choice() picks at random.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Keep the variable outside the quotes: print(\"random_fruit_1\") prints the name, not the fruit."
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Add statements to initialise two new variables with fruits chosen randomly from the list. You should also display the values of the variables which should be called random_fruit_2 and random_fruit_3.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: orange\nRandom Fruit 2: orange\nRandom Fruit 3: cherry\n```",
+          "ask": "Pick and print two more random fruits, random_fruit_2 and random_fruit_3",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "random_fruit_2 and random_fruit_3 each set to choice(fruits)",
+                "marks": 3,
+                "alts": [
+                  [
+                    "random_fruit_2=",
+                    "random_fruit_3=",
+                    "choice("
+                  ]
+                ]
+              },
+              {
+                "text": "Both new variables displayed with print()",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "random_fruit_2",
+                    "random_fruit_3"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, random_fruit_2 = choice(fruits) and random_fruit_3 = choice(fruits), each displayed with print(\"Random Fruit 2:\", random_fruit_2) and so on, or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "random_fruit_2 = choice(fruits)\nprint(\"Random Fruit 2:\", random_fruit_2)\nrandom_fruit_3 = choice(fruits)\nprint(\"Random Fruit 3:\", random_fruit_3)",
+          "idea": {
+            "title": "Each call is a new pick",
+            "text": "choice(fruits) returns one element of the list at random each time it is called. Three calls give three separate picks, and they can repeat.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Give each new variable its own call to choice(fruits), so each is a fresh random pick.",
+              "math": [],
+              "code": "random_fruit_2 = choice(fruits)\nrandom_fruit_3 = choice(fruits)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Print each one with its own label, the same way as part (i). Keep the order 1, 2, 3.",
+              "math": [],
+              "code": "print(\"Random Fruit 1:\", random_fruit_1)\nrandom_fruit_2 = choice(fruits)\nprint(\"Random Fruit 2:\", random_fruit_2)\nrandom_fruit_3 = choice(fruits)\nprint(\"Random Fruit 3:\", random_fruit_3)",
+              "vis": null,
+              "codeHl": [
+                2,
+                4
+              ]
+            },
+            {
+              "say": "The picks are independent, so two or even all three can be the same fruit: orange, orange, cherry in the sample run.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Add code to display the message “First fruit is cherry” if the first random fruit is a cherry.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: cherry\nRandom Fruit 2: apple\nRandom Fruit 3: cherry\n\nFirst fruit is cherry\n```",
+          "ask": "Print First fruit is cherry only when the first fruit is a cherry",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "An if tests whether random_fruit_1 == 'cherry'",
+                "marks": 3,
+                "alts": [
+                  [
+                    "if",
+                    "random_fruit_1==\"cherry\""
+                  ],
+                  [
+                    "if",
+                    "\"cherry\"==random_fruit_1"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints the message inside the if",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "first fruit is cherry"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, if (random_fruit_1 == 'cherry'): print(\"First fruit is cherry\"), or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "print()\n\nif random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")",
+          "idea": {
+            "title": "if runs code only sometimes",
+            "text": "An if statement tests a condition. The indented lines under it run only when the condition is True; == compares two values and is True when they are equal.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The message depends on a condition, so it needs an if. Compare the first fruit with the string 'cherry' using == (two equals signs).",
+              "math": [],
+              "code": "if random_fruit_1 == 'cherry':",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Indent the print() under the if, so it runs only when the test is True.",
+              "math": [],
+              "code": "if random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "The sample has a blank line before the message: print() with nothing in the brackets prints an empty line.",
+              "math": [],
+              "code": "print(\"Random Fruit 3:\", random_fruit_3)\nprint()\n\nif random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            }
+          ],
+          "tip": "One = stores a value; == compares. if random_fruit_1 = 'cherry': is a syntax error."
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Add code to display the message “First pair match” if the first two fruits are the same.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: cherry\nRandom Fruit 2: cherry\nRandom Fruit 3: apple\n\nFirst fruit is cherry\nFirst pair match\n```",
+          "ask": "Print First pair match when the first two fruits are the same",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "An if compares random_fruit_1 with random_fruit_2",
+                "marks": 3,
+                "alts": [
+                  [
+                    "random_fruit_1==random_fruit_2"
+                  ],
+                  [
+                    "random_fruit_2==random_fruit_1"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints First pair match inside the if",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "first pair match"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): correct implementation using the solution, if (random_fruit_1 == random_fruit_2): print(\"First pair match\"), or similar; 3 marks: any other reasonable attempt.",
+          "model": "if random_fruit_1 == random_fruit_2:\n    print(\"First pair match\")",
+          "idea": {
+            "title": "Comparing two variables",
+            "text": "== can compare two variables, not just a variable and a fixed value. It is True when both hold the same string, whichever fruit it is.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "This test is not about one particular fruit: it asks whether the two variables hold the same value.",
+              "math": [],
+              "code": "if random_fruit_1 == random_fruit_2:",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Add it after part (iii) as a separate if, because both messages can appear in the same run.",
+              "math": [],
+              "code": "if random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")\nif random_fruit_1 == random_fruit_2:\n    print(\"First pair match\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "With cherry, cherry, apple both tests are True, so both messages print, as in the sample run.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Use a new if, not elif: elif would skip this test whenever the first fruit is a cherry."
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Add code to display the message “First pair are cherries” if the first two fruits are both cherries.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: cherry\nRandom Fruit 2: cherry\nRandom Fruit 3: apple\n\nFirst fruit is cherry\nFirst pair match\nFirst pair are cherries\n```",
+          "ask": "Print First pair are cherries when the first two fruits are both cherries",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Tests that both of the first two fruits are cherries",
+                "marks": 3,
+                "alts": [
+                  [
+                    "random_fruit_1==\"cherry\"",
+                    "random_fruit_2==\"cherry\""
+                  ],
+                  [
+                    "random_fruit_1==random_fruit_2",
+                    "==\"cherry\""
+                  ]
+                ]
+              },
+              {
+                "text": "Prints First pair are cherries inside the if",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "first pair are cherries"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): correct implementation using the solution, if (random_fruit_1 == random_fruit_2) and (random_fruit_1 == 'cherry'): print(\"First pair are cherries\"), or similar; 3 marks: any other reasonable attempt.",
+          "model": "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':\n    print(\"First pair are cherries\")",
+          "idea": {
+            "title": "and: both must be True",
+            "text": "Two tests joined by and make a condition that is True only when both tests are True. If either one is False, the whole condition is False.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Two things must be true at once: the first fruit is a cherry, and the second fruit is a cherry.",
+              "math": [],
+              "code": "random_fruit_1 == 'cherry'\nrandom_fruit_2 == 'cherry'",
+              "vis": null
+            },
+            {
+              "say": "Join the two tests with and, so the message prints only when both are True.",
+              "math": [],
+              "code": "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':\n    print(\"First pair are cherries\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "The scheme says the same another way: the first pair match, and the first one is a cherry.",
+              "math": [],
+              "code": "if (random_fruit_1 == random_fruit_2) and (random_fruit_1 == 'cherry'):\n    print(\"First pair are cherries\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "Write a full test on each side of and: random_fruit_1 and random_fruit_2 == 'cherry' only really checks the second fruit."
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Add code to display the message “Matching pair” if any two fruits are the same.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: apple\nRandom Fruit 2: cherry\nRandom Fruit 3: apple\n\nMatching pair\n```",
+          "ask": "Print Matching pair when any two of the three fruits are the same",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Compares fruits 1 and 2",
+                "marks": 3,
+                "alts": [
+                  [
+                    "random_fruit_1==random_fruit_2"
+                  ],
+                  [
+                    "random_fruit_2==random_fruit_1"
+                  ],
+                  [
+                    "set(",
+                    "<3|!=3|<=2"
+                  ]
+                ]
+              },
+              {
+                "text": "Compares fruits 1 and 3",
+                "marks": 3,
+                "alts": [
+                  [
+                    "random_fruit_1==random_fruit_3"
+                  ],
+                  [
+                    "random_fruit_3==random_fruit_1"
+                  ],
+                  [
+                    "set(",
+                    "<3|!=3|<=2"
+                  ]
+                ]
+              },
+              {
+                "text": "Compares fruits 2 and 3",
+                "marks": 2,
+                "alts": [
+                  [
+                    "random_fruit_2==random_fruit_3"
+                  ],
+                  [
+                    "random_fruit_3==random_fruit_2"
+                  ],
+                  [
+                    "set(",
+                    "<3|!=3|<=2"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints Matching pair when any of them is True",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "matching pair"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (D-10 scale): correct implementation using the solution, if (random_fruit_1 == random_fruit_2) or (random_fruit_1 == random_fruit_3) or (random_fruit_2 == random_fruit_3): print(\"Matching pair\"), or similar; 7 marks: correct but with a minor syntax or semantic error; 5 marks: partially correct with a significant syntax or semantic error; 3 marks: any other reasonable attempt.",
+          "model": "if random_fruit_1 == random_fruit_2 or random_fruit_1 == random_fruit_3 or random_fruit_2 == random_fruit_3:\n    print(\"Matching pair\")",
+          "idea": {
+            "title": "or: at least one must be True",
+            "text": "Tests joined by or make a condition that is True when any one of them is True. Three fruits make three pairs, so three tests are joined with or.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Three fruits make three pairs to check: 1 and 2, 1 and 3, 2 and 3.",
+              "math": [],
+              "code": "random_fruit_1 == random_fruit_2\nrandom_fruit_1 == random_fruit_3\nrandom_fruit_2 == random_fruit_3",
+              "vis": null
+            },
+            {
+              "say": "One matching pair is enough, so join the three tests with or.",
+              "math": [],
+              "code": "if random_fruit_1 == random_fruit_2 or random_fruit_1 == random_fruit_3 or random_fruit_2 == random_fruit_3:\n    print(\"Matching pair\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Check it with the sample run, apple, cherry, apple: fruits 1 and 3 match, so Matching pair prints, and the tests from (iii), (iv) and (v) print nothing.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Don't forget fruits 1 and 3: checking only neighbours (1 and 2, 2 and 3) misses apple, cherry, apple."
+        },
+        {
+          "l": "(a)(vii)",
+          "q": "Extend the program with a loop that iterates 100 times. The loop should generate a random fruit on each iteration. After the loop is executed, the program should display a count of the number of times each fruit was generated. There is no need to display the names of the 100 fruits.\n\nWhen the program is run the output may now look as follows:\n```\nRandom Fruit 1: orange\nRandom Fruit 2: cherry\nRandom Fruit 3: cherry\n\nMatching pair\n\napple 33\ncherry 36\norange 31\n```\n\nSave your file using the format ExaminationNumberQuestion16_A.py.",
+          "ask": "Make 100 random fruits in a loop, then print how often each came up",
+          "marks": 15,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "A loop that runs 100 times",
+                "marks": 4,
+                "alts": [
+                  [
+                    "range(100)"
+                  ],
+                  [
+                    "range(0,100)"
+                  ],
+                  [
+                    "range(1,101)"
+                  ],
+                  [
+                    "while",
+                    "<100"
+                  ],
+                  [
+                    "while",
+                    "<=100"
+                  ]
+                ]
+              },
+              {
+                "text": "A random fruit is generated inside the loop",
+                "marks": 3,
+                "alts": [
+                  [
+                    "choice("
+                  ],
+                  [
+                    "randint("
+                  ]
+                ]
+              },
+              {
+                "text": "Counts each fruit: count() on a list of the picks, or a counter for each fruit",
+                "marks": 5,
+                "alts": [
+                  [
+                    ".count("
+                  ],
+                  [
+                    "+=1"
+                  ],
+                  [
+                    "+1"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays each fruit with its count after the loop",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print("
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "15 marks (D-15 scale): correct implementation using the solution, a for loop over range(100) that appends choice(fruits) to a list, then each fruit printed with random_fruits.count(fruits[i]), or similar; 12 marks: correct but with a minor syntax or semantic error; 8 marks: partially correct with a significant syntax or semantic error; 5 marks: any other reasonable attempt.",
+          "model": "print()\n\n# Generate 100 random fruits and keep them in a list\ngenerated = []\nfor i in range(100):\n    generated.append(choice(fruits))\n\n# Count how many times each fruit was generated\nfor fruit in fruits:\n    print(fruit, generated.count(fruit))",
+          "idea": {
+            "title": "Counting with a loop",
+            "text": "for i in range(100): runs its body 100 times. Keep each pick in a list and list.count(x) tells you how many times x is in it; counters that go up by 1 do the same job.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "for i in range(100): runs the indented lines 100 times (i goes 0, 1, 2, ..., 99).",
+              "math": [],
+              "code": "for i in range(100):\n    generated.append(choice(fruits))",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Each time round, pick a fruit and add it to a list, so all 100 picks are kept.",
+              "math": [],
+              "code": "generated = []\nfor i in range(100):\n    generated.append(choice(fruits))",
+              "vis": null,
+              "codeHl": [
+                1,
+                3
+              ]
+            },
+            {
+              "say": "After the loop (back at the left margin), count each fruit in the list and print its name and count.",
+              "math": [],
+              "code": "for fruit in fruits:\n    print(fruit, generated.count(fruit))",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Another way: a counter for each fruit set to 0 before the loop, and an if/elif inside it that adds 1 to the right one.",
+              "math": [],
+              "code": "apples = 0\ncherries = 0\noranges = 0\nfor i in range(100):\n    fruit = choice(fruits)\n    if fruit == 'apple':\n        apples += 1\n    elif fruit == 'cherry':\n        cherries += 1\n    else:\n        oranges += 1",
+              "vis": null,
+              "codeHl": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            {
+              "say": "Add a print() before the counts for the blank line. The three counts always add up to 100, like apple 33, cherry 36, orange 31.",
+              "math": [
+                "33 + 36 + 31 = 100"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Print the counts after the loop, not inside it, or you get 100 lines of output."
+        },
+        {
+          "l": "(b)",
+          "q": "Open the program called Question16_B.py from your device. This file contains only two comments, on lines 1 and 2.\nBefore adding any code, you should save your working copy of the file using the format ExaminationNumberQuestion16_B.py. For example, you would save the file as 123456Question16_B.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nImplement a simulation of a fruit machine in Python.\nYou should use comments throughout your program to explain your code. You may wish to reuse some of the code you used in part (a) as part of your solution.\n\nThe program should proceed according to the following sequence:\n- Initialise a list called fruits with three elements – apple, cherry and orange.\n- Display the initial list of fruits as shown.\n```\nThe initial list of fruits is:\n['apple', 'cherry', 'orange']\n```\n- Prompt the user to enter an additional fruit, for example kiwi, pear or lemon and append the value entered to fruits.\n```\nEnter an additional fruit: kiwi\n```\n- Display the list of four fruits, for example:\n```\nThe list of four fruits is:\n['apple', 'cherry', 'orange', 'kiwi']\n```\n- Prompt the user to nominate their winning fruit which must be in the above list. If the user enters a fruit that is not in fruits, the program should display an error message and prompt the user to nominate their winning fruit again. This should continue as long as the winning fruit entered is not in fruits.\n```\nNominate your winning fruit: cherry\n```\n- Display the winning fruit, as show below.\n```\nNominate your winning fruit: cherry\nThe winning fruit you selected is cherry\n```\n- Write code to select three random fruits from fruits. Compare the selected fruits to the winning fruit entered earlier and keep going until all three fruits match the winning fruit.\nThe program should keep a count of the number of tries taken and display this with a “Winner” message at the end, as shown below.\n```\nWinner after 38 tries\n```\n\nTwo example outputs are shown below.\n\nSample output 1:\n```\nThe initial list of fruits is:\n['apple', 'cherry', 'orange']\n\nEnter an additional fruit: kiwi\nThe list of 4 fruits is:\n['apple', 'cherry', 'orange', 'kiwi']\n\nNominate your winning fruit: cherry\nThe winning fruit you selected is cherry\n\nWinner after 38 tries\n```\n\nSample output 2:\n```\nThe initial list of fruits is:\n['apple', 'cherry', 'orange']\n\nEnter an additional fruit: kiwi\nThe list of 4 random fruits is:\n['apple', 'cherry', 'orange', 'kiwi']\n\nNominate your winning fruit: pear\nError: winning fruit must be in the list\nNominate your winning fruit: orange\n\nThe winning fruit you selected is orange\n\nWinner after 27 tries\n```\n\nUse the format CandidateNumberQuestion16_B.py to save your file. For example, you would save the file as 123456Question16_B.py if your candidate number was 123456.",
+          "ask": "Write a fruit machine: add a fruit, check the winning fruit, spin until 3 match",
+          "marks": 30,
+          "chapter": 10,
+          "program": "# Question 16(b)\n# Examination Number:",
+          "answer": {
+            "type": "code",
+            "need": 8,
+            "points": [
+              {
+                "text": "Initialises fruits with apple, cherry and orange and displays it",
+                "marks": 3,
+                "alts": [
+                  [
+                    "['apple', 'cherry', 'orange']",
+                    "print("
+                  ]
+                ]
+              },
+              {
+                "text": "Reads the extra fruit with input() and appends it to fruits",
+                "marks": 4,
+                "alts": [
+                  [
+                    "input(",
+                    ".append("
+                  ],
+                  [
+                    "input(",
+                    "+=["
+                  ]
+                ]
+              },
+              {
+                "text": "Validates the winning fruit: asks again while it is not in fruits, with an error message",
+                "marks": 5,
+                "alts": [
+                  [
+                    "while",
+                    "not in fruits"
+                  ],
+                  [
+                    "while",
+                    "in fruits",
+                    "break"
+                  ]
+                ]
+              },
+              {
+                "text": "Selects three random fruits each try",
+                "marks": 4,
+                "alts": [
+                  [
+                    "choice("
+                  ],
+                  [
+                    "randint("
+                  ]
+                ]
+              },
+              {
+                "text": "Keeps spinning until all three equal the winning fruit",
+                "marks": 5,
+                "alts": [
+                  [
+                    "while",
+                    "=="
+                  ],
+                  [
+                    "while",
+                    "!="
+                  ]
+                ]
+              },
+              {
+                "text": "Counts the tries",
+                "marks": 3,
+                "alts": [
+                  [
+                    "+=1"
+                  ],
+                  [
+                    "+1"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the winning fruit and the Winner message with the number of tries",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print(",
+                    "winner",
+                    "tries"
+                  ]
+                ]
+              },
+              {
+                "text": "Comments explain the code",
+                "marks": 3,
+                "alts": [
+                  [
+                    "#"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "30 marks, in four strands, each marked as a high, moderate or low level of achievement. Programming standards (10, 7 or 5 marks): runs with no syntax or runtime errors, meets the requirements, design well explained with comments, meaningful variable names. Program inputs (5, 4 or 3): list of fruits initialised, user prompted for the additional fruit and the winning fruit, three random fruits generated, variables initialised and assigned. Program logic (10, 7 or 5): additional fruit appended, logic to validate the winning fruit, logic to simulate the fruit machine and keep a counter. Program outputs (5, 4 or 3): initial list, the list of four fruits, the winning fruit, and the Winner message with the counter.",
+          "model": "# Question 16(b)\n# Examination Number:\nfrom random import choice\n\n# The list of three starting fruits, displayed\nfruits = ['apple', 'cherry', 'orange']\nprint(\"The initial list of fruits is:\")\nprint(fruits)\nprint()\n\n# Read one more fruit and add it to the end of the list\nextra_fruit = input(\"Enter an additional fruit: \")\nfruits.append(extra_fruit)\nprint(\"The list of 4 fruits is:\")\nprint(fruits)\nprint()\n\n# Ask for the winning fruit, and keep asking while it is not in the list\nwinning_fruit = input(\"Nominate your winning fruit: \")\nwhile winning_fruit not in fruits:\n    print(\"Error: winning fruit must be in the list\")\n    winning_fruit = input(\"Nominate your winning fruit: \")\nprint(\"The winning fruit you selected is\", winning_fruit)\nprint()\n\n# Spin three random fruits until all three are the winning fruit, counting the tries\ntries = 0\nwhile True:\n    tries = tries + 1\n    fruit_1 = choice(fruits)\n    fruit_2 = choice(fruits)\n    fruit_3 = choice(fruits)\n    if fruit_1 == winning_fruit and fruit_2 == winning_fruit and fruit_3 == winning_fruit:\n        break\n\n# Display the result\nprint(\"Winner after\", tries, \"tries\")",
+          "idea": {
+            "title": "Loops that wait for something",
+            "text": "A while loop repeats for as long as its condition is True. It suits both jobs here: asking again while the answer is wrong, and spinning again until all three fruits match.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start as in part (a): import choice, make the list and print it under its heading.",
+              "math": [],
+              "code": "from random import choice\n\nfruits = ['apple', 'cherry', 'orange']\nprint(\"The initial list of fruits is:\")\nprint(fruits)",
+              "vis": null,
+              "codeHl": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "say": "Read the extra fruit with input() and add it to the end of the list with append(); then print the list of 4.",
+              "math": [],
+              "code": "extra_fruit = input(\"Enter an additional fruit: \")\nfruits.append(extra_fruit)\nprint(\"The list of 4 fruits is:\")\nprint(fruits)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Validate the winning fruit: ask once, then a while loop shows the error and asks again for as long as the answer is not in fruits.",
+              "math": [],
+              "code": "winning_fruit = input(\"Nominate your winning fruit: \")\nwhile winning_fruit not in fruits:\n    print(\"Error: winning fruit must be in the list\")\n    winning_fruit = input(\"Nominate your winning fruit: \")\nprint(\"The winning fruit you selected is\", winning_fruit)",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Spin: each time round, add 1 to tries and pick three fruits; break ends the loop when all three are the winning fruit.",
+              "math": [],
+              "code": "tries = 0\nwhile True:\n    tries = tries + 1\n    fruit_1 = choice(fruits)\n    fruit_2 = choice(fruits)\n    fruit_3 = choice(fruits)\n    if fruit_1 == winning_fruit and fruit_2 == winning_fruit and fruit_3 == winning_fruit:\n        break",
+              "vis": null,
+              "codeHl": [
+                3,
+                7,
+                8
+              ]
+            },
+            {
+              "say": "After the loop, print the Winner message with the count. With 4 fruits, all three match only 1 time in 64 on average, so it usually takes tens of tries.",
+              "math": [
+                "\\tfrac{1}{4} \\times \\tfrac{1}{4} \\times \\tfrac{1}{4} = \\tfrac{1}{64}"
+              ],
+              "code": "print(\"Winner after\", tries, \"tries\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Put a # comment above each block saying what it does: comments are part of the 10 marks for programming standards.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Test both paths: a fruit in the list, and one that isn't (like pear), to see the error and the second prompt."
+        }
+      ]
+    },
+    {
+      "id": "2025-Q16",
+      "year": 2025,
+      "q": 16,
+      "section": "C",
+      "total": 80,
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "topic": "Exam results: mean, grades, counts, runs and the median",
+      "sub": "program",
+      "stem": "(a) Open the program called Question16_A.py from your device. The source code is shown below and described on the next page.\n\nBefore making any changes, you should save your working copy of the file using the format ExaminationNumberQuestion16_A.py. For example, you would save the file as 123456Question16_A.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nLine 15 of the program initialises a list called results with nine values. Each value represents a percentage mark obtained by an individual student in nine class tests all in the same subject. The final percentage for the subject is calculated by averaging the nine results.\n\nThe for loop adds up the values in results and stores the answer in the variable called total. Line 24 of the program calculates the mean (average) of all the results by dividing total by 9. The mean is saved in the variable called arithmetic_mean.\n\nWhen the program is run it displays the following message:\n```\nThe mean percentage mark is 61.77777777777778\n```\n\nMake the following changes to the program:",
+      "fig": "Question16_A.py (27 lines): a function get_grade(result) and code that works out the mean of results = [39,32,62,88,51,62,64,81,77]; a table of grades (>= 80 Distinction, >= 65 Upper Merit, >= 50 Lower Merit, >= 40 Pass, < 40 Unsuccessful); part (b) shows the median of [4, 6, 8, 10, 11, 15, 20] and three sample outputs.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Round the mean percentage to two decimal places.\n\nWhen the program is run the output should now look as follows:\n```\nThe mean percentage mark is 61.78\n```",
+          "ask": "Round the mean to two decimal places",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16 (a)\n# Examination Number:\n\ndef get_grade(result):\n    grade = \"Unsuccessful\"\n\n    if result >= 80:\n        grade = \"Distinction\"\n    elif result >= 65:\n        grade = \"Upper Merit\"\n\n    return grade\n\n# Calculate and display the mean of a list of results\nresults = [39,32,62,88,51,62,64,81,77] # Initialise the list\nN = len(results) # Initialise N to the number of results\ntotal = 0 # Initialise the running total to 0\n\n# Loop N times\nfor i in range(N):\n    total = total + results[i] # Running total\n\n# Divide by the total number of results to give the mean\narithmetic_mean = total/9\n\n# Display the answer\nprint(\"The mean percentage mark is\", arithmetic_mean)",
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Rounds the mean to 2 decimal places: round(..., 2) or a .2f format",
+                "marks": 5,
+                "alts": [
+                  [
+                    "round(",
+                    ",2)"
+                  ],
+                  [
+                    ".2f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): correct implementation using the solution, arithmetic_mean = round(arithmetic_mean, 2), or similar; 3 marks: any other reasonable attempt.",
+          "model": "arithmetic_mean = total/9\narithmetic_mean = round(arithmetic_mean, 2)",
+          "idea": {
+            "title": "round(x, 2)",
+            "text": "round(x, 2) gives x rounded to 2 decimal places. It returns a new value, so store it back in the variable (or print it) for it to make a difference.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The mean is worked out on line 24. Round it on the next line, before it is printed.",
+              "math": [],
+              "code": "arithmetic_mean = total/9\narithmetic_mean = round(arithmetic_mean, 2)\n\n# Display the answer\nprint(\"The mean percentage mark is\", arithmetic_mean)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "61.7777... has 7 in the third decimal place, so the second decimal place rounds up: 61.78.",
+              "math": [
+                "61.77\\underline{7}77\\ldots \\rightarrow 61.78"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "round(arithmetic_mean, 2) on a line by itself changes nothing: the rounded value has to be stored back in arithmetic_mean.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Currently, the code divides the total by 9 to calculate the mean. Modify the code so that it divides the total by the number of elements in the results list, regardless of its size.\n\nWhen the program is run the output should remain the same:\n```\nThe mean percentage mark is 61.78\n```",
+          "ask": "Divide by the number of results instead of 9",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Divides total by N or len(results) instead of 9",
+                "marks": 5,
+                "alts": [
+                  [
+                    "total/n"
+                  ],
+                  [
+                    "total/len(results)"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): correct implementation using the solution, arithmetic_mean = total/N, where N = len(results), or similar; 3 marks: any other reasonable attempt.",
+          "model": "arithmetic_mean = total/N",
+          "idea": {
+            "title": "Don't hard-code a size",
+            "text": "len(list) gives the number of elements in a list. Using it, or N, which line 16 sets to len(results), keeps the program right if the list gets longer or shorter.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 16 already holds the number of results: N = len(results), which is 9 for this list.",
+              "math": [],
+              "code": "N = len(results) # Initialise N to the number of results",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Replace the 9 on line 24 with N.",
+              "math": [],
+              "code": "arithmetic_mean = total/N\narithmetic_mean = round(arithmetic_mean, 2)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "The output stays 61.78 because N is 9 here, but add a tenth result and the mean is still right.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "total/len(results) works just as well."
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Complete the function get_grade so that it sets the variable grade to the correct grade using the parameter result and the information provided in the table below.\n```\nResult   Grade\n>= 80    Distinction\n>= 65    Upper Merit\n>= 50    Lower Merit\n>= 40    Pass\n< 40     Unsuccessful\n```\n\nWhen the program is run the output should remain the same:\n```\nThe mean percentage mark is 61.78\n```",
+          "ask": "Add the Lower Merit and Pass grades to get_grade",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "elif result >= 50 sets grade to \"Lower Merit\"",
+                "marks": 3,
+                "alts": [
+                  [
+                    ">=50",
+                    "lower merit"
+                  ],
+                  [
+                    ">49",
+                    "lower merit"
+                  ]
+                ]
+              },
+              {
+                "text": "elif result >= 40 sets grade to \"Pass\"",
+                "marks": 2,
+                "alts": [
+                  [
+                    ">=40",
+                    "pass"
+                  ],
+                  [
+                    ">39",
+                    "pass"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, elif result >= 50: grade = \"Lower Merit\" and elif result >= 40: grade = \"Pass\" after Upper Merit, or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "    elif result >= 65:\n        grade = \"Upper Merit\"\n    elif result >= 50:\n        grade = \"Lower Merit\"\n    elif result >= 40:\n        grade = \"Pass\"",
+          "idea": {
+            "title": "An if/elif chain",
+            "text": "Python tests an if/elif chain from the top and runs only the first branch whose test is True. Testing the highest grade first means each later test only sees the lower results.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The function already gives Distinction and Upper Merit; grade starts as \"Unsuccessful\", which covers every result below 40.",
+              "math": [],
+              "code": "def get_grade(result):\n    grade = \"Unsuccessful\"\n\n    if result >= 80:\n        grade = \"Distinction\"\n    elif result >= 65:\n        grade = \"Upper Merit\"",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Add two more elif branches under Upper Merit, going down: 50 for Lower Merit, then 40 for Pass.",
+              "math": [],
+              "code": "    if result >= 80:\n        grade = \"Distinction\"\n    elif result >= 65:\n        grade = \"Upper Merit\"\n    elif result >= 50:\n        grade = \"Lower Merit\"\n    elif result >= 40:\n        grade = \"Pass\"",
+              "vis": null,
+              "codeHl": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "say": "Order matters: a result of 70 is also >= 50, but the chain stops at the first True test, >= 65, so it gets Upper Merit.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Nothing calls get_grade yet, so the output stays The mean percentage mark is 61.78.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Separate ifs instead of elif would let a later test overwrite the grade: 85 would end up as Pass."
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Extend the program so that it calls the function get_grade and displays the grade in a message such as: The grade for the average result is [grade].\nYou will need to pass arithmetic_mean into the function.\n\nWhen the program is run the output should now look as follows:\n```\nThe mean percentage mark is 61.78\nThe grade for the average result is Lower Merit\n```",
+          "ask": "Call get_grade with the mean and print the grade in a message",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Calls get_grade(arithmetic_mean)",
+                "marks": 3,
+                "alts": [
+                  [
+                    "get_grade(arithmetic_mean)"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the grade in the message",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "the grade for the average result is"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, grade = get_grade(arithmetic_mean) then print(\"The grade for the average result is\", grade), or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "grade = get_grade(arithmetic_mean)\nprint(\"The grade for the average result is\", grade)",
+          "idea": {
+            "title": "Calling a function",
+            "text": "A function's code runs only when it is called. The value in the brackets is passed in as the parameter (result), and the value after return comes back to where it was called.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Call the function after the mean has been worked out and printed, passing arithmetic_mean in the brackets.",
+              "math": [],
+              "code": "print(\"The mean percentage mark is\", arithmetic_mean)\ngrade = get_grade(arithmetic_mean)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Inside the function result is 61.78: not >= 80, not >= 65, but >= 50, so it returns \"Lower Merit\".",
+              "math": [],
+              "code": "    elif result >= 65:\n        grade = \"Upper Merit\"\n    elif result >= 50:\n        grade = \"Lower Merit\"\n    elif result >= 40:\n        grade = \"Pass\"",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Store what comes back in a variable and print it in the message.",
+              "math": [],
+              "code": "grade = get_grade(arithmetic_mean)\nprint(\"The grade for the average result is\", grade)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            }
+          ],
+          "tip": "get_grade(arithmetic_mean) on its own line throws the grade away: store it, or put the call inside print()."
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Add code so that the program finds the lowest and highest scores in results. The program should display this information in two separate messages such as:\nThe lowest score is [lowest score]\nThe highest score is [highest score]\n\nWhen the program is run the output should now look as follows:\n```\nThe mean percentage mark is 61.78\nThe grade for the average result is Lower Merit\nThe lowest score is 32\nThe highest score is 88\n```",
+          "ask": "Find and print the lowest and highest scores in results",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Finds the lowest score",
+                "marks": 2,
+                "alts": [
+                  [
+                    "min("
+                  ],
+                  [
+                    "sort"
+                  ],
+                  [
+                    "<low"
+                  ],
+                  [
+                    "<min"
+                  ],
+                  [
+                    "<small"
+                  ]
+                ]
+              },
+              {
+                "text": "Finds the highest score",
+                "marks": 2,
+                "alts": [
+                  [
+                    "max("
+                  ],
+                  [
+                    "sort"
+                  ],
+                  [
+                    ">high"
+                  ],
+                  [
+                    ">max"
+                  ],
+                  [
+                    ">big"
+                  ],
+                  [
+                    ">large"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays both in their messages",
+                "marks": 1,
+                "alts": [
+                  [
+                    "print(",
+                    "the lowest score is",
+                    "the highest score is"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, highest = max(results), lowest = min(results), then both printed in their messages, or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "lowest = min(results)\nhighest = max(results)\nprint(\"The lowest score is\", lowest)\nprint(\"The highest score is\", highest)",
+          "idea": {
+            "title": "min() and max()",
+            "text": "min(list) returns the smallest value in a list and max(list) the largest. A loop that keeps the smallest (or largest) value seen so far does the same.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "min(results) gives the smallest value and max(results) the largest.",
+              "math": [],
+              "code": "lowest = min(results)\nhighest = max(results)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Print each in its own message, after the grade. For this list they are 32 and 88.",
+              "math": [],
+              "code": "lowest = min(results)\nhighest = max(results)\nprint(\"The lowest score is\", lowest)\nprint(\"The highest score is\", highest)",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Without min() and max(): start both at the first result and walk through the list, keeping any value that is smaller (or larger).",
+              "math": [],
+              "code": "lowest = results[0]\nhighest = results[0]\nfor result in results:\n    if result < lowest:\n        lowest = result\n    if result > highest:\n        highest = result",
+              "vis": null,
+              "codeHl": [
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Add two features to count how many scores in results are a) less than 40 and b) between 50 and 79 inclusive. The program should display both counts in two separate messages such as:\nThe number of scores below 40 is [count1]\nThe number of scores between 50 and 79 inclusive is [count2]\n\nWhen the program is run the output should now look as follows:\n```\nThe mean percentage mark is 61.78\nThe grade for the average result is Lower Merit\nThe lowest score is 32\nThe highest score is 88\nThe number of scores below 40 is 2\nThe number of scores between 50 and 79 inclusive is 5\n```",
+          "ask": "Count the scores below 40 and the scores from 50 to 79; print both",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Loops through every score in results",
+                "marks": 2,
+                "alts": [
+                  [
+                    "in results"
+                  ],
+                  [
+                    "range(n)"
+                  ],
+                  [
+                    "range(len(results))"
+                  ]
+                ]
+              },
+              {
+                "text": "Counts the scores below 40",
+                "marks": 3,
+                "alts": [
+                  [
+                    "<40"
+                  ],
+                  [
+                    "<=39"
+                  ]
+                ]
+              },
+              {
+                "text": "Counts the scores from 50 to 79 inclusive",
+                "marks": 3,
+                "alts": [
+                  [
+                    ">=50",
+                    "<=79"
+                  ],
+                  [
+                    ">49",
+                    "<80"
+                  ],
+                  [
+                    "50<=",
+                    "<=79"
+                  ],
+                  [
+                    "range(50,80)"
+                  ]
+                ]
+              },
+              {
+                "text": "Adds 1 to a counter and prints both counts in their messages",
+                "marks": 2,
+                "alts": [
+                  [
+                    "+=1|+1",
+                    "the number of scores below 40 is",
+                    "the number of scores between 50 and 79 inclusive is"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (D-10 scale): correct implementation using the solution, a = 0 and b = 0, then for result in results: if result < 40: a += 1, elif result >= 50 and result <= 79: b += 1, and both printed, or similar; 7 marks: correct but with a minor syntax or semantic error; 5 marks: partially correct with a significant syntax or semantic error; 3 marks: any other reasonable attempt.",
+          "model": "count1 = 0  # scores below 40\ncount2 = 0  # scores from 50 to 79\nfor result in results:\n    if result < 40:\n        count1 = count1 + 1\n    if result >= 50 and result <= 79:\n        count2 = count2 + 1\nprint(\"The number of scores below 40 is\", count1)\nprint(\"The number of scores between 50 and 79 inclusive is\", count2)",
+          "idea": {
+            "title": "Counters",
+            "text": "A counter is a variable set to 0 before a loop that adds 1 each time something is found. Two counters can be updated in the same loop, each with its own if.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Set two counters to 0 before the loop.",
+              "math": [],
+              "code": "count1 = 0  # scores below 40\ncount2 = 0  # scores from 50 to 79",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Loop through results, adding 1 to count1 when a score is below 40.",
+              "math": [],
+              "code": "for result in results:\n    if result < 40:\n        count1 = count1 + 1",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Between 50 and 79 inclusive means result >= 50 and result <= 79, joined with and.",
+              "math": [],
+              "code": "    if result >= 50 and result <= 79:\n        count2 = count2 + 1",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Print both counts after the loop. Below 40: 39 and 32, so 2. From 50 to 79: 62, 51, 62, 64 and 77, so 5.",
+              "math": [],
+              "code": "print(\"The number of scores below 40 is\", count1)\nprint(\"The number of scores between 50 and 79 inclusive is\", count2)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            }
+          ],
+          "tip": "Inclusive means 50 and 79 count too: use <= 79 (or < 80), not < 79."
+        },
+        {
+          "l": "(a)(vii)",
+          "q": "Extend the program so that it determines and displays the longest run (sequence) of consecutive result increases.\n\nExample:\nInput: results = [39,32,62,88,51,62,64,81,77]\nOutput: [51,62,64,81]\nExplanation: The sub-list [51,62,64,81] is the longest run of result increases. The value 77 breaks the sequence because it is less than its previous value, 81.\n\nWhen the program is run the output should now look as follows:\n```\nThe mean percentage mark is 61.78\nThe grade for the average result is Lower Merit\nThe lowest score is 32\nThe highest score is 88\nThe number of scores below 40 is 2\nThe number of scores between 50 and 79 inclusive is 5\nThe longest run of result increases is [51, 62, 64, 81]\n```\n\nSave your file using the format ExaminationNumberQuestion16_A.py.",
+          "ask": "Find and print the longest run of results that keep going up",
+          "marks": 15,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Compares each result with the one before it",
+                "marks": 4,
+                "alts": [
+                  [
+                    "]>results["
+                  ],
+                  [
+                    "]<results["
+                  ],
+                  [
+                    ">prev"
+                  ],
+                  [
+                    "<prev"
+                  ]
+                ]
+              },
+              {
+                "text": "Builds the current run, starting a new run when a result does not go up",
+                "marks": 4,
+                "alts": [
+                  [
+                    ".append("
+                  ],
+                  [
+                    ":i]"
+                  ],
+                  [
+                    ":i+1]"
+                  ]
+                ]
+              },
+              {
+                "text": "Keeps the longest run by comparing lengths",
+                "marks": 4,
+                "alts": [
+                  [
+                    "len("
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the longest run in the message",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print(",
+                    "longest run of result increases is"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "15 marks (D-15 scale): correct implementation using the solution, longest_run = [] and current_run = [results[0]], then for i in range(1, N): if results[i] > results[i - 1] append results[i] to current_run, else keep current_run if it is longer than longest_run and start a new run [results[i]]; check once more after the loop and print longest_run; or similar. 10 marks: correct but with a minor syntax or semantic error; 7 marks: partially correct with a significant syntax or semantic error; 3 marks: any other reasonable attempt.",
+          "model": "current_run = [results[0]]\nlongest_run = [results[0]]\nfor i in range(1, N):\n    if results[i] > results[i - 1]:\n        current_run.append(results[i])\n    else:\n        current_run = [results[i]]\n    if len(current_run) > len(longest_run):\n        longest_run = current_run.copy()\nprint(\"The longest run of result increases is\", longest_run)",
+          "idea": {
+            "title": "Tracking a run",
+            "text": "Walk through the list once, comparing each value with the one before. While the values rise, add them to the current run; when one doesn't, start a new run from it. Remember the longest run seen so far.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start the current run with the first result; for now it is also the longest run.",
+              "math": [],
+              "code": "current_run = [results[0]]\nlongest_run = [results[0]]",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Go through the rest by position, from index 1, so each result can be compared with the one before it, at index i - 1. If it is bigger, the run goes on.",
+              "math": [],
+              "code": "for i in range(1, N):\n    if results[i] > results[i - 1]:\n        current_run.append(results[i])",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "say": "If it isn't bigger, the run is broken: start a new run with just that result.",
+              "math": [],
+              "code": "    else:\n        current_run = [results[i]]",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "After each step, if the current run is longer than the longest so far, keep a copy of it.",
+              "math": [],
+              "code": "    if len(current_run) > len(longest_run):\n        longest_run = current_run.copy()",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "The runs go [39], [32], [32, 62], [32, 62, 88], [51], [51, 62], [51, 62, 64], [51, 62, 64, 81], [77], so the longest is [51, 62, 64, 81]. Print it after the loop.",
+              "math": [],
+              "code": "print(\"The longest run of result increases is\", longest_run)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "If you only compare lengths when a run breaks, check once more after the loop, or a run that reaches the end of the list is missed."
+        },
+        {
+          "l": "(b)",
+          "q": "Open the program called Question16_B.py from your device. This file contains only two comments, on lines 1 and 2.\n\nBefore adding any code, you should save your working copy of the file using the format ExaminationNumberQuestion16_B.py.\n\nFor example, you would save the file as 123456Question16_B.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nThe median of a list of values is the middle value in that list after it has been sorted in either ascending or descending order. If the number of values in the list is odd the median is the middle value. However, if the number of values in the list is even the median is found by calculating the mean of the two middle values i.e. by adding both middle values and then dividing the result by two.\n\nWrite a Python program to find the median of a list of zero or more values.\n\nYou should use comments throughout your program to explain your code. You may wish to reuse some of the code you used in part (a) as part of your solution.\n\nYour program should meet the following requirements:\n- Initialise a list of integers.\n- Display the list.\n- Sort the list.\n- Display the sorted list.\n- Determine the median by examining the list length.\n  - Odd: The number of elements divided by 2 will have a remainder of 1. In this case the median is the element at the middle position of the sorted list.\n  - Even: The number of elements divided by 2 will have no remainder. In this case the median is the mean of the two middle elements in the sorted list.\n- Display the median.\n- Display an error message if the list is empty.\n\nNote:\n1. You may not make use of the statistics.median(), numpy.median() or any other Python library median function in your solution. You must write the code to calculate the median yourself.\n2. You should test that your program works with an even and odd number of values.\n3. You should test that your program works with an empty list.\n\nSample output 1:\n```\nThe initial list of values is: [27, 13, 32, 50, 16]\nThe sorted list of values is: [13, 16, 27, 32, 50]\n\nThe median is 27\n```\n\nSample output 2:\n```\nThe initial list of values is: [27, 13, 32, 50, 16, 29]\nThe sorted list of values is: [13, 16, 27, 29, 32, 50]\n\nThe median is 28.0\n```\n\nSample output 3:\n```\nThe initial list of values is: []\n\nThe list is empty. Cannot compute the median.\n```\n\nUse the format CandidateNumberQuestion16_B.py to save your file. For example, you would save the file as 123456Question16_B.py if your candidate number was 123456.",
+          "ask": "Write a program that sorts a list and finds its median (odd, even or empty)",
+          "marks": 30,
+          "chapter": 10,
+          "program": "# Question 16 (b)\n# Examination Number:",
+          "answer": {
+            "type": "code",
+            "need": 8,
+            "points": [
+              {
+                "text": "Initialises a list of integers and displays it",
+                "marks": 3,
+                "alts": [
+                  [
+                    "=[",
+                    "print(",
+                    "the initial list of values is"
+                  ]
+                ]
+              },
+              {
+                "text": "Sorts the list and displays the sorted list",
+                "marks": 4,
+                "alts": [
+                  [
+                    ".sort()",
+                    "the sorted list of values is"
+                  ],
+                  [
+                    "sorted(",
+                    "the sorted list of values is"
+                  ]
+                ]
+              },
+              {
+                "text": "Gets the length and tests odd or even with % 2",
+                "marks": 5,
+                "alts": [
+                  [
+                    "len(",
+                    "%2"
+                  ]
+                ]
+              },
+              {
+                "text": "Odd: the middle element, at index length // 2",
+                "marks": 4,
+                "alts": [
+                  [
+                    "//2"
+                  ],
+                  [
+                    "int(",
+                    "/2"
+                  ]
+                ]
+              },
+              {
+                "text": "Even: the mean of the two middle elements",
+                "marks": 5,
+                "alts": [
+                  [
+                    "-1]+",
+                    ")/2"
+                  ],
+                  [
+                    "-1])/2"
+                  ],
+                  [
+                    "-1]+",
+                    ")*0.5"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests for an empty list and displays the error message",
+                "marks": 4,
+                "alts": [
+                  [
+                    "==0",
+                    "empty"
+                  ],
+                  [
+                    "==[]",
+                    "empty"
+                  ],
+                  [
+                    "if not",
+                    "empty"
+                  ],
+                  [
+                    "<1",
+                    "empty"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the median",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "the median is"
+                  ]
+                ]
+              },
+              {
+                "text": "Comments explain the code",
+                "marks": 3,
+                "alts": [
+                  [
+                    "#"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "30 marks, in four strands, each marked as a high, moderate or low level of achievement. Program inputs (5, 4 or 3 marks): list of integers initialised, list sorted, variables initialised and assigned. Program logic (10, 7 or 5): length of the list found, test for even or odd, median worked out for even and for odd, test for an empty list. Program outputs (5, 4 or 3): initial list, sorted list, median and error message displayed. Programming standards (10, 7 or 5): runs with no syntax or runtime errors, meets the requirements, design well explained with comments, meaningful variable names.",
+          "model": "# Question 16 (b)\n# Examination Number:\n\n# Initialise a list of integers and display it\nvalues = [27, 13, 32, 50, 16]\nprint(\"The initial list of values is:\", values)\n\n# An empty list has no median\nn = len(values)\nif n == 0:\n    print()\n    print(\"The list is empty. Cannot compute the median.\")\nelse:\n    # Sort the list and display it\n    values.sort()\n    print(\"The sorted list of values is:\", values)\n    print()\n\n    if n % 2 == 1:\n        # Odd: the median is the middle element\n        median = values[n // 2]\n    else:\n        # Even: the median is the mean of the two middle elements\n        median = (values[n // 2 - 1] + values[n // 2]) / 2\n\n    # Display the median\n    print(\"The median is\", median)",
+          "idea": {
+            "title": "Finding the middle",
+            "text": "In a sorted list of n values, the middle one is at index n // 2 when n is odd. When n is even there are two middle values, at n // 2 - 1 and n // 2, and the median is their mean.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Make the list and print it. Check for an empty list first: if len(values) is 0 there is no median, so print the error.",
+              "math": [],
+              "code": "values = [27, 13, 32, 50, 16]\nprint(\"The initial list of values is:\", values)\n\nn = len(values)\nif n == 0:\n    print()\n    print(\"The list is empty. Cannot compute the median.\")",
+              "vis": null,
+              "codeHl": [
+                4,
+                5,
+                7
+              ]
+            },
+            {
+              "say": "Otherwise sort the list with .sort() and print the sorted list.",
+              "math": [],
+              "code": "else:\n    values.sort()\n    print(\"The sorted list of values is:\", values)",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "n % 2 is the remainder when n is divided by 2: 1 for an odd length, 0 for an even one.",
+              "math": [
+                "5 \\bmod 2 = 1",
+                "6 \\bmod 2 = 0"
+              ],
+              "code": "    if n % 2 == 1:",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Odd: the middle is at index n // 2. For 5 values that is index 2, and [13, 16, 27, 32, 50][2] is 27.",
+              "math": [
+                "5 // 2 = 2"
+              ],
+              "code": "        median = values[n // 2]",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Even: the two middle values are at n // 2 - 1 and n // 2. For 6 values that is 27 and 29, so the median is 28.0.",
+              "math": [
+                "\\dfrac{27 + 29}{2} = 28.0"
+              ],
+              "code": "        median = (values[n // 2 - 1] + values[n // 2]) / 2",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Print the median, then test all three cases: an odd list, an even list and []. Comment each block.",
+              "math": [],
+              "code": "    print(\"The median is\", median)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "Indexes start at 0: for 5 values the middle one is values[2], not values[3]."
+        }
+      ]
+    },
+    {
+      "id": "2026-Q16",
+      "year": 2026,
+      "q": 16,
+      "section": "C",
+      "total": 80,
+      "pages": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "topic": "Readability scores and a word scoring game",
+      "sub": "program",
+      "stem": "(a) Open the program called Question16_A.py from your device. The source code is shown below and described briefly on the next page.\n\nBefore making any changes, you should save your working copy of the file using the format ExaminationNumberQuestion16_A.py. For example, you would save the file as 123456Question16_A.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nA readability score is an estimate of how easy or difficult it is to read a piece of text.\n\nThis program contains a function called calculate_readability_score that determines and returns the readability score of a piece of text passed into it. The score is calculated on line 19 by multiplying the number of words (word_count) by the number of sentences (sentence_count) in the text being processed.\n\nLines 25 and 26 initialise two variables - text1 and text2 - with sentences for the function to process.\n\nLine 29 calls the function calculate_readability_score for text1 and stores the result in score1.\n\nWhen the program is run the output looks as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\n```\n\nMake the following changes to the program:",
+      "fig": "Question16_A.py (29 lines): a function calculate_readability_score(text) that splits the text into words, counts the words and the full stops and returns word_count * sentence_count, and two texts, text1 and text2; a new readability formula in part (vi); part (b) shows letter tiles spelling PYTHON and two sample runs of the word game.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Modify the program so that it displays the readability score for text1 followed by a blank line.\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nReadability Score 1: 9\n\n```",
+          "ask": "Print the readability score for text1, then a blank line",
+          "marks": 10,
+          "chapter": 10,
+          "program": "# Question 16 (a)\n# Examination Number:\n\n# Function to calculate readability score of text\ndef calculate_readability_score(text):\n\n    # Split the text into a list of words\n    words = text.split()\n    print(\"The list of words in the text is:\\n\", words)\n\n    # Initialise the word counters\n    word_count = len(words) # Number of words in list\n    short_word_count = 0\n\n    # Initialise the number of sentences\n    sentence_count = text.count(\".\")\n\n    # Calculate the readability score\n    score = word_count * sentence_count\n    score = round(score, 2) # Round the score to 2 d.p.\n\n    return score\n\n# Set the text for analysis\ntext1 = \"Elaborate sentences influence readability in subtle and unpredictable ways.\"\ntext2 = \"I do not like green eggs and ham! I do not like them Sam I am!\"\n\n# Calculate the score for text1\nscore1 = calculate_readability_score(text1)",
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints score1 with a label",
+                "marks": 7,
+                "alts": [
+                  [
+                    "print(",
+                    ",score1)"
+                  ],
+                  [
+                    "print(",
+                    "+str(score1)"
+                  ],
+                  [
+                    "print(",
+                    "{score1}"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints a blank line after it",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print()"
+                  ],
+                  [
+                    "score1,\"\\n\""
+                  ],
+                  [
+                    "score1}\\n\""
+                  ],
+                  [
+                    "score1)+\"\\n\""
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct implementation using the solution, print(\"Readability Score 1:\", score1) then print(), or similar; 7 marks: any other reasonable attempt.",
+          "model": "print(\"Readability Score 1:\", score1)\nprint()",
+          "idea": {
+            "title": "Using a returned value",
+            "text": "Line 29 stores what the function returns in score1. Printing score1 shows it, and print() with nothing in the brackets prints an empty line.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "score1 already holds the score for text1, from line 29. Print it with a label on the next line.",
+              "math": [],
+              "code": "score1 = calculate_readability_score(text1)\nprint(\"Readability Score 1:\", score1)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Then print() on its own gives the blank line.",
+              "math": [],
+              "code": "score1 = calculate_readability_score(text1)\nprint(\"Readability Score 1:\", score1)\nprint()",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "text1 has 9 words and 1 full stop, so its score is 9 × 1 = 9.",
+              "math": [
+                "9 \\times 1 = 9"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Extend the program so that it calls the function calculate_readability_score for text2 and stores the result in a variable called score2. Display the readability score for text2 followed by a blank line.\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nReadability Score 1: 9\n\nThe list of words in the text is:\n['I', 'do', 'not', 'like', 'green', 'eggs', 'and',\n'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I',\n'am!']\nReadability Score 2: 0\n\n```",
+          "ask": "Score text2 into score2 and print it, then a blank line",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Calls the function for text2 and stores the result in score2",
+                "marks": 6,
+                "alts": [
+                  [
+                    "score2=calculate_readability_score(text2)"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints score2 with a label, then a blank line",
+                "marks": 4,
+                "alts": [
+                  [
+                    "print(",
+                    "score2",
+                    "print()"
+                  ],
+                  [
+                    "print(",
+                    "score2,\"\\n\""
+                  ],
+                  [
+                    "print(",
+                    "score2}\\n\""
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct implementation using the solution, score2 = calculate_readability_score(text2), print(\"Readability Score 2:\", score2), print(), or similar; 7 marks: any other reasonable attempt.",
+          "model": "score2 = calculate_readability_score(text2)\nprint(\"Readability Score 2:\", score2)\nprint()",
+          "idea": {
+            "title": "One function, many calls",
+            "text": "A function can be called as often as you like, each time with a different argument. The code inside runs again for the new text.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Call the same function with text2 and store what it returns in score2.",
+              "math": [],
+              "code": "score2 = calculate_readability_score(text2)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "The function runs again, so it prints text2's list of words too. Then print the score and a blank line.",
+              "math": [],
+              "code": "score2 = calculate_readability_score(text2)\nprint(\"Readability Score 2:\", score2)\nprint()",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Score 2 is 0: text2 ends its sentences with ! and has no full stop, so sentence_count is 0 and 16 × 0 = 0.",
+              "math": [
+                "16 \\times 0 = 0"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "The program uses a full stop to determine a sentence ending. Modify the program so that it also counts exclamation marks (!) as sentence endings.\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nReadability Score 1: 9\n\nThe list of words in the text is:\n['I', 'do', 'not', 'like', 'green', 'eggs', 'and',\n'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I',\n'am!']\nReadability Score 2: 32\n\n```",
+          "ask": "Count exclamation marks as sentence endings too",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Counts ! as well as . in sentence_count",
+                "marks": 10,
+                "alts": [
+                  [
+                    "count(\"!\")"
+                  ],
+                  [
+                    "in\".!\""
+                  ],
+                  [
+                    "in\"!.\""
+                  ],
+                  [
+                    "==\"!\""
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct implementation using the solution, sentence_count = text.count(\".\") + text.count(\"!\"), or similar; 7 marks: any other reasonable attempt.",
+          "model": "sentence_count = text.count(\".\") + text.count(\"!\")",
+          "idea": {
+            "title": "str.count()",
+            "text": "text.count(\"!\") returns how many times \"!\" appears in the string text. Adding two counts gives the number of times either character appears.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 16 counts only full stops. Add the number of exclamation marks to it.",
+              "math": [],
+              "code": "    # Initialise the number of sentences\n    sentence_count = text.count(\".\") + text.count(\"!\")",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "text1 has 1 full stop and no !, so its score stays 9. text2 has no full stops and 2 exclamation marks: 2 sentences.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "text2 has 16 words, so its score is now 16 × 2 = 32.",
+              "math": [
+                "16 \\times 2 = 32"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Extend the program to compare the two scores - score1 and score2 - as follows:\n- If the scores are the same display the message: Both scores are the same.\n- If score1 is less than score2 display the message: The first text is easier to read.\n- If score2 is less than score1 display the message: The second text is easier to read.\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nReadability Score 1: 9\n\nThe list of words in the text is:\n['I', 'do', 'not', 'like', 'green', 'eggs', 'and',\n'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I',\n'am!']\nReadability Score 2: 32\n\nThe first text is easier to read.\n```",
+          "ask": "Compare score1 and score2 and print which text is easier to read",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Equal scores: Both scores are the same.",
+                "marks": 3,
+                "alts": [
+                  [
+                    "score1==score2",
+                    "both scores are the same"
+                  ],
+                  [
+                    "score2==score1",
+                    "both scores are the same"
+                  ]
+                ]
+              },
+              {
+                "text": "score1 less than score2: The first text is easier to read.",
+                "marks": 4,
+                "alts": [
+                  [
+                    "score1<score2",
+                    "the first text is easier to read"
+                  ],
+                  [
+                    "score2>score1",
+                    "the first text is easier to read"
+                  ]
+                ]
+              },
+              {
+                "text": "Otherwise: The second text is easier to read.",
+                "marks": 3,
+                "alts": [
+                  [
+                    "else",
+                    "the second text is easier to read"
+                  ],
+                  [
+                    "score2<score1",
+                    "the second text is easier to read"
+                  ],
+                  [
+                    "score1>score2",
+                    "the second text is easier to read"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): correct implementation using the solution, if score1 == score2: ... elif score1 < score2: ... else: ..., or similar; 7 marks: correct but with a minor syntax or semantic error; 3 marks: any other reasonable attempt.",
+          "model": "if score1 == score2:\n    print(\"Both scores are the same.\")\nelif score1 < score2:\n    print(\"The first text is easier to read.\")\nelse:\n    print(\"The second text is easier to read.\")",
+          "idea": {
+            "title": "Three outcomes: if, elif, else",
+            "text": "Two numbers are equal, or the first is smaller, or the second is. An if/elif/else chain checks them in turn and runs exactly one branch.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Put the comparison at the end of the program, after both scores have been worked out.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Test for equal scores first, with ==.",
+              "math": [],
+              "code": "if score1 == score2:\n    print(\"Both scores are the same.\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Then elif score1 < score2: a lower score means the first text is easier to read.",
+              "math": [],
+              "code": "if score1 == score2:\n    print(\"Both scores are the same.\")\nelif score1 < score2:\n    print(\"The first text is easier to read.\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "If neither is true, score2 must be the smaller one, so else covers the last case. Here 9 < 32, so it prints The first text is easier to read.",
+              "math": [],
+              "code": "if score1 == score2:\n    print(\"Both scores are the same.\")\nelif score1 < score2:\n    print(\"The first text is easier to read.\")\nelse:\n    print(\"The second text is easier to read.\")",
+              "vis": null,
+              "codeHl": [
+                5,
+                6
+              ]
+            }
+          ],
+          "tip": "A lower score means easier here: check each message goes with the right test."
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Line 13 in the original program initialises a variable called short_word_count to 0. A short word is any word that contains two characters or less. Modify the program so that it counts the number of short words in each piece of text. Store the result in short_word_count and display its value.\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nShort Words: 1\nReadability Score 1: 9\n\nThe list of words in the text is:\n['I', 'do', 'not', 'like', 'green', 'eggs', 'and',\n'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I',\n'am!']\nShort Words: 5\nReadability Score 2: 32\n\nThe first text is easier to read.\n```",
+          "ask": "Count the words of two characters or fewer and print Short Words:",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Loops through the words",
+                "marks": 1,
+                "alts": [
+                  [
+                    "in words"
+                  ],
+                  [
+                    "range(len(words))"
+                  ],
+                  [
+                    "range(word_count)"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests whether len(word) is 2 or less",
+                "marks": 2,
+                "alts": [
+                  [
+                    "len(",
+                    "<=2"
+                  ],
+                  [
+                    "len(",
+                    "<3"
+                  ]
+                ]
+              },
+              {
+                "text": "Adds 1 to short_word_count",
+                "marks": 1,
+                "alts": [
+                  [
+                    "short_word_count+=1"
+                  ],
+                  [
+                    "short_word_count=short_word_count+1"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays Short Words: and the count",
+                "marks": 1,
+                "alts": [
+                  [
+                    "print(",
+                    "short words:",
+                    "short_word_count"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, for word in words: if len(word) <= 2: short_word_count += 1, then print(\"Short Words:\", short_word_count) inside the function, or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "    short_word_count = 0\n    for word in words:\n        if len(word) <= 2:\n            short_word_count = short_word_count + 1\n    print(\"Short Words:\", short_word_count)",
+          "idea": {
+            "title": "Counting in a loop",
+            "text": "for word in words visits each word in the list. len(word) is the number of characters in it, so len(word) <= 2 picks out the short words.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The counting goes inside the function, straight after line 13, because the list words only exists there.",
+              "math": [],
+              "code": "    word_count = len(words) # Number of words in list\n    short_word_count = 0",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Loop over each word and add 1 when it has two characters or fewer.",
+              "math": [],
+              "code": "    short_word_count = 0\n    for word in words:\n        if len(word) <= 2:\n            short_word_count = short_word_count + 1",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Print the count, still inside the function, so it appears under each list of words.",
+              "math": [],
+              "code": "    short_word_count = 0\n    for word in words:\n        if len(word) <= 2:\n            short_word_count = short_word_count + 1\n    print(\"Short Words:\", short_word_count)",
+              "vis": null,
+              "codeHl": [
+                5
+              ]
+            },
+            {
+              "say": "text1: only 'in' is short, so 1. text2: 'I', 'do', 'I', 'do' and 'I', so 5. Punctuation counts as a character, so 'am!' has 3.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Indent the loop to the function's level: at the left margin the list words doesn't exist."
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Update the code that calculates the readability score to use the formula:\n\n$0.4 \\times \\left(\\dfrac{\\text{total words}}{\\text{total sentences}} + 100 \\times \\dfrac{\\text{total words} - \\text{short words}}{\\text{total words}}\\right)$\n\nwhere,\n- total words is the variable word_count\n- total sentences is the variable sentence_count\n- short words is the variable short_word_count\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nShort Words: 1\nReadability Score 1: 39.16\n\nThe list of words in the text is:\n['I', 'do', 'not', 'like', 'green', 'eggs', 'and',\n'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I',\n'am!']\nShort Words: 5\nReadability Score 2: 30.7\n\nThe second text is easier to read.\n```",
+          "ask": "Change line 19 to work out the score with the new formula",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "0.4 times the whole bracket",
+                "marks": 2,
+                "alts": [
+                  [
+                    "0.4*("
+                  ]
+                ]
+              },
+              {
+                "text": "word_count / sentence_count",
+                "marks": 1,
+                "alts": [
+                  [
+                    "word_count/sentence_count"
+                  ]
+                ]
+              },
+              {
+                "text": "100 * (word_count - short_word_count) / word_count",
+                "marks": 2,
+                "alts": [
+                  [
+                    "100*",
+                    "word_count-short_word_count)/word_count"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (C-5 scale): correct implementation using the solution, score = 0.4*(word_count/sentence_count + 100*((word_count-short_word_count)/word_count)), or similar; 3 marks: correct but with a minor syntax or semantic error; 2 marks: any other reasonable attempt.",
+          "model": "    score = 0.4 * (word_count / sentence_count + 100 * (word_count - short_word_count) / word_count)\n    score = round(score, 2) # Round the score to 2 d.p.",
+          "idea": {
+            "title": "Formulas in Python",
+            "text": "Python does brackets first, then * and /, then + and -. Put brackets wherever the formula has a bracket, and around the top of a fraction that is a subtraction.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Each fraction becomes a division, and the big bracket stays a bracket, with 0.4 * in front.",
+              "math": [
+                "0.4 \\times \\left(\\dfrac{\\texttt{word\\_count}}{\\texttt{sentence\\_count}} + 100 \\times \\dfrac{\\texttt{word\\_count} - \\texttt{short\\_word\\_count}}{\\texttt{word\\_count}}\\right)"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The top of the second fraction is a subtraction, so it needs its own brackets: (word_count - short_word_count) / word_count.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Replace line 19 with the new formula and keep line 20, which rounds it to 2 decimal places.",
+              "math": [],
+              "code": "    score = 0.4 * (word_count / sentence_count + 100 * (word_count - short_word_count) / word_count)\n    score = round(score, 2) # Round the score to 2 d.p.",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Check text1: 9 words, 1 sentence, 1 short word.",
+              "math": [
+                "0.4 \\times \\left(\\dfrac{9}{1} + 100 \\times \\dfrac{8}{9}\\right) = 0.4 \\times 97.89 = 39.16"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "text2: 16 words, 2 sentences, 5 short words gives 30.7, so now the second text is easier to read.",
+              "math": [
+                "0.4 \\times \\left(\\dfrac{16}{2} + 100 \\times \\dfrac{11}{16}\\right) = 0.4 \\times 76.75 = 30.7"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Without the brackets round word_count - short_word_count, Python works out short_word_count / word_count first and the score is wrong."
+        },
+        {
+          "l": "(a)(vii)",
+          "q": "Modify the program so that it counts the number of complex words in each sentence. A word is counted as complex if it contains three or more syllables.\n\nA simple heuristic for counting syllables is to count each vowel (a, e, i, o, u) as a syllable and then subtract 1 if the word ends with the letter ‘e’, known as ‘the silent e rule’.\n\nExamples:\n- The word make has one syllable because it has two vowels but ends in an ‘e’.\n- The word readability has five syllables because it has five vowels (e, a, a, i and i).\n\nWhen the program is run the output may now look as follows:\n```\nThe list of words in the text is:\n['Elaborate', 'sentences', 'influence', 'readability',\n'in', 'subtle', 'and', 'unpredictable', 'ways.']\nShort Words: 1\nComplex Words: 5\nReadability Score 1: 39.16\n\n\nThe list of words in the text is:\n['I', 'do', 'not', 'like', 'green', 'eggs', 'and',\n'ham!', 'I', 'do', 'not', 'like', 'them', 'Sam', 'I',\n'am!']\nShort Words: 5\nComplex Words: 0\nReadability Score 2: 30.7\n\nThe second text is easier to read.\n```",
+          "ask": "Count the words with 3 or more syllables (vowels, minus a silent e)",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Counts the vowels in each word",
+                "marks": 3,
+                "alts": [
+                  [
+                    "aeiou"
+                  ],
+                  [
+                    "\"a\",\"e\",\"i\",\"o\",\"u\""
+                  ]
+                ]
+              },
+              {
+                "text": "Takes 1 off when the word ends in e",
+                "marks": 3,
+                "alts": [
+                  [
+                    "endswith(\"e\")"
+                  ],
+                  [
+                    "==\"e\""
+                  ]
+                ]
+              },
+              {
+                "text": "Counts the word as complex when it has 3 or more syllables",
+                "marks": 2,
+                "alts": [
+                  [
+                    ">=3"
+                  ],
+                  [
+                    ">2"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays Complex Words: and the count",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "complex words:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (D-10 scale): correct implementation using the solution, for each word count the characters that are in \"AEIOUaeiou\", subtract 1 if the last character is \"e\", and add 1 to complex_word_count when the syllable count is >= 3; then print(\"Complex Words:\", complex_word_count); or similar. 7 marks: correct but with a minor syntax or semantic error; 5 marks: partially correct with a significant syntax or semantic error; 3 marks: any other reasonable attempt.",
+          "model": "    print(\"Short Words:\", short_word_count)\n\n    # Count the complex words: three or more syllables\n    complex_word_count = 0\n    for word in words:\n        syllables = 0\n        for letter in word.lower():\n            if letter in \"aeiou\":\n                syllables = syllables + 1\n        if word.lower().endswith(\"e\"):\n            syllables = syllables - 1\n        if syllables >= 3:\n            complex_word_count = complex_word_count + 1\n    print(\"Complex Words:\", complex_word_count)",
+          "idea": {
+            "title": "A loop inside a loop",
+            "text": "The outer loop takes each word; the inner loop takes each letter of that word. The syllable count goes back to 0 for every new word.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Inside the function, after Short Words, set complex_word_count to 0 and loop over the words.",
+              "math": [],
+              "code": "    complex_word_count = 0\n    for word in words:",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "For each word, start syllables at 0 and add 1 for every vowel. word.lower() makes the capital E of Elaborate count too.",
+              "math": [],
+              "code": "        syllables = 0\n        for letter in word.lower():\n            if letter in \"aeiou\":\n                syllables = syllables + 1",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "say": "The silent e rule: if the word ends with e, take 1 off.",
+              "math": [],
+              "code": "        if word.lower().endswith(\"e\"):\n            syllables = syllables - 1",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "3 or more syllables makes the word complex: add 1 to the count.",
+              "math": [],
+              "code": "        if syllables >= 3:\n            complex_word_count = complex_word_count + 1",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Print the count inside the function. text1: Elaborate 4, sentences 3, influence 3, readability 5 and unpredictable 4 make 5 complex words; text2 has none.",
+              "math": [
+                "\\text{Elaborate: } 5 - 1 = 4",
+                "\\text{sentences: } 3",
+                "\\text{influence: } 4 - 1 = 3"
+              ],
+              "code": "    print(\"Complex Words:\", complex_word_count)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "'ways.' ends with a full stop, not an e: the silent e test looks at the very last character."
+        },
+        {
+          "l": "(b)",
+          "q": "Open the program called Question16_B.py from your device. This file contains only two comments, on lines 1 and 2.\n\nBefore adding any code, you should save your working copy of the file using the format ExaminationNumberQuestion16_B.py.\n\nFor example, you would save the file as 123456Question16_B.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nYou are required to implement a word scoring game.\n\nExample outputs are shown on the next page.\n\nYou should use comments throughout your program to explain your code. You may wish to reuse some of the code you used in part (a) as part of your solution.\n\nThe program should proceed according to the following sequence:\n- Ask the user to enter a word using the prompt:\n  Enter a word:\n- The word must contain only letters (A-Z or a-z).\n  If the user enters any digits, spaces or punctuation, the program should display an error message and ask for the word again.\n- Convert the word to uppercase before scoring it.\n- Score the word according to the following rules:\n  - 1 point for each of the letters: A, E, I, O and U\n  - 5 points for each of the letters: V, W, X, Y and Z\n  - 3 points for all other letters.\n- After scoring each word the program should:\n  - display the word and its score and the total score so far in an appropriate message\n  - keep track of the highest scoring word so far, so that it can be displayed at the end of the game.\n- The program should then ask the user if they want to play again using the prompt:\n  Play again? [Y/N]:\n  If the user enters Y or y, the game is repeated.\n  If the user enters anything other than Y or y the game ends and the program should display a message with the highest scoring word along with its score.\n\nSample output 1:\n```\nEnter a word: python\nWord: PYTHON, Score: 18, Total score: 18\nPlay again? [Y/N]: y\nEnter a word: exam\nWord: EXAM, Score: 10, Total score: 28\nPlay again? [Y/N]: n\n\nYour total score was: 28\nThe highest scoring word was PYTHON, 18 points\n```\n\nSample output 2:\n```\nEnter a word: test123\nInvalid word.\nEnter a word: testing 1 2 3\nInvalid word.\nEnter a word: test@ing!\nInvalid word.\nEnter a word: testing\nWord: TESTING, Score: 17, Total score: 17\nPlay again? [Y/N]: Y\nEnter a word: Examination\nWord: EXAMINATION, Score: 23, Total score: 40\nPlay again? [Y/N]: Y\nEnter a word: computer\nWord: COMPUTER, Score: 18, Total score: 58\nPlay again? [Y/N]: N\n\nYour total score was: 58\nThe highest scoring word was EXAMINATION, 23 points\n```",
+          "ask": "Write the word game: check words, score letters, keep the total and best word",
+          "marks": 20,
+          "chapter": 10,
+          "program": "# Question 16 (b)\n# Examination Number:",
+          "answer": {
+            "type": "code",
+            "need": 8,
+            "points": [
+              {
+                "text": "Reads the word with input() and asks again while it is not letters only",
+                "marks": 3,
+                "alts": [
+                  [
+                    "input(",
+                    "isalpha()",
+                    "while"
+                  ],
+                  [
+                    "input(",
+                    "abcdefghijklmnopqrstuvwxyz",
+                    "while"
+                  ]
+                ]
+              },
+              {
+                "text": "Converts the word to uppercase",
+                "marks": 2,
+                "alts": [
+                  [
+                    ".upper()"
+                  ]
+                ]
+              },
+              {
+                "text": "Scores 1 for A, E, I, O, U, 5 for V, W, X, Y, Z and 3 for the other letters",
+                "marks": 4,
+                "alts": [
+                  [
+                    "aeiou",
+                    "vwxyz"
+                  ],
+                  [
+                    "\"a\",\"e\",\"i\",\"o\",\"u\"",
+                    "\"v\",\"w\",\"x\",\"y\",\"z\""
+                  ]
+                ]
+              },
+              {
+                "text": "Keeps the highest scoring word by comparing each score with the best so far",
+                "marks": 3,
+                "alts": [
+                  [
+                    "if",
+                    ">"
+                  ]
+                ]
+              },
+              {
+                "text": "Asks Play again? [Y/N]: and repeats for Y or y",
+                "marks": 3,
+                "alts": [
+                  [
+                    "play again? [y/n]:",
+                    "\"y\""
+                  ],
+                  [
+                    "play again? [y/n]:",
+                    "\"yy\""
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the word, its score and the total score",
+                "marks": 2,
+                "alts": [
+                  [
+                    "word:",
+                    "score:",
+                    "total score:"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays Invalid word. and the highest scoring word at the end",
+                "marks": 2,
+                "alts": [
+                  [
+                    "invalid word",
+                    "highest scoring word"
+                  ]
+                ]
+              },
+              {
+                "text": "Comments explain the code",
+                "marks": 1,
+                "alts": [
+                  [
+                    "#"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "20 marks, in four strands of 5, each marked as a high, moderate or low level of achievement (5, 4 or 3 marks). Program inputs: word read in correctly, play again read in correctly, variables initialised and assigned. Program logic: word converted to uppercase, word validation, logic to calculate and update the score, logic to keep the high score, play again logic. Program outputs: word, score and total score displayed, high score displayed, error message displayed. Programming standards: runs with no syntax or runtime errors, meets all (moderate: more than half; low: any) of the requirements, design well explained with comments.",
+          "model": "# Question 16 (b)\n# Examination Number:\n\n# The running total and the best word so far\ntotal_score = 0\nhighest_score = 0\nhighest_word = \"\"\n\nplay_again = \"Y\"\nwhile play_again == \"Y\" or play_again == \"y\":\n    # Read a word, and ask again until it is letters only\n    word = input(\"Enter a word: \")\n    while not word.isalpha():\n        print(\"Invalid word.\")\n        word = input(\"Enter a word: \")\n\n    # Convert the word to uppercase before scoring it\n    word = word.upper()\n\n    # Score each letter: 1 for a vowel, 5 for V, W, X, Y or Z, 3 for any other letter\n    score = 0\n    for letter in word:\n        if letter in \"AEIOU\":\n            score = score + 1\n        elif letter in \"VWXYZ\":\n            score = score + 5\n        else:\n            score = score + 3\n\n    # Update the total and display the word, its score and the total\n    total_score = total_score + score\n    print(\"Word: \" + word + \", Score: \" + str(score) + \", Total score: \" + str(total_score))\n\n    # Keep track of the highest scoring word\n    if score > highest_score:\n        highest_score = score\n        highest_word = word\n\n    play_again = input(\"Play again? [Y/N]: \")\n\n# Final messages\nprint()\nprint(\"Your total score was:\", total_score)\nprint(\"The highest scoring word was \" + highest_word + \", \" + str(highest_score) + \" points\")",
+          "idea": {
+            "title": "A game loop",
+            "text": "A while loop plays one round each time it runs. Variables made before the loop (the total, the best word) keep their values from round to round, and the loop ends when the player doesn't answer Y.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Before the loop, set the total and the best score to 0 and the best word to \"\": they must last for the whole game.",
+              "math": [],
+              "code": "total_score = 0\nhighest_score = 0\nhighest_word = \"\"",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Each round: read a word, and keep asking while word.isalpha() is False. isalpha() is True only when every character is a letter, so digits, spaces and @ fail.",
+              "math": [],
+              "code": "    word = input(\"Enter a word: \")\n    while not word.isalpha():\n        print(\"Invalid word.\")\n        word = input(\"Enter a word: \")",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Make the word uppercase, then add up its letters in a for loop: vowels 1, V to Z 5, the rest 3.",
+              "math": [],
+              "code": "    word = word.upper()\n    score = 0\n    for letter in word:\n        if letter in \"AEIOU\":\n            score = score + 1\n        elif letter in \"VWXYZ\":\n            score = score + 5\n        else:\n            score = score + 3",
+              "vis": null,
+              "codeHl": [
+                1,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "say": "Add the score to the total and print the line. PYTHON scores 18.",
+              "math": [
+                "P + Y + T + H + O + N = 3 + 5 + 3 + 3 + 1 + 3 = 18"
+              ],
+              "code": "    total_score = total_score + score\n    print(\"Word: \" + word + \", Score: \" + str(score) + \", Total score: \" + str(total_score))",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "If this score beats the best so far, remember the score and the word.",
+              "math": [],
+              "code": "    if score > highest_score:\n        highest_score = score\n        highest_word = word",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Ask Play again? [Y/N]: at the end of each round; the while keeps going only for Y or y. After the loop, print the total and the highest scoring word.",
+              "math": [],
+              "code": "play_again = \"Y\"\nwhile play_again == \"Y\" or play_again == \"y\":\n    play_again = input(\"Play again? [Y/N]: \")",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            }
+          ],
+          "tip": "Test the samples: test123, testing 1 2 3 and test@ing! must each give Invalid word."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q16",
+      "year": 2019,
+      "q": 16,
+      "section": "C",
+      "total": 80,
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hlc-qp.pdf",
+      "topic": "Body Mass Index (BMI) calculator",
+      "sub": "program",
+      "stem": "According to a recent report in the Irish Independent (19 August 2019) one in four children and three out of four adults in Ireland are overweight or obese. This causes significant increases in illnesses such as diabetes and heart disease. To determine whether a person is overweight or obese, a measure called the Body Mass index (BMI) can be used.\n\nBMI is defined as body weight (in kilograms) divided by the square of the body height (in metres). If height is given instead in centimetres, then the formula for calculating BMI is:\n\n$BMI = \\dfrac{weight}{height^2} \\times 10000$\n\n(a) Open the program called Question16_A.py from your device.\nEnter your Examination Number in the space provided on Line 2.\n\nThis program is designed to calculate and display the BMI for a person whose weight is entered by the end-user and whose height is 180 cm.\n\nA sample run of the program is displayed below – the user enters a value of 90 (kilograms) for weight and the program displays the resulting BMI.\n```\nEnter weight (in kilograms): 90\nBMI is: 27.777777777777778\n```\n\nModify the program to do the following:",
+      "fig": "Question16_A.py (10 lines) reads a weight, sets height = 180 and prints the BMI; tables of the BMI categories and of test values; Question16_B.py (20 lines) fills the lists heights and weights with randint() values; Question16_C.py sets bmi_values to a list of 12 integers.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Insert a comment to say ‘read weight’ in the appropriate location in the program to show where the weight is input.",
+          "ask": "Add the comment read weight where the program inputs the weight",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(a)\n# Examination Number:\n\nweight = int(input(\"Enter weight (in kilograms): \"))\nheight = 180 # centimetres\n\nbmi = weight / (height * height) * 10000\n\nprint(\"BMI is: \", bmi)",
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "A comment # read weight",
+                "marks": 5,
+                "alts": [
+                  [
+                    "#readweight"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (A-5 scale, as the 2020 paper's comment part, Question 16(a)(i)): 5 marks: # read weight on the line above line 4 (or at the end of it), where the weight is input; 3 marks: the comment in an inappropriate location; 2 marks: any reasonable attempt at inserting a comment.",
+          "model": "# read weight\nweight = int(input(\"Enter weight (in kilograms): \"))",
+          "idea": {
+            "title": "Comments",
+            "text": "A comment starts with #. Python ignores everything after the # on that line, so comments explain the code to people without changing what it does.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The weight is input on line 4, so the comment goes on the line just above it.",
+              "math": [],
+              "code": "# read weight\nweight = int(input(\"Enter weight (in kilograms): \"))",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Start it with #, so Python ignores it: the output of the program does not change.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "It could also go at the end of line 4, after the code, since everything after # is a comment.",
+              "math": [],
+              "code": "weight = int(input(\"Enter weight (in kilograms): \")) # read weight",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Currently in the program the value of the variable height is hard-coded to 180. Modify the program so that it prompts the user to enter a value for height. The value should be converted to an integer.\n\nWhen the program is run the output may look as follows:\n```\nEnter weight (in kilograms): 90\nEnter height (in centimetres): 180\nBMI is: 27.77777777777778\n```",
+          "ask": "Ask the user for the height and convert it to an integer",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "height is read with input() and converted with int()",
+                "marks": 5,
+                "alts": [
+                  [
+                    "height=int(input("
+                  ],
+                  [
+                    "input(",
+                    "int(height)"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, height = int(input(\"Enter height (in centimetres): \")) in place of height = 180; 4 marks: correct design but a syntax or semantic error, e.g. no int(); 3 marks: about half-right, e.g. input() used but the value not stored in height; 2 marks: some merit, an attempt at input().",
+          "model": "height = int(input(\"Enter height (in centimetres): \"))",
+          "idea": {
+            "title": "input() gives a string",
+            "text": "input() always returns text. int() turns that text into a whole number so it can be used in a calculation.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 5 fixes height at 180. Replace it with an input, the same way line 4 reads the weight.",
+              "math": [],
+              "code": "# read weight\nweight = int(input(\"Enter weight (in kilograms): \"))\nheight = int(input(\"Enter height (in centimetres): \"))",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Wrap input() in int(): the formula multiplies height by itself, which needs a number, not a string.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "With 90 and 180 the BMI is the same as before, 27.77777777777778.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Without int(), height * height fails: Python can't multiply two strings."
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "By using the function round, or otherwise, modify the program so that the value of the BMI displayed is rounded to one decimal place.\n\nWhen the program is run the output may look as follows:\n```\nEnter weight (in kilograms): 90\nEnter height (in centimetres): 180\nBMI is: 27.8\n```",
+          "ask": "Round the BMI to one decimal place",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Rounds the BMI to 1 decimal place",
+                "marks": 5,
+                "alts": [
+                  [
+                    "round(",
+                    ",1)"
+                  ],
+                  [
+                    ".1f"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, bmi = round(bmi, 1), or round(bmi, 1) inside the print(); 4 marks: correct design but a syntax or semantic error, e.g. the wrong number of places; 3 marks: about half-right; 2 marks: some merit.",
+          "model": "bmi = weight / (height * height) * 10000\nbmi = round(bmi, 1)",
+          "idea": {
+            "title": "round(x, 1)",
+            "text": "round(x, 1) returns x rounded to one decimal place. It gives back a new number; the variable only changes if you assign it.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "round(bmi, 1) gives the BMI to one decimal place. Store it back in bmi, before the print().",
+              "math": [],
+              "code": "bmi = weight / (height * height) * 10000\nbmi = round(bmi, 1)\n\nprint(\"BMI is: \", bmi)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "27.777... rounds up to 27.8, because the second decimal place is a 7.",
+              "math": [
+                "27.7\\underline{7}7\\ldots \\rightarrow 27.8"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Rounding bmi itself, not just in the print(), helps in part (vi): the categories' ranges are given to one decimal place.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "By using the function pow, or otherwise, replace the expression (height * height) with an alternative, but equivalent, implementation.",
+          "ask": "Rewrite height * height using pow() or **",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Uses pow(height, 2) or height ** 2",
+                "marks": 5,
+                "alts": [
+                  [
+                    "pow(height,2)"
+                  ],
+                  [
+                    "height**2"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, bmi = weight / pow(height, 2) * 10000 (or height ** 2), with the output unchanged; 4 marks: correct design but a syntax or semantic error; 3 marks: about half-right; 2 marks: some merit.",
+          "model": "bmi = weight / pow(height, 2) * 10000",
+          "idea": {
+            "title": "Powers",
+            "text": "pow(x, n) and x ** n both give x to the power n, so pow(x, 2) and x ** 2 are the square of x.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "pow(height, 2) means height to the power 2, which is height × height.",
+              "math": [
+                "\\text{pow}(180, 2) = 180^2 = 32400"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Put it in the BMI line in place of (height * height).",
+              "math": [],
+              "code": "bmi = weight / pow(height, 2) * 10000\nbmi = round(bmi, 1)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "height ** 2 is the same: ** is the power operator. The output stays BMI is: 27.8.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Incorporate the following function definition into your program and insert a line so that the function is called before the user enters any data.\n```python\ndef display_intro():\n    print(\"Welcome to my BMI calculator!\")\n```\n\nWhen the program is run the output may look as follows:\n```\nWelcome to my BMI calculator!\nEnter weight (in kilograms): 90\nEnter height (in centimetres): 180\nBMI is: 27.8\n```",
+          "ask": "Add display_intro() and call it before the user enters any data",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "The function definition is in the program",
+                "marks": 2,
+                "alts": [
+                  [
+                    "def display_intro():",
+                    "print(\"welcome to my bmi calculator!\")"
+                  ]
+                ]
+              },
+              {
+                "text": "display_intro() is called before the first input",
+                "marks": 3,
+                "alts": [
+                  [
+                    ")display_intro()"
+                  ],
+                  [
+                    "display_intro()#"
+                  ],
+                  [
+                    "display_intro()weight"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, the definition placed before it is used and display_intro() called before the weight is input; 4 marks: correct design but a syntax or semantic error, e.g. called after the first input; 3 marks: about half-right, e.g. the definition added but never called; 2 marks: some merit.",
+          "model": "def display_intro():\n    print(\"Welcome to my BMI calculator!\")\n\ndisplay_intro()\n# read weight\nweight = int(input(\"Enter weight (in kilograms): \"))",
+          "idea": {
+            "title": "Define, then call",
+            "text": "def only creates a function; its code runs when the function is called by name with brackets. Python must have read the def before the call runs.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Put the definition near the top, after the comments on lines 1 and 2.",
+              "math": [],
+              "code": "def display_intro():\n    print(\"Welcome to my BMI calculator!\")",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "A def on its own prints nothing. Add the call display_intro() just before the weight is input.",
+              "math": [],
+              "code": "def display_intro():\n    print(\"Welcome to my BMI calculator!\")\n\ndisplay_intro()\n# read weight\nweight = int(input(\"Enter weight (in kilograms): \"))",
+              "vis": null,
+              "codeHl": [
+                4
+              ]
+            },
+            {
+              "say": "Now Welcome to my BMI calculator! is printed first, then the two prompts.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Calling display_intro() above its def gives a NameError: the function does not exist yet."
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "A BMI number alone might not mean much to the average person. A more meaningful output might be one of the four BMI categories: underweight, normal weight, overweight or obese.\n\nExtend the program so that it displays the BMI category according to the BMI ranges in the table below.\n```\nBMI Category   BMI Range\nUnderweight    less than 18.5\nNormal         from 18.5 to 24.9\nOverweight     from 25 to 29.9\nObese          greater than or equal to 30\n```\n\nThe table below shows the expected BMI values and categories for some sample weight and height values. You could use this data to test your program.\n```\nweight (kgs)   height (cms)   bmi (kg/cm²)   BMI Category\n50             165            18.3           Underweight\n70             170            24.2           Normal\n90             180            27.8           Overweight\n90             170            31.1           Obese\n```\n\nWhen the program is run the output may look as follows:\n```\nWelcome to my BMI calculator!\nEnter weight (in kilograms): 78\nEnter height (in centimetres): 180\nBMI is:  24.1\nNormal\n```\n\nSave and close your file before moving on to the next part.",
+          "ask": "Print the BMI category: Underweight, Normal, Overweight or Obese",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 5,
+            "points": [
+              {
+                "text": "Underweight: below 18.5",
+                "marks": 2,
+                "alts": [
+                  [
+                    "<18.5|>=18.5",
+                    "underweight"
+                  ]
+                ]
+              },
+              {
+                "text": "Normal: 18.5 to 24.9",
+                "marks": 2,
+                "alts": [
+                  [
+                    "<25|<=24.9|>=18.5",
+                    "normal"
+                  ]
+                ]
+              },
+              {
+                "text": "Overweight: 25 to 29.9",
+                "marks": 2,
+                "alts": [
+                  [
+                    "<30|<=29.9|>=25",
+                    "overweight"
+                  ]
+                ]
+              },
+              {
+                "text": "Obese: 30 or more",
+                "marks": 2,
+                "alts": [
+                  [
+                    ">=30|<30|<=29.9",
+                    "obese"
+                  ]
+                ]
+              },
+              {
+                "text": "One if/elif/else chain",
+                "marks": 2,
+                "alts": [
+                  [
+                    "elif"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 10 marks (C-10 scale, as the 2020 paper's 10-mark parts): 10 marks: correct implementation, an if/elif/else chain that prints Underweight, Normal, Overweight or Obese for the ranges in the table; 8 marks: correct design but a syntax or semantic error, or separate ifs instead of elif; 6 marks: more than half-right, e.g. one boundary wrong; 4 marks: about half-right, an attempt at conditions with the right relational operators; 2 marks: some merit, a category printed without a condition.",
+          "model": "if bmi < 18.5:\n    print(\"Underweight\")\nelif bmi < 25:\n    print(\"Normal\")\nelif bmi < 30:\n    print(\"Overweight\")\nelse:\n    print(\"Obese\")",
+          "idea": {
+            "title": "Ranges with elif",
+            "text": "Test the ranges in order. Once bmi < 18.5 is False, bmi is at least 18.5, so the next test only needs bmi < 25, and so on; else catches whatever is left.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start with the lowest range: below 18.5 is Underweight.",
+              "math": [],
+              "code": "if bmi < 18.5:\n    print(\"Underweight\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Normal is 18.5 to 24.9. The first test was False, so elif bmi < 25 is enough.",
+              "math": [],
+              "code": "if bmi < 18.5:\n    print(\"Underweight\")\nelif bmi < 25:\n    print(\"Normal\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Overweight is 25 to 29.9: elif bmi < 30. Anything left is 30 or more, so else gives Obese.",
+              "math": [],
+              "code": "if bmi < 18.5:\n    print(\"Underweight\")\nelif bmi < 25:\n    print(\"Normal\")\nelif bmi < 30:\n    print(\"Overweight\")\nelse:\n    print(\"Obese\")",
+              "vis": null,
+              "codeHl": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "say": "Test with the table: 70 kg and 170 cm give 24.2, Normal; 90 kg and 170 cm give 31.1, Obese; 78 kg and 180 cm give 24.1, Normal.",
+              "math": [
+                "\\dfrac{70}{170^2} \\times 10000 = 24.2",
+                "\\dfrac{90}{170^2} \\times 10000 = 31.1"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "50 kg and 165 cm is 18.37, which rounds to 18.4 (the table prints 18.3); it is Underweight either way.",
+              "math": [
+                "\\dfrac{50}{165^2} \\times 10000 = 18.37"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "bmi < 25 rather than bmi <= 24.9 also covers a value like 24.95 that falls between the ranges."
+        },
+        {
+          "l": "(b)(i)",
+          "q": "Open the program called Question16_B.py from your device.\nEnter your Examination Number in the space provided on Line 2.\n\nThe program creates two empty lists – heights and weights.\n\nIt then uses a for loop to populate both lists with 10 random values as follows:\n- each element in heights is a random integer between 150 and 210 (cm)\n- each element in weights is a random integer between 50 and 130 (kg)\n\nModify the program to do the following:\n\nDisplay the contents of both lists, along with the labels Heights and Weights.\n\nWhen the program is run the output may look as follows:\n```\nHeights: [202, 180, 200, 152, 159, 165, 206, 208, 157, 154]\nWeights: [87, 118, 106, 53, 96, 106, 87, 121, 129, 95]\n```",
+          "ask": "Print both lists with the labels Heights and Weights",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(b)\n# Examination Number:\n\n# For this question it is useful to understand ...\n# 1. randint(a, b) returns a random integer N such that a<=N<=b.\n# 2. s.append(x) appends the element x to the end of list s.\n\nfrom random import *\n\nheights = [] # an empty list of heights\nweights = [] # an empty list of weights\n\n# Loop to build up the lists with random values\nfor count in range(10):\n    # a random integer between 150 and 210\n    heights.append(randint(150, 210))\n    # a random integer between 50 and 130\n    weights.append(randint(50, 130))\n\n# Display the lists",
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints heights with the label Heights:",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print(",
+                    "heights:"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints weights with the label Weights:",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "weights:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, print(\"Heights:\", heights) and print(\"Weights:\", weights) after the loop; 4 marks: correct design but a syntax or semantic error, or the display not as shown; 3 marks: about half-right, only one list printed correctly; 2 marks: some merit, an attempt at print().",
+          "model": "print(\"Heights:\", heights)\nprint(\"Weights:\", weights)",
+          "idea": {
+            "title": "Printing a whole list",
+            "text": "print() can show a whole list at once: Python writes it in square brackets with commas, like [202, 180, 200].",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 20 says # Display the lists: put the prints there, after the loop has filled the lists, and not indented.",
+              "math": [],
+              "code": "# Display the lists\nprint(\"Heights:\", heights)\nprint(\"Weights:\", weights)",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Each print has a label in quotes, a comma, then the list.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The numbers are random, so they change every run, but there are always 10 of each.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Indented inside the loop, the prints would run 10 times and show the lists as they grow."
+        },
+        {
+          "l": "(b)(ii)",
+          "q": "Currently the program generates 10 pairs of values every time it is run. Modify the program so that it generates a variable number of values entered by the user.\n\nWhen the program is run the output may look as follows:\n```\nEnter the number of pairs of values you wish to generate: 7\nHeights: [151, 198, 168, 197, 154, 197, 166]\nWeights: [120, 95, 111, 89, 72, 87, 115]\n```",
+          "ask": "Ask how many pairs to make, and loop that many times",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Reads the number with input() and int()",
+                "marks": 3,
+                "alts": [
+                  [
+                    "int(input("
+                  ]
+                ]
+              },
+              {
+                "text": "The loop runs that many times, not 10",
+                "marks": 2,
+                "alts": [
+                  [
+                    "range("
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, the number read with int(input(...)) before the loop and used in range() in place of 10; 4 marks: correct design but a syntax or semantic error, e.g. no int(); 3 marks: about half-right, e.g. the number read but the loop still runs 10 times; 2 marks: some merit.",
+          "model": "pairs = int(input(\"Enter the number of pairs of values you wish to generate: \"))\n\n# Loop to build up the lists with random values\nfor count in range(pairs):",
+          "idea": {
+            "title": "range(n) with a variable",
+            "text": "range(n) makes a for loop run n times. If n comes from the user, the number of times can change from run to run.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Read the number before the loop and turn it into an int.",
+              "math": [],
+              "code": "pairs = int(input(\"Enter the number of pairs of values you wish to generate: \"))",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Use that variable in range() in place of 10.",
+              "math": [],
+              "code": "pairs = int(input(\"Enter the number of pairs of values you wish to generate: \"))\n\n# Loop to build up the lists with random values\nfor count in range(pairs):",
+              "vis": null,
+              "codeHl": [
+                4
+              ]
+            },
+            {
+              "say": "With 7 the loop runs 7 times, so each list gets 7 values.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(iii)",
+          "q": "Extend the program to create and populate (using a separate loop) a third list called bmi_values.\n\nEach element of bmi_values should be calculated using the corresponding values from heights and weights (that is bmi_values[i] should be calculated using heights[i] and weights[i]).\n\nYou may wish to use the code from part (a) to calculate the BMI value.\n\nThe BMI values should be rounded to one decimal place.\n\nWhen the program is run the output may look as follows:\n```\nEnter the number of pairs of values you wish to generate: 7\nHeights: [178, 199, 160, 205, 203, 153, 166]\nWeights: [106, 119, 59, 53, 92, 109, 105]\nBMI values: [33.5, 30.0, 23.0, 12.6, 22.3, 46.6, 38.1]\n```\n\nSave and close your file before moving on to the next part.",
+          "ask": "In a second loop, fill bmi_values with each BMI to 1 decimal place",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 5,
+            "points": [
+              {
+                "text": "Creates the empty list bmi_values",
+                "marks": 2,
+                "alts": [
+                  [
+                    "bmi_values=[]"
+                  ]
+                ]
+              },
+              {
+                "text": "A separate loop over the positions",
+                "marks": 2,
+                "alts": [
+                  [
+                    "range("
+                  ],
+                  [
+                    "zip("
+                  ]
+                ]
+              },
+              {
+                "text": "Works out the BMI from weights[i] and heights[i]",
+                "marks": 3,
+                "alts": [
+                  [
+                    "weights[i]",
+                    "heights[i]",
+                    "10000"
+                  ],
+                  [
+                    "zip(",
+                    "10000"
+                  ]
+                ]
+              },
+              {
+                "text": "Rounds to 1 decimal place and appends to bmi_values",
+                "marks": 2,
+                "alts": [
+                  [
+                    "round(",
+                    ",1)",
+                    "bmi_values.append("
+                  ]
+                ]
+              },
+              {
+                "text": "Displays BMI values:",
+                "marks": 1,
+                "alts": [
+                  [
+                    "print(",
+                    "bmi values:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 10 marks (C-10 scale, as the 2020 paper's 10-mark parts): 10 marks: correct implementation, bmi_values = [], a second loop over the indexes that appends round(weights[i] / (heights[i] * heights[i]) * 10000, 1), then the list printed; 8 marks: correct design but a syntax or semantic error, e.g. the values not rounded; 6 marks: more than half-right, e.g. the BMI worked out inside the first loop; 4 marks: about half-right, e.g. a loop over one list only; 2 marks: some merit.",
+          "model": "# Work out each BMI, rounded to 1 place, in a separate loop\nbmi_values = []\nfor i in range(len(heights)):\n    bmi = weights[i] / (heights[i] * heights[i]) * 10000\n    bmi_values.append(round(bmi, 1))\nprint(\"BMI values:\", bmi_values)",
+          "idea": {
+            "title": "Parallel lists",
+            "text": "heights[i] and weights[i] belong to the same person. Looping over the index i, from 0 to len(heights) - 1, lets you use both values of each pair together.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "After the lists are displayed, make an empty list for the BMIs.",
+              "math": [],
+              "code": "bmi_values = []",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Loop over the index i: range(len(heights)) gives 0, 1, 2, ..., one for each pair.",
+              "math": [],
+              "code": "for i in range(len(heights)):",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Work out pair i's BMI with part (a)'s formula and append it, rounded to one place.",
+              "math": [],
+              "code": "    bmi = weights[i] / (heights[i] * heights[i]) * 10000\n    bmi_values.append(round(bmi, 1))",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Print it with its label. The first pair, 106 kg and 178 cm, gives 33.5.",
+              "math": [
+                "\\dfrac{106}{178^2} \\times 10000 = 33.46 \\rightarrow 33.5"
+              ],
+              "code": "# Work out each BMI, rounded to 1 place, in a separate loop\nbmi_values = []\nfor i in range(len(heights)):\n    bmi = weights[i] / (heights[i] * heights[i]) * 10000\n    bmi_values.append(round(bmi, 1))\nprint(\"BMI values:\", bmi_values)",
+              "vis": null,
+              "codeHl": [
+                6
+              ]
+            }
+          ],
+          "tip": "Round each value as you append it: round() cannot round a whole list."
+        },
+        {
+          "l": "(c)(i)",
+          "q": "Open the program called Question16_C.py from your device.\nEnter your Examination Number in the space provided on Line 2.\n\nThe program initialises a list called bmi_values with 12 integer values.\n\nWrite a Python program to do the following:\n\nDetermine and display the number of obese values in the list.\n(Recall from part (a) that if the BMI is greater than or equal to 30 then it is categorised as obese.)\n\nWhen the program is run the output may look as follows:\n```\nObese: 5\n```",
+          "ask": "Count and print how many BMI values are 30 or more",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(c)\n# Examination Number:\n\nbmi_values = [24, 19, 33, 35, 27, 18, 15, 33, 35, 23, 32, 23]",
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Tests each value: 30 or more",
+                "marks": 2,
+                "alts": [
+                  [
+                    ">=30"
+                  ],
+                  [
+                    ">29"
+                  ]
+                ]
+              },
+              {
+                "text": "Counts them, adding 1 each time",
+                "marks": 2,
+                "alts": [
+                  [
+                    "+=1"
+                  ],
+                  [
+                    "+1"
+                  ],
+                  [
+                    "len(["
+                  ]
+                ]
+              },
+              {
+                "text": "Displays Obese: and the count",
+                "marks": 1,
+                "alts": [
+                  [
+                    "print(",
+                    "obese:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 5 marks (B-5 scale, as the 2020 paper's 5-mark parts): 5 marks: correct implementation, a loop with if bmi >= 30 adding 1 to a counter, then print(\"Obese:\", obese); 4 marks: correct design but a syntax or semantic error, e.g. > 30; 3 marks: about half-right; 2 marks: some merit.",
+          "model": "obese = 0\nfor bmi in bmi_values:\n    if bmi >= 30:\n        obese = obese + 1\nprint(\"Obese:\", obese)",
+          "idea": {
+            "title": "Counting matches",
+            "text": "Set a counter to 0, loop through the list, and add 1 whenever a value passes the test.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Set a counter to 0 and loop through bmi_values.",
+              "math": [],
+              "code": "obese = 0\nfor bmi in bmi_values:",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Obese is 30 or more, so the test is >= 30, not > 30.",
+              "math": [],
+              "code": "obese = 0\nfor bmi in bmi_values:\n    if bmi >= 30:\n        obese = obese + 1",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "33, 35, 33, 35 and 32 pass, so it prints Obese: 5.",
+              "math": [],
+              "code": "obese = 0\nfor bmi in bmi_values:\n    if bmi >= 30:\n        obese = obese + 1\nprint(\"Obese:\", obese)",
+              "vis": null,
+              "codeHl": [
+                5
+              ]
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(c)(ii)",
+          "q": "Determine and display the largest and second largest values in the list.\n(Note that the list contains values that are repeated.)\n\nWhen the program is run the output may look as follows:\n```\nLargest: 35\nSecond Largest: 33\n```",
+          "ask": "Find and print the largest and second largest different values",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Finds the largest value",
+                "marks": 3,
+                "alts": [
+                  [
+                    "max("
+                  ],
+                  [
+                    "sort"
+                  ]
+                ]
+              },
+              {
+                "text": "Second largest skips the repeats of the largest",
+                "marks": 5,
+                "alts": [
+                  [
+                    "set("
+                  ],
+                  [
+                    "<largest"
+                  ],
+                  [
+                    "!=largest"
+                  ],
+                  [
+                    "remove("
+                  ],
+                  [
+                    "<max"
+                  ],
+                  [
+                    "!=max"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays Largest: and Second Largest:",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print(",
+                    "largest:",
+                    "second largest:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 10 marks (C-10 scale, as the 2020 paper's 10-mark parts): 10 marks: correct implementation, the largest found, and the second largest found as the biggest value less than the largest so the repeated 35 is skipped, both printed; 8 marks: correct design but a syntax or semantic error; 6 marks: more than half-right, e.g. 35 given as the second largest because of the repeat; 4 marks: about half-right, e.g. only the largest found; 2 marks: some merit.",
+          "model": "largest = max(bmi_values)\nsecond_largest = 0\nfor bmi in bmi_values:\n    if bmi < largest and bmi > second_largest:\n        second_largest = bmi\nprint(\"Largest:\", largest)\nprint(\"Second Largest:\", second_largest)",
+          "idea": {
+            "title": "Watch out for repeats",
+            "text": "35 appears twice, so the second item of the list sorted from largest down is 35 again. The second largest is the biggest value that is smaller than the largest.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "max(bmi_values) gives the largest value, 35.",
+              "math": [],
+              "code": "largest = max(bmi_values)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Sorting and taking the second item does not work: from largest down the list starts 35, 35, 33, ...",
+              "math": [],
+              "code": "sorted(bmi_values, reverse=True)  # [35, 35, 33, 33, 32, ...]",
+              "vis": null
+            },
+            {
+              "say": "Instead, loop and keep the biggest value that is less than the largest.",
+              "math": [],
+              "code": "largest = max(bmi_values)\nsecond_largest = 0\nfor bmi in bmi_values:\n    if bmi < largest and bmi > second_largest:\n        second_largest = bmi",
+              "vis": null,
+              "codeHl": [
+                4,
+                5
+              ]
+            },
+            {
+              "say": "Or remove the repeats first: sorted(set(bmi_values)) ends ..., 32, 33, 35, so its last two values are the answers. Either way it prints Largest: 35 and Second Largest: 33.",
+              "math": [],
+              "code": "largest = max(bmi_values)\nsecond_largest = 0\nfor bmi in bmi_values:\n    if bmi < largest and bmi > second_largest:\n        second_largest = bmi\nprint(\"Largest:\", largest)\nprint(\"Second Largest:\", second_largest)",
+              "vis": null,
+              "codeHl": [
+                6,
+                7
+              ]
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(c)(iii)",
+          "q": "Implement a general function that returns the nth largest value from the list.\n\nName the function find_nth_largest as shown in the function definition header:\n```python\ndef find_nth_largest(n, list_of_values):\n```\n\nThe function accepts two parameters, n and list_of_values. The function body should be coded to determine and return the nth largest value in the list.\n\nAn example of the function being used to determine the 3rd largest value of the list is shown.\n```python\nprint(find_nth_largest(3, bmi_values))\n```\n\nWhen the program is run the output may look as follows:\n```\n32\n```\n\nSave your file.\nEnsure that you have saved and closed all files before you finish the examination.",
+          "ask": "Write find_nth_largest(n, list_of_values) to return the nth largest value",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Defines find_nth_largest(n, list_of_values)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "def find_nth_largest(n,list_of_values):"
+                  ]
+                ]
+              },
+              {
+                "text": "Removes the repeats, so each value counts once",
+                "marks": 3,
+                "alts": [
+                  [
+                    "set("
+                  ],
+                  [
+                    "not in"
+                  ],
+                  [
+                    "remove("
+                  ],
+                  [
+                    "<"
+                  ]
+                ]
+              },
+              {
+                "text": "Uses n to pick the nth value (index n - 1 from the largest down)",
+                "marks": 3,
+                "alts": [
+                  [
+                    "n-1]"
+                  ],
+                  [
+                    "[-n]"
+                  ],
+                  [
+                    "range(n"
+                  ]
+                ]
+              },
+              {
+                "text": "Returns the value",
+                "marks": 2,
+                "alts": [
+                  [
+                    "return"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "No marking scheme (sample paper). 10 marks (C-10 scale, as the 2020 paper's function definition, Question 16(b)(iv)): 10 marks: the function returns the nth largest different value (32 for n = 3); 8 marks: correct design but a syntax or semantic error; 6 marks: more than half-right, e.g. the repeats not removed, so it returns 33; 4 marks: about half-right; 2 marks: a reasonable attempt at the function header and body.",
+          "model": "def find_nth_largest(n, list_of_values):\n    # Remove the repeats, then sort from largest to smallest\n    distinct = sorted(set(list_of_values), reverse=True)\n    return distinct[n - 1]\n\nprint(find_nth_largest(3, bmi_values))",
+          "idea": {
+            "title": "set() removes repeats",
+            "text": "set(list) keeps one copy of each value. sorted(..., reverse=True) then lists them from largest to smallest, so the nth largest is at index n - 1.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Use the header as given. The body works on list_of_values, not bmi_values, so it works for any list.",
+              "math": [],
+              "code": "def find_nth_largest(n, list_of_values):",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Remove the repeats with set(), then sort from largest down.",
+              "math": [],
+              "code": "    distinct = sorted(set(list_of_values), reverse=True)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Indexes start at 0: the largest is at [0], so the nth largest is at [n - 1]. Return it.",
+              "math": [],
+              "code": "    return distinct[n - 1]",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "find_nth_largest(3, bmi_values): the distinct values from the top are 35, 33, 32, ..., and index 2 is 32.",
+              "math": [
+                "[35, 33, 32, 27, 24, \\ldots][2] = 32"
+              ],
+              "code": "def find_nth_largest(n, list_of_values):\n    # Remove the repeats, then sort from largest to smallest\n    distinct = sorted(set(list_of_values), reverse=True)\n    return distinct[n - 1]\n\nprint(find_nth_largest(3, bmi_values))",
+              "vis": null,
+              "codeHl": [
+                6
+              ]
+            },
+            {
+              "say": "Without set() the list starts 35, 35, 33, 33, so the third item would be 33, not 32.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Return the value rather than printing it inside the function: the call print(find_nth_largest(3, bmi_values)) does the printing."
+        }
+      ]
+    }
+  ]
+}

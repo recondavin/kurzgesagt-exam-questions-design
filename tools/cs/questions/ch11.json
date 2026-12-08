@@ -3,6 +3,357 @@
   "title": "Computers and society",
   "questions": [
     {
+      "id": "sample-Q10",
+      "year": 2019,
+      "q": 10,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        9
+      ],
+      "topic": "Socially assistive robots",
+      "sub": "ethics",
+      "stem": "On 15 May 2019, robotic engineers from Trinity College Dublin unveiled Stevie II, Ireland’s first socially assistive robot.",
+      "fig": "A photograph of Stevie II, a white humanoid robot, waving beside an elderly man in a wheelchair.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Identify two ways in which robots such as Stevie II could have a positive impact on the lives of elderly people.",
+          "ask": "Give two ways such robots could help elderly people",
+          "marks": 2,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Companionship: conversation and company, reducing loneliness and isolation",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "compan|lonel|isolat|friend|talk|chat|convers|socialis|socializ|someone"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reminders to take medication or about appointments",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "remind|medic|pill|tablet|appointment|schedul"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Monitoring their health or detecting falls and alerting carers or the emergency services",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "fall|fell|emergenc|alert|alarm|monitor|health|safe|vital|heart|ambulance"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Practical help with daily tasks (fetching, carrying, mobility)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "fetch|carry|lift|task|chore|daily|mobil|wheelchair|errand|help with|assist with|cook|clean|bring|guid|walk"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Helping them live independently at home for longer",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "independ|stay at home|own home|at home|longer"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Keeping in touch with family and friends (video calls)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "family|relative|video|grandchild|contact"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Games and activities that keep their minds active and entertain them",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "game|memory|brain|mental|cognit|stimul|entertain|music|exercis|quiz|activit|fun"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Easing the workload of carers and nursing staff",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "carer|nurse|staff|workload|shortage|free up|pressure"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Companionship: it can chat with an elderly person who lives alone, which reduces loneliness."
+              },
+              {
+                "label": "2.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Companionship: conversation and company, reducing loneliness and isolation",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "compan|lonel|isolat|friend|talk|chat|convers|socialis|socializ|someone"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reminders to take medication or about appointments",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "remind|medic|pill|tablet|appointment|schedul"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Monitoring their health or detecting falls and alerting carers or the emergency services",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "fall|fell|emergenc|alert|alarm|monitor|health|safe|vital|heart|ambulance"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Practical help with daily tasks (fetching, carrying, mobility)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "fetch|carry|lift|task|chore|daily|mobil|wheelchair|errand|help with|assist with|cook|clean|bring|guid|walk"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Helping them live independently at home for longer",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "independ|stay at home|own home|at home|longer"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Keeping in touch with family and friends (video calls)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "family|relative|video|grandchild|contact"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Games and activities that keep their minds active and entertain them",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "game|memory|brain|mental|cognit|stimul|entertain|music|exercis|quiz|activit|fun"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Easing the workload of carers and nursing staff",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "carer|nurse|staff|workload|shortage|free up|pressure"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "It can remind them to take their medication and alert a carer if they fall."
+              }
+            ]
+          },
+          "scheme": "Any two of: companionship and conversation, reducing loneliness; reminders to take medication or about appointments; monitoring health or detecting falls and alerting carers or emergency services; help with daily tasks; helping them live independently at home for longer; keeping in touch with family (video calls); games and activities that keep the mind active; easing the workload of carers. Each correct way 1 mark.",
+          "model": "1. Companionship: Stevie can chat with an elderly person who lives alone or in a care home, which reduces loneliness. 2. Safety: it can remind them to take their medication and alert a carer if they fall.",
+          "idea": {
+            "title": "Socially assistive robots",
+            "text": "These robots help people mainly through social interaction (talking, reminding, encouraging, playing games) rather than heavy physical work.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Think about everyday difficulties many elderly people face: loneliness, remembering medication, falls, getting things done.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A socially assistive robot can talk and interact: company that reduces loneliness.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "It can also help practically: reminders to take medication, or alerting a carer if someone falls.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write two clearly different ways, each in a short sentence.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Outline one ethical concern that relates to socially assistive robots such as Stevie II.",
+          "ask": "Outline one ethical concern about these robots",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Privacy: cameras and microphones collect personal data about the person; who stores and sees it; it could be shared or hacked",
+                "marks": 3,
+                "alts": [
+                  [
+                    "privacy|private|personal|camera|microphone|spy|surveil|data",
+                    "stor|collect|shar|access|leak|stol|sold|sell|compan|without|consent|hack|misus|third|record|watch|listen|see"
+                  ]
+                ]
+              },
+              {
+                "text": "Robots replacing human care and contact, leaving people more isolated",
+                "marks": 3,
+                "alts": [
+                  [
+                    "replac|instead of|substitut|take the place|neglect|abandon|less human|fewer human",
+                    "lonel|isolat|contact|interaction|relationship|family|visit|care|company|emotion|touch|warmth"
+                  ]
+                ]
+              },
+              {
+                "text": "Deception and emotional dependence: vulnerable people may believe the robot really cares",
+                "marks": 3,
+                "alts": [
+                  [
+                    "decei|decept|trick|fool|pretend|fake|attach|depend|reliant|rely|bond",
+                    "real|believ|feel|emotion|friend|care|vulnerab|dementia|confus|human|lonel|upset"
+                  ]
+                ]
+              },
+              {
+                "text": "Consent and dignity: people with dementia may not be able to agree to its use",
+                "marks": 3,
+                "alts": [
+                  [
+                    "consent|dignit|autonom|permission|agree",
+                    "dementia|vulnerab|understand|decid|choice|control|confus|capab|able"
+                  ]
+                ]
+              },
+              {
+                "text": "Responsibility if the robot makes a mistake or causes harm",
+                "marks": 3,
+                "alts": [
+                  [
+                    "accountab|responsib|blame|liab|fault",
+                    "mistake|malfunction|wrong|harm|injur|danger|error|fall|hurt|accident"
+                  ],
+                  [
+                    "mistake|malfunction|error|go wrong|goes wrong|glitch|bug",
+                    "harm|injur|hurt|danger|accident|medic|dose|fall"
+                  ]
+                ]
+              },
+              {
+                "text": "Job losses for carers and nurses",
+                "marks": 3,
+                "alts": [
+                  [
+                    "job|employ|unemploy",
+                    "carer|nurse|staff|worker|lose|lost|replac"
+                  ]
+                ]
+              },
+              {
+                "text": "Cost and unequal access: only those who can afford it benefit",
+                "marks": 3,
+                "alts": [
+                  [
+                    "cost|expens|afford|price",
+                    "poor|rich|unequal|unfair|only|access|everyone|cannot|not all"
+                  ]
+                ]
+              },
+              {
+                "text": "A concern named but not outlined (fair)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "privacy|private|personal data|camera|microphone|spy|surveil|hack|replac|instead of|isolat|lonel|neglect|decei|decept|trick|fool|attach|depend|reliant|rely|consent|dignit|autonom|accountab|responsib|blame|liab|fault|mistake|malfunction|harm|injur|danger|job|employ|cost|expens|afford|unequal|unfair"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Any one valid concern, outlined: privacy and data protection (cameras and microphones collect personal data; who stores and sees it; hacking); robots replacing human care and contact, increasing isolation; deception and emotional dependence (vulnerable people may believe the robot really cares); consent and dignity (people with dementia may not be able to consent); responsibility if the robot makes a mistake or causes harm; job losses for carers; cost and unequal access. Very good outline 3 marks; good 2 marks; fair 1 mark.",
+          "model": "Privacy: the robot's cameras and microphones record what happens in a person's home or care home, so private information about their health and daily life could be stored, shared or hacked, without the elderly person really understanding or agreeing to it.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "An ethical concern is about what is right or fair for the people affected, not about whether the technology works.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pick one concern, for example privacy: the robot has cameras and microphones in someone's home.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Outline it: say what could happen (personal data recorded, shared or hacked) and why it matters (the elderly person may not understand it or have agreed to it).",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Outline means name the concern and explain its effect: one word like 'privacy' only earns a fair mark."
+        }
+      ]
+    },
+    {
       "id": "2020-Q14",
       "year": 2020,
       "q": 14,

@@ -3,6 +3,1463 @@
   "title": "Computer systems",
   "questions": [
     {
+      "id": "sample-Q3",
+      "year": 2019,
+      "q": 3,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        4
+      ],
+      "topic": "Truth table for a NOT and AND circuit",
+      "sub": "electronics",
+      "stem": "",
+      "fig": "A logic diagram: input A goes through a NOT gate to give Q; Q and input B go into an AND gate whose output is P. Beside it, a truth table with columns A, B, Q = NOT A and P = Q AND B, its first row (0, 0, 1, 0) filled in.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Complete the truth table below from the logic diagram shown. The first row has already been completed.",
+          "ask": "Fill in Q and P for the last three rows of the truth table",
+          "marks": 5,
+          "chapter": 6,
+          "answer": {
+            "type": "table",
+            "head": [
+              "A",
+              "B",
+              "Q = NOT A",
+              "P = Q AND B"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            "blank": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          },
+          "scheme": "Q = NOT A: 1, 0, 0 for rows 0 1, 1 0, 1 1; P = Q AND B: 1, 0, 0. Each correct value 1 mark, up to 5 marks (all six correct 5 marks).",
+          "model": "Row A = 0, B = 1: Q = 1, P = 1. Row A = 1, B = 0: Q = 0, P = 0. Row A = 1, B = 1: Q = 0, P = 0.",
+          "idea": {
+            "title": "Gate by gate",
+            "text": "Fill in a circuit's truth table one gate at a time, from the inputs to the output: first the column for the first gate, then use that column as an input to the next gate.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Q = NOT A: the NOT gate flips its input. Where A is 0, Q is 1; where A is 1, Q is 0. So Q is 1, 0, 0 for the last three rows.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "P = Q AND B: the AND gate gives 1 only when both its inputs are 1.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Row A = 0, B = 1: Q = 1 and B = 1, so P = 1.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Rows A = 1, B = 0 and A = 1, B = 1: Q is 0, so P is 0 whatever B is.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "P is 1 in just one row (A = 0, B = 1): this circuit outputs 1 for 'B but not A'."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q13",
+      "year": 2019,
+      "q": 13,
+      "section": "B",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 20,
+      "pages": [
+        12,
+        13,
+        14
+      ],
+      "topic": "The World Wide Web and the internet",
+      "sub": "internet",
+      "stem": "Not to be confused with the internet, which had been evolving since the 1960s, the World Wide Web celebrated its 30th anniversary on 12 March, 2019.\n\nSince 1991 external web servers have been up and running and today it is estimated that there are over 2 billion websites online.\n\nWhile recognising the power of the web to transform governments, businesses, and societies for the better, inventor of the web, Sir Tim Berners-Lee used the occasion to highlight the abuse of his creation. “All kinds of things have gone wrong. We have fake news, we have problems with privacy, we have people being profiled and manipulated.” He called for a ‘contract’ to reclaim the web as a force for the common good.\n\n(Adapted from Irish Independent Editorial, May 16th 2019)",
+      "fig": "A photograph of Sir Tim Berners-Lee beside the article; a globe with 'http://www' beside part (b); for part (c), a picture of Tim Berners-Lee with his words “The web has evolved into an engine of inequity and division”.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Distinguish between the World Wide Web and the Internet.",
+          "ask": "Explain how the web and the internet differ",
+          "marks": 4,
+          "chapter": 6,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "The internet is the global network of interconnected computer networks (the infrastructure: cables, routers, servers)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "network"
+                  ],
+                  [
+                    "infrastructur|hardware|cable|router|interconnect|connected computers|connected devices"
+                  ]
+                ]
+              },
+              {
+                "text": "The World Wide Web is a service that runs on the internet: a collection of web pages linked by hyperlinks, viewed in a browser using HTTP",
+                "marks": 2,
+                "alts": [
+                  [
+                    "page|hyperlink|hypertext|html|website|document|resource"
+                  ],
+                  [
+                    "service|application|subset|on top of|runs on|run on|one of|part of"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "The internet is the global network of interconnected computer networks (the hardware and connections: cables, routers, servers, linked using TCP/IP); the World Wide Web is a service that runs on the internet: a collection of web pages and other resources linked by hyperlinks, identified by URLs and viewed in browsers using HTTP. The web is one of many services that use the internet (others: email, VoIP, FTP, online games). For each: good description 2 marks; fair 1 mark.",
+          "model": "The internet is the global network of interconnected computer networks: the physical infrastructure of cables, routers and servers that lets any connected device send data to any other using TCP/IP. The World Wide Web is a service that runs on top of the internet: a huge collection of web pages linked to each other by hyperlinks, each with its own URL, which we view in a web browser using HTTP. The web is only one use of the internet; email and VoIP calls also use the internet but are not part of the web.",
+          "idea": {
+            "title": "Roads and traffic",
+            "text": "The internet is like the road network; the web is one kind of traffic on it (email, video calls and online games are others). The web needs the internet, but the internet is much more than the web.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The internet is hardware and connections: a worldwide network of networks (cables, routers, servers) that has been growing since the 1960s.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The World Wide Web is information: billions of web pages linked by hyperlinks, invented by Tim Berners-Lee from 1989.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The web runs on the internet: browsers fetch pages from web servers over the internet using HTTP, finding them by their URLs.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The web is only one service on the internet; email, VoIP calls and online games use the internet without using the web.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write it as a contrast: 'The internet is ..., whereas the web is ...'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Distinguish means describe both and show the difference: one sentence on each, joined with 'whereas'."
+        },
+        {
+          "l": "(b)",
+          "q": "Explain each of the following terms:\n(i) HTML\n(ii) Web browser\n(iii) URL\n(iv) HTTP",
+          "ask": "Explain HTML, web browser, URL and HTTP",
+          "marks": 8,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "HTML:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "HyperText Markup Language",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "hypertext|hyper text|hyper-text",
+                          "markup|mark up|mark-up"
+                        ],
+                        [
+                          "markup|mark-up|mark up",
+                          "language"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "the language of tags used to create and structure web pages",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "page|website|site|document"
+                        ],
+                        [
+                          "tag|element|structur|layout|format|content"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "HyperText Markup Language: the language used to create web pages. Its tags, such as <h1> and <p>, describe the structure and content of a page, which a browser then displays."
+              },
+              {
+                "label": "Web browser:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "A software application (program)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "applicat|app|program|software"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "used to request, access and display (render) web pages, e.g. Chrome, Firefox, Edge, Safari",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "display|render|view|show|interpret|access|retriev|request|fetch|load|navigat|surf|open"
+                        ],
+                        [
+                          "chrome|firefox|edge|safari|explorer|opera"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "A software application, such as Chrome or Firefox, used to access the web: it requests web pages from web servers and renders their HTML so the user can view them."
+              },
+              {
+                "label": "URL:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "Uniform Resource Locator",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "uniform|universal",
+                          "resource"
+                        ],
+                        [
+                          "resource locator"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "the unique address of a resource (e.g. a web page) on the internet",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "address"
+                        ],
+                        [
+                          "location",
+                          "page|resource|file|site|internet|web|server"
+                        ],
+                        [
+                          "where",
+                          "find|found|stored|located|page|resource|file"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Uniform Resource Locator: the unique address of a resource, such as a web page, on the internet, e.g. https://www.example.com/index.html."
+              },
+              {
+                "label": "HTTP:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "HyperText Transfer Protocol",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "hypertext|hyper text|hyper-text",
+                          "transfer"
+                        ],
+                        [
+                          "transfer",
+                          "protocol"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "the rules by which browsers (clients) and web servers request and send web pages",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "rule|standard|agreed|set of"
+                        ],
+                        [
+                          "request|response|send|sent|transferr|transmit|exchang|communicat|deliver|retriev|fetch",
+                          "page|browser|server|client|html|file|document"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "HyperText Transfer Protocol: the set of rules a browser and a web server use to communicate: the browser sends a request for a page and the server sends the page back. HTTPS is the secure, encrypted version."
+              }
+            ]
+          },
+          "scheme": "HTML: HyperText Markup Language, the markup language of tags used to create and structure web pages. Web browser: a software application used to request, access and display (render) web pages, e.g. Chrome, Firefox, Edge, Safari. URL: Uniform Resource Locator, the unique address of a resource or web page on the internet. HTTP: HyperText Transfer Protocol, the protocol (rules) by which browsers and web servers request and send web pages (HTTPS: the secure, encrypted version). For each term: good explanation 2 marks; fair (e.g. only the full name) 1 mark.",
+          "model": "HTML: HyperText Markup Language, the language web pages are written in; its tags describe a page's structure and content. Web browser: a software application such as Chrome that requests web pages from servers and displays them. URL: Uniform Resource Locator, the unique address of a web page or other resource on the internet. HTTP: HyperText Transfer Protocol, the set of rules a browser and a web server use to request and send web pages.",
+          "idea": {
+            "title": "Four pieces of the web",
+            "text": "To show you a page, your web browser asks a web server for the page at a URL, the server replies using HTTP, and the page that arrives is written in HTML.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "HTML (HyperText Markup Language) is the language web pages are written in. Its tags mark up what each part of a page is: a heading, a paragraph, a link.",
+              "math": [],
+              "code": "<h1>Survey</h1>\n<p>Thank you for taking part.</p>\n<a href=\"https://www.example.com\">a link</a>",
+              "vis": null
+            },
+            {
+              "say": "A web browser (Chrome, Firefox, Safari) is the program that requests pages and renders their HTML on screen.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A URL (Uniform Resource Locator) is a page's address: the protocol, the domain name of the server and the path to the file.",
+              "math": [],
+              "code": "https://www.example.com/news/index.html\nprotocol: https   domain: www.example.com   path: /news/index.html",
+              "vis": null
+            },
+            {
+              "say": "HTTP (HyperText Transfer Protocol) is the set of rules for that conversation: the browser sends a request and the server sends back a response with the page.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For each term give the full name, then what it does: the name alone is only a fair answer.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Expanding the abbreviation is a good start, but the marks are for saying what each one does."
+        },
+        {
+          "l": "(c)(i)",
+          "q": "This image highlights one of the many challenges currently facing the World Wide Web.\n\nDiscuss this or any other challenge currently facing the World Wide Web.",
+          "ask": "Discuss one challenge facing the web today",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "A real challenge facing the web identified (inequity/digital divide, division, fake news, privacy, power of big companies, online abuse, security)",
+                "marks": 3,
+                "alts": [
+                  [
+                    "inequ|unequal|digital divide|divide|access|afford|poor|rich|wealth|rural|broadband|left behind|exclu|disadvantag|division|divis|polari|bubble|echo|extrem|hate|fake|misinform|disinform|false|lie|lies|propaganda|conspira|deepfake|rumour|privacy|private|personal data|profil|track|cookie|manipulat|surveil|monopol|big tech|power|bully|troll|abuse|harass|hack|scam|phish|fraud|malware|identity|cyber|addict|censor"
+                  ]
+                ]
+              },
+              {
+                "text": "Discussed: how it happens (algorithms, advertising, social media, cost) and its effect on people and society (trust, democracy, opportunities, safety)",
+                "marks": 3,
+                "alts": [
+                  [
+                    "algorithm|recommend|advert|social media|feed|click|engag|profit|viral|regulat|cost|money|compan|data|connect",
+                    "democra|election|vote|society|mental|trust|opinion|belief|polari|job|education|opportunit|health|harm|danger|safe|vulnerab|hatred|violen|divided"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Discussion of one challenge, e.g. inequity: the digital divide, as billions of people cannot afford or reach the web and miss out on education, jobs and services; division: recommendation algorithms show people more of what they already agree with (filter bubbles, echo chambers), polarising society; fake news and misinformation spread quickly and undermine trust and elections; privacy: personal data is collected, profiled and sold, and people are manipulated with targeted content (e.g. Cambridge Analytica); power concentrated in a few large companies; online abuse and cyberbullying; security threats such as hacking, scams and identity theft. Very good discussion (cause and effect clearly explained) 6 marks; good 4 marks; fair 2 marks.",
+          "model": "Division: social media sites and search engines use algorithms that show each person more of what they already click on and agree with, because that keeps them engaged and earns more advertising money. People end up in filter bubbles or echo chambers where they rarely meet other points of view, and fake news that confirms their beliefs spreads quickly. This polarises society: groups distrust each other, it becomes harder to agree on basic facts, and elections can be manipulated by targeting people with misleading content.",
+          "idea": {
+            "title": "Inequity and division",
+            "text": "Inequity means unequal access to the web and its benefits (the digital divide). Division means the web pulling people apart, for example algorithms that only show people views they already hold.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Use the image: Berners-Lee says the web has become 'an engine of inequity and division'. You can discuss either of these, or another challenge such as fake news, privacy or online abuse.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pick one challenge you can explain well, for example division.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Explain how it happens: recommendation algorithms show people more of what they already like, to keep them clicking and seeing adverts.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Explain its effect: filter bubbles and echo chambers, fake news spreading, people more polarised and less trusting, elections open to manipulation.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A 6-mark discussion needs both, the cause and the consequences, ideally with an example.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Stay with one challenge and go deep (cause, effect, an example) rather than listing several problems."
+        },
+        {
+          "l": "(c)(ii)",
+          "q": "Suggest one way the challenge could be overcome.",
+          "ask": "Suggest one way to tackle that challenge",
+          "marks": 2,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Laws and regulation (e.g. GDPR, the EU Digital Services Act, fines for platforms)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "law|legislat|regulat|gdpr|fine|ban|govern"
+                  ]
+                ]
+              },
+              {
+                "text": "Fact-checking, labelling and moderating content",
+                "marks": 2,
+                "alts": [
+                  [
+                    "fact|moderat|label|flag|verif|remov|report|block"
+                  ]
+                ]
+              },
+              {
+                "text": "Education: digital literacy and critical thinking",
+                "marks": 2,
+                "alts": [
+                  [
+                    "educat|teach|school|literacy|aware|critical|train|lesson|campaign"
+                  ]
+                ]
+              },
+              {
+                "text": "Changing or opening up the algorithms (transparency, a balanced feed)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "algorithm",
+                    "chang|divers|different|transparen|balanc|opposing|varied|range|fair|open"
+                  ],
+                  [
+                    "transparen"
+                  ]
+                ]
+              },
+              {
+                "text": "Investment in broadband and affordable devices so everyone can get online",
+                "marks": 2,
+                "alts": [
+                  [
+                    "broadband|invest|fund|free|cheap|afford|subsid|infrastructur|wifi|wi-fi|device|laptop|librar"
+                  ]
+                ]
+              },
+              {
+                "text": "Giving users control of their own data (e.g. Solid, decentralised personal data stores, encryption)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "control",
+                    "data|information"
+                  ],
+                  [
+                    "solid|pod|decentral|encrypt|privacy setting|opt out|opt-out|delet"
+                  ]
+                ]
+              },
+              {
+                "text": "A 'contract for the web' agreed by governments, companies and citizens",
+                "marks": 2,
+                "alts": [
+                  [
+                    "contract"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Any one sensible way that matches the challenge discussed: laws and regulation (GDPR, fines for platforms); fact-checking and content moderation; changing or opening up recommendation algorithms; teaching digital literacy and critical thinking; investment in broadband and affordable devices (digital divide); giving users control of their own data (e.g. Solid, decentralised personal data stores); a 'contract for the web' signed by governments, companies and citizens. Good suggestion 2 marks; fair 1 mark.",
+          "model": "Governments could pass laws, like the EU's Digital Services Act, that make social media companies open up how their recommendation algorithms work and give users a balanced feed, with heavy fines if they don't.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Match the solution to the challenge you discussed in (i).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For division and fake news: regulate or change the algorithms (transparency, a balanced feed), fact-check and label false content, and teach people to judge their sources.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For inequity: invest in broadband and affordable devices so everyone can get online. For privacy: laws such as GDPR and tools that give users control of their own data.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "One way, explained in a sentence or two, is enough: say who would do it and how it helps.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "sample-Q14",
+      "year": 2019,
+      "q": 14,
+      "section": "B",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 20,
+      "pages": [
+        16,
+        17,
+        18
+      ],
+      "topic": "CPU, storage, the fetch-execute cycle and a half adder",
+      "sub": "architecture",
+      "stem": "",
+      "fig": "(a) A block diagram: a box holding the Central Processing Unit and Primary Storage (Main Memory), with arrows both ways between them and both ways to Secondary (Auxillary) Storage below. (b) A loop: FETCH → EXECUTE → back to FETCH. (c) A partly drawn logic circuit with inputs A and B: A and NOT B already go into an AND gate whose output goes to an OR gate giving SUM; a second NOT gate and a second AND gate are drawn but not connected, and the lines from A and B stop where a gate for CARRY is missing.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "This diagram depicts a high-level view of some of the main components of a computer system.\n\nWhat is the purpose of the Central Processing Unit?",
+          "ask": "Say what the CPU does",
+          "marks": 2,
+          "chapter": 6,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "It carries out (executes) the instructions of programs: fetching, decoding and executing them",
+                "marks": 1,
+                "alts": [
+                  [
+                    "execut|carry out|carries out|carrying out|run|perform|calculat"
+                  ],
+                  [
+                    "fetch|decod"
+                  ],
+                  [
+                    "instruction|program|command"
+                  ]
+                ]
+              },
+              {
+                "text": "It does the arithmetic and logic (ALU) and controls the other parts of the computer (control unit)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "control|coordinat|direct|manag|brain|in charge"
+                  ],
+                  [
+                    "arithmetic|logic|alu"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "The CPU processes data by carrying out the instructions of programs: it fetches, decodes and executes instructions from main memory, performs the arithmetic and logic operations (ALU) and controls the rest of the computer (control unit). Good description 2 marks; fair 1 mark.",
+          "model": "The CPU is the 'brain' of the computer: it fetches, decodes and executes the instructions of programs stored in main memory, doing the arithmetic and logic operations they need and controlling the other components.",
+          "idea": {
+            "title": "The brain of the computer",
+            "text": "Programs and data sit in memory; the CPU is the part that actually does the work, carrying out instructions one after another.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Every program is a list of instructions stored in main memory.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The CPU fetches each instruction, decodes it and executes it, billions of times a second.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Its ALU does the arithmetic and logic, and its control unit coordinates the rest of the computer.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Don't just repeat the name ('it processes'): say what it processes and how."
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "List two types of primary storage.",
+          "ask": "Name two types of primary storage",
+          "marks": 2,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "RAM (random access memory)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "ram|random access"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "ROM (read-only memory)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "rom|read only|read-only"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Cache memory",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cache"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Registers",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "register"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "RAM (random access memory)"
+              },
+              {
+                "label": "2.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "RAM (random access memory)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "ram|random access"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "ROM (read-only memory)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "rom|read only|read-only"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Cache memory",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cache"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Registers",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "register"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "ROM (read-only memory)"
+              }
+            ]
+          },
+          "scheme": "Any two of: RAM; ROM; cache; registers. Each correct type 1 mark.",
+          "model": "1. RAM (random access memory) 2. ROM (read-only memory)",
+          "idea": {
+            "title": "Primary storage",
+            "text": "Primary storage is memory the CPU can reach directly: RAM, ROM, cache and registers. It is fast, and RAM is wiped when the power goes off.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Primary storage is the memory the CPU works with directly: the middle box in the diagram, main memory.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The two main types are RAM, which holds the programs and data being used now, and ROM, which holds start-up instructions permanently.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Cache and the CPU's registers are primary storage too, if you want other answers.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "List two types of secondary storage.",
+          "ask": "Name two types of secondary storage",
+          "marks": 2,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Magnetic hard disk drive (HDD)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "hard disk|hard drive|hdd|magnetic|disk"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Solid state drive (SSD)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "ssd|solid state|solid-state"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "USB flash drive, memory stick or SD card",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "usb|flash|memory stick|pen drive|sd|memory card|thumb"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Optical disc: CD, DVD, Blu-ray",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cd|dvd|blu|optical|disc"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Magnetic tape",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "tape"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Cloud storage",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cloud|online|nas"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Hard disk drive (HDD)"
+              },
+              {
+                "label": "2.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Magnetic hard disk drive (HDD)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "hard disk|hard drive|hdd|magnetic|disk"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Solid state drive (SSD)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "ssd|solid state|solid-state"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "USB flash drive, memory stick or SD card",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "usb|flash|memory stick|pen drive|sd|memory card|thumb"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Optical disc: CD, DVD, Blu-ray",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cd|dvd|blu|optical|disc"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Magnetic tape",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "tape"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Cloud storage",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cloud|online|nas"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Solid state drive (SSD)"
+              }
+            ]
+          },
+          "scheme": "Any two of: magnetic hard disk drive (HDD); solid state drive (SSD); USB flash drive, memory stick or SD card; optical disc (CD, DVD, Blu-ray); magnetic tape; cloud storage. Each correct type 1 mark.",
+          "model": "1. Hard disk drive (HDD) 2. Solid state drive (SSD)",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Secondary storage keeps programs and files permanently, even with the power off: the bottom box in the diagram.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Magnetic: hard disk drives (HDD). Solid state: SSDs, USB flash drives and SD cards.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Optical: CDs, DVDs and Blu-ray discs. Any two different types will do.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Name two different types, not two brands or sizes of the same one."
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "State two key differences between primary and secondary storage.",
+          "ask": "Give two differences between primary and secondary storage",
+          "marks": 2,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Primary storage (RAM) is volatile (loses its data when the power is off); secondary storage is non-volatile (permanent)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "volatil|power|permanent|temporar|switched off|turned off|lost|lose|retain"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Primary storage is much faster to access",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "fast|quick|slow|speed"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Secondary storage has a much larger capacity",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "capacit|size|bigger|larger|smaller|more space|more storage|store more|gb|tb"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Primary storage costs more per gigabyte",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cost|expens|cheap|price"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The CPU accesses primary storage directly; data on secondary storage must first be loaded into primary memory",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "direct|cpu|processor|loaded|load"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Primary holds the programs and data in use now; secondary stores files long term",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "currently|in use|being used|running|long term|long-term|files"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Secondary storage is often external or removable",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "remov|external|portab|motherboard|internal"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Primary storage (RAM) is volatile: it loses its contents when the power is switched off, whereas secondary storage is non-volatile and keeps data permanently."
+              },
+              {
+                "label": "2.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Primary storage (RAM) is volatile (loses its data when the power is off); secondary storage is non-volatile (permanent)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "volatil|power|permanent|temporar|switched off|turned off|lost|lose|retain"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Primary storage is much faster to access",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "fast|quick|slow|speed"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Secondary storage has a much larger capacity",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "capacit|size|bigger|larger|smaller|more space|more storage|store more|gb|tb"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Primary storage costs more per gigabyte",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "cost|expens|cheap|price"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The CPU accesses primary storage directly; data on secondary storage must first be loaded into primary memory",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "direct|cpu|processor|loaded|load"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Primary holds the programs and data in use now; secondary stores files long term",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "currently|in use|being used|running|long term|long-term|files"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Secondary storage is often external or removable",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "remov|external|portab|motherboard|internal"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Primary storage is much faster to access than secondary storage, but secondary storage has a much bigger capacity."
+              }
+            ]
+          },
+          "scheme": "Any two of: primary storage (RAM) is volatile, secondary is non-volatile (permanent); primary is faster to access; secondary has a much larger capacity; primary costs more per gigabyte; the CPU accesses primary storage directly, while data on secondary storage must first be loaded into primary memory; primary holds the programs and data in use now, secondary stores files long term. Each correct difference 1 mark.",
+          "model": "1. Primary storage (RAM) is volatile: it loses its contents when the power is switched off, whereas secondary storage is non-volatile and keeps data permanently. 2. Primary storage is much faster to access than secondary storage, but secondary storage has a much bigger capacity (e.g. 16 GB of RAM against a 1 TB SSD).",
+          "idea": {
+            "title": "Fast and forgetful, slow and permanent",
+            "text": "Primary storage is close to the CPU: fast, small and (for RAM) wiped when the power goes. Secondary storage is further away: slower and bigger, and it keeps data permanently.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Compare them under a few headings: does it keep data without power? How fast is it? How much does it hold? What does it cost?",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Power: RAM is volatile (its contents are lost when it is switched off); secondary storage is non-volatile.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Speed and size: primary storage is much faster but much smaller; secondary storage is slower but holds far more.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write each difference with both sides: 'primary storage is ..., whereas secondary storage is ...'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A difference has two sides: 'RAM is faster' is half of one; 'RAM is faster than a hard disk' is a difference."
+        },
+        {
+          "l": "(b)",
+          "q": "Explain the cycle of operations that are carried out as instructions are fetched and executed from a computer’s memory.\n\nYour explanation should refer to the role of registers.",
+          "ask": "Explain fetch-decode-execute, naming the registers used",
+          "marks": 6,
+          "chapter": 6,
+          "answer": {
+            "type": "keys",
+            "need": 4,
+            "points": [
+              {
+                "text": "Fetch: the program counter (PC) holds the address of the next instruction, which is copied into the memory address register (MAR)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "program counter|pc",
+                    "address|next"
+                  ],
+                  [
+                    "mar|memory address register"
+                  ]
+                ]
+              },
+              {
+                "text": "The instruction at that address is brought into the memory data register (MDR) and copied to the current instruction register (CIR); the PC is incremented",
+                "marks": 2,
+                "alts": [
+                  [
+                    "mdr|memory data register|memory buffer register|mbr"
+                  ],
+                  [
+                    "cir|current instruction register|instruction register"
+                  ],
+                  [
+                    "increment|incremented|plus one|add one|adds one|by one|by 1|goes up"
+                  ]
+                ]
+              },
+              {
+                "text": "Decode: the control unit decodes the instruction (works out the operation and the data it needs)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "decod|interpret|work out|works out|opcode|op code|operand"
+                  ]
+                ]
+              },
+              {
+                "text": "Execute: the instruction is carried out, e.g. the ALU does a calculation and the result goes into the accumulator; then the cycle repeats",
+                "marks": 1,
+                "alts": [
+                  [
+                    "accumulator|alu|arithmetic|calculat|result|perform|adds|adding|addition"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Fetch: the program counter (PC) holds the address of the next instruction; the address is copied to the memory address register (MAR) and the instruction stored there is fetched from memory into the memory data register (MDR), then copied to the current instruction register (CIR); the PC is incremented to point to the next instruction. Decode: the control unit decodes the instruction in the CIR (the operation and its operand). Execute: the instruction is carried out, e.g. the ALU performs a calculation and stores the result in the accumulator, or data is read or written using the MAR and MDR. The cycle repeats. Very good explanation including the roles of the registers 6 marks; good 4 marks; fair 2 marks.",
+          "model": "Fetch: the Program Counter (PC) holds the address of the next instruction. This address is copied into the Memory Address Register (MAR) and sent to memory, and the instruction stored there comes back into the Memory Data Register (MDR) and is copied into the Current Instruction Register (CIR). The PC is then incremented so it points to the next instruction. Decode: the control unit decodes the instruction in the CIR to work out what operation to do and on what data. Execute: the instruction is carried out, for example the ALU adds two numbers and stores the result in the accumulator. The cycle then repeats with the next instruction.",
+          "idea": {
+            "title": "Fetch, decode, execute",
+            "text": "The CPU repeats three steps billions of times a second: fetch the next instruction from memory, decode it to work out what it means, then execute it. Small, fast stores inside the CPU called registers hold the addresses, instructions and data on the way.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Fetch, part 1: the Program Counter (PC) holds the address of the next instruction. That address is copied into the MAR (Memory Address Register).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Fetch, part 2: memory sends back the instruction stored at that address into the MDR (Memory Data Register); it is copied into the CIR (Current Instruction Register) and the PC goes up by 1.",
+              "math": [
+                "\\text{PC} \\to \\text{MAR} \\to \\text{memory} \\to \\text{MDR} \\to \\text{CIR}",
+                "\\text{PC} \\leftarrow \\text{PC} + 1"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Decode: the control unit works out what the instruction in the CIR means: which operation (opcode) and what data (operand).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Execute: the instruction is carried out, for example the ALU does a calculation and the result goes into the accumulator.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then the cycle repeats from the address now in the PC, billions of times a second.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Name each register and say what it holds: that is what 'refer to the role of registers' is asking for."
+        },
+        {
+          "l": "(c)(i)",
+          "q": "The SUM and CARRY resulting from the addition of two binary variables, A and B, are described by the following two Boolean expressions:\n\n```\nSUM = (A AND NOT B) OR (NOT A AND B)\nCARRY = A AND B\n```\n\nUse the information provided to complete the drawing of the logic circuit shown.",
+          "ask": "Finish wiring the circuit for SUM and CARRY",
+          "marks": 4,
+          "chapter": 6,
+          "answer": {
+            "type": "none"
+          },
+          "scheme": "Input A connected to the second NOT gate (giving NOT A) 1 mark; NOT A and input B connected to the second AND gate 1 mark; that AND gate's output connected to the second input of the OR gate 1 mark; an AND gate drawn with inputs A and B and its output to CARRY 1 mark.",
+          "model": "Wire A into the unconnected NOT gate to make NOT A. Feed NOT A and B into the unconnected AND gate and take its output to the OR gate's second input, so the OR gate gives (A AND NOT B) OR (NOT A AND B) = SUM. Then draw a new AND gate where the A and B lines end, with its output joined to the CARRY line.",
+          "idea": {
+            "title": "Expression to circuit",
+            "text": "Each operator in a Boolean expression is a gate: NOT is a triangle with a small circle, AND is a D shape, OR is a curved shield. Build each bracket, then join the brackets' outputs with the operator between them.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Match the circuit to SUM = (A AND NOT B) OR (NOT A AND B). The top AND gate already makes A AND NOT B, using the first NOT gate on B.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The second bracket needs NOT A: join input A to the unconnected NOT gate.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Join NOT A and input B to the unconnected AND gate: it now makes NOT A AND B.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Take that AND gate's output to the OR gate's second input, so SUM is one bracket OR the other.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "CARRY = A AND B: draw an AND gate where the A and B lines end and join its output to CARRY.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "This circuit is a half adder: it adds two bits, giving a sum bit and a carry bit."
+        },
+        {
+          "l": "(c)(ii)",
+          "q": "Explain how 0+1 is computed to have a SUM of 1 and a CARRY of 0.",
+          "ask": "Show how A = 0, B = 1 gives SUM 1 and CARRY 0",
+          "marks": 2,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "SUM:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A AND NOT B = 0 AND 0 = 0; NOT A AND B = 1 AND 1 = 1; 0 OR 1 = 1",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "0 or 1"
+                        ],
+                        [
+                          "not a",
+                          "1|one|true"
+                        ],
+                        [
+                          "1 and 1"
+                        ],
+                        [
+                          "exactly one|only one|one of|either|xor|exclusive"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "With A = 0 and B = 1: A AND NOT B = 0 AND 0 = 0, and NOT A AND B = 1 AND 1 = 1. The OR gate gives 0 OR 1 = 1, so SUM = 1."
+              },
+              {
+                "label": "CARRY:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A AND B = 0 AND 1 = 0: AND gives 1 only when both inputs are 1",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "0 and 1"
+                        ],
+                        [
+                          "both",
+                          "1|one|true|high|on"
+                        ],
+                        [
+                          "a is 0|a = 0|a is zero|a is not 1|a is false"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "CARRY = A AND B = 0 AND 1 = 0, because an AND gate only outputs 1 when both of its inputs are 1."
+              }
+            ]
+          },
+          "scheme": "SUM: A AND NOT B = 0 AND 0 = 0; NOT A AND B = 1 AND 1 = 1; 0 OR 1 = 1 (1 mark). CARRY: A AND B = 0 AND 1 = 0, since AND needs both inputs to be 1 (1 mark).",
+          "model": "SUM: with A = 0 and B = 1, A AND NOT B = 0 AND 0 = 0 and NOT A AND B = 1 AND 1 = 1, so SUM = 0 OR 1 = 1. CARRY: A AND B = 0 AND 1 = 0, because AND only gives 1 when both inputs are 1.",
+          "idea": {
+            "title": "A half adder",
+            "text": "SUM is 1 when exactly one input is 1 (that is XOR); CARRY is 1 only when both are 1. Together they add two bits: 1 + 1 = 10 gives SUM 0 and CARRY 1.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Put A = 0 and B = 1 into the first bracket, A AND NOT B. NOT B is 0.",
+              "math": [
+                "A \\text{ AND NOT } B = 0 \\text{ AND } 0 = 0"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Now the second bracket, NOT A AND B. NOT A is 1.",
+              "math": [
+                "\\text{NOT } A \\text{ AND } B = 1 \\text{ AND } 1 = 1"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "SUM is the first bracket OR the second.",
+              "math": [
+                "\\text{SUM} = 0 \\text{ OR } 1 = 1"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "CARRY is A AND B, and AND needs both inputs to be 1.",
+              "math": [
+                "\\text{CARRY} = 0 \\text{ AND } 1 = 0"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "That matches binary addition: 0 + 1 = 1, with nothing to carry into the next column.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
       "id": "2020-Q2",
       "year": 2020,
       "q": 2,

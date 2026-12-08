@@ -3,6 +3,371 @@
   "title": "Design, development and testing",
   "questions": [
     {
+      "id": "sample-Q11",
+      "year": 2019,
+      "q": 11,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        10
+      ],
+      "topic": "Agent-based modelling",
+      "sub": "modelling",
+      "stem": "Algorithms, software and smart technologies have a growing presence in cities around the world. Artificial intelligence (AI), agent-based modelling, the internet of things and machine learning can be found practically everywhere now.\n\nwww.govtech.com, Silvio Carta, July 2019",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "State one example of agent-based modelling.",
+          "ask": "Give one example of agent-based modelling",
+          "marks": 2,
+          "chapter": 12,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "The spread of a virus or disease (e.g. COVID-19) through a population",
+                "marks": 2,
+                "alts": [
+                  [
+                    "virus|disease|infect|covid|pandemic|epidemic|flu|vaccin|illness"
+                  ]
+                ]
+              },
+              {
+                "text": "Traffic flow in a city (cars as agents)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "traffic|car|vehicle|road|junction|driver"
+                  ]
+                ]
+              },
+              {
+                "text": "Crowd movement, e.g. evacuating a building or stadium",
+                "marks": 2,
+                "alts": [
+                  [
+                    "crowd|evacuat|pedestrian|stadium|queue|fire exit|shopper"
+                  ]
+                ]
+              },
+              {
+                "text": "Flocking birds, shoals of fish, swarming insects or ant colonies",
+                "marks": 2,
+                "alts": [
+                  [
+                    "bird|flock|fish|shoal|school of|swarm|bee|ant|insect"
+                  ]
+                ]
+              },
+              {
+                "text": "Predator and prey populations in an ecosystem",
+                "marks": 2,
+                "alts": [
+                  [
+                    "predator|prey|wolf|wolves|sheep|rabbit|fox|population|ecosystem|animal"
+                  ]
+                ]
+              },
+              {
+                "text": "The spread of a forest fire",
+                "marks": 2,
+                "alts": [
+                  [
+                    "fire|wildfire"
+                  ]
+                ]
+              },
+              {
+                "text": "Markets and economies (traders or customers as agents)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "stock|market|econom|customer|trade|trader|buyer"
+                  ]
+                ]
+              },
+              {
+                "text": "Segregation in housing (Schelling's model)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "segregat|schelling|housing|neighbourhood|neighborhood"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Any valid example, e.g. the spread of a virus such as COVID-19 through a population; traffic flow in a city; crowd movement or the evacuation of a building; flocking birds or ant colonies; predator-prey populations; the spread of a forest fire; a stock market. Any valid example 2 marks.",
+          "model": "Modelling the spread of a virus such as COVID-19 through a town: each person is an agent who moves around and can infect the people they meet.",
+          "idea": {
+            "title": "Agents and rules",
+            "text": "An agent-based model simulates many individual agents (people, cars, animals), each following its own simple rules as it moves and interacts. Running it shows what happens to the system as a whole.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "In an agent-based model each individual is simulated as its own agent, following simple rules.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So think of a system made of many interacting individuals: people, cars, animals.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Example: the spread of a virus, where each person is an agent who can catch it and pass it on to the people they meet.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Name the agents in your example (people, cars, birds): it shows you know what makes a model agent-based."
+        },
+        {
+          "l": "(b)",
+          "q": "Explain how agent-based modelling can be used to demonstrate emergent behaviours.",
+          "ask": "Explain how agent-based models show emergent behaviour",
+          "marks": 3,
+          "chapter": 12,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Each agent is given simple rules about how it acts and interacts with other agents and its environment",
+                "marks": 1,
+                "alts": [
+                  [
+                    "rule|instruction"
+                  ],
+                  [
+                    "interact"
+                  ]
+                ]
+              },
+              {
+                "text": "When the simulation runs, patterns appear in the system as a whole that were not programmed into any single agent",
+                "marks": 2,
+                "alts": [
+                  [
+                    "pattern|unexpected|unplanned|spontan|surpris"
+                  ],
+                  [
+                    "not",
+                    "programm|coded|told|designed|planned|explicit"
+                  ],
+                  [
+                    "no single|no one|no individual|none of the|not any"
+                  ],
+                  [
+                    "whole|overall|collective|global|large scale|bigger picture|as a group",
+                    "result|effect|outcome|level|appear"
+                  ]
+                ]
+              },
+              {
+                "text": "An example, e.g. traffic jams, flocks, clusters of infection",
+                "marks": 1,
+                "alts": [
+                  [
+                    "traffic jam|jam|flock|cluster|herd|queue|crowd|outbreak|epidemic|segregat|swarm|trail|spread"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Each agent is given simple rules about how it behaves and interacts with other agents and its environment; when the model is run over time, patterns appear at the level of the whole system that were not programmed into any individual agent (emergent behaviour), e.g. traffic jams forming, birds flocking, clusters of infection. Very good explanation 3 marks; fair 1 mark.",
+          "model": "In an agent-based model each agent (e.g. a car) is given a few simple rules, such as 'keep a safe distance and brake if the car in front slows'. When the simulation is run the agents interact, and a pattern appears in the system as a whole that was never programmed into any agent: a traffic jam that moves backwards along the road. That unplanned pattern is emergent behaviour.",
+          "idea": {
+            "title": "Emergent behaviour",
+            "text": "Emergent behaviour is a pattern in a whole system that comes from many simple interactions, not from any one rule. No bird is told to make a flock, yet a flock appears.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Give each agent a few simple rules: for birds, 'stay close to your neighbours, don't crash into them, fly the way they fly'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Run the simulation: the agents act and interact with each other over and over.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Watch the whole system: a pattern appears that no single rule describes, a flock that swoops and turns together.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "That system-level pattern, programmed into no agent, is emergent behaviour; the model lets you see it and test what changes it.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Use an example: 'birds following three simple rules form a flock' shows the idea clearly."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q12",
+      "year": 2019,
+      "q": 12,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        11
+      ],
+      "topic": "The design and create stages",
+      "sub": "sdlc",
+      "stem": "The diagram below illustrates the typical stages of a software development design process.",
+      "fig": "The design process as a row of arrows: Investigate → Plan → Design → Create → Evaluate → Document, with an Iterate arrow looping back from Evaluate to Plan.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Outline briefly the main purpose of the (i) design and (ii) create stages.",
+          "ask": "Say what the design stage and the create stage are for",
+          "marks": 5,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Design:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "Plan how the solution will work: its algorithms (flowcharts, pseudocode) and data",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "algorithm|flowchart|pseudo|plan|blueprint|how it will work|how the solution|how the program|architect|structure"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Plan how it will look: the user interface (sketches, wireframes, mock-ups, storyboards, prototypes)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "interface|ui|wirefram|sketch|mock|storyboard|prototyp|look|layout|screen|gui"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "before any code is written, based on the requirements",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "before",
+                          "code|coding|build|program|writ|implement"
+                        ],
+                        [
+                          "requirement|specification"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "To plan how the solution will work and look before any code is written: flowcharts or pseudocode for the algorithms and wireframes of the user interface, based on the requirements."
+              },
+              {
+                "label": "Create:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "Build (implement) the solution from the design",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "build|built|implement|construct|make|making|produc|assembl|turn"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "by writing the code (programming it)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "code|coding|program|writ"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "testing each part as it is made",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "test"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "To build the solution from the design: the programmers write the code and test each part as they go, turning the design into a working artefact."
+              }
+            ]
+          },
+          "scheme": "Design: planning how the solution will work and look before it is built, e.g. algorithms as flowcharts or pseudocode, data structures, user interface sketches/wireframes, based on the requirements; good outline 3 marks, fair 1 mark. Create: building (implementing) the solution from the design, i.e. writing the code and putting the artefact together, testing parts as they are made; good outline 2 marks, fair 1 mark.",
+          "model": "Design: to plan how the solution will work and look before any code is written, e.g. flowcharts or pseudocode for the algorithms and wireframes of the user interface, based on the requirements found earlier. Create: to build the solution from the design: the programmers write the code (testing each part as they go) to turn the design into a working artefact.",
+          "idea": {
+            "title": "From plan to product",
+            "text": "The design stage is the blueprint: deciding how the solution will work and look. The create stage builds it, turning that design into working code.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Read the diagram: investigate and plan come first, then design, create, evaluate and document, with an arrow to iterate back round.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Design: plan how the solution will work, with its algorithms as flowcharts or pseudocode, before building anything.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Design also covers how it will look: sketches or wireframes of the user interface.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Create: build the solution from the design: write the code and put the artefact together, testing each part as it is made.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Keep the two apart: design is planning (flowcharts, wireframes); create is building (code)."
+        }
+      ]
+    },
+    {
       "id": "2020-Q15",
       "year": 2020,
       "q": 15,

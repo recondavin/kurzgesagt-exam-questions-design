@@ -1632,7 +1632,7 @@
               ]
             },
             {
-              "say": "Do the same for word2. With conversation, conservation and voices rant on, both say is an anagram of voices rant on.",
+              "say": "Do the same for word2. With conversation, conservation and voices rant on, both new lines end is an anagram of voices rant on.",
               "math": [],
               "code": "if is_anagram(word2.upper(), phrase_no_spaces.upper()):\n    print(word2, \"is an anagram of\", phrase)\nelse:\n    print(word2, \"is NOT an anagram of\", phrase)",
               "vis": null,

@@ -3,6 +3,155 @@
   "title": "Databases",
   "questions": [
     {
+      "id": "sample-Q9",
+      "year": 2019,
+      "q": 9,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        8
+      ],
+      "topic": "Relational databases and primary keys",
+      "sub": "databases",
+      "stem": "",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Define what is meant by the term relational database.",
+          "ask": "Say what a relational database is",
+          "marks": 3,
+          "chapter": 8,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Data is stored in tables (relations) of rows (records) and columns (fields)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "table|relations"
+                  ],
+                  [
+                    "row|record",
+                    "column|field|attribut"
+                  ]
+                ]
+              },
+              {
+                "text": "The tables are linked to each other through common fields (primary and foreign keys)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "link|connect|join|associat|related|relationship",
+                    "table|each other|another|key|field"
+                  ],
+                  [
+                    "foreign"
+                  ],
+                  [
+                    "common|shared",
+                    "field|column|key|attribut"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "A database in which the data is stored in tables (relations) made up of rows (records) and columns (fields), with the tables linked (related) to each other through common fields: a primary key in one table appears as a foreign key in another. Very good definition 3 marks; good 2 marks; fair 1 mark.",
+          "model": "A relational database stores its data in tables, each made up of rows (records) and columns (fields), and links the tables to each other through common fields: the primary key of one table appears as a foreign key in another.",
+          "idea": {
+            "title": "Tables that link",
+            "text": "Instead of one huge list, a relational database splits the data into tables, one for each kind of thing (members, classes, payments), and links them through keys so nothing has to be stored twice.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A relational database keeps its data in tables (also called relations).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Each row of a table is one record (e.g. one member) and each column is a field (e.g. Name, Phone).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The tables are linked by common fields: a key in one table matches a key in another, so related data isn't repeated.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Explain the purpose of a primary key in a relational database.",
+          "ask": "Explain what a primary key is for",
+          "marks": 2,
+          "chapter": 8,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "It uniquely identifies each record (row) in a table: no two records have the same value",
+                "marks": 2,
+                "alts": [
+                  [
+                    "uniqu|distinct|no two|no duplicate|not repeat|only one|different for each"
+                  ],
+                  [
+                    "identif",
+                    "each|every|single|one|specific|individual|particular"
+                  ]
+                ]
+              },
+              {
+                "text": "It is used to link the table to other tables (as a foreign key)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "link|connect|join|foreign|relationship|other table|another table"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "A primary key is a field (or fields) whose value uniquely identifies each record in a table, so no two records can have the same value; it is also used to link tables, appearing as a foreign key in another table. Good explanation 2 marks; fair 1 mark.",
+          "model": "A primary key is a field whose value uniquely identifies each record in a table, so no two records can share it (e.g. a MemberID). It is also used to link the table to other tables, where it appears as a foreign key.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Two members could have the same name, so a name can't tell records apart.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A primary key is a field with a different value for every record, such as MemberID: it uniquely identifies each row.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "It also lets other tables point to that record: MemberID can appear in a Payments table as a foreign key.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "The word the scheme looks for is 'unique': say it uniquely identifies each record."
+        }
+      ]
+    },
+    {
       "id": "2020-Q9",
       "year": 2020,
       "q": 9,

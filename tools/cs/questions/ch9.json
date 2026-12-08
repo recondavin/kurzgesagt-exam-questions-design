@@ -3,6 +3,770 @@
   "title": "Programming",
   "questions": [
     {
+      "id": "sample-Q1",
+      "year": 2019,
+      "q": 1,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        3
+      ],
+      "topic": "JavaScript Boolean expressions",
+      "sub": "output",
+      "stem": "",
+      "fig": "A two-column table, Boolean Expression and Result, listing 7 > 5, (7 > 5) && false, (7 == 5) || true, (7 != 5) || false and (!false) && (!true), with the Result column blank.",
+      "parts": [
+        {
+          "l": "",
+          "q": "For each of the JavaScript Boolean expressions listed below state whether they evaluate to true or false.",
+          "ask": "Say whether each JavaScript expression is true or false",
+          "marks": 5,
+          "chapter": 9,
+          "answer": {
+            "type": "table",
+            "head": [
+              "Boolean Expression",
+              "Result"
+            ],
+            "rows": [
+              [
+                "7 > 5",
+                "true"
+              ],
+              [
+                "(7 > 5) && false",
+                "false"
+              ],
+              [
+                "(7 == 5) || true",
+                "true"
+              ],
+              [
+                "(7 != 5) || false",
+                "true"
+              ],
+              [
+                "(!false) && (!true)",
+                "false"
+              ]
+            ],
+            "blank": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ]
+          },
+          "scheme": "true; false; true; true; false. Each correct result 1 mark.",
+          "model": "7 > 5: true. (7 > 5) && false: false. (7 == 5) || true: true. (7 != 5) || false: true. (!false) && (!true): false.",
+          "idea": {
+            "title": "&&, || and !",
+            "text": "In JavaScript && is AND (true only when both sides are true), || is OR (true when at least one side is true) and ! is NOT (it flips true and false). Work out each bracket first, then combine.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start with the plain comparison: 7 > 5 asks 'is 7 greater than 5?'. It is, so the result is true.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "&& is AND: true only if both sides are true. (7 > 5) is true but the right side is false, so the whole expression is false.",
+              "math": [],
+              "code": "(7 > 5) && false\ntrue && false\nfalse",
+              "vis": null
+            },
+            {
+              "say": "|| is OR: true if at least one side is true. 7 == 5 is false, but the right side is true, so the result is true.",
+              "math": [],
+              "code": "(7 == 5) || true\nfalse || true\ntrue",
+              "vis": null
+            },
+            {
+              "say": "!= means 'is not equal to'. 7 != 5 is true, and true || false is true.",
+              "math": [],
+              "code": "(7 != 5) || false\ntrue || false\ntrue",
+              "vis": null
+            },
+            {
+              "say": "! is NOT: !false is true and !true is false. Then true && false is false.",
+              "math": [],
+              "code": "(!false) && (!true)\ntrue && false\nfalse",
+              "vis": null
+            }
+          ],
+          "tip": "== compares two values; != is its opposite. Don't mix == up with =, which stores a value."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q5",
+      "year": 2019,
+      "q": 5,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        5
+      ],
+      "topic": "A recursive function",
+      "sub": "coding",
+      "stem": "This JavaScript code shows the definition of a recursive function called mystery. The final line of code displays the output returned when mystery is called with an argument of 4.",
+      "fig": "A numbered 9-line JavaScript listing: function mystery(n) returns 1 if n == 0, otherwise n * mystery(n-1); the last line is alert(mystery(4)).",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Which of the following values is displayed when the program is run? (Tick one option.)",
+          "ask": "Pick the value that alert(mystery(4)) displays",
+          "marks": 2,
+          "chapter": 9,
+          "program": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
+          "answer": {
+            "type": "choice",
+            "options": [
+              "4",
+              "1",
+              "24",
+              "12"
+            ],
+            "value": 2
+          },
+          "scheme": "24. Correct option 2 marks.",
+          "model": "24",
+          "idea": {
+            "title": "Recursion unwinds",
+            "text": "Each call waits for the answer of a smaller call. When n reaches 0 the base case returns 1, and the waiting calls then multiply their way back up.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "mystery(4) can't answer straight away: line 6 returns 4 * mystery(3), so it has to wait for mystery(3).",
+              "math": [
+                "\\text{mystery}(4) = 4 \\times \\text{mystery}(3)"
+              ],
+              "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
+              "vis": null,
+              "codeHl": [
+                6
+              ]
+            },
+            {
+              "say": "Each call does the same with a smaller n.",
+              "math": [
+                "\\text{mystery}(3) = 3 \\times \\text{mystery}(2)",
+                "\\text{mystery}(2) = 2 \\times \\text{mystery}(1)",
+                "\\text{mystery}(1) = 1 \\times \\text{mystery}(0)"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "mystery(0) reaches the base case on lines 3 and 4 and returns 1 without calling itself.",
+              "math": [],
+              "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Now multiply back up: alert shows 24. (mystery works out 4! = 4 × 3 × 2 × 1.)",
+              "math": [
+                "\\text{mystery}(1) = 1 \\times 1 = 1",
+                "\\text{mystery}(2) = 2 \\times 1 = 2",
+                "\\text{mystery}(3) = 3 \\times 2 = 6",
+                "\\text{mystery}(4) = 4 \\times 6 = 24"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "4 is just n and 12 is 4 × 3: trace all the way down to the base case before you multiply."
+        },
+        {
+          "l": "(b)",
+          "q": "What makes the function mystery a recursive function?",
+          "ask": "Say what makes mystery a recursive function",
+          "marks": 3,
+          "chapter": 9,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "It calls itself (line 6: mystery(n-1) inside mystery)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "call|invok|refer|use",
+                    "itself|self|own|again"
+                  ],
+                  [
+                    "itself"
+                  ]
+                ]
+              },
+              {
+                "text": "each time with a smaller value (n-1), until the base case n == 0 stops it",
+                "marks": 1,
+                "alts": [
+                  [
+                    "base"
+                  ],
+                  [
+                    "stop|terminat|halt|exit|end",
+                    "0|zero|condition|case"
+                  ],
+                  [
+                    "smaller|n-1|decreas|reduc|less|lower"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "The function calls itself: line 6, return n * mystery(n-1), calls mystery inside its own definition (2 marks); each call uses a smaller value (n-1), moving towards the base case n == 0 (line 3), which stops the recursion (1 mark).",
+          "model": "It calls itself: on line 6 the function mystery calls mystery(n-1) inside its own definition. Each call has a smaller value of n, until the base case n == 0 on line 3 returns 1 and stops the recursion.",
+          "idea": {
+            "title": "Recursion",
+            "text": "A recursive function solves a problem by calling itself on a smaller version of the same problem. It needs a base case, simple enough to answer directly, or it would call itself forever.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Look for the function's own name inside its body: line 6 is return n * mystery(n-1);",
+              "math": [],
+              "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
+              "vis": null,
+              "codeHl": [
+                6
+              ]
+            },
+            {
+              "say": "A function that calls itself is a recursive function.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For full marks add how it stops: each call has a smaller n (n-1), so it reaches the base case n == 0 on line 3, which returns 1 without calling itself.",
+              "math": [],
+              "code": "function mystery(n) {\n\n    if (n == 0)\n        return 1;\n\n    return n * mystery(n-1);\n}\n\nalert(mystery(4));",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            }
+          ],
+          "tip": "Point to the line: 'it calls itself on line 6' is stronger than 'it repeats'."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q6",
+      "year": 2019,
+      "q": 6,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        6
+      ],
+      "topic": "Test cases for maxNum",
+      "sub": "coding",
+      "stem": "The JavaScript code below shows the definition of a function called maxNum. The function returns the largest of three integers x, y and z.\n\nThe final line of code displays the output returned when maxNum is called using the three arguments 2, 4 and 1. The call results in 4 being displayed in an alert pop-up box.",
+      "fig": "A numbered 10-line JavaScript listing of maxNum(x, y, z): if ((x>y) && (x>z)) return x; else if ((y>x) && (y>z)) return y; else return z; then alert(maxNum(2,4,1)).",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "The three arguments 2, 4 and 1 constitute a test case designed specifically to trigger the statement, return y. Suggest two further test cases that could be used to test maxNum as follows:\n\n(i) A test case designed to trigger return x",
+          "ask": "Give arguments that make maxNum reach return x",
+          "marks": 1,
+          "chapter": 12,
+          "program": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
+          "answer": {
+            "type": "none"
+          },
+          "scheme": "Any three integers where x is greater than both y and z, e.g. maxNum(5, 2, 1). Any valid test case 1 mark.",
+          "model": "maxNum(5, 2, 1): x = 5 is bigger than both y = 2 and z = 1, so return x runs and 5 is displayed.",
+          "idea": {
+            "title": "A test case for each path",
+            "text": "Good test cases make every path through the code run at least once. maxNum has three paths, return x, return y and return z, so it needs at least three test cases.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "return x runs only when (x>y) && (x>z) is true: x must be bigger than both y and z.",
+              "math": [],
+              "code": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "So make the first argument the biggest, for example 5, 2, 1: 5 > 2 and 5 > 1.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Give the expected result too: maxNum(5, 2, 1) should display 5.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A test case is the input and the result you expect, so say what it should display."
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "A test case designed to trigger return z",
+          "ask": "Give arguments that make maxNum reach return z",
+          "marks": 1,
+          "chapter": 12,
+          "answer": {
+            "type": "none"
+          },
+          "scheme": "Any three integers where z is the largest, e.g. maxNum(1, 2, 5), so that both conditions are false. Any valid test case 1 mark.",
+          "model": "maxNum(1, 2, 5): neither x nor y is bigger than both of the others, so both conditions are false, the else runs return z and 5 is displayed.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "return z is in the else: it runs when the conditions on lines 2 and 4 are both false.",
+              "math": [],
+              "code": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
+              "vis": null,
+              "codeHl": [
+                6,
+                7
+              ]
+            },
+            {
+              "say": "The clear way to do that is to make z the biggest, for example 1, 2, 5: x > y is false and y > z is false.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Expected result: maxNum(1, 2, 5) should display 5.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Ties are worth testing too: maxNum(3, 3, 1) also reaches return z but displays 1, which is wrong. A test like that finds a bug."
+        },
+        {
+          "l": "(b)",
+          "q": "Explain why this solution is not suitable if we wish to find the maximum of a larger number of arguments.",
+          "ask": "Explain why this approach doesn't suit many arguments",
+          "marks": 3,
+          "chapter": 9,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Every extra argument needs another parameter and more conditions, each comparing it with all the others",
+                "marks": 2,
+                "alts": [
+                  [
+                    "more|extra|another|additional|longer|every|each|grow|increas",
+                    "condition|comparison|compar|statement|branch|test|line|code|parameter|variable"
+                  ]
+                ]
+              },
+              {
+                "text": "so the code becomes long, complicated and error prone and does not scale; a loop over a list (array) would work for any number",
+                "marks": 1,
+                "alts": [
+                  [
+                    "long|complicat|complex|messy|hard|difficult|error|mistake|maintain|scal|inefficien|unwieldy|tedious|impractical|read"
+                  ],
+                  [
+                    "loop|array|list|iterat"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Each extra argument needs another parameter and another condition, and every condition must compare its value with all the others, so the number of comparisons grows quickly (it doesn't scale); the code becomes long, hard to read and error prone. A better solution passes a list (array) of values and loops through it, keeping the largest so far. Very good explanation 3 marks; good 2 marks; fair 1 mark.",
+          "model": "Every extra argument would need another parameter and another condition comparing it with all the other values, so the if statements grow quickly (10 numbers would need 81 comparisons) and the code becomes long, hard to read and easy to get wrong. It doesn't scale: it would be better to pass the numbers in an array and loop through it, keeping the largest value found so far.",
+          "idea": {
+            "title": "Code that scales",
+            "text": "Writing one comparison per value works for three values but not for thirty. A loop over a list does the same job for any number of values with the same few lines.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Count the comparisons: each condition compares one value with the other two, so there are 4 comparisons in all.",
+              "math": [],
+              "code": "function maxNum(x, y, z) {\n  if ((x>y) && (x>z))\n     return x;\n  else if ((y>x) && (y>z))\n     return y;\n  else\n    return z;\n}\n\nalert(maxNum(2,4,1));",
+              "vis": null,
+              "codeHl": [
+                2,
+                4
+              ]
+            },
+            {
+              "say": "Add a fourth value and every condition needs another comparison, plus a whole new else if. With n values that is n − 1 conditions of n − 1 comparisons each.",
+              "math": [
+                "\\text{comparisons} = (n-1)^2",
+                "n = 3:\\ 2^2 = 4 \\qquad n = 10:\\ 9^2 = 81"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So the code gets long, hard to read and easy to get wrong, and has to be rewritten whenever the number of values changes.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A better solution: pass the values in an array and loop through it, keeping the largest so far.",
+              "math": [],
+              "code": "function maxOf(values) {\n  let max = values[0];\n  for (let i = 1; i < values.length; i++)\n    if (values[i] > max)\n      max = values[i];\n  return max;\n}\n\nalert(maxOf([2, 4, 1, 9, 7]));   // 9",
+              "vis": null,
+              "codeHl": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "tip": "Say what would work better (an array and a loop): it shows you understand why this one doesn't."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q7",
+      "year": 2019,
+      "q": 7,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        7
+      ],
+      "topic": "Sketching an HTML form",
+      "sub": "web",
+      "stem": "The intention of the HTML shown below is to gather information from an end-user.",
+      "fig": "An 18-line HTML listing: a heading 'Survey'; a form with a 'Name:' label and a text input with value 'Enter name', a fieldset with legend 'Do you wear glasses?' holding Yes and No radio buttons (No checked), and Back and Next submit buttons; then a paragraph 'Thank you for taking part.'",
+      "parts": [
+        {
+          "l": "",
+          "q": "Sketch a picture of how the HTML form might look in a typical web browser.",
+          "ask": "Sketch how a browser would display this form",
+          "marks": 5,
+          "chapter": 9,
+          "program": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
+          "answer": {
+            "type": "none"
+          },
+          "scheme": "'Survey' as a large bold heading; 'Name:' beside a text box showing 'Enter name'; a bordered box (fieldset) with 'Do you wear glasses?' in its top border and two radio buttons, Yes and No, with No selected; two buttons labelled Back and Next; 'Thank you for taking part.' in normal text below the form. First element correct 2 marks; each further element correct 1 mark (to 5 marks).",
+          "model": "At the top, a large bold heading: Survey. Under it, on one line: Name: followed by a text box with 'Enter name' written inside it. Under that, a box with a thin border and the caption 'Do you wear glasses?' set into its top edge; inside it, ○ Yes ● No, with the No button filled in. Under the box, two buttons side by side: [Back] [Next]. Last, in ordinary text: Thank you for taking part.",
+          "idea": {
+            "title": "What tags look like",
+            "text": "Each tag tells the browser what to draw: <h1> a big bold heading, <input type=\"text\"> a text box, <input type=\"radio\"> a round option button, <input type=\"submit\"> a button, <fieldset> a border round a group, <legend> its caption and <p> a paragraph.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Read the HTML in order: the browser draws the elements from top to bottom in the order they appear.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "<h1>Survey</h1> is a top-level heading: 'Survey' in large bold text at the top.",
+              "math": [],
+              "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
+              "vis": null,
+              "codeHl": [
+                4
+              ]
+            },
+            {
+              "say": "Lines 6 and 7: the label 'Name:' and, beside it, a text box. value=\"Enter name\" puts that text inside the box.",
+              "math": [],
+              "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
+              "vis": null,
+              "codeHl": [
+                6,
+                7
+              ]
+            },
+            {
+              "say": "Lines 8 to 12: the fieldset draws a border round the radio buttons and the legend puts 'Do you wear glasses?' in its top edge. checked means No is already selected.",
+              "math": [],
+              "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
+              "vis": null,
+              "codeHl": [
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            {
+              "say": "Lines 13 and 14: type=\"submit\" inputs are buttons, and their value is the text on them: Back and Next, side by side.",
+              "math": [],
+              "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
+              "vis": null,
+              "codeHl": [
+                13,
+                14
+              ]
+            },
+            {
+              "say": "Line 16: the paragraph 'Thank you for taking part.' in ordinary text below the form.",
+              "math": [],
+              "code": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Survey</h1>\n        <form action=\"\">\n            <label>Name:</label>\n            <input type=\"text\" value=\"Enter name\">\n            <fieldset>\n                <legend>Do you wear glasses?</legend>\n                <input type=\"radio\">Yes\n                <input type=\"radio\" checked>No\n            </fieldset>\n            <input type=\"submit\" value=\"Back\">\n            <input type=\"submit\" value=\"Next\">\n        </form>\n        <p>Thank you for taking part.</p>\n    </body>\n</html>",
+              "vis": null,
+              "codeHl": [
+                16
+              ]
+            }
+          ],
+          "tip": "Labels, text boxes, radio buttons and buttons sit side by side on a line; headings, fieldsets and paragraphs start on a new line."
+        }
+      ]
+    },
+    {
+      "id": "sample-Q8",
+      "year": 2019,
+      "q": 8,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        8
+      ],
+      "topic": "Data types and a Boolean variable",
+      "sub": "coding",
+      "stem": "Fit Don’t Quit is the name of a fitness club that uses a computer system to store information about its members.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "State the most suitable data type for each of the following three items:\n\n(i) Member Identification (e.g. 1754):\n(ii) Member Name (e.g. Mary Murphy):\n(iii) Amount Paid (e.g. 45.50):",
+          "ask": "Give the best data type for each of the three items",
+          "marks": 3,
+          "chapter": 9,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "(i) Member Identification (e.g. 1754):",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Integer (int)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "int|whole number"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Integer"
+              },
+              {
+                "label": "(ii) Member Name (e.g. Mary Murphy):",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "String (str, text)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "string|str|text|varchar|char"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "String"
+              },
+              {
+                "label": "(iii) Amount Paid (e.g. 45.50):",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Float (real, decimal)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "float|real|decimal|double"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Float"
+              }
+            ]
+          },
+          "scheme": "(i) Integer/int; (ii) String/str (text); (iii) Float/real (decimal). Each correct response 1 mark.",
+          "model": "(i) Integer (ii) String (iii) Float",
+          "idea": {
+            "title": "Choosing a data type",
+            "text": "Choose the type that matches the values: whole numbers are integers, text (letters, spaces) is a string, numbers with a decimal point are floats, and yes/no values are Booleans.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "1754 is a whole number with no decimal point: an integer.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Mary Murphy is text, letters and a space: a string.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "45.50 has a decimal point (euro and cent): a float (a real number).",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Suggest the name and purpose of another useful variable for the Fit Don't Quit computer system to capture information about its members. It should be a Boolean variable.",
+          "ask": "Name a useful Boolean variable and say what it records",
+          "marks": 2,
+          "chapter": 9,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Name:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A sensible name for a yes/no fact about a member, e.g. feesPaid, isStudent, hasLocker",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "ispaid|ispaidup|isactive|ismember|isstudent|issenior|isover|isunder|isjunior|isvip|ispremium|isregist|issubscri|isinsur|isdiscount|isfull|isvalid|iscurrent|isnew|hasp|haslock|hascons|hasinsur|hasdisc|hasmed|hasinj|hasmember|hasattend|hascard|hasrenew|paid|fee|activ|member|student|senior|over|junior|locker|vip|premium|regist|subscri|insur|discount|consent|newsletter|injur|medical|valid|current|renew|expir|owe|arrear|attend|present|signed|is|has"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "feesPaid"
+              },
+              {
+                "label": "Purpose:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Records whether something about the member is true or false (yes or no)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "whether|true|false|yes|no|or not"
+                        ],
+                        [
+                          "if",
+                          "paid|member|has|is|active|student|have"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "It stores whether the member has paid this year's fee: true if they have, false if they haven't."
+              }
+            ]
+          },
+          "scheme": "Name: any suitable identifier for a yes/no fact (e.g. feesPaid, isStudent, hasLocker, isActive) 1 mark. Purpose: a clear true/false purpose that matches the name 1 mark.",
+          "model": "Name: feesPaid. Purpose: it stores whether the member has paid this year's membership fee, true if they have and false if they haven't, so the club can see who still owes money.",
+          "idea": {
+            "title": "Booleans",
+            "text": "A Boolean variable holds one of only two values, true or false, so it suits any yes/no fact. Good Boolean names read like a question: isStudent, hasPaid.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A Boolean holds true or false, so think of a yes/no fact about a member.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For example: has the member paid? Is the member a student? Do they have a locker?",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Give it a clear name that reads like that question, such as feesPaid, and say what true and false mean.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A name and age are not Booleans: the value must be one of just two answers."
+        }
+      ]
+    },
+    {
       "id": "2020-Q1",
       "year": 2020,
       "q": 1,

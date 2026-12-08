@@ -3,6 +3,984 @@
   "title": "Computational thinking, algorithms and data representation",
   "questions": [
     {
+      "id": "sample-Q2",
+      "year": 2019,
+      "q": 2,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        3
+      ],
+      "topic": "Binary addition",
+      "sub": "data",
+      "stem": "",
+      "fig": "The two 8-bit numbers 01001010 and 10011001 written one above the other, ready to add.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Add the following two binary numbers:\n\n01001010\n10011001",
+          "ask": "Add the two 8-bit binary numbers",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "text",
+            "value": "11100011",
+            "accept": [
+              "011100011",
+              "11100011₂"
+            ]
+          },
+          "scheme": "11100011. Correct answer 3 marks; one bit wrong (e.g. a carry missed) 2 marks; some relevant work, such as correct carries, 1 mark.",
+          "model": "11100011",
+          "idea": {
+            "title": "Binary addition",
+            "text": "Add column by column from the right, as in denary, carrying into the next column: 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 10 (write 0, carry 1) and 1 + 1 + 1 = 11 (write 1, carry 1).",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line the numbers up and add each column from the right, carrying a 1 whenever a column adds up to 2 or 3.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The three right-hand columns have no carries: 0 + 1 = 1, 1 + 0 = 1, 0 + 0 = 0.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The fourth column is 1 + 1 = 10: write 0 and carry 1. The fifth is 0 + 1 + the carried 1 = 10: write 0 and carry 1 again.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The sixth column is 0 + 0 + the carried 1 = 1. The last two are 1 + 0 = 1 and 0 + 1 = 1.",
+              "math": [
+                "\\begin{array}{r} \\texttt{01001010} \\\\ +\\ \\texttt{10011001} \\\\ \\hline \\texttt{11100011} \\end{array}"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Check by converting: 74 + 153 = 227, and 11100011 is 227."
+        },
+        {
+          "l": "(b)",
+          "q": "Convert your answer to decimal (base 10).",
+          "ask": "Convert your binary total to decimal",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "number",
+            "value": 227,
+            "tol": 0,
+            "unit": ""
+          },
+          "scheme": "227. Correct answer 2 marks (a correct conversion of a wrong answer from (a) also scores); some relevant work 1 mark.",
+          "model": "227",
+          "idea": {
+            "title": "Place values",
+            "text": "Each bit is worth twice the bit to its right: 128, 64, 32, 16, 8, 4, 2, 1 for 8 bits. A binary number's value is the sum of the place values that have a 1.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Write the place values over the 8 bits of 11100011.",
+              "math": [
+                "\\begin{array}{cccccccc} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ 1 & 1 & 1 & 0 & 0 & 0 & 1 & 1 \\end{array}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Add the place values that have a 1 under them.",
+              "math": [
+                "128 + 64 + 32 + 2 + 1 = 227"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check with the two numbers you added: they are 74 and 153, and 74 + 153 = 227.",
+              "math": [
+                "\\texttt{01001010} = 64 + 8 + 2 = 74",
+                "\\texttt{10011001} = 128 + 16 + 8 + 1 = 153"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "sample-Q4",
+      "year": 2019,
+      "q": 4,
+      "section": "A",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 5,
+      "pages": [
+        4
+      ],
+      "topic": "Abstraction",
+      "sub": "thinking",
+      "stem": "Abstraction is a key pillar of computational thinking and programming.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Define what is meant by the term abstraction in the context of computational thinking.",
+          "ask": "Say what abstraction means in computational thinking",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Removing (filtering out, ignoring) the details that are not needed",
+                "marks": 1,
+                "alts": [
+                  [
+                    "remov|hid|hide|ignor|filter|strip|discard|omit|take out|taking out|get rid|exclud|leave out|leaving out",
+                    "detail|information|data|complex|feature"
+                  ],
+                  [
+                    "unnecessar|irrelevant|unimportant|not needed|not important|non-essential|nonessential"
+                  ]
+                ]
+              },
+              {
+                "text": "to focus on what is important for solving the problem (a simpler model of it)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "focus|concentrat|essential|relevant|key|main|important|matter"
+                  ],
+                  [
+                    "simpl|model|represent|general"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Abstraction is removing (filtering out) the details of a problem that are not needed, to focus on the information that is important for solving it, giving a simpler model of the problem. Good definition 2 marks; fair 1 mark.",
+          "model": "Abstraction is filtering out the details of a problem that are not needed, so that we can focus on the important information and work with a simpler model of the problem.",
+          "idea": {
+            "title": "Keep only what matters",
+            "text": "An abstraction is a simplified version of something, with the details that don't matter for the problem left out. A metro map is a classic one: it keeps the stations and the lines between them and drops the real distances and streets.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Abstraction is about detail: which details does the problem actually need?",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Remove (or hide) the details that are irrelevant to the problem.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "What is left is a simpler model that keeps the important parts, like a metro map that shows the stations and connections but not the streets.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Add a one-line example: it shows you understand the term, not just the words."
+        },
+        {
+          "l": "(b)",
+          "q": "Explain how functions can be used by programmers to achieve abstraction.",
+          "ask": "Explain how writing functions gives abstraction",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "A function hides the details of how a task is done (its code) behind a name",
+                "marks": 2,
+                "alts": [
+                  [
+                    "hid|hidden|hide|conceal|black box|encapsulat"
+                  ],
+                  [
+                    "need to know|have to know|needing to know|having to know|without knowing|without understanding|without seeing"
+                  ]
+                ]
+              },
+              {
+                "text": "The programmer just calls it by name, passing in arguments and using what it returns; it can be reused",
+                "marks": 1,
+                "alts": [
+                  [
+                    "call|invok"
+                  ],
+                  [
+                    "paramet|argument|input",
+                    "return|output|result"
+                  ],
+                  [
+                    "reus|re-us|again|many times|repeat|over and over"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "A function wraps the code for a task behind a name, so the details of how the task is done are hidden; the programmer only needs to know what it does, what arguments to pass in and what it returns (e.g. calling alert() or Math.max() without seeing their code); it can be called (reused) whenever it is needed. Very good explanation 3 marks; good 2 marks; fair 1 mark.",
+          "model": "A function wraps up the code for a task behind a name, so the details of how it works are hidden. A programmer just calls the function by name, passing in arguments and using the value it returns, without needing to know the code inside it (e.g. calling Math.max(4, 9) without knowing how it compares the numbers), and the same function can be reused again and again.",
+          "idea": {
+            "title": "A function as a black box",
+            "text": "When you call a function you only see its name, what goes in (the arguments) and what comes out (the return value). How it does its job is hidden inside it: that is abstraction.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Think of a function you use without knowing how it works, such as alert() or Math.max() in JavaScript.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The code for the task is written once, inside the function, and hidden behind its name.",
+              "math": [],
+              "code": "// the details are written once, inside the function\nfunction area(width, height) {\n  return width * height;\n}\n\n// the caller only needs the name, the inputs and the result\nalert(area(3, 4));   // 12",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "say": "A programmer calling it only needs to know what it does: its name, the arguments to pass in and what it returns.",
+              "math": [],
+              "code": "// the details are written once, inside the function\nfunction area(width, height) {\n  return width * height;\n}\n\n// the caller only needs the name, the inputs and the result\nalert(area(3, 4));   // 12",
+              "vis": null,
+              "codeHl": [
+                7
+              ]
+            },
+            {
+              "say": "So the programmer can ignore how the task is done and think at a higher level, and can reuse the function anywhere: that is abstraction.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "sample-Q15",
+      "year": 2019,
+      "q": 15,
+      "section": "B",
+      "sample": true,
+      "official": false,
+      "pdf": "sample-hl-qp.pdf",
+      "total": 30,
+      "pages": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "topic": "Algorithms, bubble sort and quicksort",
+      "sub": "algorithms",
+      "stem": "Algorithms have given the world everything from social media feeds to search engines, satellite navigation to music recommendation systems, and are as much a part of our modern infrastructure as bridges, buildings and factories ever were.\n\nAdapted from: Hello World: Being Human in the Age of Algorithms by Hannah Fry",
+      "fig": "A photograph of Hannah Fry with a laptop beside the quote; in (c), a printout of the list after each of 7 passes of a sorting algorithm (input [88, 46, 25, 11, 18, 11, 22], sorted by pass 4, passes 5 to 7 unchanged); in (d), the list 85 24 63 45 17 31 96 50 at the top of the answer box.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Define the term algorithm.",
+          "ask": "Say what an algorithm is",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "A finite sequence (set) of step-by-step instructions (rules)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "step|instruction|rule|sequence|procedure|set of|list of|series of"
+                  ]
+                ]
+              },
+              {
+                "text": "for solving a problem or carrying out a task; precise and unambiguous",
+                "marks": 1,
+                "alts": [
+                  [
+                    "solv|problem|task|achiev|goal|complet|perform|carry out|carries out"
+                  ],
+                  [
+                    "finite|precise|unambiguous|well-defined|well defined|order|clear|exact"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "A finite sequence (set) of well-defined, step-by-step instructions for solving a problem or carrying out a task. Very good definition 3 marks; good 2 marks; fair 1 mark.",
+          "model": "An algorithm is a finite sequence of precise, step-by-step instructions that are followed in order to solve a problem or carry out a task.",
+          "idea": {
+            "title": "Step by step",
+            "text": "An algorithm is like a recipe: a fixed list of clear steps that, followed in order, solves the problem every time. It can be written in words, pseudocode, a flowchart or code.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "An algorithm is a set of steps (instructions) carried out one after another.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "It has a purpose: to solve a problem or complete a task, such as sorting a list or finding the quickest route.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Add what makes it an algorithm: the steps are precise (unambiguous) and there is a finite number of them, so it finishes.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "An example helps: 'like a recipe', or 'e.g. a bubble sort'."
+        },
+        {
+          "l": "(b)",
+          "q": "Outline briefly one example of how algorithms have played a role in the following areas:\n(i) Travel\n(ii) Retail",
+          "ask": "Give one way algorithms are used in travel and one in retail",
+          "marks": 4,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Travel:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Sat-navs and map apps find the shortest or quickest route, using live traffic data",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "sat nav|satnav|sat-nav|gps|google maps|waze|route|navigat|direction|shortest|quickest|fastest|traffic|journey|dijkstra|map"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Airlines and hotels set prices and fill seats with dynamic pricing; comparison sites rank options",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "price|pricing|fare|book|ticket|flight|hotel|airline|comparison|seat|cheapest"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Ride-hailing apps match drivers to passengers",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "uber|lyft|taxi|ride|driver|match|freenow|free now"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Self-driving cars, traffic-light and air-traffic control, timetabling and real-time arrival information",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "self-driving|self driving|autonomous|driverless|traffic light|air traffic|timetabl|schedul|autopilot|real time|real-time|arrival"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Sat-navs and apps like Google Maps use route-finding algorithms with live traffic data to work out the quickest route and re-route drivers around traffic jams."
+              },
+              {
+                "label": "Retail:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Recommendation systems suggest products based on past purchases and browsing",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "recommend|suggest|also bought|similar|personalis|personaliz|previous|history|browsing"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Targeted adverts and personalised offers from loyalty-card or online data",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "advert|ad|ads|target|offer|voucher|coupon|loyalty|promot|marketing"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Dynamic pricing",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "price|pricing|discount"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Stock control: forecasting demand and reordering automatically; planning deliveries",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "stock|inventor|reorder|re-order|order|demand|supply|warehouse|deliver|logistic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Fraud detection on card payments, self-service checkouts, ranking products in search results",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "fraud|checkout|check-out|barcode|scan|payment|search|rank|chatbot"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Online shops like Amazon use recommendation algorithms that analyse what a customer has bought and browsed to suggest other products they are likely to buy."
+              }
+            ]
+          },
+          "scheme": "Travel: e.g. sat-navs and map apps find the shortest or quickest route using live traffic data; airlines and hotels use dynamic pricing; ride-hailing apps match drivers to passengers; self-driving cars; traffic-light and air-traffic control; real-time public transport information. Retail: e.g. recommendation systems suggest products from past purchases and browsing; targeted adverts and personalised offers from loyalty-card data; dynamic pricing; stock control and demand forecasting with automatic reordering; fraud detection on card payments; self-service checkouts. For each area: good outline 2 marks; fair 1 mark.",
+          "model": "Travel: sat-navs and apps like Google Maps use route-finding algorithms (such as Dijkstra's shortest-path algorithm) with live traffic data to work out the quickest route and re-route drivers around traffic jams. Retail: online shops like Amazon use recommendation algorithms that analyse what a customer has bought and browsed, and what similar customers bought, to suggest other products they are likely to buy.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Think of an app or system you use in each area and the decision it makes for you automatically.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Travel: a sat-nav or Google Maps runs a shortest-path algorithm over a map of the roads, with live traffic data, to choose the quickest route.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Retail: an online shop's recommendation algorithm compares what you bought and viewed with other customers' purchases to suggest products.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Outline each in a sentence: what the algorithm does and what data it uses.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Be specific: name the system (a sat-nav, Amazon's recommendations) and what the algorithm decides."
+        },
+        {
+          "l": "(c)(i)",
+          "q": "The data below depicts the steps taken by a certain sorting algorithm to sort the list of integers: 88, 46, 25, 11, 18, 11 and 22.\n\nStudy the data and answer the questions that follow.\n\n```\nINPUT (initial list):  [88, 46, 25, 11, 18, 11, 22]\nPass 1: [46, 25, 11, 18, 11, 22, 88]\nPass 2: [25, 11, 18, 11, 22, 46, 88]\nPass 3: [11, 18, 11, 22, 25, 46, 88]\nPass 4: [11, 11, 18, 22, 25, 46, 88]\nPass 5: [11, 11, 18, 22, 25, 46, 88]\nPass 6: [11, 11, 18, 22, 25, 46, 88]\nPass 7: [11, 11, 18, 22, 25, 46, 88]\nOUTPUT (sorted list):  [11, 11, 18, 22, 25, 46, 88]\n```\n\nState the name of the algorithm.",
+          "ask": "Name the sorting algorithm shown",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "text",
+            "value": "Bubble sort",
+            "accept": [
+              "bubblesort",
+              "bubble",
+              "the bubble sort",
+              "bubble sort algorithm",
+              "a bubble sort"
+            ]
+          },
+          "scheme": "Bubble sort. Correct answer 2 marks.",
+          "model": "Bubble sort",
+          "idea": {
+            "title": "Spotting a sort from its passes",
+            "text": "Bubble sort: after pass k the k largest values are in place at the end. Insertion sort: the front of the list grows sorted. Selection sort: the smallest remaining value is moved to the front on each pass.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Look at pass 1: the largest value, 88, has moved all the way to the end.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pass 2 moves the next largest, 46, to second last, and pass 3 puts 25 in place: the big values 'bubble' to the end, one each pass.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Swapping neighbours so that the largest remaining value reaches the end on each pass is a bubble sort.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(c)(ii)",
+          "q": "Explain how the algorithm works.",
+          "ask": "Explain how this sorting algorithm works",
+          "marks": 5,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 3,
+            "points": [
+              {
+                "text": "It compares each pair of adjacent values in turn, from the start of the list",
+                "marks": 2,
+                "alts": [
+                  [
+                    "adjacent|neighbo|next to|side by side|beside|consecutive|pair"
+                  ]
+                ]
+              },
+              {
+                "text": "and swaps them if they are in the wrong order",
+                "marks": 2,
+                "alts": [
+                  [
+                    "swap|switch|exchang|trade|change place|change position|reorder|re-order"
+                  ]
+                ]
+              },
+              {
+                "text": "Each pass moves the largest remaining value to its place at the end; passes repeat until the list is sorted",
+                "marks": 1,
+                "alts": [
+                  [
+                    "largest|biggest|highest|bubble|end of the|to the end|top",
+                    "repeat|again|pass|until|continu|each time"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Compares adjacent pairs of values in turn, starting at the beginning of the list; swaps them if they are in the wrong order (the first is bigger); at the end of each pass the largest remaining value has 'bubbled' to its correct position at the end; passes are repeated until the list is sorted. Very good explanation 5 marks; good 3 marks; fair 1 mark.",
+          "model": "Bubble sort goes through the list comparing each pair of adjacent values in turn, starting with the first two. If a pair is in the wrong order (the left value is bigger) the two values are swapped. One run through the list is a pass, and at the end of each pass the largest remaining value has 'bubbled' to its correct place at the end, as 88 does in pass 1. Passes are repeated until the whole list is sorted.",
+          "idea": {
+            "title": "Bubble sort",
+            "text": "Bubble sort repeatedly steps through the list comparing neighbours and swapping any pair that is in the wrong order. Each pass carries the largest remaining value to the end, like a bubble rising.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start at the front and compare the first two values, 88 and 46. They are in the wrong order (88 > 46), so swap them.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then compare the 2nd and 3rd values, then the 3rd and 4th, and so on to the end of the list. 88 is swapped every time, so it travels to the end.",
+              "math": [],
+              "code": "[88, 46, 25, 11, 18, 11, 22]   88 > 46: swap\n[46, 88, 25, 11, 18, 11, 22]   88 > 25: swap\n[46, 25, 88, 11, 18, 11, 22]   88 > 11: swap\n[46, 25, 11, 88, 18, 11, 22]   88 > 18: swap\n[46, 25, 11, 18, 88, 11, 22]   88 > 11: swap\n[46, 25, 11, 18, 11, 88, 22]   88 > 22: swap\n[46, 25, 11, 18, 11, 22, 88]   end of pass 1",
+              "vis": null
+            },
+            {
+              "say": "After pass 1 the largest value is in its final place. Pass 2 does the same and carries the next largest, 46, to second last.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The passes repeat, each one putting the next largest value in place, until the list is sorted.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Use the data: pointing out that 88 reaches the end in pass 1 shows you can see the algorithm at work."
+        },
+        {
+          "l": "(c)(iii)",
+          "q": "Referring to passes 5, 6 and 7 identify one limitation of the algorithm.",
+          "ask": "Use passes 5-7 to spot a weakness of the algorithm",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "The list was already sorted after pass 4, but passes 5, 6 and 7 still ran (comparing values and swapping nothing), wasting time",
+                "marks": 2,
+                "alts": [
+                  [
+                    "already sorted|sorted after|sorted by|sorted at|already in order|in order after|pass 4|fully sorted|was sorted|is sorted|were sorted"
+                  ],
+                  [
+                    "no swap|nothing changes|nothing changed|no change|unchanged|same|not change|dont change|didnt change|doesnt change|nothing happens|nothing happened"
+                  ],
+                  [
+                    "unnecessar|wast|pointless|needless|redundant|keeps going|carries on|carried on|continu|still"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "The list is already sorted after pass 4, but the algorithm carries on with passes 5, 6 and 7, comparing values without making any swaps: these unnecessary passes waste time (it always makes as many passes as there are values, however sorted the list already is). Good answer 2 marks; fair 1 mark.",
+          "model": "The list was already sorted after pass 4, but the algorithm still carried out passes 5, 6 and 7, comparing every pair again without making a single swap. These unnecessary passes waste time.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Compare passes 4 to 7: the list is the same every time, [11, 11, 18, 22, 25, 46, 88].",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So the list was fully sorted after pass 4, yet passes 5, 6 and 7 still compared every pair and swapped nothing.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The limitation: the algorithm doesn't notice the list is sorted, so it wastes time on unnecessary passes (here it always does 7 passes for 7 values).",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(c)(iv)",
+          "q": "Suggest how this limitation could be overcome.",
+          "ask": "Suggest how to fix that weakness",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Use a flag (a Boolean such as swapped) that records whether any swap was made during a pass",
+                "marks": 2,
+                "alts": [
+                  [
+                    "flag|boolean|swapped|swap variable"
+                  ],
+                  [
+                    "check|record|track|count|keep",
+                    "swap"
+                  ]
+                ]
+              },
+              {
+                "text": "and stop when a pass makes no swaps, as the list must then be sorted",
+                "marks": 1,
+                "alts": [
+                  [
+                    "no swap|without a swap|zero swap|0 swap|not swapped|no more swap|none swap|nothing swap|nothing was swapped|nothing is swapped"
+                  ],
+                  [
+                    "stop|end|exit|break|terminat|halt|finish|quit",
+                    "sorted|swap|pass|flag|false"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Use a flag (Boolean), e.g. swapped, set to False at the start of each pass and to True whenever a swap is made; if a pass ends with no swaps the list is sorted, so the algorithm stops (e.g. a while loop that repeats while swapped is True). Very good suggestion 3 marks; good 2 marks; fair 1 mark.",
+          "model": "Add a Boolean flag, swapped, which is set to false at the start of each pass and set to true whenever two values are swapped. At the end of a pass, if swapped is still false then no swaps were made, so the list must be sorted and the algorithm stops. Here it would stop after pass 5 instead of doing passes 6 and 7.",
+          "idea": {
+            "title": "Stop when nothing changes",
+            "text": "If a whole pass makes no swaps, every pair of neighbours is already in order, so the list is sorted and there is no need to keep going.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The algorithm needs a way to notice the list is sorted: a pass with no swaps means every pair of neighbours is already in order.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Add a Boolean flag, swapped: set it to false at the start of each pass and to true whenever a swap happens.",
+              "math": [],
+              "code": "let swapped = true;\nwhile (swapped) {\n  swapped = false;\n  for (let i = 0; i < list.length - 1; i++) {\n    if (list[i] > list[i+1]) {\n      [list[i], list[i+1]] = [list[i+1], list[i]];\n      swapped = true;\n    }\n  }\n}",
+              "vis": null,
+              "codeHl": [
+                3,
+                7
+              ]
+            },
+            {
+              "say": "Keep doing passes only while swapped is true. Here pass 5 makes no swaps, so the sort stops there, saving passes 6 and 7.",
+              "math": [],
+              "code": "let swapped = true;\nwhile (swapped) {\n  swapped = false;\n  for (let i = 0; i < list.length - 1; i++) {\n    if (list[i] > list[i+1]) {\n      [list[i], list[i+1]] = [list[i+1], list[i]];\n      swapped = true;\n    }\n  }\n}",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            }
+          ],
+          "tip": "Name the variable and say when it is set and when it is checked: that is what makes the suggestion very good."
+        },
+        {
+          "l": "(d)(i)",
+          "q": "Quicksort is an efficient sorting algorithm, developed in 1959, which is still commonly used today.\n\nUsing 50 as the initial pivot perform a quicksort on the following list of integers. In your answer you should show the state of the list after each pass.\n\n85 24 63 45 17 31 96 50",
+          "ask": "Quicksort the list with pivot 50, showing it after each pass",
+          "marks": 6,
+          "chapter": 7,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "After pass 1:",
+                "marks": 2,
+                "answer": {
+                  "type": "text",
+                  "value": "24 45 17 31 50 85 63 96",
+                  "accept": [
+                    "24, 45, 17, 31, 50, 85, 63, 96",
+                    "24,45,17,31,50,85,63,96",
+                    "[24, 45, 17, 31, 50, 85, 63, 96]",
+                    "[24,45,17,31,50,85,63,96]",
+                    "(24, 45, 17, 31, 50, 85, 63, 96)",
+                    "24 45 17 31 50 85 96 63",
+                    "24, 45, 17, 31, 50, 85, 96, 63",
+                    "24,45,17,31,50,85,96,63",
+                    "[24, 45, 17, 31, 50, 85, 96, 63]",
+                    "[24,45,17,31,50,85,96,63]",
+                    "(24, 45, 17, 31, 50, 85, 96, 63)",
+                    "24 45 17 31 | 50 | 85 63 96",
+                    "[24, 45, 17, 31] 50 [85, 63, 96]",
+                    "[24, 45, 17, 31], 50, [85, 63, 96]",
+                    "[24,45,17,31],50,[85,63,96]",
+                    "[24,45,17,31] 50 [85,63,96]"
+                  ]
+                }
+              },
+              {
+                "label": "After pass 2:",
+                "marks": 2,
+                "answer": {
+                  "type": "text",
+                  "value": "24 17 31 45 50 85 63 96",
+                  "accept": [
+                    "24, 17, 31, 45, 50, 85, 63, 96",
+                    "24,17,31,45,50,85,63,96",
+                    "[24, 17, 31, 45, 50, 85, 63, 96]",
+                    "[24,17,31,45,50,85,63,96]",
+                    "(24, 17, 31, 45, 50, 85, 63, 96)",
+                    "17 24 45 31 50 63 85 96",
+                    "17, 24, 45, 31, 50, 63, 85, 96",
+                    "17,24,45,31,50,63,85,96",
+                    "[17, 24, 45, 31, 50, 63, 85, 96]",
+                    "[17,24,45,31,50,63,85,96]",
+                    "(17, 24, 45, 31, 50, 63, 85, 96)",
+                    "24 17 31 45 50 63 96 85",
+                    "24, 17, 31, 45, 50, 63, 96, 85",
+                    "24,17,31,45,50,63,96,85",
+                    "[24, 17, 31, 45, 50, 63, 96, 85]",
+                    "[24,17,31,45,50,63,96,85]",
+                    "(24, 17, 31, 45, 50, 63, 96, 85)"
+                  ]
+                }
+              },
+              {
+                "label": "After pass 3:",
+                "marks": 2,
+                "answer": {
+                  "type": "text",
+                  "value": "17 24 31 45 50 63 85 96",
+                  "accept": [
+                    "17, 24, 31, 45, 50, 63, 85, 96",
+                    "17,24,31,45,50,63,85,96",
+                    "[17, 24, 31, 45, 50, 63, 85, 96]",
+                    "[17,24,31,45,50,63,85,96]",
+                    "(17, 24, 31, 45, 50, 63, 85, 96)"
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Pass 1 (pivot 50): 24 45 17 31 | 50 | 85 63 96. Pass 2 (pivots 31 and 96, the last value of each sub-list): 24 17 | 31 | 45 50 85 63 | 96. Pass 3 (pivots 17 and 63): 17 24 31 45 50 63 85 96. Any other consistent choice of pivot for the sub-lists is equally correct (e.g. the first value: 17 24 45 31 50 63 85 96 after pass 2), as is in-place partitioning (24 45 17 31 50 85 96 63, then 24 17 31 45 50 63 96 85). For each pass correctly completed 2 marks (split correctly about the pivot but a sub-list wrong 1 mark).",
+          "model": "After pass 1: 24 45 17 31 50 85 63 96. After pass 2: 24 17 31 45 50 85 63 96. After pass 3: 17 24 31 45 50 63 85 96.",
+          "idea": {
+            "title": "Divide and conquer",
+            "text": "Quicksort picks a pivot, splits the list into the values smaller and larger than it, and puts the pivot in its final place between them. It then quicksorts each smaller list the same way until every piece has one value.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Pass 1, pivot 50: the values smaller than 50, kept in their order, go to its left (24, 45, 17, 31); the bigger ones go to its right (85, 63, 96).",
+              "math": [
+                "[24, 45, 17, 31]\\ \\ 50\\ \\ [85, 63, 96]"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "50 is now in its final place. Quicksort each sub-list the same way, using the last value of each sub-list as its pivot.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pass 2: the left sub-list with pivot 31 gives [24, 17] 31 [45]; the right sub-list with pivot 96 gives [85, 63] 96.",
+              "math": [
+                "[24, 17]\\ 31\\ [45]\\ \\ 50\\ \\ [85, 63]\\ 96"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pass 3: [24, 17] with pivot 17 gives 17, 24, and [85, 63] with pivot 63 gives 63, 85. Every sub-list now holds one value, so the list is sorted.",
+              "math": [
+                "17\\ \\ 24\\ \\ 31\\ \\ 45\\ \\ 50\\ \\ 63\\ \\ 85\\ \\ 96"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Only the first pivot is given: say which pivot you use for each sub-list (e.g. 'the last value') and stick to it."
+        },
+        {
+          "l": "(d)(ii)",
+          "q": "Explain why the worst-case time complexity for the quicksort algorithm is $O(n^2)$.",
+          "ask": "Explain why quicksort's worst case is O(n²)",
+          "marks": 5,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 3,
+            "points": [
+              {
+                "text": "The worst case is when each pivot is the smallest or largest value in its list (e.g. an already sorted or reversed list)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "smallest|largest|biggest|lowest|highest|minimum|maximum|extreme"
+                  ],
+                  [
+                    "already sorted|sorted list|reverse|in order"
+                  ]
+                ]
+              },
+              {
+                "text": "Then the split is unbalanced: all the other values go into one sub-list, so the list shrinks by only one each pass (n passes, not about log n)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "one side|same side|unbalanc|uneven|empty|n-1|one less|one element|by one|lopsided|all the other|all other"
+                  ]
+                ]
+              },
+              {
+                "text": "Each pass still compares up to n values with the pivot, so about n × n comparisons: n(n − 1)/2",
+                "marks": 1,
+                "alts": [
+                  [
+                    "n n|n x n|n times n|squared|quadratic|n2"
+                  ],
+                  [
+                    "each|every",
+                    "pass|level|partition|call",
+                    "n|compar|all"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "The worst case happens when the pivot is always the smallest or largest value in its (sub-)list, e.g. an already sorted or reverse-sorted list with the first or last element as pivot. Each partition then puts all the other values on one side, so the list only shrinks by one element per pass: about n levels instead of about log n. Each pass still compares up to n values with the pivot, so the total is about (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2 comparisons, which grows like n², i.e. $O(n^2)$. Very good explanation 5 marks; good 3 marks; fair 1 mark.",
+          "model": "In the worst case the pivot is always the smallest (or largest) value in its sub-list, for example when the list is already sorted and the last value is used as the pivot. All the other values then go into one sub-list and the other is empty, so each pass only puts one value in place and the list shrinks by just one: it takes n passes instead of about log n. Each pass still compares the pivot with up to n values, so the total number of comparisons is (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2, which grows like n × n: $O(n^2)$.",
+          "idea": {
+            "title": "Balanced and unbalanced splits",
+            "text": "Quicksort's speed depends on its pivots. Good pivots halve the list each time, giving about log n levels of splitting; bad pivots peel off one value at a time, giving n levels.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Quicksort is fast when each pivot splits its list into two halves: about log n levels of splitting, each doing about n comparisons, so $O(n \\log n)$.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The worst case is a pivot that is always the smallest or largest value, for example a list that is already sorted, with the last value as the pivot.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then one sub-list gets every other value and the other is empty: each pass fixes only one value, so it takes n passes.",
+              "math": [
+                "[17, 24, 31, 45, 50] \\to [17, 24, 31, 45]\\ 50 \\to [17, 24, 31]\\ 45\\ 50 \\to \\dots"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Each pass compares the pivot with every value left in its sub-list.",
+              "math": [
+                "(n-1) + (n-2) + \\dots + 2 + 1 = \\frac{n(n-1)}{2}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For large n the $n^2$ term is what matters, so the worst case is $O(n^2)$. For 1000 values that is 499,500 comparisons, against about 10,000 for good pivots.",
+              "math": [
+                "\\frac{n(n-1)}{2} = \\tfrac{1}{2}n^2 - \\tfrac{1}{2}n \\;\\Rightarrow\\; O(n^2)",
+                "n = 1000:\\ \\frac{1000 \\times 999}{2} = 499\\,500"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Say when the worst case happens (a pivot that is always the smallest or largest) and why that gives n × n."
+        }
+      ]
+    },
+    {
       "id": "2020-Q6",
       "year": 2020,
       "q": 6,
