@@ -2611,7 +2611,7 @@
               ]
             },
             {
-              "say": "Otherwise keep the old range, 1 to 5: the old line 7 moves into the else.",
+              "say": "Otherwise keep the old range, 1 to 5: the line that was already there, secret_number = randint(1, 5), moves into the else.",
               "math": [],
               "code": "    if difficulty == \"H\":\n        secret_number = randint(1, 100)\n    else:\n        secret_number = randint(1, 5)",
               "vis": null,

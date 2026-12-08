@@ -6192,7 +6192,23 @@
               "say": "The first line of output comes from line 5.",
               "math": [],
               "code": "print(\"Dice simulation program\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Question 16(a)",
+                  "# Examination Number:",
+                  "from random import randint",
+                  "",
+                  "print(\"Dice simulation program\")",
+                  "results = []",
+                  "frequencies = [0, 0, 0, 0, 0, 0]"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "cap": "Line 5 prints the first line: Dice simulation program"
+              },
               "codeHl": [
                 1
               ]
@@ -6201,7 +6217,25 @@
               "say": "Change the text inside the quotes to the new title, word for word.",
               "math": [],
               "code": "print(\"Dice simulation and analysis program\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Question 16(a)",
+                  "# Examination Number:",
+                  "from random import randint",
+                  "",
+                  "print(\"Dice simulation program\")",
+                  "results = []",
+                  "frequencies = [0, 0, 0, 0, 0, 0]"
+                ],
+                "at": 5,
+                "fix": {
+                  "5": "print(\"Dice simulation and analysis program\")"
+                },
+                "out": [
+                  "Dice simulation and analysis program"
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -6244,14 +6278,50 @@
           "idea": {
             "title": "Printing a list",
             "text": "print() can show a whole list at once: it comes out with its square brackets and commas, like [14, 15, 0, 0, 0, 0].",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "frequencies = [14, 15, 0, 0, 0, 0]",
+                "print(frequencies)"
+              ],
+              "at": 2,
+              "out": [
+                "[14, 15, 0, 0, 0, 0]"
+              ]
+            }
           },
           "steps": [
             {
               "say": "frequencies holds six counts: index 0 for the ones up to index 5 for the sixes. So far only the first two ever go up.",
               "math": [],
               "code": "frequencies = [0, 0, 0, 0, 0, 0]",
-              "vis": null,
+              "vis": {
+                "t": "array",
+                "vals": [
+                  14,
+                  15,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "hl": [
+                  0,
+                  1
+                ],
+                "dim": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "ptr": {
+                  "ones": 0,
+                  "twos": 1,
+                  "sixes": 5
+                },
+                "label": "frequencies after 100 throws"
+              },
               "codeHl": [
                 1
               ]
@@ -6260,7 +6330,25 @@
               "say": "At the very end of the program, below the Results line and not indented, print a label and the list.",
               "math": [],
               "code": "print()\nprint(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    elif throw_result == 2:",
+                  "        frequencies[1] = frequencies[1] + 1",
+                  "",
+                  "print()",
+                  "print(\"Results:\", results)",
+                  "print(\"Frequencies:\", frequencies)"
+                ],
+                "hl": [
+                  6
+                ],
+                "out": [
+                  "Dice simulation and analysis program",
+                  "",
+                  "Results: [1, 3, 5, 1, 5, 1, 2, 4, 2, 5, 5, 5, 6, 4, 1, …]"
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -6269,7 +6357,27 @@
               "say": "Every run is random, but you'll see something like Frequencies: [14, 15, 0, 0, 0, 0]: the last four stay at 0 until part (iii).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    elif throw_result == 2:",
+                  "        frequencies[1] = frequencies[1] + 1",
+                  "",
+                  "print()",
+                  "print(\"Results:\", results)",
+                  "print(\"Frequencies:\", frequencies)"
+                ],
+                "at": 6,
+                "hl": [
+                  6
+                ],
+                "out": [
+                  "Dice simulation and analysis program",
+                  "",
+                  "Results: [1, 3, 5, 1, 5, 1, 2, 4, 2, 5, 5, 5, 6, 4, 1, …]",
+                  "Frequencies: [14, 15, 0, 0, 0, 0]"
+                ]
+              }
             }
           ],
           "tip": "Indented, the line would be inside the for loop and print the list 100 times."
@@ -6319,14 +6427,49 @@
           "idea": {
             "title": "Counting with a list",
             "text": "A list of counters keeps one count per value. The count for a throw of n is at index n - 1, because lists start at 0, and each throw adds 1 to its own counter.",
-            "vis": null
+            "vis": {
+              "t": "array",
+              "vals": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "hl": [
+                2
+              ],
+              "ptr": {
+                "3 − 1": 2
+              },
+              "label": "A throw of 3 adds 1 at index 3 − 1 = 2"
+            }
           },
           "steps": [
             {
               "say": "Look at the pattern: a 1 adds to frequencies[0] and a 2 adds to frequencies[1]. The index is always one less than the number thrown.",
               "math": [],
               "code": "    if throw_result == 1:\n        frequencies[0] = frequencies[0] + 1\n    elif throw_result == 2:\n        frequencies[1] = frequencies[1] + 1",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    if throw_result == 1:",
+                  "        frequencies[0] = frequencies[0] + 1",
+                  "    elif throw_result == 2:",
+                  "        frequencies[1] = frequencies[1] + 1"
+                ],
+                "at": 4,
+                "hl": [
+                  2,
+                  4
+                ],
+                "vars": {
+                  "i": 0,
+                  "throw_result": 2,
+                  "frequencies": "[0, 1, 0, 0, 0, 0]"
+                }
+              },
               "codeHl": [
                 2,
                 4
@@ -6336,7 +6479,39 @@
               "say": "Carry the elif chain on for 3 to 6, inside the loop at the same indent: a 3 goes to index 2, and so on up to a 6 at index 5.",
               "math": [],
               "code": "    elif throw_result == 2:\n        frequencies[1] = frequencies[1] + 1\n    elif throw_result == 3:\n        frequencies[2] = frequencies[2] + 1\n    elif throw_result == 4:\n        frequencies[3] = frequencies[3] + 1\n    elif throw_result == 5:\n        frequencies[4] = frequencies[4] + 1\n    elif throw_result == 6:\n        frequencies[5] = frequencies[5] + 1",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    if throw_result == 1:",
+                  "        frequencies[0] = frequencies[0] + 1",
+                  "    elif throw_result == 2:",
+                  "        frequencies[1] = frequencies[1] + 1",
+                  "    elif throw_result == 3:",
+                  "        frequencies[2] = frequencies[2] + 1",
+                  "    elif throw_result == 4:",
+                  "        frequencies[3] = frequencies[3] + 1",
+                  "    elif throw_result == 5:",
+                  "        frequencies[4] = frequencies[4] + 1",
+                  "    elif throw_result == 6:",
+                  "        frequencies[5] = frequencies[5] + 1"
+                ],
+                "at": 8,
+                "hl": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "vars": {
+                  "i": 1,
+                  "throw_result": 4,
+                  "frequencies": "[0, 1, 0, 1, 0, 0]"
+                }
+              },
               "codeHl": [
                 3,
                 4,
@@ -6352,7 +6527,25 @@
               "say": "Because the index is the throw minus 1, one line could replace the whole chain.",
               "math": [],
               "code": "    frequencies[throw_result - 1] = frequencies[throw_result - 1] + 1",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "for i in range (100):",
+                  "    throw_result = randint(1,6) # store a random value between 1 and 6",
+                  "    results.append(throw_result) # append each value to results",
+                  "    frequencies[throw_result - 1] = frequencies[throw_result - 1] + 1"
+                ],
+                "at": 4,
+                "hl": [
+                  4
+                ],
+                "vars": {
+                  "i": 2,
+                  "throw_result": 6,
+                  "frequencies": "[0, 1, 0, 1, 0, 1]"
+                },
+                "cap": "A 6 adds 1 at index 6 − 1 = 5"
+              },
               "codeHl": [
                 1
               ]
@@ -6363,7 +6556,28 @@
                 "11 + 23 + 18 + 13 + 16 + 19 = 100"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  11,
+                  23,
+                  18,
+                  13,
+                  16,
+                  19
+                ],
+                "labels": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6"
+                ],
+                "xlab": "number thrown",
+                "ylab": "frequency",
+                "cap": "11 + 23 + 18 + 13 + 16 + 19 = 100"
+              }
             }
           ],
           "tip": "Watch the index: a three goes in frequencies[2], not frequencies[3]. An off-by-one costs 2 marks."
@@ -6394,14 +6608,48 @@
           "idea": {
             "title": "Commenting out",
             "text": "A # at the start of a line turns it into a comment, so Python skips it. The code stays in the file, ready to bring back by deleting the #.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "print(\"one\")",
+                "#print(\"two\")",
+                "print(\"three\")"
+              ],
+              "at": 3,
+              "hl": [
+                2
+              ],
+              "out": [
+                "one",
+                "three"
+              ]
+            }
           },
           "steps": [
             {
               "say": "The long list comes from print(\"Results:\", results).",
               "math": [],
               "code": "print()\nprint(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    elif throw_result == 6:",
+                  "        frequencies[5] = frequencies[5] + 1",
+                  "",
+                  "print()",
+                  "print(\"Results:\", results)",
+                  "print(\"Frequencies:\", frequencies)"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "out": [
+                  "Dice simulation and analysis program",
+                  "",
+                  "Results: [2, 4, 6, 2, 1, 4, 1, 3, 1, 3, 3, 6, 5, 5, 4, …]"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -6410,7 +6658,25 @@
               "say": "Put a # in front of it. The line stays in the file but no longer runs.",
               "math": [],
               "code": "print()\n#print(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    elif throw_result == 6:",
+                  "        frequencies[5] = frequencies[5] + 1",
+                  "",
+                  "print()",
+                  "print(\"Results:\", results)",
+                  "print(\"Frequencies:\", frequencies)"
+                ],
+                "at": 4,
+                "fix": {
+                  "5": "#print(\"Results:\", results)"
+                },
+                "out": [
+                  "Dice simulation and analysis program",
+                  ""
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -6419,7 +6685,26 @@
               "say": "The output is now the title, a blank line (from print()) and the Frequencies line.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    elif throw_result == 6:",
+                  "        frequencies[5] = frequencies[5] + 1",
+                  "",
+                  "print()",
+                  "print(\"Results:\", results)",
+                  "print(\"Frequencies:\", frequencies)"
+                ],
+                "at": 6,
+                "fix": {
+                  "5": "#print(\"Results:\", results)"
+                },
+                "out": [
+                  "Dice simulation and analysis program",
+                  "",
+                  "Frequencies: [17, 21, 17, 18, 11, 16]"
+                ]
+              }
             }
           ],
           "tip": "Comment the line out rather than deleting it: that is what the question asks for."
@@ -6489,14 +6774,72 @@
           "idea": {
             "title": "Looping over indexes",
             "text": "for i in range(6) runs with i = 0, 1, 2, 3, 4, 5: exactly the indexes of a six-item list. frequencies[i] is a count, and i + 1 is the dice number it belongs to.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "i",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "rows": [
+                [
+                  "i + 1",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6"
+                ],
+                [
+                  "frequencies[i]",
+                  "15",
+                  "10",
+                  "25",
+                  "15",
+                  "15",
+                  "20"
+                ]
+              ],
+              "hl": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "Print the two heading lines once, before a loop. A tab (\\t) between the words lines the columns up.",
               "math": [],
               "code": "print(\"Dice\\tFrequency\")\nprint(\"----\\t---------\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(\"Dice\\tFrequency\")",
+                  "print(\"----\\t---------\")"
+                ],
+                "at": 2,
+                "hl": [
+                  1,
+                  2
+                ],
+                "out": [
+                  "⋮",
+                  "Dice    Frequency",
+                  "----    ---------"
+                ],
+                "cap": "frequencies = [15, 10, 25, 15, 15, 20]"
+              },
               "codeHl": [
                 1,
                 2
@@ -6506,7 +6849,27 @@
               "say": "Loop over the six indexes of the list with range(6).",
               "math": [],
               "code": "for i in range(6):",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(\"Dice\\tFrequency\")",
+                  "print(\"----\\t---------\")",
+                  "for i in range(6):"
+                ],
+                "at": 3,
+                "hl": [
+                  3
+                ],
+                "vars": {
+                  "i": 0
+                },
+                "out": [
+                  "⋮",
+                  "Dice    Frequency",
+                  "----    ---------"
+                ],
+                "cap": "frequencies = [15, 10, 25, 15, 15, 20]"
+              },
               "codeHl": [
                 1
               ]
@@ -6515,7 +6878,29 @@
               "say": "Each time round, print the dice number i + 1 (index 0 holds the ones), a tab, and its count frequencies[i].",
               "math": [],
               "code": "for i in range(6):\n    print(i + 1, \"\\t\", frequencies[i])",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(\"Dice\\tFrequency\")",
+                  "print(\"----\\t---------\")",
+                  "for i in range(6):",
+                  "    print(i + 1, \"\\t\", frequencies[i])"
+                ],
+                "at": 4,
+                "hl": [
+                  4
+                ],
+                "vars": {
+                  "i": 0
+                },
+                "out": [
+                  "⋮",
+                  "Dice    Frequency",
+                  "----    ---------",
+                  "1        15"
+                ],
+                "cap": "frequencies = [15, 10, 25, 15, 15, 20]"
+              },
               "codeHl": [
                 2
               ]
@@ -6524,7 +6909,35 @@
               "say": "With Frequencies: [15, 10, 25, 15, 15, 20] the rows read 1 15, 2 10, 3 25 and so on down to 6 20.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(\"Dice\\tFrequency\")",
+                  "print(\"----\\t---------\")",
+                  "for i in range(6):",
+                  "    print(i + 1, \"\\t\", frequencies[i])"
+                ],
+                "at": 4,
+                "hl": [
+                  3,
+                  4
+                ],
+                "vars": {
+                  "i": 5
+                },
+                "out": [
+                  "⋮",
+                  "Dice    Frequency",
+                  "----    ---------",
+                  "1        15",
+                  "2        10",
+                  "3        25",
+                  "4        15",
+                  "5        15",
+                  "6        20"
+                ],
+                "cap": "frequencies = [15, 10, 25, 15, 15, 20]"
+              }
             }
           ],
           "tip": null
@@ -6583,14 +6996,40 @@
           "idea": {
             "title": "max() and index()",
             "text": "max(frequencies) gives the biggest count in the list. frequencies.index(value) gives the position of that value, and adding 1 turns the position into the dice number.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "counts = [3, 9, 4]",
+                "print(max(counts))",
+                "print(counts.index(9))"
+              ],
+              "at": 3,
+              "out": [
+                "9",
+                "1"
+              ]
+            }
           },
           "steps": [
             {
               "say": "max() finds the largest count: for [16, 14, 12, 20, 25, 13] it is 25.",
               "math": [],
               "code": "largest = max(frequencies)   # 25",
-              "vis": null,
+              "vis": {
+                "t": "array",
+                "vals": [
+                  16,
+                  14,
+                  12,
+                  20,
+                  25,
+                  13
+                ],
+                "hl": [
+                  4
+                ],
+                "label": "max(frequencies) is 25"
+              },
               "codeHl": [
                 1
               ]
@@ -6599,7 +7038,24 @@
               "say": ".index() says where that count is in the list: 25 is at index 4. Add 1 to get the dice number.",
               "math": [],
               "code": "frequencies.index(largest)       # 4\nfrequencies.index(largest) + 1   # 5",
-              "vis": null,
+              "vis": {
+                "t": "array",
+                "vals": [
+                  16,
+                  14,
+                  12,
+                  20,
+                  25,
+                  13
+                ],
+                "hl": [
+                  4
+                ],
+                "ptr": {
+                  "index 4": 4
+                },
+                "label": "frequencies.index(25) is 4, and 4 + 1 = 5"
+              },
               "codeHl": [
                 2
               ]
@@ -6608,7 +7064,30 @@
               "say": "Print a blank line, then the message. str() turns the count into text so + can join it inside the brackets.",
               "math": [],
               "code": "print()\nlargest = max(frequencies)\nprint(frequencies.index(largest) + 1, \"was rolled the most often (\" + str(largest) + \" times)\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print()",
+                  "largest = max(frequencies)",
+                  "print(frequencies.index(largest) + 1,",
+                  "      \"was rolled the most often (\" + str(largest) + \" times)\")"
+                ],
+                "at": 2,
+                "hl": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "vars": {
+                  "largest": 25
+                },
+                "out": [
+                  "⋮",
+                  "6        13",
+                  ""
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -6617,7 +7096,31 @@
               "say": "The output ends 5 was rolled the most often (25 times). With a tie, index() would give the first, but the question says to ignore ties.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print()",
+                  "largest = max(frequencies)",
+                  "print(frequencies.index(largest) + 1,",
+                  "      \"was rolled the most often (\" + str(largest) + \" times)\")"
+                ],
+                "at": 3,
+                "hl": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "vars": {
+                  "largest": 25
+                },
+                "out": [
+                  "⋮",
+                  "6        13",
+                  "",
+                  "5 was rolled the most often (25 times)"
+                ]
+              }
             }
           ],
           "tip": "Without max(), a loop that keeps the index of the biggest count so far does the same job."
@@ -6671,14 +7174,47 @@
           "idea": {
             "title": "Nested loops",
             "text": "A loop inside a loop: the outer loop goes through the six frequencies, and for each one the inner loop prints that many asterisks. end=\"\" keeps them on one line, and a plain print() then ends the row.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "for n in [3, 1, 2]:",
+                "    for i in range(n):",
+                "        print(\"*\", end=\"\")",
+                "    print()"
+              ],
+              "at": 4,
+              "vars": {
+                "n": 2,
+                "i": 1
+              },
+              "out": [
+                "***",
+                "*",
+                "**"
+              ]
+            }
           },
           "steps": [
             {
               "say": "print(\"*\", end=\"\") prints one * and stays on the same line, because end=\"\" replaces the usual newline with nothing.",
               "math": [],
               "code": "print(\"*\", end=\"\")\nprint(\"*\", end=\"\")\nprint()   # the output so far: **",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(\"*\", end=\"\")",
+                  "print(\"*\", end=\"\")",
+                  "print()"
+                ],
+                "at": 3,
+                "hl": [
+                  1,
+                  2
+                ],
+                "out": [
+                  "**"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -6688,7 +7224,24 @@
               "say": "To print freq asterisks, repeat that freq times with a loop.",
               "math": [],
               "code": "for i in range(freq):\n    print(\"*\", end=\"\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "for i in range(freq):",
+                  "    print(\"*\", end=\"\")"
+                ],
+                "at": 2,
+                "hl": [
+                  1
+                ],
+                "vars": {
+                  "freq": 8,
+                  "i": 7
+                },
+                "out": [
+                  "********"
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -6697,7 +7250,33 @@
               "say": "Put that loop inside one over the frequencies, and after each row call print() to end the line.",
               "math": [],
               "code": "print()\nfor freq in frequencies:\n    for i in range(freq):\n        print(\"*\", end=\"\")\n    print()",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(frequencies.index(largest) + 1,",
+                  "      \"was rolled the most often (\" + str(largest) + \" times)\")",
+                  "print()",
+                  "for freq in frequencies:",
+                  "    for i in range(freq):",
+                  "        print(\"*\", end=\"\")",
+                  "    print()"
+                ],
+                "at": 7,
+                "hl": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "out": [
+                  "⋮",
+                  "4 was rolled the most often (26 times)",
+                  "",
+                  "********"
+                ],
+                "cap": "freq = 8: the first row"
+              },
               "codeHl": [
                 2,
                 5
@@ -6707,7 +7286,36 @@
               "say": "A frequency of 8 gives ********. The paper's sample shows 28 asterisks for the 26 in row 4, a printing slip: your rows will match the counts.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print(frequencies.index(largest) + 1,",
+                  "      \"was rolled the most often (\" + str(largest) + \" times)\")",
+                  "print()",
+                  "for freq in frequencies:",
+                  "    for i in range(freq):",
+                  "        print(\"*\", end=\"\")",
+                  "    print()"
+                ],
+                "at": 7,
+                "hl": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "out": [
+                  "⋮",
+                  "********",
+                  "************",
+                  "**********************",
+                  "**************************",
+                  "**********************",
+                  "**********"
+                ],
+                "cap": "One * per throw counted: 26 in row 4"
+              }
             }
           ],
           "tip": null
@@ -6770,14 +7378,74 @@
           "idea": {
             "title": "Counting in a loop",
             "text": "guess_count starts at 0 and += 1 adds one every time round the loop, so when the user wins it holds the number of guesses taken.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "",
+                "user_guess",
+                "guess_count"
+              ],
+              "rows": [
+                [
+                  "start",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1st guess",
+                  "2",
+                  "1"
+                ],
+                [
+                  "2nd guess",
+                  "3",
+                  "2"
+                ],
+                [
+                  "3rd guess",
+                  "1",
+                  "3"
+                ]
+              ],
+              "hl": [
+                [
+                  3,
+                  2
+                ]
+              ],
+              "cap": "Each guess adds 1, so guess_count counts the guesses"
+            }
           },
           "steps": [
             {
               "say": "guess_count goes up by 1 for every guess, so at the moment the user wins it is the number of guesses.",
               "math": [],
               "code": "        user_guess = int(input(\"Enter your guess: \"))\n        guess_count += 1   #Increase guess_count by 1",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    while (user_guess != secret_number):",
+                  "",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        guess_count += 1   #Increase guess_count by 1",
+                  "        if user_guess == secret_number:",
+                  "            print(\"Congratulations! You win!\")"
+                ],
+                "at": 4,
+                "hl": [
+                  4
+                ],
+                "vars": {
+                  "secret_number": 1,
+                  "user_guess": 1,
+                  "guess_count": 3
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 3",
+                  "Enter your guess: 1"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -6786,7 +7454,32 @@
               "say": "The win message is printed inside the if. Add a second print just below it, at the same indent, so it only appears on a win.",
               "math": [],
               "code": "        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n            print(\"You took\", guess_count, \"guesses.\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    while (user_guess != secret_number):",
+                  "",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        guess_count += 1   #Increase guess_count by 1",
+                  "        if user_guess == secret_number:",
+                  "            print(\"Congratulations! You win!\")",
+                  "            print(\"You took\", guess_count, \"guesses.\")"
+                ],
+                "at": 6,
+                "hl": [
+                  7
+                ],
+                "vars": {
+                  "secret_number": 1,
+                  "user_guess": 1,
+                  "guess_count": 3
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 1",
+                  "Congratulations! You win!"
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -6795,7 +7488,32 @@
               "say": "The commas add the spaces, so after the guesses 2, 3 and 1 it prints You took 3 guesses.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    while (user_guess != secret_number):",
+                  "",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        guess_count += 1   #Increase guess_count by 1",
+                  "        if user_guess == secret_number:",
+                  "            print(\"Congratulations! You win!\")",
+                  "            print(\"You took\", guess_count, \"guesses.\")"
+                ],
+                "at": 7,
+                "hl": [
+                  7
+                ],
+                "vars": {
+                  "secret_number": 1,
+                  "user_guess": 1,
+                  "guess_count": 3
+                },
+                "out": [
+                  "⋮",
+                  "Congratulations! You win!",
+                  "You took 3 guesses."
+                ]
+              }
             }
           ],
           "tip": "Line the new print up with the Congratulations one. Indented less, it would run after every guess, not only on a win."
@@ -6844,20 +7562,87 @@
           "idea": {
             "title": "elif and else",
             "text": "if ... elif ... else runs exactly one branch: the first condition that is True, or the else when none is. A guess is right, too low or too high: three branches.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🎉",
+                  "title": "if ==",
+                  "text": "The guess is the secret number: You win!",
+                  "tone": "good"
+                },
+                {
+                  "icon": "⬇️",
+                  "title": "elif <",
+                  "text": "Not right, and lower: too low."
+                },
+                {
+                  "icon": "⬆️",
+                  "title": "else",
+                  "text": "Not right and not lower: too high."
+                }
+              ],
+              "cap": "The first True test wins: exactly one branch runs"
+            }
           },
           "steps": [
             {
               "say": "A wrong guess is either below the secret number or above it, so the if needs two more branches.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "from": 1,
+                "find": 4,
+                "hl": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "bad": [
+                  4
+                ],
+                "label": "secret_number = 4: 1, 2 and 3 are too low, 5 is too high"
+              }
             },
             {
               "say": "elif user_guess < secret_number catches a guess that is too low.",
               "math": [],
               "code": "        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n            print(\"You took\", guess_count, \"guesses.\")\n        elif user_guess < secret_number:\n            print(\"Sorry! Your guess was too low\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "        if user_guess == secret_number:",
+                  "            print(\"Congratulations! You win!\")",
+                  "            print(\"You took\", guess_count, \"guesses.\")",
+                  "        elif user_guess < secret_number:",
+                  "            print(\"Sorry! Your guess was too low\")"
+                ],
+                "at": 5,
+                "hl": [
+                  4,
+                  5
+                ],
+                "vars": {
+                  "secret_number": 4,
+                  "user_guess": 1,
+                  "guess_count": 1
+                },
+                "out": [
+                  "Welcome to the guessing game!",
+                  "Enter your guess: 1",
+                  "Sorry! Your guess was too low"
+                ]
+              },
               "codeHl": [
                 4,
                 5
@@ -6867,7 +7652,33 @@
               "say": "A guess that is not right and not too low must be too high, so a plain else is enough.",
               "math": [],
               "code": "        elif user_guess < secret_number:\n            print(\"Sorry! Your guess was too low\")\n        else:\n            print(\"Sorry! Your guess was too high\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "        if user_guess == secret_number:",
+                  "            print(\"Congratulations! You win!\")",
+                  "            print(\"You took\", guess_count, \"guesses.\")",
+                  "        elif user_guess < secret_number:",
+                  "            print(\"Sorry! Your guess was too low\")",
+                  "        else:",
+                  "            print(\"Sorry! Your guess was too high\")"
+                ],
+                "at": 7,
+                "hl": [
+                  6,
+                  7
+                ],
+                "vars": {
+                  "secret_number": 4,
+                  "user_guess": 5,
+                  "guess_count": 2
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 5",
+                  "Sorry! Your guess was too high"
+                ]
+              },
               "codeHl": [
                 3,
                 4
@@ -6877,7 +7688,36 @@
               "say": "With a secret number of 4: 1 is too low, 5 too high, 3 too low, and 4 wins in 4 guesses, as in the sample.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "        if user_guess == secret_number:",
+                  "            print(\"Congratulations! You win!\")",
+                  "            print(\"You took\", guess_count, \"guesses.\")",
+                  "        elif user_guess < secret_number:",
+                  "            print(\"Sorry! Your guess was too low\")",
+                  "        else:",
+                  "            print(\"Sorry! Your guess was too high\")"
+                ],
+                "at": 3,
+                "hl": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "vars": {
+                  "secret_number": 4,
+                  "user_guess": 4,
+                  "guess_count": 4
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 4",
+                  "Congratulations! You win!",
+                  "You took 4 guesses."
+                ]
+              }
             }
           ],
           "tip": null
@@ -6917,14 +7757,76 @@
           "idea": {
             "title": "Two conditions on a loop",
             "text": "A while loop runs as long as its condition is True. Joining two tests with and keeps it going only while both hold: not guessed yet, and guesses left.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "not guessed yet",
+                "guesses left",
+                "both: loop again?"
+              ],
+              "rows": [
+                [
+                  "True",
+                  "True",
+                  "True"
+                ],
+                [
+                  "True",
+                  "False",
+                  "False"
+                ],
+                [
+                  "False",
+                  "True",
+                  "False"
+                ],
+                [
+                  "False",
+                  "False",
+                  "False"
+                ]
+              ],
+              "hl": [
+                [
+                  0,
+                  2
+                ]
+              ],
+              "cap": "and is True only when both tests are True"
+            }
           },
           "steps": [
             {
               "say": "The loop checks only one thing, whether the user has guessed it yet, so nothing stops it after three wrong guesses.",
               "math": [],
               "code": "    while (user_guess != secret_number):",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "    while (user_guess != secret_number):",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "guess_game(3)"
+                ],
+                "at": 3,
+                "hl": [
+                  3
+                ],
+                "vars": {
+                  "secret_number": 4,
+                  "user_guess": 2,
+                  "guess_count": 3
+                },
+                "out": [
+                  "⋮",
+                  "Sorry! Your guess was too low"
+                ],
+                "cap": "2 != 4 is still True: the loop asks for a 4th guess"
+              },
               "codeHl": [
                 1
               ]
@@ -6933,7 +7835,31 @@
               "say": "max_guesses_allowed is the 3 passed in by guess_game(3). The user may guess again only while guess_count is less than it.",
               "math": [],
               "code": "def guess_game(max_guesses_allowed):\n    ...\n\nguess_game(3)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "    while (user_guess != secret_number):",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "guess_game(3)"
+                ],
+                "at": 1,
+                "hl": [
+                  1,
+                  8
+                ],
+                "vars": {
+                  "max_guesses_allowed": 3
+                },
+                "out": [
+                  "Welcome to the guessing game!"
+                ],
+                "cap": "guess_game(3) gives max_guesses_allowed the value 3"
+              },
               "codeHl": [
                 1,
                 4
@@ -6943,7 +7869,30 @@
               "say": "Join the two tests with and.",
               "math": [],
               "code": "    while (user_guess != secret_number) and (guess_count < max_guesses_allowed):",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "    while (user_guess != secret_number):",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "guess_game(3)"
+                ],
+                "at": 3,
+                "fix": {
+                  "3": "    while (user_guess != secret_number) and (guess_count < max_guesses_allowed):"
+                },
+                "vars": {
+                  "max_guesses_allowed": 3
+                },
+                "out": [
+                  "Welcome to the guessing game!"
+                ],
+                "cap": "Loop again only while both tests are True"
+              },
               "codeHl": [
                 1
               ]
@@ -6952,7 +7901,33 @@
               "say": "After three wrong guesses guess_count is 3, 3 < 3 is False, and the loop ends, as in the sample with 1, 5 and 2.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "    while (user_guess != secret_number):",
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "guess_game(3)"
+                ],
+                "at": 3,
+                "fix": {
+                  "3": "    while (user_guess != secret_number) and (guess_count < max_guesses_allowed):"
+                },
+                "vars": {
+                  "secret_number": 4,
+                  "user_guess": 2,
+                  "guess_count": 3
+                },
+                "out": [
+                  "⋮",
+                  "Sorry! Your guess was too low"
+                ],
+                "cap": "2 != 4 is True, but 3 < 3 is False: the loop ends"
+              }
             }
           ],
           "tip": "Use <, not <=: with <= the user would get a fourth guess."
@@ -7001,14 +7976,44 @@
           "idea": {
             "title": "int(input())",
             "text": "input() always gives back a string. int() turns it into a whole number, which is what the comparison guess_count < max_guesses_allowed needs.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "text = input(\"Number: \")",
+                "number = int(text)"
+              ],
+              "at": 2,
+              "vars": {
+                "text": "2",
+                "number": 2
+              },
+              "quote": true,
+              "out": [
+                "Number: 2"
+              ],
+              "cap": "\"2\" is a string; int() makes it the number 2"
+            }
           },
           "steps": [
             {
               "say": "guess_game(3) fixes the limit at 3. The number should come from the user instead.",
               "math": [],
               "code": "print(\"Welcome to the guessing game!\")\nguess_game(3)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "guess_game(3)"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "cap": "The limit is always 3"
+              },
               "codeHl": [
                 2
               ]
@@ -7017,7 +8022,28 @@
               "say": "After the welcome, read the limit and turn it into an int straight away.",
               "math": [],
               "code": "print(\"Welcome to the guessing game!\")\nmax_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "max_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))",
+                  "guess_game(3)"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "vars": {
+                  "max_guesses": 2
+                },
+                "out": [
+                  "Welcome to the guessing game!",
+                  "Enter the maximum number of guesses allowed: 2"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -7026,7 +8052,30 @@
               "say": "Pass that variable into the function in place of the 3. Inside guess_game its value becomes max_guesses_allowed.",
               "math": [],
               "code": "max_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))\nguess_game(max_guesses)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "max_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))",
+                  "guess_game(3)"
+                ],
+                "at": 6,
+                "fix": {
+                  "6": "guess_game(max_guesses)"
+                },
+                "vars": {
+                  "max_guesses": 2,
+                  "max_guesses_allowed": 2
+                },
+                "out": [
+                  "Welcome to the guessing game!",
+                  "Enter the maximum number of guesses allowed: 2"
+                ],
+                "cap": "The call passes 2 into max_guesses_allowed"
+              },
               "codeHl": [
                 2
               ]
@@ -7035,7 +8084,26 @@
               "say": "Entering 2 now ends the game after two wrong guesses, as in the sample.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "    ...",
+                  "",
+                  "print(\"Welcome to the guessing game!\")",
+                  "max_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))",
+                  "guess_game(max_guesses)"
+                ],
+                "out": [
+                  "Welcome to the guessing game!",
+                  "Enter the maximum number of guesses allowed: 2",
+                  "Enter your guess: 1",
+                  "Sorry! Your guess was too low",
+                  "Enter your guess: 5",
+                  "Sorry! Your guess was too high"
+                ],
+                "cap": "2 < 2 is False after two guesses: the game ends"
+              }
             }
           ],
           "tip": "Without int() the limit is a string, and guess_count < \"2\" stops the program with a TypeError."
@@ -7085,14 +8153,95 @@
           "idea": {
             "title": "Choosing with if/else",
             "text": "Read the choice first, then let an if/else decide which randint() makes the secret number. Anything that isn't H falls into the else, which is easy.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "i",
+                  "type": "io",
+                  "text": "Input difficulty"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "difficulty == \"H\"?"
+                },
+                {
+                  "id": "h",
+                  "type": "process",
+                  "text": "randint(1, 100)"
+                },
+                {
+                  "id": "e",
+                  "type": "process",
+                  "text": "randint(1, 5)"
+                },
+                {
+                  "id": "g",
+                  "type": "end",
+                  "text": "Start guessing"
+                }
+              ],
+              "edges": [
+                [
+                  "i",
+                  "d"
+                ],
+                [
+                  "d",
+                  "h",
+                  "yes"
+                ],
+                [
+                  "h",
+                  "g"
+                ],
+                [
+                  "d",
+                  "e",
+                  "no"
+                ],
+                [
+                  "e",
+                  "g"
+                ]
+              ],
+              "path": [
+                "i",
+                "d",
+                "h",
+                "g"
+              ],
+              "cap": "Anything but H takes the else: easy"
+            }
           },
           "steps": [
             {
               "say": "The difficulty must be known before the secret number is made, so ask for it at the start of guess_game.",
               "math": [],
               "code": "def guess_game(max_guesses_allowed):\n\n    difficulty = input(\"Enter difficulty E(asy) or H(ard): \")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "",
+                  "    difficulty = input(\"Enter difficulty E(asy) or H(ard): \")",
+                  "    secret_number = randint(1, 5)"
+                ],
+                "at": 3,
+                "hl": [
+                  3
+                ],
+                "vars": {
+                  "difficulty": "H"
+                },
+                "quote": true,
+                "out": [
+                  "⋮",
+                  "Enter the maximum number of guesses allowed: 3",
+                  "Enter difficulty E(asy) or H(ard): H"
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -7101,17 +8250,68 @@
               "say": "If the answer is H, pick the secret number from 1 to 100.",
               "math": [],
               "code": "    if difficulty == \"H\":\n        secret_number = randint(1, 100)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "",
+                  "    difficulty = input(\"Enter difficulty E(asy) or H(ard): \")",
+                  "    if difficulty == \"H\":",
+                  "        secret_number = randint(1, 100)",
+                  "    secret_number = randint(1, 5)"
+                ],
+                "at": 5,
+                "hl": [
+                  4,
+                  5
+                ],
+                "vars": {
+                  "difficulty": "H",
+                  "secret_number": 100
+                },
+                "quote": true,
+                "out": [
+                  "⋮",
+                  "Enter the maximum number of guesses allowed: 3",
+                  "Enter difficulty E(asy) or H(ard): H"
+                ]
+              },
               "codeHl": [
                 1,
                 2
               ]
             },
             {
-              "say": "Otherwise keep the old range, 1 to 5: the old line 7 moves into the else.",
+              "say": "Otherwise keep the old range, 1 to 5: the line that was already there, secret_number = randint(1, 5), moves into the else.",
               "math": [],
               "code": "    if difficulty == \"H\":\n        secret_number = randint(1, 100)\n    else:\n        secret_number = randint(1, 5)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def guess_game(max_guesses_allowed):",
+                  "",
+                  "    difficulty = input(\"Enter difficulty E(asy) or H(ard): \")",
+                  "    if difficulty == \"H\":",
+                  "        secret_number = randint(1, 100)",
+                  "    else:",
+                  "        secret_number = randint(1, 5)"
+                ],
+                "at": 5,
+                "hl": [
+                  6,
+                  7
+                ],
+                "vars": {
+                  "difficulty": "H",
+                  "secret_number": 100
+                },
+                "quote": true,
+                "out": [
+                  "⋮",
+                  "Enter the maximum number of guesses allowed: 3",
+                  "Enter difficulty E(asy) or H(ard): H"
+                ]
+              },
               "codeHl": [
                 3,
                 4
@@ -7121,7 +8321,37 @@
               "say": "The prompts now come in the sample's order: the guesses allowed (before the call), then the difficulty, then the guesses.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "order",
+                  "prompt",
+                  "asked by"
+                ],
+                "rows": [
+                  [
+                    "1st",
+                    "guesses allowed: 3",
+                    "the main program"
+                  ],
+                  [
+                    "2nd",
+                    "difficulty: H",
+                    "start of guess_game"
+                  ],
+                  [
+                    "3rd",
+                    "your guess: 50",
+                    "the while loop"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             }
           ],
           "tip": "The scheme's solution tests difficulty.upper() == \"H\", which also takes a small h."
@@ -7177,14 +8407,50 @@
           "idea": {
             "title": "A list as a memory",
             "text": "An empty list made before the loop can remember every guess: append adds each new one, and x in guesses is True if x has been guessed before.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "guesses = []",
+                "guesses.append(1)",
+                "print(1 in guesses)",
+                "print(3 in guesses)"
+              ],
+              "at": 4,
+              "vars": {
+                "guesses": "[1]"
+              },
+              "out": [
+                "True",
+                "False"
+              ]
+            }
           },
           "steps": [
             {
               "say": "Make an empty list before the loop, beside the other starting values.",
               "math": [],
               "code": "    guess_count = 0\n    user_guess = 0\n    guesses = []   # every number guessed so far",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    guess_count = 0",
+                  "    user_guess = 0",
+                  "    guesses = []   # every number guessed so far"
+                ],
+                "at": 3,
+                "hl": [
+                  3
+                ],
+                "vars": {
+                  "user_guess": 0,
+                  "guess_count": 0,
+                  "guesses": "[]"
+                },
+                "out": [
+                  "⋮",
+                  "Enter difficulty E(asy) or H(ard): E"
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -7193,7 +8459,30 @@
               "say": "After reading a guess, check whether it is already in the list, and if so print the warning.",
               "math": [],
               "code": "        user_guess = int(input(\"Enter your guess: \"))\n        guess_count += 1   #Increase guess_count by 1\n        if user_guess in guesses:\n            print(\"You already guessed this number.\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        guess_count += 1   #Increase guess_count by 1",
+                  "        if user_guess in guesses:",
+                  "            print(\"You already guessed this number.\")"
+                ],
+                "at": 3,
+                "hl": [
+                  3,
+                  4
+                ],
+                "vars": {
+                  "user_guess": 1,
+                  "guess_count": 1,
+                  "guesses": "[]"
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 1"
+                ],
+                "cap": "1 in [] is False: no warning yet"
+              },
               "codeHl": [
                 3,
                 4
@@ -7203,7 +8492,29 @@
               "say": "Then add the guess to the list, so later guesses are checked against it too.",
               "math": [],
               "code": "        if user_guess in guesses:\n            print(\"You already guessed this number.\")\n        guesses.append(user_guess)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        guess_count += 1   #Increase guess_count by 1",
+                  "        if user_guess in guesses:",
+                  "            print(\"You already guessed this number.\")",
+                  "        guesses.append(user_guess)"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "vars": {
+                  "user_guess": 1,
+                  "guess_count": 1,
+                  "guesses": "[1]"
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 1"
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -7212,7 +8523,33 @@
               "say": "Check first, then append: the other way round, every guess would already be in the list. A repeat still counts, so 1, 1, 3 wins in 3 guesses.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "        user_guess = int(input(\"Enter your guess: \"))",
+                  "        guess_count += 1   #Increase guess_count by 1",
+                  "        if user_guess in guesses:",
+                  "            print(\"You already guessed this number.\")",
+                  "        guesses.append(user_guess)"
+                ],
+                "at": 4,
+                "hl": [
+                  3,
+                  4,
+                  5
+                ],
+                "vars": {
+                  "user_guess": 1,
+                  "guess_count": 2,
+                  "guesses": "[1]"
+                },
+                "out": [
+                  "⋮",
+                  "Enter your guess: 1",
+                  "You already guessed this number."
+                ],
+                "cap": "1 in [1] is True; guess_count is 2: a repeat still counts"
+              }
             }
           ],
           "tip": null
@@ -7336,14 +8673,102 @@
           "idea": {
             "title": "A game loop",
             "text": "A while loop plays one round each time through. Everything for a round goes inside it, and the player's answer to Play again? at the end of the round decides whether it goes round again.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "a",
+                  "type": "process",
+                  "text": "score = 0"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "play_again == \"Y\"?"
+                },
+                {
+                  "id": "r",
+                  "type": "process",
+                  "text": "Play one round"
+                },
+                {
+                  "id": "p",
+                  "type": "io",
+                  "text": "Input play_again"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "End"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "a"
+                ],
+                [
+                  "a",
+                  "d"
+                ],
+                [
+                  "d",
+                  "r",
+                  "yes"
+                ],
+                [
+                  "r",
+                  "p"
+                ],
+                [
+                  "p",
+                  "d"
+                ],
+                [
+                  "d",
+                  "e",
+                  "no"
+                ]
+              ],
+              "path": [
+                "s",
+                "a",
+                "d",
+                "r",
+                "p",
+                "d",
+                "e"
+              ],
+              "cap": "The answer to Play again? decides if it goes round again"
+            }
           },
           "steps": [
             {
               "say": "Before the loop: import randint, set the score to 0, and set play_again to \"Y\" so the first round is played.",
               "math": [],
               "code": "from random import randint\n\nscore = 0\nplay_again = \"Y\"",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "score = 0           # the user's score starts at zero",
+                  "play_again = \"Y\"    # so that the first round is played"
+                ],
+                "at": 2,
+                "hl": [
+                  1,
+                  2
+                ],
+                "vars": {
+                  "score": 0,
+                  "play_again": "Y"
+                },
+                "quote": true
+              },
               "codeHl": [
                 3,
                 4
@@ -7353,7 +8778,31 @@
               "say": "Each round, inside while play_again == \"Y\": a new secret number, then the guess read as an int.",
               "math": [],
               "code": "while play_again == \"Y\":\n    secret_number = randint(1, 100)\n    user_guess = int(input(\"Enter your guess: \"))",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "score = 0           # the user's score starts at zero",
+                  "play_again = \"Y\"    # so that the first round is played",
+                  "",
+                  "while play_again == \"Y\":",
+                  "    secret_number = randint(1, 100)",
+                  "    user_guess = int(input(\"Enter your guess: \"))"
+                ],
+                "at": 6,
+                "hl": [
+                  4,
+                  5,
+                  6
+                ],
+                "vars": {
+                  "score": 0,
+                  "secret_number": 31,
+                  "user_guess": 35
+                },
+                "out": [
+                  "Enter your guess: 35"
+                ]
+              },
               "codeHl": [
                 1,
                 2,
@@ -7364,7 +8813,33 @@
               "say": "abs() gives the distance between the numbers whichever is bigger: abs(31 - 35) is 4. An f-string puts all three numbers in one line.",
               "math": [],
               "code": "    difference = abs(secret_number - user_guess)\n    print(f\"Secret number is {secret_number}. You guessed {user_guess}. Difference is {difference}.\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "while play_again == \"Y\":",
+                  "    secret_number = randint(1, 100)",
+                  "    user_guess = int(input(\"Enter your guess: \"))",
+                  "",
+                  "    difference = abs(secret_number - user_guess)",
+                  "    print(f\"Secret number is {secret_number}. \"",
+                  "          f\"You guessed {user_guess}. Difference is {difference}.\")"
+                ],
+                "at": 6,
+                "hl": [
+                  5,
+                  6,
+                  7
+                ],
+                "vars": {
+                  "secret_number": 31,
+                  "user_guess": 35,
+                  "difference": 4
+                },
+                "out": [
+                  "Enter your guess: 35",
+                  "Secret number is 31. You guessed 35. Difference is 4."
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -7374,7 +8849,34 @@
               "say": "Score the round with if/elif: 0 is the jackpot (+100), 20 or less +20, more than 30 loses 30. A difference from 21 to 30 changes nothing.",
               "math": [],
               "code": "    if difference == 0:\n        score = score + 100\n        print(\"JACKPOT!!! You score 100 points\")\n    elif difference <= 20:\n        score = score + 20\n        print(\"You score 20 points\")\n    elif difference > 30:\n        score = score - 30\n        print(\"You lose 30 points\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    if difference == 0:",
+                  "        score = score + 100",
+                  "        print(\"JACKPOT!!! You score 100 points\")",
+                  "    elif difference <= 20:",
+                  "        score = score + 20",
+                  "        print(\"You score 20 points\")",
+                  "    elif difference > 30:",
+                  "        score = score - 30",
+                  "        print(\"You lose 30 points\")"
+                ],
+                "at": 6,
+                "hl": [
+                  1,
+                  4,
+                  7
+                ],
+                "vars": {
+                  "difference": 4,
+                  "score": 20
+                },
+                "out": [
+                  "⋮",
+                  "You score 20 points"
+                ]
+              },
               "codeHl": [
                 1,
                 4,
@@ -7385,7 +8887,33 @@
               "say": "End the round: show the total and ask to play again. Any answer but Y makes the while condition False, and the game ends.",
               "math": [],
               "code": "    print(\"Your total score is:\", score)\n    play_again = input(\"Play again? (Y/N): \")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    elif difference > 30:",
+                  "        score = score - 30",
+                  "        print(\"You lose 30 points\")",
+                  "",
+                  "    print(\"Your total score is:\", score)",
+                  "    play_again = input(\"Play again? (Y/N): \")"
+                ],
+                "at": 6,
+                "hl": [
+                  5,
+                  6
+                ],
+                "vars": {
+                  "score": 20,
+                  "play_again": "Y"
+                },
+                "quote": true,
+                "out": [
+                  "⋮",
+                  "You score 20 points",
+                  "Your total score is: 20",
+                  "Play again? (Y/N): Y"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -7395,7 +8923,70 @@
               "say": "Add comments as you go: they count towards the 5 marks for programming standards. Against secret numbers 31, 6, 54 and 28, the guesses 35, 91, 54 and 50 give totals 20, -10, 90 and 90, as in the example.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "round",
+                  "secret",
+                  "guess",
+                  "difference",
+                  "points",
+                  "total"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "31",
+                    "35",
+                    "4",
+                    "+20",
+                    "20"
+                  ],
+                  [
+                    "2",
+                    "6",
+                    "91",
+                    "85",
+                    "−30",
+                    "−10"
+                  ],
+                  [
+                    "3",
+                    "54",
+                    "54",
+                    "0",
+                    "+100",
+                    "90"
+                  ],
+                  [
+                    "4",
+                    "28",
+                    "50",
+                    "22",
+                    "0",
+                    "90"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "cap": "The totals match the example: 20, −10, 90, 90"
+              }
             }
           ],
           "tip": "Test the edges: a difference of exactly 20 should score 20, and exactly 30 should lose nothing."
@@ -7460,14 +9051,43 @@
           "idea": {
             "title": "print() with a label",
             "text": "print() can show several things separated by commas: a label in quotes, then a variable. Python puts a space between them, so the value appears after the label.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "score = 7",
+                "print(\"Score:\", score)"
+              ],
+              "at": 2,
+              "vars": {
+                "score": 7
+              },
+              "out": [
+                "Score: 7"
+              ]
+            }
           },
           "steps": [
             {
               "say": "Line 7 picks a random fruit and stores it in random_fruit_1, but nothing prints it yet.",
               "math": [],
               "code": "fruits = ['apple', 'cherry', 'orange']\n\nrandom_fruit_1 = choice(fruits)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Question 16(a)",
+                  "# Examination Number:",
+                  "from random import choice",
+                  "",
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "",
+                  "random_fruit_1 = choice(fruits)"
+                ],
+                "at": 7,
+                "hl": [
+                  7
+                ],
+                "cap": "random_fruit_1 holds 'cherry', but nothing is printed yet"
+              },
               "codeHl": [
                 3
               ]
@@ -7476,7 +9096,29 @@
               "say": "Add a print() on the next line: the label in quotes, a comma, then the variable name with no quotes.",
               "math": [],
               "code": "random_fruit_1 = choice(fruits)\nprint(\"Random Fruit 1:\", random_fruit_1)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Question 16(a)",
+                  "# Examination Number:",
+                  "from random import choice",
+                  "",
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "",
+                  "random_fruit_1 = choice(fruits)",
+                  "print(\"Random Fruit 1:\", random_fruit_1)"
+                ],
+                "at": 8,
+                "hl": [
+                  8
+                ],
+                "vars": {
+                  "random_fruit_1": "cherry"
+                },
+                "out": [
+                  "Random Fruit 1: cherry"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -7485,7 +9127,30 @@
               "say": "Run it: it prints the label and then the fruit, for example Random Fruit 1: cherry. Run it again and the fruit can change, because choice() picks at random.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Question 16(a)",
+                  "# Examination Number:",
+                  "from random import choice",
+                  "",
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "",
+                  "random_fruit_1 = choice(fruits)",
+                  "print(\"Random Fruit 1:\", random_fruit_1)"
+                ],
+                "at": 8,
+                "hl": [
+                  8
+                ],
+                "vars": {
+                  "random_fruit_1": "orange"
+                },
+                "out": [
+                  "Random Fruit 1: orange"
+                ],
+                "cap": "Run it again: choice() may pick a different fruit"
+              }
             }
           ],
           "tip": "Keep the variable outside the quotes: print(\"random_fruit_1\") prints the name, not the fruit."
@@ -7529,14 +9194,50 @@
           "idea": {
             "title": "Each call is a new pick",
             "text": "choice(fruits) returns one element of the list at random each time it is called. Three calls give three separate picks, and they can repeat.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "print(choice(fruits))",
+                "print(choice(fruits))",
+                "print(choice(fruits))"
+              ],
+              "at": 3,
+              "out": [
+                "orange",
+                "orange",
+                "cherry"
+              ],
+              "cap": "Three calls, three separate picks"
+            }
           },
           "steps": [
             {
               "say": "Give each new variable its own call to choice(fruits), so each is a fresh random pick.",
               "math": [],
               "code": "random_fruit_2 = choice(fruits)\nrandom_fruit_3 = choice(fruits)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "random_fruit_1 = choice(fruits)",
+                  "print(\"Random Fruit 1:\", random_fruit_1)",
+                  "random_fruit_2 = choice(fruits)",
+                  "random_fruit_3 = choice(fruits)"
+                ],
+                "at": 5,
+                "hl": [
+                  4,
+                  5
+                ],
+                "vars": {
+                  "random_fruit_1": "orange",
+                  "random_fruit_2": "orange",
+                  "random_fruit_3": "cherry"
+                },
+                "out": [
+                  "Random Fruit 1: orange"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -7546,7 +9247,33 @@
               "say": "Print each one with its own label, the same way as part (i). Keep the order 1, 2, 3.",
               "math": [],
               "code": "print(\"Random Fruit 1:\", random_fruit_1)\nrandom_fruit_2 = choice(fruits)\nprint(\"Random Fruit 2:\", random_fruit_2)\nrandom_fruit_3 = choice(fruits)\nprint(\"Random Fruit 3:\", random_fruit_3)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "random_fruit_1 = choice(fruits)",
+                  "print(\"Random Fruit 1:\", random_fruit_1)",
+                  "random_fruit_2 = choice(fruits)",
+                  "print(\"Random Fruit 2:\", random_fruit_2)",
+                  "random_fruit_3 = choice(fruits)",
+                  "print(\"Random Fruit 3:\", random_fruit_3)"
+                ],
+                "at": 7,
+                "hl": [
+                  5,
+                  7
+                ],
+                "vars": {
+                  "random_fruit_1": "orange",
+                  "random_fruit_2": "orange",
+                  "random_fruit_3": "cherry"
+                },
+                "out": [
+                  "Random Fruit 1: orange",
+                  "Random Fruit 2: orange",
+                  "Random Fruit 3: cherry"
+                ]
+              },
               "codeHl": [
                 2,
                 4
@@ -7556,7 +9283,34 @@
               "say": "The picks are independent, so two or even all three can be the same fruit: orange, orange, cherry in the sample run.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "random_fruit_1 = choice(fruits)",
+                  "print(\"Random Fruit 1:\", random_fruit_1)",
+                  "random_fruit_2 = choice(fruits)",
+                  "print(\"Random Fruit 2:\", random_fruit_2)",
+                  "random_fruit_3 = choice(fruits)",
+                  "print(\"Random Fruit 3:\", random_fruit_3)"
+                ],
+                "hl": [
+                  2,
+                  4,
+                  6
+                ],
+                "vars": {
+                  "random_fruit_1": "orange",
+                  "random_fruit_2": "orange",
+                  "random_fruit_3": "cherry"
+                },
+                "out": [
+                  "Random Fruit 1: orange",
+                  "Random Fruit 2: orange",
+                  "Random Fruit 3: cherry"
+                ],
+                "cap": "orange twice: each choice() picks from all three"
+              }
             }
           ],
           "tip": null
@@ -7602,14 +9356,77 @@
           "idea": {
             "title": "if runs code only sometimes",
             "text": "An if statement tests a condition. The indented lines under it run only when the condition is True; == compares two values and is True when they are equal.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "fruit 1 is cherry?"
+                },
+                {
+                  "id": "p",
+                  "type": "io",
+                  "text": "First fruit is cherry"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Carry on"
+                }
+              ],
+              "edges": [
+                [
+                  "d",
+                  "p",
+                  "True"
+                ],
+                [
+                  "p",
+                  "e"
+                ],
+                [
+                  "d",
+                  "e",
+                  "False"
+                ]
+              ],
+              "path": [
+                "d",
+                "p",
+                "e"
+              ],
+              "cap": "The indented line runs only when the test is True"
+            }
           },
           "steps": [
             {
               "say": "The message depends on a condition, so it needs an if. Compare the first fruit with the string 'cherry' using == (two equals signs).",
               "math": [],
               "code": "if random_fruit_1 == 'cherry':",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "random_fruit_3 = choice(fruits)",
+                  "print(\"Random Fruit 3:\", random_fruit_3)",
+                  "",
+                  "if random_fruit_1 == 'cherry':"
+                ],
+                "at": 4,
+                "hl": [
+                  4
+                ],
+                "vars": {
+                  "random_fruit_1": "cherry",
+                  "random_fruit_2": "apple",
+                  "random_fruit_3": "cherry"
+                },
+                "out": [
+                  "⋮",
+                  "Random Fruit 2: apple",
+                  "Random Fruit 3: cherry"
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -7618,7 +9435,30 @@
               "say": "Indent the print() under the if, so it runs only when the test is True.",
               "math": [],
               "code": "if random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "random_fruit_3 = choice(fruits)",
+                  "print(\"Random Fruit 3:\", random_fruit_3)",
+                  "",
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "vars": {
+                  "random_fruit_1": "cherry",
+                  "random_fruit_2": "apple",
+                  "random_fruit_3": "cherry"
+                },
+                "out": [
+                  "⋮",
+                  "Random Fruit 3: cherry",
+                  "First fruit is cherry"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -7627,7 +9467,32 @@
               "say": "The sample has a blank line before the message: print() with nothing in the brackets prints an empty line.",
               "math": [],
               "code": "print(\"Random Fruit 3:\", random_fruit_3)\nprint()\n\nif random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "random_fruit_3 = choice(fruits)",
+                  "print(\"Random Fruit 3:\", random_fruit_3)",
+                  "print()",
+                  "",
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")"
+                ],
+                "at": 6,
+                "hl": [
+                  3
+                ],
+                "vars": {
+                  "random_fruit_1": "cherry",
+                  "random_fruit_2": "apple",
+                  "random_fruit_3": "cherry"
+                },
+                "out": [
+                  "⋮",
+                  "Random Fruit 3: cherry",
+                  "",
+                  "First fruit is cherry"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -7674,14 +9539,69 @@
           "idea": {
             "title": "Comparing two variables",
             "text": "== can compare two variables, not just a variable and a fixed value. It is True when both hold the same string, whichever fruit it is.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "random_fruit_1",
+                "random_fruit_2",
+                "1 == 2"
+              ],
+              "rows": [
+                [
+                  "cherry",
+                  "cherry",
+                  "True"
+                ],
+                [
+                  "apple",
+                  "cherry",
+                  "False"
+                ],
+                [
+                  "orange",
+                  "orange",
+                  "True"
+                ]
+              ],
+              "hl": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "cap": "True whenever the two hold the same fruit"
+            }
           },
           "steps": [
             {
               "say": "This test is not about one particular fruit: it asks whether the two variables hold the same value.",
               "math": [],
               "code": "if random_fruit_1 == random_fruit_2:",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print()",
+                  "",
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")",
+                  "if random_fruit_1 == random_fruit_2:"
+                ],
+                "at": 5,
+                "hl": [
+                  5
+                ],
+                "out": [
+                  "Random Fruit 1: cherry",
+                  "Random Fruit 2: cherry",
+                  "Random Fruit 3: apple",
+                  "",
+                  "First fruit is cherry"
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -7690,7 +9610,30 @@
               "say": "Add it after part (iii) as a separate if, because both messages can appear in the same run.",
               "math": [],
               "code": "if random_fruit_1 == 'cherry':\n    print(\"First fruit is cherry\")\nif random_fruit_1 == random_fruit_2:\n    print(\"First pair match\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print()",
+                  "",
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")",
+                  "if random_fruit_1 == random_fruit_2:",
+                  "    print(\"First pair match\")"
+                ],
+                "at": 6,
+                "hl": [
+                  5,
+                  6
+                ],
+                "out": [
+                  "Random Fruit 1: cherry",
+                  "Random Fruit 2: cherry",
+                  "Random Fruit 3: apple",
+                  "",
+                  "First fruit is cherry",
+                  "First pair match"
+                ]
+              },
               "codeHl": [
                 3,
                 4
@@ -7700,7 +9643,31 @@
               "say": "With cherry, cherry, apple both tests are True, so both messages print, as in the sample run.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print()",
+                  "",
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")",
+                  "if random_fruit_1 == random_fruit_2:",
+                  "    print(\"First pair match\")"
+                ],
+                "at": 6,
+                "hl": [
+                  3,
+                  5
+                ],
+                "out": [
+                  "Random Fruit 1: cherry",
+                  "Random Fruit 2: cherry",
+                  "Random Fruit 3: apple",
+                  "",
+                  "First fruit is cherry",
+                  "First pair match"
+                ],
+                "cap": "Both tests are True: both messages print"
+              }
             }
           ],
           "tip": "Use a new if, not elif: elif would skip this test whenever the first fruit is a cherry."
@@ -7746,20 +9713,106 @@
           "idea": {
             "title": "and: both must be True",
             "text": "Two tests joined by and make a condition that is True only when both tests are True. If either one is False, the whole condition is False.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "1st is cherry",
+                "2nd is cherry",
+                "and"
+              ],
+              "rows": [
+                [
+                  "True",
+                  "True",
+                  "True"
+                ],
+                [
+                  "True",
+                  "False",
+                  "False"
+                ],
+                [
+                  "False",
+                  "True",
+                  "False"
+                ],
+                [
+                  "False",
+                  "False",
+                  "False"
+                ]
+              ],
+              "hl": [
+                [
+                  0,
+                  2
+                ]
+              ],
+              "cap": "Only True and True gives True"
+            }
           },
           "steps": [
             {
               "say": "Two things must be true at once: the first fruit is a cherry, and the second fruit is a cherry.",
               "math": [],
               "code": "random_fruit_1 == 'cherry'\nrandom_fruit_2 == 'cherry'",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "test",
+                  "cherry, cherry, apple"
+                ],
+                "rows": [
+                  [
+                    "random_fruit_1 == 'cherry'",
+                    "True"
+                  ],
+                  [
+                    "random_fruit_2 == 'cherry'",
+                    "True"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "Join the two tests with and, so the message prints only when both are True.",
               "math": [],
               "code": "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':\n    print(\"First pair are cherries\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if random_fruit_1 == random_fruit_2:",
+                  "    print(\"First pair match\")",
+                  "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':",
+                  "    print(\"First pair are cherries\")"
+                ],
+                "at": 4,
+                "hl": [
+                  3,
+                  4
+                ],
+                "vars": {
+                  "random_fruit_1": "cherry",
+                  "random_fruit_2": "cherry",
+                  "random_fruit_3": "apple"
+                },
+                "out": [
+                  "⋮",
+                  "First fruit is cherry",
+                  "First pair match",
+                  "First pair are cherries"
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -7768,7 +9821,31 @@
               "say": "The scheme says the same another way: the first pair match, and the first one is a cherry.",
               "math": [],
               "code": "if (random_fruit_1 == random_fruit_2) and (random_fruit_1 == 'cherry'):\n    print(\"First pair are cherries\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if random_fruit_1 == random_fruit_2:",
+                  "    print(\"First pair match\")",
+                  "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':",
+                  "    print(\"First pair are cherries\")"
+                ],
+                "at": 4,
+                "fix": {
+                  "3": "if (random_fruit_1 == random_fruit_2) and (random_fruit_1 == 'cherry'):"
+                },
+                "vars": {
+                  "random_fruit_1": "cherry",
+                  "random_fruit_2": "cherry",
+                  "random_fruit_3": "apple"
+                },
+                "out": [
+                  "⋮",
+                  "First fruit is cherry",
+                  "First pair match",
+                  "First pair are cherries"
+                ],
+                "cap": "The same test written another way: the same output"
+              },
               "codeHl": [
                 1
               ]
@@ -7851,20 +9928,121 @@
           "idea": {
             "title": "or: at least one must be True",
             "text": "Tests joined by or make a condition that is True when any one of them is True. Three fruits make three pairs, so three tests are joined with or.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "A",
+                "B",
+                "A or B"
+              ],
+              "rows": [
+                [
+                  "True",
+                  "True",
+                  "True"
+                ],
+                [
+                  "True",
+                  "False",
+                  "True"
+                ],
+                [
+                  "False",
+                  "True",
+                  "True"
+                ],
+                [
+                  "False",
+                  "False",
+                  "False"
+                ]
+              ],
+              "hl": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "cap": "One True test is enough"
+            }
           },
           "steps": [
             {
               "say": "Three fruits make three pairs to check: 1 and 2, 1 and 3, 2 and 3.",
               "math": [],
               "code": "random_fruit_1 == random_fruit_2\nrandom_fruit_1 == random_fruit_3\nrandom_fruit_2 == random_fruit_3",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "pair",
+                  "test",
+                  "apple, cherry, apple"
+                ],
+                "rows": [
+                  [
+                    "1 and 2",
+                    "apple == cherry",
+                    "False"
+                  ],
+                  [
+                    "1 and 3",
+                    "apple == apple",
+                    "True"
+                  ],
+                  [
+                    "2 and 3",
+                    "cherry == apple",
+                    "False"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "One matching pair is enough, so join the three tests with or.",
               "math": [],
               "code": "if random_fruit_1 == random_fruit_2 or random_fruit_1 == random_fruit_3 or random_fruit_2 == random_fruit_3:\n    print(\"Matching pair\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")",
+                  "if random_fruit_1 == random_fruit_2:",
+                  "    print(\"First pair match\")",
+                  "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':",
+                  "    print(\"First pair are cherries\")",
+                  "if (random_fruit_1 == random_fruit_2",
+                  "        or random_fruit_1 == random_fruit_3",
+                  "        or random_fruit_2 == random_fruit_3):",
+                  "    print(\"Matching pair\")"
+                ],
+                "at": 7,
+                "hl": [
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "out": [
+                  "Random Fruit 1: apple",
+                  "Random Fruit 2: cherry",
+                  "Random Fruit 3: apple",
+                  ""
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -7873,7 +10051,33 @@
               "say": "Check it with the sample run, apple, cherry, apple: fruits 1 and 3 match, so Matching pair prints, and the tests from (iii), (iv) and (v) print nothing.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if random_fruit_1 == 'cherry':",
+                  "    print(\"First fruit is cherry\")",
+                  "if random_fruit_1 == random_fruit_2:",
+                  "    print(\"First pair match\")",
+                  "if random_fruit_1 == 'cherry' and random_fruit_2 == 'cherry':",
+                  "    print(\"First pair are cherries\")",
+                  "if (random_fruit_1 == random_fruit_2",
+                  "        or random_fruit_1 == random_fruit_3",
+                  "        or random_fruit_2 == random_fruit_3):",
+                  "    print(\"Matching pair\")"
+                ],
+                "at": 10,
+                "hl": [
+                  8
+                ],
+                "out": [
+                  "Random Fruit 1: apple",
+                  "Random Fruit 2: cherry",
+                  "Random Fruit 3: apple",
+                  "",
+                  "Matching pair"
+                ],
+                "cap": "1 and 3 match; the three tests above are False"
+              }
             }
           ],
           "tip": "Don't forget fruits 1 and 3: checking only neighbours (1 and 2, 2 and 3) misses apple, cherry, apple."
@@ -7954,14 +10158,39 @@
           "idea": {
             "title": "Counting with a loop",
             "text": "for i in range(100): runs its body 100 times. Keep each pick in a list and list.count(x) tells you how many times x is in it; counters that go up by 1 do the same job.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "picks = [\"apple\", \"cherry\", \"apple\"]",
+                "print(picks.count(\"apple\"))"
+              ],
+              "at": 2,
+              "out": [
+                "2"
+              ],
+              "cap": "count() says how many times a value is in the list"
+            }
           },
           "steps": [
             {
               "say": "for i in range(100): runs the indented lines 100 times (i goes 0, 1, 2, ..., 99).",
               "math": [],
               "code": "for i in range(100):\n    generated.append(choice(fruits))",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Generate 100 random fruits and keep them in a list",
+                  "for i in range(100):",
+                  "    generated.append(choice(fruits))"
+                ],
+                "at": 2,
+                "hl": [
+                  2
+                ],
+                "vars": {
+                  "i": 0
+                }
+              },
               "codeHl": [
                 1
               ]
@@ -7970,7 +10199,24 @@
               "say": "Each time round, pick a fruit and add it to a list, so all 100 picks are kept.",
               "math": [],
               "code": "generated = []\nfor i in range(100):\n    generated.append(choice(fruits))",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Generate 100 random fruits and keep them in a list",
+                  "generated = []",
+                  "for i in range(100):",
+                  "    generated.append(choice(fruits))"
+                ],
+                "at": 4,
+                "hl": [
+                  2,
+                  4
+                ],
+                "vars": {
+                  "i": 99
+                },
+                "cap": "After the last pass (i = 99) generated holds 100 fruits"
+              },
               "codeHl": [
                 1,
                 3
@@ -7980,7 +10226,30 @@
               "say": "After the loop (back at the left margin), count each fruit in the list and print its name and count.",
               "math": [],
               "code": "for fruit in fruits:\n    print(fruit, generated.count(fruit))",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Generate 100 random fruits and keep them in a list",
+                  "generated = []",
+                  "for i in range(100):",
+                  "    generated.append(choice(fruits))",
+                  "",
+                  "# Count how many times each fruit was generated",
+                  "for fruit in fruits:",
+                  "    print(fruit, generated.count(fruit))"
+                ],
+                "at": 8,
+                "hl": [
+                  7,
+                  8
+                ],
+                "out": [
+                  "⋮",
+                  "apple 33",
+                  "cherry 36",
+                  "orange 31"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -7989,7 +10258,37 @@
               "say": "Another way: a counter for each fruit set to 0 before the loop, and an if/elif inside it that adds 1 to the right one.",
               "math": [],
               "code": "apples = 0\ncherries = 0\noranges = 0\nfor i in range(100):\n    fruit = choice(fruits)\n    if fruit == 'apple':\n        apples += 1\n    elif fruit == 'cherry':\n        cherries += 1\n    else:\n        oranges += 1",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "apples = 0",
+                  "cherries = 0",
+                  "oranges = 0",
+                  "for i in range(100):",
+                  "    fruit = choice(fruits)",
+                  "    if fruit == 'apple':",
+                  "        apples += 1",
+                  "    elif fruit == 'cherry':",
+                  "        cherries += 1",
+                  "    else:",
+                  "        oranges += 1"
+                ],
+                "at": 9,
+                "hl": [
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "vars": {
+                  "fruit": "cherry",
+                  "apples": 33,
+                  "cherries": 36,
+                  "oranges": 31
+                }
+              },
               "codeHl": [
                 6,
                 7,
@@ -8005,7 +10304,33 @@
                 "33 + 36 + 31 = 100"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "print()",
+                  "# Generate 100 random fruits and keep them in a list",
+                  "generated = []",
+                  "for i in range(100):",
+                  "    generated.append(choice(fruits))",
+                  "",
+                  "# Count how many times each fruit was generated",
+                  "for fruit in fruits:",
+                  "    print(fruit, generated.count(fruit))"
+                ],
+                "at": 9,
+                "hl": [
+                  1
+                ],
+                "out": [
+                  "⋮",
+                  "Matching pair",
+                  "",
+                  "apple 33",
+                  "cherry 36",
+                  "orange 31"
+                ],
+                "cap": "33 + 36 + 31 = 100"
+              }
             }
           ],
           "tip": "Print the counts after the loop, not inside it, or you get 100 lines of output."
@@ -8125,14 +10450,115 @@
           "idea": {
             "title": "Loops that wait for something",
             "text": "A while loop repeats for as long as its condition is True. It suits both jobs here: asking again while the answer is wrong, and spinning again until all three fruits match.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "a",
+                  "type": "io",
+                  "text": "Input winning fruit"
+                },
+                {
+                  "id": "b",
+                  "type": "decision",
+                  "text": "In fruits?"
+                },
+                {
+                  "id": "c",
+                  "type": "io",
+                  "text": "Error, ask again"
+                },
+                {
+                  "id": "d",
+                  "type": "process",
+                  "text": "Spin 3 fruits"
+                },
+                {
+                  "id": "e",
+                  "type": "decision",
+                  "text": "All 3 match?"
+                },
+                {
+                  "id": "f",
+                  "type": "io",
+                  "text": "Winner after n tries"
+                }
+              ],
+              "edges": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c",
+                  "no"
+                ],
+                [
+                  "c",
+                  "b"
+                ],
+                [
+                  "b",
+                  "d",
+                  "yes"
+                ],
+                [
+                  "d",
+                  "e"
+                ],
+                [
+                  "e",
+                  "d",
+                  "no"
+                ],
+                [
+                  "e",
+                  "f",
+                  "yes"
+                ]
+              ],
+              "path": [
+                "a",
+                "b",
+                "c",
+                "b",
+                "d",
+                "e",
+                "d",
+                "e",
+                "f"
+              ],
+              "cap": "Two while loops: one asks again, one spins again"
+            }
           },
           "steps": [
             {
               "say": "Start as in part (a): import choice, make the list and print it under its heading.",
               "math": [],
               "code": "from random import choice\n\nfruits = ['apple', 'cherry', 'orange']\nprint(\"The initial list of fruits is:\")\nprint(fruits)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "from random import choice",
+                  "",
+                  "# The list of three starting fruits, displayed",
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "print(\"The initial list of fruits is:\")",
+                  "print(fruits)",
+                  "print()"
+                ],
+                "at": 6,
+                "hl": [
+                  4,
+                  5,
+                  6
+                ],
+                "out": [
+                  "The initial list of fruits is:",
+                  "['apple', 'cherry', 'orange']"
+                ]
+              },
               "codeHl": [
                 3,
                 4,
@@ -8143,7 +10569,31 @@
               "say": "Read the extra fruit with input() and add it to the end of the list with append(); then print the list of 4.",
               "math": [],
               "code": "extra_fruit = input(\"Enter an additional fruit: \")\nfruits.append(extra_fruit)\nprint(\"The list of 4 fruits is:\")\nprint(fruits)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Read one more fruit and add it to the end of the list",
+                  "extra_fruit = input(\"Enter an additional fruit: \")",
+                  "fruits.append(extra_fruit)",
+                  "print(\"The list of 4 fruits is:\")",
+                  "print(fruits)",
+                  "print()"
+                ],
+                "at": 5,
+                "hl": [
+                  2,
+                  3
+                ],
+                "vars": {
+                  "extra_fruit": "kiwi"
+                },
+                "out": [
+                  "⋮",
+                  "Enter an additional fruit: kiwi",
+                  "The list of 4 fruits is:",
+                  "['apple', 'cherry', 'orange', 'kiwi']"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -8153,7 +10603,31 @@
               "say": "Validate the winning fruit: ask once, then a while loop shows the error and asks again for as long as the answer is not in fruits.",
               "math": [],
               "code": "winning_fruit = input(\"Nominate your winning fruit: \")\nwhile winning_fruit not in fruits:\n    print(\"Error: winning fruit must be in the list\")\n    winning_fruit = input(\"Nominate your winning fruit: \")\nprint(\"The winning fruit you selected is\", winning_fruit)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Ask for the winning fruit, and keep asking while it is not in the list",
+                  "winning_fruit = input(\"Nominate your winning fruit: \")",
+                  "while winning_fruit not in fruits:",
+                  "    print(\"Error: winning fruit must be in the list\")",
+                  "    winning_fruit = input(\"Nominate your winning fruit: \")",
+                  "print(\"The winning fruit you selected is\", winning_fruit)",
+                  "print()"
+                ],
+                "at": 6,
+                "hl": [
+                  3,
+                  4,
+                  5
+                ],
+                "out": [
+                  "⋮",
+                  "Nominate your winning fruit: pear",
+                  "Error: winning fruit must be in the list",
+                  "Nominate your winning fruit: orange",
+                  "The winning fruit you selected is orange"
+                ]
+              },
               "codeHl": [
                 2,
                 3,
@@ -8164,7 +10638,35 @@
               "say": "Spin: each time round, add 1 to tries and pick three fruits; break ends the loop when all three are the winning fruit.",
               "math": [],
               "code": "tries = 0\nwhile True:\n    tries = tries + 1\n    fruit_1 = choice(fruits)\n    fruit_2 = choice(fruits)\n    fruit_3 = choice(fruits)\n    if fruit_1 == winning_fruit and fruit_2 == winning_fruit and fruit_3 == winning_fruit:\n        break",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# Spin three random fruits until all three are the winning fruit,",
+                  "# counting the tries",
+                  "tries = 0",
+                  "while True:",
+                  "    tries = tries + 1",
+                  "    fruit_1 = choice(fruits)",
+                  "    fruit_2 = choice(fruits)",
+                  "    fruit_3 = choice(fruits)",
+                  "    if (fruit_1 == winning_fruit and fruit_2 == winning_fruit",
+                  "            and fruit_3 == winning_fruit):",
+                  "        break"
+                ],
+                "at": 11,
+                "hl": [
+                  5,
+                  9,
+                  10,
+                  11
+                ],
+                "vars": {
+                  "tries": 27,
+                  "fruit_1": "orange",
+                  "fruit_2": "orange",
+                  "fruit_3": "orange"
+                }
+              },
               "codeHl": [
                 3,
                 7,
@@ -8177,7 +10679,30 @@
                 "\\tfrac{1}{4} \\times \\tfrac{1}{4} \\times \\tfrac{1}{4} = \\tfrac{1}{64}"
               ],
               "code": "print(\"Winner after\", tries, \"tries\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "    if (fruit_1 == winning_fruit and fruit_2 == winning_fruit",
+                  "            and fruit_3 == winning_fruit):",
+                  "        break",
+                  "",
+                  "# Display the result",
+                  "print(\"Winner after\", tries, \"tries\")"
+                ],
+                "at": 6,
+                "hl": [
+                  6
+                ],
+                "vars": {
+                  "tries": 27
+                },
+                "out": [
+                  "⋮",
+                  "The winning fruit you selected is orange",
+                  "",
+                  "Winner after 27 tries"
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -8186,7 +10711,35 @@
               "say": "Put a # comment above each block saying what it does: comments are part of the 10 marks for programming standards.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "# The list of three starting fruits, displayed",
+                  "fruits = ['apple', 'cherry', 'orange']",
+                  "...",
+                  "# Read one more fruit and add it to the end of the list",
+                  "extra_fruit = input(\"Enter an additional fruit: \")",
+                  "...",
+                  "# Ask for the winning fruit, and keep asking while it is not in the list",
+                  "winning_fruit = input(\"Nominate your winning fruit: \")",
+                  "...",
+                  "# Spin three random fruits until all three are the winning fruit,",
+                  "# counting the tries",
+                  "tries = 0",
+                  "...",
+                  "# Display the result",
+                  "print(\"Winner after\", tries, \"tries\")"
+                ],
+                "hl": [
+                  1,
+                  4,
+                  7,
+                  10,
+                  11,
+                  14
+                ],
+                "cap": "A # comment above each block says what it does"
+              }
             }
           ],
           "tip": "Test both paths: a fruit in the list, and one that isn't (like pear), to see the error and the second prompt."

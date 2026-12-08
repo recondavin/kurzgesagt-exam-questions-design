@@ -1,0 +1,186 @@
+{
+ "chapter": 10,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:10:s6-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "x = 5; x = x + 1; print(x). What is shown?",
+   "right": "6",
+   "wrong": [
+    "5",
+    "x + 1",
+    "An error: x is on both sides"
+   ],
+   "why": "The right side is worked out first, 5 + 1 = 6, and then stored back in x. print shows the new value, 6.",
+   "hook": "= means \"store\", not \"equals\": right side first.",
+   "keys": [
+    "The right side is worked out first"
+   ]
+  },
+  {
+   "id": "warm:10:s6-2",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "How many lines does for i in range(4): print(i) print, and what are they?",
+   "right": "4 lines: 0 to 3",
+   "wrong": [
+    "3 lines: 0 to 2",
+    "5 lines: 0 to 4",
+    "4 lines: 1 to 4"
+   ],
+   "why": "range(4) starts at 0 and stops before 4, so i is 0, 1, 2 and 3: four passes.",
+   "hook": "range(n): n numbers, 0 up to n − 1.",
+   "keys": [
+    "starts at 0 and stops before 4"
+   ]
+  },
+  {
+   "id": "warm:10:s6-3",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "nums = [10, 20, 30]. What is nums[1]?",
+   "right": "20",
+   "wrong": [
+    "10",
+    "30",
+    "An error"
+   ],
+   "why": "Indexes start at 0, so nums[0] is 10 and nums[1] is the second item, 20.",
+   "hook": "The first item is at index 0.",
+   "keys": [
+    "Indexes start at 0"
+   ]
+  },
+  {
+   "id": "warm:10:s6-4",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does 'kiwi' in ['apple', 'kiwi'] give?",
+   "right": "True",
+   "wrong": [
+    "False",
+    "1",
+    "'kiwi'"
+   ],
+   "why": "in checks whether the item is somewhere in the list and gives True or False. kiwi is there, at index 1, so True.",
+   "hook": "in asks a yes/no question: is it in the list?",
+   "keys": [
+    "gives True or False"
+   ]
+  },
+  {
+   "id": "warm:10:s6-5",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "print(\"Hi\", end=\"\"); print(\"there\"). What is shown?",
+   "right": "Hithere",
+   "wrong": [
+    "Hi / there",
+    "Hi\"\"there",
+    "Hi"
+   ],
+   "why": "end=\"\" replaces the usual new line with nothing, so the next print carries on straight after Hi with no space.",
+   "hook": "end=\"\" glues the next print onto this line.",
+   "keys": [
+    "end=\"\" replaces the usual new line with nothing"
+   ]
+  },
+  {
+   "id": "warm:10:s6-6",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "x = 7; print(x > 3 and x < 5). What is shown?",
+   "right": "False",
+   "wrong": [
+    "True",
+    "7",
+    "An error"
+   ],
+   "why": "x > 3 is True but x < 5 is False, and and needs both to be True, so the result is False.",
+   "hook": "and: one False makes it all False.",
+   "keys": [
+    "and needs both to be True"
+   ]
+  },
+  {
+   "id": "warm:10:s6-7",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "nums = [4, 9, 2]; nums.append(7); print(nums). What is shown?",
+   "right": "[4, 9, 2, 7]",
+   "wrong": [
+    "[7, 4, 9, 2]",
+    "[4, 9, 2]",
+    "None"
+   ],
+   "why": ".append() changes the list itself, adding 7 at the end. It returns None, so print(nums.append(7)) would show None.",
+   "hook": "append adds to the end and changes the list itself.",
+   "keys": [
+    "adding 7 at the end"
+   ]
+  },
+  {
+   "id": "warm:10:s6-8",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "print(int(\"5\") + 3). What is shown?",
+   "right": "8",
+   "wrong": [
+    "53",
+    "An error",
+    "\"8\""
+   ],
+   "why": "int(\"5\") turns the text \"5\" into the number 5, and 5 + 3 = 8. \"5\" + \"3\" would join to 53, and \"5\" + 3 is an error.",
+   "hook": "Turn text into a number with int() before doing maths.",
+   "keys": [
+    "turns the text \"5\" into the number 5"
+   ]
+  },
+  {
+   "id": "warm:10:s6-9",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "x = 25. if x > 10: print(\"A\") is followed by elif x > 20: print(\"B\"). What is shown? (/ marks a new line)",
+   "right": "A",
+   "wrong": [
+    "B",
+    "A / B",
+    "Nothing"
+   ],
+   "why": "Only the first True branch of an if/elif chain runs. 25 > 10 is True, so A prints and the elif is never checked.",
+   "hook": "if/elif: the first True test wins, the rest are skipped.",
+   "keys": [
+    "Only the first True branch"
+   ]
+  },
+  {
+   "id": "warm:10:s6-10",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "count = 0 is set before a loop that runs 3 times, and the loop body is count += 2. What is count after the loop?",
+   "right": "6",
+   "wrong": [
+    "2",
+    "3",
+    "8"
+   ],
+   "why": "count starts at 0 and gains 2 on each of the 3 passes: 0 + 2 + 2 + 2 = 6. Setting count = 0 inside the loop would leave 2.",
+   "hook": "A running total starts before the loop and grows inside it.",
+   "keys": [
+    "0 + 2 + 2 + 2 = 6"
+   ]
+  }
+ ]
+}

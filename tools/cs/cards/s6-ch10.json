@@ -1,0 +1,953 @@
+{
+ "chapter": 10,
+ "cards": [
+  {
+   "id": "2022-Q16:(a)(i):1",
+   "from": "2022-Q16",
+   "q": "A dice program's first line is print(\"Dice simulation program\"). Its first line of output must become Dice simulation and analysis program. What is the best change?",
+   "right": "Edit the words inside those quotes",
+   "wrong": [
+    "Add a new print line after it",
+    "Put a # in front of that line",
+    "Rename the Python file"
+   ],
+   "why": "Only the text inside the quotes is shown, so editing it there changes the first line of output. A second print would show two titles; a # would show none.",
+   "hook": "Change the words between the quotes, nothing else.",
+   "keys": [
+    "Only the text inside the quotes is shown"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(i):2",
+   "from": "2022-Q16",
+   "q": "What does print(\"Dice simulation\", \"and analysis program\") show?",
+   "right": "Dice simulation and analysis program",
+   "wrong": [
+    "Dice simulation, and analysis program",
+    "Dice simulation / and analysis program",
+    "\"Dice simulation\" \"and analysis program\""
+   ],
+   "why": "print puts one space between items separated by commas, on one line. The commas and quotes are not printed, so the two parts make the title.",
+   "hook": "Commas in print: one space each, all on one line.",
+   "keys": [
+    "one space between items separated by commas"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(ii):1",
+   "from": "2022-Q16",
+   "q": "frequencies = [14, 15, 0, 0, 0, 0]. Which line prints: Frequencies: [14, 15, 0, 0, 0, 0]",
+   "right": "`print(\"Frequencies:\", frequencies)`",
+   "wrong": [
+    "`print(\"Frequencies:\", \"frequencies\")`",
+    "`print(\"Frequencies:\" + frequencies)`",
+    "`print(\"Frequencies: frequencies\")`"
+   ],
+   "why": "The label is in quotes and the list name is not, so the list's contents are shown; the comma adds a space. + fails: a string and a list can't be joined.",
+   "hook": "Label in quotes, a comma, then the variable with no quotes.",
+   "keys": [
+    "the list name is not",
+    "the comma adds a space"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(ii):2",
+   "from": "2022-Q16",
+   "q": "A for loop runs 100 times, adding each dice throw to a count in frequencies. Where must print(\"Frequencies:\", frequencies) go to show the list once, with all 100 throws counted?",
+   "right": "After the loop, not indented",
+   "wrong": [
+    "Inside the loop, indented",
+    "Before the loop starts",
+    "Inside the if that adds 1"
+   ],
+   "why": "Inside the loop it would print 100 times; before it the list is still all 0s. After the loop, unindented, it runs once with every throw counted.",
+   "hook": "Print the totals once the loop has finished.",
+   "keys": [
+    "After the loop, unindented, it runs once"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(iii):1",
+   "from": "2022-Q16",
+   "q": "frequencies holds the count of 1s at index 0, up to the count of 6s at index 5. A 4 has just been thrown. Which line counts it?",
+   "right": "`frequencies[3] = frequencies[3] + 1`",
+   "wrong": [
+    "`frequencies[4] = frequencies[4] + 1`",
+    "`frequencies[3] = 1`",
+    "`frequencies[3] == frequencies[3] + 1`"
+   ],
+   "why": "Indexes start at 0, so the count for a 4 is at index 4 − 1 = 3. The line must add 1 to what is there: = 1 resets it and == only compares.",
+   "hook": "Dice number minus 1 gives the index.",
+   "keys": [
+    "Indexes start at 0",
+    "index 4 − 1 = 3"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(iii):2",
+   "from": "2022-Q16",
+   "q": "frequencies = [0, 0, 0, 0, 0, 0] holds the counts for 1 to 6. Instead of an elif for each number, which single line counts any throw_result from 1 to 6?",
+   "right": "`frequencies[throw_result - 1] += 1`",
+   "wrong": [
+    "`frequencies[throw_result] += 1`",
+    "`frequencies[throw_result - 1] = 1`",
+    "`frequencies.append(throw_result)`"
+   ],
+   "why": "throw_result − 1 turns 1 to 6 into indexes 0 to 5, and += 1 adds one to that count. Without the − 1 a six looks for index 6, which does not exist.",
+   "hook": "throw − 1 is the index; += 1 adds to the count.",
+   "keys": [
+    "turns 1 to 6 into indexes 0 to 5"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(iv):1",
+   "from": "2022-Q16",
+   "q": "A dice program ends with print(\"Results:\", results), which shows all 100 throws. What is the simplest way to stop that list being printed without deleting the line?",
+   "right": "Put # at the start of that line",
+   "wrong": [
+    "Put # at the end of that line",
+    "Put // at the start of that line",
+    "Change it to results = []"
+   ],
+   "why": "# turns the whole line into a comment, so Python skips it and the list is not printed. A # at the end changes nothing, and // is not a comment in Python.",
+   "hook": "Comment it out: # at the front.",
+   "keys": [
+    "# turns the whole line into a comment"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(iv):2",
+   "from": "2022-Q16",
+   "q": "Three lines of a program are print(\"Title\"), then #print(\"Results\"), then print(\"Frequencies\"). What is shown? (/ marks a new line)",
+   "right": "Title / Frequencies",
+   "wrong": [
+    "Title / Results / Frequencies",
+    "Title",
+    "Title / #print(\"Results\") / Frequencies"
+   ],
+   "why": "Only the line starting with # is skipped. The lines before and after it still run, each print on its own line.",
+   "hook": "# switches off one line, not the rest of the program.",
+   "keys": [
+    "Only the line starting with # is skipped"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(v):1",
+   "from": "2022-Q16",
+   "q": "Which line prints the two column headings Dice and Frequency on the same line, with a gap between them?",
+   "right": "`print(\"Dice\", \"Frequency\")`",
+   "wrong": [
+    "`print(\"Dice\" + \"Frequency\")`",
+    "`print(\"Dice\"); print(\"Frequency\")`",
+    "`print(Dice, Frequency)`"
+   ],
+   "why": "A comma in print puts a space between the items, on one line. + joins them with no gap, two prints use two lines, and without quotes Python looks for variables.",
+   "hook": "Comma = a gap on the same line; a new print = a new line.",
+   "keys": [
+    "A comma in print puts a space between the items"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(v):2",
+   "from": "2022-Q16",
+   "q": "frequencies holds the counts for dice numbers 1 to 6 at indexes 0 to 5. Which loop gives one pass, and one table row, for each dice number?",
+   "right": "`for i in range(6):`",
+   "wrong": [
+    "`for i in range(1, 6):`",
+    "`for i in range(7):`",
+    "`for i in range(5):`"
+   ],
+   "why": "range(6) gives 0, 1, 2, 3, 4, 5: one index for each of the six counts. range(1, 6) skips index 0, range(5) misses the last and range(7) goes past the end.",
+   "hook": "range(n) gives n numbers, starting at 0.",
+   "keys": [
+    "range(6) gives 0, 1, 2, 3, 4, 5"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(v):3",
+   "from": "2022-Q16",
+   "q": "frequencies = [15, 10, 25, 15, 15, 20] and i = 2. What does print(i + 1, frequencies[i]) show?",
+   "right": "3 25",
+   "wrong": [
+    "2 25",
+    "3 10",
+    "3 15"
+   ],
+   "why": "Indexes start at 0, so frequencies[2] is the third count, 25. i + 1 turns index 2 into dice number 3, and print puts a space between them.",
+   "hook": "Index i holds the count for dice number i + 1.",
+   "keys": [
+    "frequencies[2] is the third count, 25"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vi):1",
+   "from": "2022-Q16",
+   "q": "frequencies = [16, 14, 12, 20, 25, 13] holds the counts for dice numbers 1 to 6. What does max(frequencies) give?",
+   "right": "25",
+   "wrong": [
+    "5",
+    "4",
+    "6"
+   ],
+   "why": "max() returns the largest value in the list, the count 25. It sits at index 4, which is dice number 5; len() would give 6.",
+   "hook": "max() finds the biggest value, not where it is.",
+   "keys": [
+    "max() returns the largest value in the list"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vi):2",
+   "from": "2022-Q16",
+   "q": "frequencies = [16, 14, 12, 20, 25, 13] holds the counts for 1 to 6, and largest = 25. Which expression gives the dice number rolled most often, 5?",
+   "right": "`frequencies.index(largest) + 1`",
+   "wrong": [
+    "`frequencies.index(largest)`",
+    "`frequencies[largest]`",
+    "`frequencies.index(largest + 1)`"
+   ],
+   "why": ".index() gives the position of 25, which is 4 because indexes start at 0. Adding 1 turns that index into the dice number, 5.",
+   "hook": "Position + 1 = dice number.",
+   "keys": [
+    ".index() gives the position of 25"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vi):3",
+   "from": "2022-Q16",
+   "q": "largest = 25. Which expression gives the text (25 times)?",
+   "right": "`\"(\" + str(largest) + \" times)\"`",
+   "wrong": [
+    "`\"(\" + largest + \" times)\"`",
+    "`\"(largest times)\"`",
+    "`\"(\" + \"largest\" + \" times)\"`"
+   ],
+   "why": "+ only joins strings, so the number 25 must become \"25\" with str() first. Without str() it is a TypeError, and in quotes largest is just a word.",
+   "hook": "Joining with +? Turn numbers into text with str().",
+   "keys": [
+    "+ only joins strings"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vii):1",
+   "from": "2022-Q16",
+   "q": "What does this loop print: for freq in [3, 1, 2]: print(freq) (/ marks a new line)",
+   "right": "3 / 1 / 2",
+   "wrong": [
+    "0 / 1 / 2",
+    "3",
+    "[3, 1, 2]"
+   ],
+   "why": "for freq in a list hands over each value in turn, not its index, so the print runs 3 times and shows 3, 1, 2.",
+   "hook": "for x in a list gives you the values themselves.",
+   "keys": [
+    "each value in turn, not its index"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vii):2",
+   "from": "2022-Q16",
+   "q": "What does this loop show: for i in range(3): print(\"*\", end=\"\")",
+   "right": "***",
+   "wrong": [
+    "* / * / *",
+    "****",
+    "**"
+   ],
+   "why": "range(3) runs the loop 3 times, and end=\"\" stops print moving to a new line, so the three * sit together: ***.",
+   "hook": "end=\"\" keeps the next print on the same line.",
+   "keys": [
+    "end=\"\" stops print moving to a new line"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vii):3",
+   "from": "2022-Q16",
+   "q": "What does print(\"*\" * 4) show? (/ marks a new line)",
+   "right": "****",
+   "wrong": [
+    "* / * / * / *",
+    "*4",
+    "An error: text times a number"
+   ],
+   "why": "A string times a whole number repeats it, so \"*\" * 4 is \"****\", with no spaces in between.",
+   "hook": "Text × n repeats the text n times.",
+   "keys": [
+    "A string times a whole number repeats it"
+   ]
+  },
+  {
+   "id": "2022-Q16:(a)(vii):4",
+   "from": "2022-Q16",
+   "q": "An outer loop goes through the counts and an inner loop prints that many stars with print(\"*\", end=\"\"). Where must a plain print() go so each count gets its own row of stars?",
+   "right": "After the inner loop, inside the outer",
+   "wrong": [
+    "Inside the inner loop",
+    "After both loops",
+    "Before the outer loop"
+   ],
+   "why": "print() ends the line. After the inner loop but inside the outer one it runs once per row; inside the inner loop it puts each star on its own line.",
+   "hook": "One print() per row: under the inner loop, in the outer loop.",
+   "keys": [
+    "it runs once per row"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(i):1",
+   "from": "2023-Q16",
+   "q": "guess_count = 3. What does print(\"You took\", guess_count, \"guesses.\") show?",
+   "right": "You took 3 guesses.",
+   "wrong": [
+    "You took guess_count guesses.",
+    "You took, 3, guesses.",
+    "\"You took\" 3 \"guesses.\""
+   ],
+   "why": "guess_count has no quotes, so its value 3 is shown, and print puts one space between the comma-separated items. The commas are not printed.",
+   "hook": "Commas in print: each one becomes a single space.",
+   "keys": [
+    "its value 3 is shown",
+    "one space between"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(i):2",
+   "from": "2023-Q16",
+   "q": "guess_count = 3. What does print(\"You took {guess_count} guesses.\") show? (There is no f before the quotes.)",
+   "right": "You took {guess_count} guesses.",
+   "wrong": [
+    "You took 3 guesses.",
+    "You took {3} guesses.",
+    "An error: unknown braces"
+   ],
+   "why": "Without the f the braces are ordinary characters, so the text prints as it is. f\"You took {guess_count} guesses.\" would put 3 in its place.",
+   "hook": "No f, no filling in: braces need the f in front.",
+   "keys": [
+    "Without the f the braces are ordinary characters"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(i):3",
+   "from": "2023-Q16",
+   "q": "In a guessing loop, guess_count goes up after each guess and if user_guess == secret_number: prints the win message. Where should the line that prints You took 3 guesses. go?",
+   "right": "Inside that if, with the win message",
+   "wrong": [
+    "Inside the loop, before the if",
+    "Before the while loop",
+    "In an else after the if"
+   ],
+   "why": "Lines indented inside the if run only on a correct guess, so the count prints once, when the user wins. Before the if it would print after every guess.",
+   "hook": "Put the message where the event happens: inside its if.",
+   "keys": [
+    "run only on a correct guess"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(ii):1",
+   "from": "2023-Q16",
+   "q": "A guess is wrong. Which test is True when the guess is too low?",
+   "right": "`user_guess < secret_number`",
+   "wrong": [
+    "`user_guess > secret_number`",
+    "`secret_number < user_guess`",
+    "`user_guess < \"secret_number\"`"
+   ],
+   "why": "Too low means the guess is smaller than the secret number. secret_number < user_guess means the guess is bigger, and the quotes would compare with text.",
+   "hook": "Read < as \"is smaller than\": guess smaller = too low.",
+   "keys": [
+    "the guess is smaller than the secret number"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(ii):2",
+   "from": "2023-Q16",
+   "q": "user_guess = 5 and secret_number = 5. if user_guess == secret_number: print(\"Win\"), then a separate if user_guess < secret_number: print(\"Low\") with else: print(\"High\"). What is shown? (/ marks a new line)",
+   "right": "Win / High",
+   "wrong": [
+    "Win",
+    "Win / Low",
+    "High"
+   ],
+   "why": "The second if is a new test: 5 < 5 is False, so its else prints High as well. Using elif makes one chain, so only Win would show.",
+   "hook": "One chain = if, elif, else. A second if starts a new chain.",
+   "keys": [
+    "The second if is a new test",
+    "Using elif makes one chain"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(ii):3",
+   "from": "2023-Q16",
+   "q": "In if user_guess == secret_number: … elif user_guess < secret_number: … else: …, when does the else part run?",
+   "right": "When the guess is higher",
+   "wrong": [
+    "When the guess is lower",
+    "After every guess",
+    "When the guess is right"
+   ],
+   "why": "elif and else are reached only when every test above them was False. Not equal and not lower leaves only higher, so else means too high.",
+   "hook": "else catches whatever the tests above it left over.",
+   "keys": [
+    "only when every test above them was False"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(iii):1",
+   "from": "2023-Q16",
+   "q": "count is the number of guesses made so far and limit is the most allowed. A loop must keep going while the guess is wrong and the user still has guesses left. Which condition does that?",
+   "right": "`guess != secret and count < limit`",
+   "wrong": [
+    "`guess != secret or count < limit`",
+    "`guess != secret and count <= limit`",
+    "`guess == secret and count < limit`"
+   ],
+   "why": "and needs both tests True, so the loop stops as soon as the guess is right or the guesses run out. With or it would only stop when both happen.",
+   "hook": "Keep going only while ALL the reasons to continue hold: and.",
+   "keys": [
+    "and needs both tests True"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(iii):2",
+   "from": "2023-Q16",
+   "q": "limit = 3 and count starts at 0, going up by 1 after each guess. With while count < limit:, how many guesses can the user make?",
+   "right": "3",
+   "wrong": [
+    "2",
+    "4",
+    "1"
+   ],
+   "why": "The test passes for count = 0, 1 and 2; then 3 < 3 is False, so the loop runs 3 times. <= would allow a 4th guess.",
+   "hook": "Start at 0 and use <: the loop runs limit times.",
+   "keys": [
+    "3 < 3 is False"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(iv):1",
+   "from": "2023-Q16",
+   "q": "The user types 3 at max_guesses = input(\"Enter the maximum number of guesses allowed: \"). What is max_guesses?",
+   "right": "The string \"3\"",
+   "wrong": [
+    "The integer 3",
+    "The float 3.0",
+    "Whatever type was typed"
+   ],
+   "why": "input() always returns a string, even when digits are typed. int(input(...)) turns \"3\" into the number 3 so it can be compared with a count.",
+   "hook": "input() gives text: wrap it in int() to get a number.",
+   "keys": [
+    "input() always returns a string"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(iv):2",
+   "from": "2023-Q16",
+   "q": "def guess_game(max_guesses_allowed): runs the game, and the user's number is in max_guesses. Which call starts the game with that number of guesses?",
+   "right": "`guess_game(max_guesses)`",
+   "wrong": [
+    "`guess_game(3)`",
+    "`guess_game(\"max_guesses\")`",
+    "`guess_game()`"
+   ],
+   "why": "The value in the call's brackets is copied into the parameter max_guesses_allowed. guess_game(3) still allows 3, and quotes would pass the word, not the number.",
+   "hook": "What goes in the call's brackets becomes the parameter.",
+   "keys": [
+    "copied into the parameter max_guesses_allowed"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(v):1",
+   "from": "2023-Q16",
+   "q": "difficulty = input(\"Enter difficulty E(asy) or H(ard): \"). Which test is True when the user typed H?",
+   "right": "`difficulty == \"H\"`",
+   "wrong": [
+    "`difficulty = \"H\"`",
+    "`difficulty == H`",
+    "`difficulty == \"Hard\"`"
+   ],
+   "why": "== compares, and H needs quotes because it is text. = would try to store a value, without quotes Python looks for a variable H, and the user types only the letter, not \"Hard\".",
+   "hook": "Compare with ==, and put text in quotes.",
+   "keys": [
+    "== compares, and H needs quotes because it is text"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(v):2",
+   "from": "2023-Q16",
+   "q": "from random import randint. Which call picks a secret number from 1 to 100, with both 1 and 100 possible?",
+   "right": "`randint(1, 100)`",
+   "wrong": [
+    "`randint(1, 101)`",
+    "`randint(0, 100)`",
+    "`randrange(1, 100)`"
+   ],
+   "why": "randint includes both ends, so randint(1, 100) can give 1 or 100. randrange stops one before its end, randint(1, 101) could give 101 and (0, 100) could give 0.",
+   "hook": "randint(a, b): a and b are both possible.",
+   "keys": [
+    "randint includes both ends"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(v):3",
+   "from": "2023-Q16",
+   "q": "if difficulty == \"H\": secret = randint(1, 100), else: secret = randint(1, 5). The user types h, in lower case. Which numbers can secret be?",
+   "right": "1 to 5: \"h\" is not \"H\"",
+   "wrong": [
+    "1 to 100: h means hard",
+    "None: h was not offered",
+    "An error: unknown answer"
+   ],
+   "why": "Comparing strings is case-sensitive, so \"h\" == \"H\" is False and the else runs: randint(1, 5). difficulty.upper() would accept both.",
+   "hook": "To Python, h and H are different letters.",
+   "keys": [
+    "case-sensitive"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(vi):1",
+   "from": "2023-Q16",
+   "q": "guesses = [] must hold every number the user guesses in one game. Where does it go?",
+   "right": "Before the loop, once",
+   "wrong": [
+    "Inside the loop, before each guess",
+    "After the loop",
+    "Inside the if that checks a win"
+   ],
+   "why": "Made inside the loop it would be emptied again at every guess, so nothing would be remembered. Made once before the loop, it keeps every guess.",
+   "hook": "Make the list once; fill it in the loop.",
+   "keys": [
+    "Made once before the loop, it keeps every guess"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(vi):2",
+   "from": "2023-Q16",
+   "q": "guesses = [1, 4] and user_guess = 2. Which line leaves guesses as [1, 4, 2]?",
+   "right": "`guesses.append(user_guess)`",
+   "wrong": [
+    "`guesses = user_guess`",
+    "`guesses.append(\"user_guess\")`",
+    "`guesses.insert(0, user_guess)`"
+   ],
+   "why": ".append() adds one item to the end of the list. = would replace the list with 2, quotes would add the word, and insert(0, …) puts it at the front.",
+   "hook": "append = add to the end.",
+   "keys": [
+    ".append() adds one item to the end of the list"
+   ]
+  },
+  {
+   "id": "2023-Q16:(a)(vi):3",
+   "from": "2023-Q16",
+   "q": "guesses = [] and the user guesses 3 for the first time. The program runs guesses.append(user_guess), then if user_guess in guesses: print(\"You already guessed this number.\"). What happens?",
+   "right": "The warning shows for a new guess",
+   "wrong": [
+    "No warning: 3 is new",
+    "An error: the list was empty",
+    "The warning waits for next time"
+   ],
+   "why": "The guess is added first, so in finds it straight away and the warning shows even for a new number. Check with in first, then append.",
+   "hook": "Check first, then remember it.",
+   "keys": [
+    "Check with in first, then append"
+   ]
+  },
+  {
+   "id": "2023-Q16:(b):1",
+   "from": "2023-Q16",
+   "q": "secret_number = 31 and user_guess = 35. Which expression gives the difference 4, whichever number is bigger?",
+   "right": "`abs(secret_number - user_guess)`",
+   "wrong": [
+    "`secret_number - user_guess`",
+    "`max(secret_number, user_guess)`",
+    "`abs(secret_number) - user_guess`"
+   ],
+   "why": "31 − 35 is −4. abs() removes the sign, so the difference is 4 whether the guess is above or below the secret number.",
+   "hook": "Distance is never negative: abs() of the subtraction.",
+   "keys": [
+    "abs() removes the sign"
+   ]
+  },
+  {
+   "id": "2023-Q16:(b):2",
+   "from": "2023-Q16",
+   "q": "if difference == 0: score += 100, elif difference <= 20: score += 20, elif difference > 30: score -= 30. score is 90 and difference is 25. What is score after this round?",
+   "right": "90",
+   "wrong": [
+    "60",
+    "110",
+    "65"
+   ],
+   "why": "25 is not 0, not ≤ 20 and not > 30, so no branch runs and the score stays 90. A guess 21 to 30 away gains and loses nothing.",
+   "hook": "No branch true, no change: check the gaps between the rules.",
+   "keys": [
+    "no branch runs"
+   ]
+  },
+  {
+   "id": "2023-Q16:(b):3",
+   "from": "2023-Q16",
+   "q": "A game plays rounds with while play_again == \"Y\": and asks play_again = input(\"Play again? (Y/N): \") at the end of each round. Why is play_again = \"Y\" set before the loop?",
+   "right": "So the first round is played",
+   "wrong": [
+    "So the user can only type Y",
+    "To count the rounds played",
+    "No reason: while creates it"
+   ],
+   "why": "The while test is checked before the first round. Without play_again it would be an error; set to \"Y\", the test is True and round 1 starts.",
+   "hook": "A while test needs its variable ready before the first check.",
+   "keys": [
+    "checked before the first round"
+   ]
+  },
+  {
+   "id": "2023-Q16:(b):4",
+   "from": "2023-Q16",
+   "q": "The rules: an exact guess scores 100, within 20 scores 20. The code is if difference <= 20: score += 20 then elif difference == 0: score += 100. The guess is exact. How many points are added?",
+   "right": "20",
+   "wrong": [
+    "100",
+    "120",
+    "0"
+   ],
+   "why": "Only the first True branch runs. 0 <= 20 is True, so 20 is added and the elif is never reached: the exact test must come first.",
+   "hook": "In an if/elif chain, put the most exact test first.",
+   "keys": [
+    "Only the first True branch runs"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(i):1",
+   "from": "2024-Q16",
+   "q": "random_fruit_1 = 'cherry'. What does print(\"Random Fruit 1:\", random_fruit_1) show?",
+   "right": "Random Fruit 1: cherry",
+   "wrong": [
+    "Random Fruit 1: random_fruit_1",
+    "Random Fruit 1: 'cherry'",
+    "\"Random Fruit 1:\" cherry"
+   ],
+   "why": "print shows a variable's value, not its name, and puts a space between the items. A string prints without its quotes.",
+   "hook": "Name without quotes: you see what is inside it.",
+   "keys": [
+    "shows a variable's value, not its name"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(i):2",
+   "from": "2024-Q16",
+   "q": "from random import choice and fruits = ['apple', 'cherry', 'orange']. What can choice(fruits) give?",
+   "right": "Any one of the three fruits",
+   "wrong": [
+    "Always 'apple', the first",
+    "All three, in a random order",
+    "A number from 0 to 2"
+   ],
+   "why": "choice() picks one item from the list at random, so each run can give a different fruit. It gives the item itself, not its index.",
+   "hook": "choice = one random item from the list.",
+   "keys": [
+    "picks one item from the list at random"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(ii):1",
+   "from": "2024-Q16",
+   "q": "random_fruit_1 = choice(fruits) has run. Which line gives random_fruit_2 its own random fruit?",
+   "right": "`random_fruit_2 = choice(fruits)`",
+   "wrong": [
+    "`random_fruit_2 = random_fruit_1`",
+    "`random_fruit_2 = fruits[2]`",
+    "`random_fruit_2 == choice(fruits)`"
+   ],
+   "why": "Calling choice(fruits) again makes a fresh pick. Copying random_fruit_1 gives the same fruit, fruits[2] is always orange and == only compares.",
+   "hook": "A new random value needs a new call.",
+   "keys": [
+    "Calling choice(fruits) again makes a fresh pick"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(ii):2",
+   "from": "2024-Q16",
+   "q": "fruits = ['apple', 'cherry', 'orange'] and three fruits are picked with three separate choice(fruits) calls. Can two of them be the same fruit?",
+   "right": "Yes: each pick uses all three",
+   "wrong": [
+    "No: a picked fruit is removed",
+    "No: choice() never repeats",
+    "Only if fruits has repeats"
+   ],
+   "why": "choice() does not remove anything from the list, so each call picks from all three again: orange, orange, cherry is possible.",
+   "hook": "choice() leaves the list as it was.",
+   "keys": [
+    "choice() does not remove anything"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(iii):1",
+   "from": "2024-Q16",
+   "q": "Which line tests whether random_fruit_1 holds cherry?",
+   "right": "`if random_fruit_1 == 'cherry':`",
+   "wrong": [
+    "`if random_fruit_1 = 'cherry':`",
+    "`if random_fruit_1 == cherry:`",
+    "`if 'random_fruit_1' == 'cherry':`"
+   ],
+   "why": "== compares and cherry needs quotes because it is text. = is not allowed in an if, cherry without quotes is a variable, and quoting the name compares two words.",
+   "hook": "Test with ==; fixed text goes in quotes, variables do not.",
+   "keys": [
+    "== compares and cherry needs quotes"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(iii):2",
+   "from": "2024-Q16",
+   "q": "random_fruit_1 = 'apple'. Under if random_fruit_1 == 'cherry': the line print(\"Cherry!\") is indented, and print(\"Done\") after it is not. What is shown?",
+   "right": "Done",
+   "wrong": [
+    "Cherry! / Done",
+    "Nothing",
+    "Cherry!"
+   ],
+   "why": "The test is False, so the indented line is skipped. The unindented print is outside the if and always runs.",
+   "hook": "Indented = inside the if; not indented = always runs.",
+   "keys": [
+    "the indented line is skipped"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(iv):1",
+   "from": "2024-Q16",
+   "q": "Which test is True whenever the first two fruits are the same, whatever fruit it is?",
+   "right": "`random_fruit_1 == random_fruit_2`",
+   "wrong": [
+    "`random_fruit_1 == 'random_fruit_2'`",
+    "`random_fruit_1 = random_fruit_2`",
+    "`random_fruit_1 and random_fruit_2`"
+   ],
+   "why": "== can compare two variables: True when both hold the same string. 'random_fruit_2' in quotes is just that text, and and is True for any two fruits.",
+   "hook": "Compare variable with variable: no quotes on either side.",
+   "keys": [
+    "== can compare two variables"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(iv):2",
+   "from": "2024-Q16",
+   "q": "a = 'cherry' and b = 'cherry'. if a == 'cherry': print(\"A\") is followed by elif a == b: print(\"B\"). What is shown? (/ marks a new line)",
+   "right": "A",
+   "wrong": [
+    "A / B",
+    "B",
+    "Nothing"
+   ],
+   "why": "elif is only tried when the tests above it were False. a == 'cherry' is True, so A prints and the elif is skipped; a separate if would print B too.",
+   "hook": "Two messages that can both show need two separate ifs.",
+   "keys": [
+    "elif is only tried when the tests above it were False"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(v):1",
+   "from": "2024-Q16",
+   "q": "Fruits a and b are each 'apple', 'cherry' or 'orange'. Which test is True only when a and b are both 'cherry'?",
+   "right": "`a == 'cherry' and b == 'cherry'`",
+   "wrong": [
+    "`a == 'cherry' or b == 'cherry'`",
+    "`a and b == 'cherry'`",
+    "`a == b`"
+   ],
+   "why": "Each side of and must be a full test. a and b == 'cherry' only checks b, since any fruit in a counts as True, and a == b is also True for two oranges.",
+   "hook": "Write the whole test on each side of and.",
+   "keys": [
+    "Each side of and must be a full test"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(v):2",
+   "from": "2024-Q16",
+   "q": "a and b are each picked from 'apple', 'cherry' and 'orange', giving 9 possible pairs. For how many pairs is a == 'cherry' and b == 'cherry' True?",
+   "right": "1",
+   "wrong": [
+    "5",
+    "3",
+    "2"
+   ],
+   "why": "and is True only when both tests are True: just the pair cherry, cherry. With or it would be True for 5 of the 9 pairs, and a == b for 3.",
+   "hook": "and: both must hold. or: one is enough.",
+   "keys": [
+    "and is True only when both tests are True"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vi):1",
+   "from": "2024-Q16",
+   "q": "Three fruits a, b and c. Which test is True when any two of them are the same?",
+   "right": "`a == b or a == c or b == c`",
+   "wrong": [
+    "`a == b and a == c and b == c`",
+    "`a == b or b == c`",
+    "`a == b == c`"
+   ],
+   "why": "Three pairs can match: a and b, a and c, b and c. or is True if any one test is; and, like a == b == c, needs all three to be the same.",
+   "hook": "Three fruits make three pairs: test every pair, joined by or.",
+   "keys": [
+    "Three pairs can match"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vi):2",
+   "from": "2024-Q16",
+   "q": "a = 'apple', b = 'cherry' and c = 'apple'. What does a == b or b == c give?",
+   "right": "False",
+   "wrong": [
+    "True",
+    "'apple'",
+    "An error"
+   ],
+   "why": "a == b and b == c are both False, so or gives False. The two apples are a and c, so the a == c test is needed too.",
+   "hook": "Leave out a pair and its match is missed.",
+   "keys": [
+    "the a == c test is needed too"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vi):3",
+   "from": "2024-Q16",
+   "q": "a = b = c = 'cherry'. Three separate ifs, one for each pair (a == b, a == c, b == c), each print Matching pair. How many times is it printed?",
+   "right": "3 times",
+   "wrong": [
+    "Once",
+    "Twice",
+    "Not at all"
+   ],
+   "why": "All three pairs match, so all three ifs run. One if with the three tests joined by or prints Matching pair just once.",
+   "hook": "One message, one if: join the tests with or.",
+   "keys": [
+    "joined by or prints Matching pair just once"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vii):1",
+   "from": "2024-Q16",
+   "q": "Which loop runs its body exactly 100 times?",
+   "right": "`for i in range(100):`",
+   "wrong": [
+    "`for i in range(1, 100):`",
+    "`for i in range(101):`",
+    "`while i < 100:`"
+   ],
+   "why": "range(100) gives 0 to 99: 100 numbers. range(1, 100) gives only 99, range(101) gives 101, and a while needs i set before it and increased inside.",
+   "hook": "range(n) runs n times.",
+   "keys": [
+    "range(100) gives 0 to 99: 100 numbers"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vii):2",
+   "from": "2024-Q16",
+   "q": "fruit = choice(fruits) is written before for i in range(100):, not inside it, and the loop appends fruit to generated each time. What does generated end up holding?",
+   "right": "100 copies of one fruit",
+   "wrong": [
+    "100 random fruits",
+    "Just one fruit",
+    "Nothing: an error"
+   ],
+   "why": "choice() runs only once, before the loop, so the same fruit is appended 100 times. Inside the loop it makes a new pick each time.",
+   "hook": "Anything that should change each time goes inside the loop.",
+   "keys": [
+    "choice() runs only once"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vii):3",
+   "from": "2024-Q16",
+   "q": "generated = ['apple', 'cherry', 'apple', 'orange', 'apple']. What does generated.count('apple') give?",
+   "right": "3",
+   "wrong": [
+    "0",
+    "5",
+    "1"
+   ],
+   "why": ".count() gives how many times the item is in the list: 3 apples. .index('apple') would give 0, its first position, and len() gives 5.",
+   "hook": "count = how many; index = where.",
+   "keys": [
+    ".count() gives how many times the item is in the list"
+   ]
+  },
+  {
+   "id": "2024-Q16:(a)(vii):4",
+   "from": "2024-Q16",
+   "q": "fruits = ['apple', 'cherry', 'orange'] and generated holds 100 picks. After the loop, for fruit in fruits: print(fruit, generated.count(fruit)) runs. How many lines does it print?",
+   "right": "3",
+   "wrong": [
+    "100",
+    "1",
+    "6"
+   ],
+   "why": "The loop goes through fruits, not generated, so it runs 3 times and prints each fruit with its count, such as apple 33.",
+   "hook": "A loop runs once for each item in the list it goes through.",
+   "keys": [
+    "goes through fruits, not generated"
+   ]
+  },
+  {
+   "id": "2024-Q16:(b):1",
+   "from": "2024-Q16",
+   "q": "fruits = ['apple', 'cherry', 'orange', 'kiwi'] and the user nominates pear. Which line starts a loop that keeps asking until the answer is in the list?",
+   "right": "`while winning_fruit not in fruits:`",
+   "wrong": [
+    "`if winning_fruit not in fruits:`",
+    "`while winning_fruit in fruits:`",
+    "`while winning_fruit != fruits:`"
+   ],
+   "why": "while repeats as long as its test is True, so it asks again until the answer is in the list. An if asks only once more, and != fruits compares with the whole list.",
+   "hook": "Keep asking = while; once = if.",
+   "keys": [
+    "while repeats as long as its test is True"
+   ]
+  },
+  {
+   "id": "2024-Q16:(b):2",
+   "from": "2024-Q16",
+   "q": "A spin loop is while True:, and inside it an if runs break when all three fruits match. What ends the loop?",
+   "right": "The break, when all three match",
+   "wrong": [
+    "Nothing: while True never stops",
+    "The end of the loop body",
+    "tries passing 100"
+   ],
+   "why": "while True would repeat forever on its own. break jumps straight out of the loop, so it ends on the spin where all three fruits match.",
+   "hook": "while True + break = repeat until something happens.",
+   "keys": [
+    "break jumps straight out of the loop"
+   ]
+  },
+  {
+   "id": "2024-Q16:(b):3",
+   "from": "2024-Q16",
+   "q": "tries = 0 is set before a spin loop, and tries = tries + 1 is the first line inside it. All three fruits match on the 27th spin and break runs. What is tries after the loop?",
+   "right": "27",
+   "wrong": [
+    "26",
+    "28",
+    "1"
+   ],
+   "why": "tries goes up by 1 at the start of each spin, so after the 27th spin it holds 27, and break leaves it there. tries = 0 inside the loop would keep it at 1.",
+   "hook": "Set the counter before the loop; add 1 inside it.",
+   "keys": [
+    "after the 27th spin it holds 27"
+   ]
+  },
+  {
+   "id": "2024-Q16:(b):4",
+   "from": "2024-Q16",
+   "q": "f1, f2 and f3 are the three spun fruits and w is the winning fruit. Which test is True only when all three are the winning fruit?",
+   "right": "`f1 == w and f2 == w and f3 == w`",
+   "wrong": [
+    "`f1 == w or f2 == w or f3 == w`",
+    "`f1 == f2 == f3`",
+    "`f1 and f2 and f3 == w`"
+   ],
+   "why": "Each fruit must be compared with w, joined by and. f1 == f2 == f3 is also True for three apples when orange won, and or needs only one match.",
+   "hook": "All must hold: and, with a full test for each fruit.",
+   "keys": [
+    "Each fruit must be compared with w"
+   ]
+  }
+ ]
+}
