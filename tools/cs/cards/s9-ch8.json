@@ -1,0 +1,71 @@
+{
+ "chapter": 8,
+ "cards": [
+  {
+   "id": "sample-Q9:(a):1",
+   "from": "sample-Q9",
+   "q": "What is a relational database?",
+   "right": "Linked tables of rows and columns",
+   "wrong": [
+    "One big table holding every record",
+    "Data stored as a tree of folders",
+    "A spreadsheet whose cells use formulas"
+   ],
+   "why": "A relational database stores data in tables (rows are records, columns are fields) and links the tables through common fields: the primary key of one table appears as a foreign key in another.",
+   "hook": "Relational = tables + the links (keys) between them.",
+   "keys": [
+    "tables",
+    "foreign key"
+   ]
+  },
+  {
+   "id": "sample-Q9:(a):2",
+   "from": "sample-Q9",
+   "q": "A club database has MEMBERS (MemberID, Name, Phone) and PAYMENTS (PayID, MemberID, Amount). What links the two tables?",
+   "right": "MemberID, which is in both tables",
+   "wrong": [
+    "Name, since every member has one",
+    "PayID, the key of PAYMENTS",
+    "Amount, which ties money to members"
+   ],
+   "why": "Tables are related through a common field: MemberID is the primary key of MEMBERS and appears in PAYMENTS as a foreign key, so each payment points to exactly one member.",
+   "hook": "The shared field is the link: a key in one table, a foreign key in the other.",
+   "keys": [
+    "common field",
+    "foreign key"
+   ]
+  },
+  {
+   "id": "sample-Q9:(b):1",
+   "from": "sample-Q9",
+   "q": "What is the purpose of a primary key in a relational database table?",
+   "right": "To identify each record uniquely",
+   "wrong": [
+    "To sort the records into order",
+    "To be the first field in the table",
+    "To stop the records being edited"
+   ],
+   "why": "A primary key has a different value for every record, so it identifies exactly one row: no two records can share it. Other tables use it, as a foreign key, to link to this one.",
+   "hook": "Primary key = one value, one record, never repeated.",
+   "keys": [
+    "identifies exactly one row"
+   ]
+  },
+  {
+   "id": "sample-Q9:(b):2",
+   "from": "sample-Q9",
+   "q": "A MEMBERS table has two different members who are both called Aoife Byrne. Why is Name a poor choice of primary key?",
+   "right": "Two records can share the same name",
+   "wrong": [
+    "Primary keys have to be numbers",
+    "Names are too long to store",
+    "Names are personal data"
+   ],
+   "why": "A primary key must be unique. Two members called Aoife Byrne would have the same key, so it could not pick out one record. A MemberID such as M1 or M3 is given to one member only.",
+   "hook": "If two rows could ever share it, it cannot be the key.",
+   "keys": [
+    "must be unique"
+   ]
+  }
+ ]
+}

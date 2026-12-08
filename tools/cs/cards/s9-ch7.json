@@ -1,0 +1,326 @@
+{
+ "chapter": 7,
+ "cards": [
+  {
+   "id": "sample-Q15:(a):1",
+   "from": "sample-Q15",
+   "q": "Which is the best definition of an algorithm?",
+   "right": "A finite set of precise steps that solves a problem",
+   "wrong": [
+    "A program written in a language like JavaScript",
+    "A list of the data a program needs",
+    "Any set of instructions, even one that never ends"
+   ],
+   "why": "An algorithm is a finite sequence of precise, step-by-step instructions followed in order to solve a problem or carry out a task. It can be written as pseudocode or a flowchart, not only as code.",
+   "hook": "Precise steps, in order, that finish and solve the problem.",
+   "keys": [
+    "finite sequence of precise"
+   ]
+  },
+  {
+   "id": "sample-Q15:(a):2",
+   "from": "sample-Q15",
+   "q": "A recipe says: \"Add some sugar. Stir until it tastes right.\" Why is this a poor algorithm?",
+   "right": "Its steps are not precise",
+   "wrong": [
+    "It is not written in a programming language",
+    "It does not have enough steps",
+    "It does not use any variables"
+   ],
+   "why": "Each step of an algorithm must be precise, so anyone who follows it gets the same result. \"Some sugar\" and \"until it tastes right\" can be read in different ways; \"2 spoons, stir 10 times\" cannot.",
+   "hook": "If two people could read a step differently, it is not precise.",
+   "keys": [
+    "precise"
+   ]
+  },
+  {
+   "id": "sample-Q15:(b):1",
+   "from": "sample-Q15",
+   "q": "A sat-nav can go S to A (5 min) then A to D (20 min, in a jam), or S to B (9 min) then B to D (7 min). Which route does a shortest-path algorithm choose?",
+   "right": "S, B, D: 16 minutes",
+   "wrong": [
+    "S, A, D: 25 minutes",
+    "S, A, D: the 5-minute road first",
+    "S, B, D: 9 minutes"
+   ],
+   "why": "The algorithm adds up each whole route: S, A, D is 5 + 20 = 25 minutes and S, B, D is 9 + 7 = 16. Taking the quickest first road (5 min) leads into the jam.",
+   "hook": "Add up the whole route, not just the first road.",
+   "keys": [
+    "5 + 20 = 25"
+   ]
+  },
+  {
+   "id": "sample-Q15:(b):2",
+   "from": "sample-Q15",
+   "q": "How do online shops use algorithms in retail?",
+   "right": "To recommend products from what you bought",
+   "wrong": [
+    "To show every customer the same home page",
+    "To keep the website online at night",
+    "To list every product alphabetically"
+   ],
+   "why": "Recommendation algorithms analyse what a customer has bought and browsed, and what similar customers bought, to suggest products they are likely to buy: \"customers who bought this also bought\".",
+   "hook": "Your history plus people like you equals suggestions.",
+   "keys": [
+    "similar customers"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(i):1",
+   "from": "sample-Q15",
+   "q": "[88, 46, 25, 11, 18, 11, 22] becomes [46, 25, 11, 18, 11, 22, 88] after one pass in which neighbouring values are compared and swapped. Which sorting algorithm is this?",
+   "right": "Bubble sort",
+   "wrong": [
+    "Selection sort",
+    "Insertion sort",
+    "Quicksort"
+   ],
+   "why": "Bubble sort compares each pair of neighbours and swaps them if they are in the wrong order, so the largest value, 88, bubbles to the end in pass 1. Selection sort would just swap 88 with 22.",
+   "hook": "Neighbours swap and the biggest bubbles to the end: bubble sort.",
+   "keys": [
+    "neighbours"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(i):2",
+   "from": "sample-Q15",
+   "q": "After pass 1 of a bubble sort into ascending order, 88 is at the end. What is true after pass 2?",
+   "right": "The two largest values are in place",
+   "wrong": [
+    "The whole list is sorted",
+    "The two smallest values are at the start",
+    "Only 88 is in its final place"
+   ],
+   "why": "Each pass carries the largest remaining value to its place at the end. After pass 2 the list is [25, 11, 18, 11, 22, 46, 88]: 46 and 88 are both in place.",
+   "hook": "One more value settles at the end after every pass.",
+   "keys": [
+    "46 and 88"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(ii):1",
+   "from": "sample-Q15",
+   "q": "A bubble sort into ascending order compares 88 and 46, the first two values. What does it do?",
+   "right": "Swaps them, because 88 > 46",
+   "wrong": [
+    "Leaves them, because 88 came first",
+    "Moves 88 straight to the end",
+    "Compares 88 with every other value first"
+   ],
+   "why": "Bubble sort only looks at neighbours. The left value is bigger, so they are in the wrong order and swap: [46, 88, ...]. Then 88 is compared with its new neighbour, 25, and so on.",
+   "hook": "One pair at a time: bigger on the left means swap.",
+   "keys": [
+    "neighbours"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(ii):2",
+   "from": "sample-Q15",
+   "q": "Bubble sort into ascending order. What does [46, 25, 11, 18, 11, 22, 88] become after the next pass?",
+   "right": "[25, 11, 18, 11, 22, 46, 88]",
+   "wrong": [
+    "[11, 11, 18, 22, 25, 46, 88]",
+    "[25, 46, 11, 18, 11, 22, 88]",
+    "[11, 46, 25, 11, 18, 22, 88]"
+   ],
+   "why": "46 is bigger than each value after it up to 88, so it swaps its way along: with 25, 11, 18, 11 and 22. It stops next to 88, its correct place. One pass does not sort the whole list.",
+   "hook": "Follow the big value: it keeps swapping until something bigger stops it.",
+   "keys": [
+    "swaps its way along"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(ii):3",
+   "from": "sample-Q15",
+   "q": "A simple bubble sort of 7 values runs 7 passes. How many comparisons does each pass make?",
+   "right": "6, one for each neighbouring pair",
+   "wrong": [
+    "7, one for each value",
+    "Only as many as there are swaps",
+    "49, every value with every other"
+   ],
+   "why": "7 values make 6 neighbouring pairs (positions 1-2, 2-3, ..., 6-7), and a simple bubble sort compares every pair in every pass, whether it swaps them or not.",
+   "hook": "n values, n - 1 pairs, every pass.",
+   "keys": [
+    "6 neighbouring pairs"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(iii):1",
+   "from": "sample-Q15",
+   "q": "A bubble sort's list is sorted after pass 4, but it still runs passes 5, 6 and 7 without making a swap. What limitation does this show?",
+   "right": "It wastes time on passes that are not needed",
+   "wrong": [
+    "It cannot sort lists with repeated values",
+    "It sorts the list into the wrong order",
+    "It needs a second list to work in"
+   ],
+   "why": "The simple bubble sort always does a fixed number of passes. Passes 5, 6 and 7 compare all 6 pairs again and swap nothing, so they waste time: 18 comparisons that change nothing.",
+   "hook": "It cannot tell that it has finished.",
+   "keys": [
+    "waste time"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(iii):2",
+   "from": "sample-Q15",
+   "q": "A bubble sort of [88, 46, 25, 11, 18, 11, 22] makes 6, 5, 4, 1, 0, 0 and 0 swaps in passes 1 to 7. In which pass did the list become sorted?",
+   "right": "Pass 4",
+   "wrong": [
+    "Pass 5",
+    "Pass 7",
+    "Pass 3"
+   ],
+   "why": "Pass 4 makes the last swap (18 and 11), leaving [11, 11, 18, 22, 25, 46, 88]. Pass 5 is the first pass with no swaps, which is how a flagged version would know the list is sorted.",
+   "hook": "The last pass with a swap sorts it; the next one proves it.",
+   "keys": [
+    "last swap"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(iv):1",
+   "from": "sample-Q15",
+   "q": "How could a bubble sort avoid running passes that make no swaps?",
+   "right": "Use a flag and stop after a pass with no swaps",
+   "wrong": [
+    "Always run exactly 4 passes",
+    "Stop when one pair is already in order",
+    "Skip any pair of equal values"
+   ],
+   "why": "A Boolean flag, swapped, is set to false at the start of each pass and to true on any swap. If it is still false at the end of a pass the list is sorted, so the loop stops.",
+   "hook": "No swaps in a whole pass means sorted: stop.",
+   "keys": [
+    "Boolean flag"
+   ]
+  },
+  {
+   "id": "sample-Q15:(c)(iv):2",
+   "from": "sample-Q15",
+   "q": "A bubble sort uses a swapped flag and stops after a pass with no swaps. How many passes does it make to sort [88, 46, 25, 11, 18, 11, 22]?",
+   "right": "5",
+   "wrong": [
+    "4",
+    "7",
+    "6"
+   ],
+   "why": "The list is sorted after pass 4, but the algorithm only knows when a pass makes no swaps. Pass 5 finds none, swapped stays false, and it stops: 5 passes instead of 7.",
+   "hook": "It needs one clean pass to be sure.",
+   "keys": [
+    "Pass 5 finds none"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(i):1",
+   "from": "sample-Q15",
+   "q": "Quicksort [85, 24, 63, 45, 17, 31, 96, 50] using 50 as the pivot, keeping the other values in their order. What is the list after this first pass?",
+   "right": "24 45 17 31 50 85 63 96",
+   "wrong": [
+    "17 24 31 45 50 63 85 96",
+    "85 63 96 50 24 45 17 31",
+    "24 45 17 31 85 63 96 50"
+   ],
+   "why": "Values smaller than 50 go to its left in their order (24, 45, 17, 31), bigger ones to its right (85, 63, 96). 50 is now in its final place; the two sides are not sorted yet.",
+   "hook": "One pass places one pivot: smaller left, bigger right.",
+   "keys": [
+    "final place"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(i):2",
+   "from": "sample-Q15",
+   "q": "In pass 2 of a quicksort, the sub-list [24, 45, 17, 31] uses its last value, 31, as the pivot. What does the sub-list become?",
+   "right": "24 17 31 45",
+   "wrong": [
+    "17 24 31 45",
+    "24 45 17 31",
+    "45 31 24 17"
+   ],
+   "why": "24 and 17 are smaller than 31 and keep their order on its left; 45 is bigger and goes to its right. So it is [24, 17] 31 [45]: 31 is in place, and [24, 17] still needs another pass.",
+   "hook": "Only the pivot is placed; its sides wait for the next pass.",
+   "keys": [
+    "31 is in place"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(i):3",
+   "from": "sample-Q15",
+   "q": "In pass 2 of a quicksort, the sub-list [85, 63, 96] uses its last value, 96, as the pivot. What happens?",
+   "right": "85 63 96: everything goes left of 96",
+   "wrong": [
+    "63 85 96: the sub-list gets sorted",
+    "96 85 63: 96 moves to the front",
+    "85 96 63: 96 swaps with 63"
+   ],
+   "why": "85 and 63 are both smaller than 96, so they stay on its left in their order and the right side is empty: [85, 63] 96. A pivot that is the largest value splits the list badly.",
+   "hook": "A pivot at the top of its sub-list leaves one side empty.",
+   "keys": [
+    "right side is empty"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(i):4",
+   "from": "sample-Q15",
+   "q": "After pass 2 a quicksort has 24 17 31 45 50 85 63 96. Pass 3 uses 17 as the pivot of [24, 17] and 63 as the pivot of [85, 63]. What is the list after pass 3?",
+   "right": "17 24 31 45 50 63 85 96",
+   "wrong": [
+    "24 17 31 45 50 85 63 96",
+    "17 24 31 45 50 85 63 96",
+    "24 17 31 45 50 63 85 96"
+   ],
+   "why": "24 is bigger than 17, so [24, 17] becomes 17 24; 85 is bigger than 63, so [85, 63] becomes 63 85. Every value has now been a pivot or is on its own, so the list is sorted.",
+   "hook": "Do every sub-list in the same pass.",
+   "keys": [
+    "17 24",
+    "63 85"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(ii):1",
+   "from": "sample-Q15",
+   "q": "When does quicksort run into its worst case?",
+   "right": "When each pivot is the smallest or largest value",
+   "wrong": [
+    "When each pivot is the middle value",
+    "When the list has an even number of values",
+    "When the values are in a random order"
+   ],
+   "why": "If the pivot is always the smallest or largest value in its sub-list, e.g. a sorted list with the last value as pivot, one side gets everything and the other side is empty.",
+   "hook": "A lopsided split every time is the worst case.",
+   "keys": [
+    "one side gets everything"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(ii):2",
+   "from": "sample-Q15",
+   "q": "In quicksort's worst case each pass puts only one value in place. About how many comparisons does it make in total for a list of n values?",
+   "right": "n(n − 1)/2, which grows like n²",
+   "wrong": [
+    "n log₂ n, as in the average case",
+    "n − 1, one for each value",
+    "2ⁿ, doubling with every pass"
+   ],
+   "why": "Each pass compares the pivot with every value left, and the list shrinks by only one: (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2 comparisons, which grows like n × n: O(n²).",
+   "hook": "n passes, each up to n comparisons: n × n.",
+   "keys": [
+    "n(n − 1)/2"
+   ]
+  },
+  {
+   "id": "sample-Q15:(d)(ii):3",
+   "from": "sample-Q15",
+   "q": "In its worst case, quicksort on 1000 values makes 1000 × 999 / 2 comparisons. How many is that?",
+   "right": "499,500",
+   "wrong": [
+    "999,000",
+    "9,966",
+    "1,000"
+   ],
+   "why": "1000 × 999 = 999,000, and halving gives 499,500. With good pivots it needs only about 1000 × log₂ 1000 ≈ 9,966: the worst case is about 50 times slower.",
+   "hook": "Multiply, then halve.",
+   "keys": [
+    "499,500"
+   ]
+  }
+ ]
+}

@@ -66,26 +66,215 @@
           "idea": {
             "title": "Tables that link",
             "text": "Instead of one huge list, a relational database splits the data into tables, one for each kind of thing (members, classes, payments), and links them through keys so nothing has to be stored twice.",
-            "vis": null
+            "vis": {
+              "t": "db",
+              "tables": [
+                {
+                  "name": "MEMBERS",
+                  "cols": [
+                    "MemberID",
+                    "Name"
+                  ],
+                  "pk": "MemberID",
+                  "rows": [
+                    [
+                      "M1",
+                      "Aoife"
+                    ],
+                    [
+                      "M2",
+                      "Cian"
+                    ]
+                  ]
+                },
+                {
+                  "name": "PAYMENTS",
+                  "cols": [
+                    "PayID",
+                    "MemberID",
+                    "Amount"
+                  ],
+                  "pk": "PayID",
+                  "fk": {
+                    "MemberID": "MEMBERS"
+                  },
+                  "rows": [
+                    [
+                      "P1",
+                      "M2",
+                      "€40"
+                    ],
+                    [
+                      "P2",
+                      "M1",
+                      "€40"
+                    ]
+                  ]
+                },
+                {
+                  "name": "CLASSES",
+                  "cols": [
+                    "ClassID",
+                    "Class"
+                  ],
+                  "pk": "ClassID",
+                  "rows": [
+                    [
+                      "C1",
+                      "Spin"
+                    ],
+                    [
+                      "C2",
+                      "Yoga"
+                    ]
+                  ]
+                }
+              ],
+              "linkLabel": "linked by MemberID",
+              "cap": "One table for each kind of thing, linked by keys"
+            }
           },
           "steps": [
             {
               "say": "A relational database keeps its data in tables (also called relations).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "MemberID",
+                      "Name",
+                      "Phone"
+                    ],
+                    "rows": [
+                      [
+                        "M1",
+                        "Aoife Byrne",
+                        "087 1234567"
+                      ],
+                      [
+                        "M2",
+                        "Cian Walsh",
+                        "086 2345678"
+                      ]
+                    ]
+                  }
+                ],
+                "cap": "A relational database keeps its data in tables (relations)"
+              }
             },
             {
               "say": "Each row of a table is one record (e.g. one member) and each column is a field (e.g. Name, Phone).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "MemberID",
+                      "Name",
+                      "Phone"
+                    ],
+                    "rows": [
+                      [
+                        "M1",
+                        "Aoife Byrne",
+                        "087 1234567"
+                      ],
+                      [
+                        "M2",
+                        "Cian Walsh",
+                        "086 2345678"
+                      ]
+                    ]
+                  }
+                ],
+                "hl": {
+                  "MEMBERS": {
+                    "rows": [
+                      1
+                    ],
+                    "cols": [
+                      "Phone"
+                    ]
+                  }
+                },
+                "cap": "A row is a record (one member); a column is a field (Phone)"
+              }
             },
             {
               "say": "The tables are linked by common fields: a key in one table matches a key in another, so related data isn't repeated.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "MemberID",
+                      "Name",
+                      "Phone"
+                    ],
+                    "rows": [
+                      [
+                        "M1",
+                        "Aoife Byrne",
+                        "087 1234567"
+                      ],
+                      [
+                        "M2",
+                        "Cian Walsh",
+                        "086 2345678"
+                      ]
+                    ],
+                    "pk": "MemberID"
+                  },
+                  {
+                    "name": "PAYMENTS",
+                    "cols": [
+                      "PayID",
+                      "MemberID",
+                      "Amount"
+                    ],
+                    "pk": "PayID",
+                    "fk": {
+                      "MemberID": "MEMBERS"
+                    },
+                    "rows": [
+                      [
+                        "P1",
+                        "M2",
+                        "€40"
+                      ],
+                      [
+                        "P2",
+                        "M1",
+                        "€40"
+                      ]
+                    ]
+                  }
+                ],
+                "linkLabel": "common field: MemberID",
+                "hl": {
+                  "MEMBERS": {
+                    "cols": [
+                      "MemberID"
+                    ]
+                  },
+                  "PAYMENTS": {
+                    "cols": [
+                      "MemberID"
+                    ]
+                  }
+                },
+                "cap": "The tables are linked by a common field, so a member's details are stored once"
+              }
             }
           ],
           "tip": null
@@ -132,19 +321,177 @@
               "say": "Two members could have the same name, so a name can't tell records apart.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "Name",
+                      "Phone"
+                    ],
+                    "rows": [
+                      [
+                        "Aoife Byrne",
+                        "087 1234567"
+                      ],
+                      [
+                        "Cian Walsh",
+                        "086 2345678"
+                      ],
+                      [
+                        "Aoife Byrne",
+                        "085 3456789"
+                      ]
+                    ]
+                  }
+                ],
+                "bad": {
+                  "MEMBERS": {
+                    "cells": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ]
+                  }
+                },
+                "cap": "Two members called Aoife Byrne: a name can't tell records apart"
+              }
             },
             {
               "say": "A primary key is a field with a different value for every record, such as MemberID: it uniquely identifies each row.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "MemberID",
+                      "Name",
+                      "Phone"
+                    ],
+                    "rows": [
+                      [
+                        "M1",
+                        "Aoife Byrne",
+                        "087 1234567"
+                      ],
+                      [
+                        "M2",
+                        "Cian Walsh",
+                        "086 2345678"
+                      ],
+                      [
+                        "M3",
+                        "Aoife Byrne",
+                        "085 3456789"
+                      ]
+                    ],
+                    "pk": "MemberID"
+                  }
+                ],
+                "hl": {
+                  "MEMBERS": {
+                    "cols": [
+                      "MemberID"
+                    ]
+                  }
+                },
+                "cap": "MemberID is different for every record: it uniquely identifies each row"
+              }
             },
             {
               "say": "It also lets other tables point to that record: MemberID can appear in a Payments table as a foreign key.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "MEMBERS",
+                    "cols": [
+                      "MemberID",
+                      "Name",
+                      "Phone"
+                    ],
+                    "rows": [
+                      [
+                        "M1",
+                        "Aoife Byrne",
+                        "087 1234567"
+                      ],
+                      [
+                        "M2",
+                        "Cian Walsh",
+                        "086 2345678"
+                      ],
+                      [
+                        "M3",
+                        "Aoife Byrne",
+                        "085 3456789"
+                      ]
+                    ],
+                    "pk": "MemberID"
+                  },
+                  {
+                    "name": "PAYMENTS",
+                    "cols": [
+                      "PayID",
+                      "MemberID",
+                      "Amount"
+                    ],
+                    "pk": "PayID",
+                    "fk": {
+                      "MemberID": "MEMBERS"
+                    },
+                    "rows": [
+                      [
+                        "P1",
+                        "M2",
+                        "€40"
+                      ],
+                      [
+                        "P2",
+                        "M1",
+                        "€40"
+                      ],
+                      [
+                        "P3",
+                        "M2",
+                        "€25"
+                      ]
+                    ]
+                  }
+                ],
+                "linkLabel": "MemberID as a foreign key",
+                "hl": {
+                  "MEMBERS": {
+                    "rows": [
+                      1
+                    ],
+                    "cols": [
+                      "MemberID"
+                    ]
+                  },
+                  "PAYMENTS": {
+                    "rows": [
+                      0,
+                      2
+                    ],
+                    "cols": [
+                      "MemberID"
+                    ]
+                  }
+                },
+                "cap": "PAYMENTS points to Cian's record through his MemberID, M2"
+              }
             }
           ],
           "tip": "The word the scheme looks for is 'unique': say it uniquely identifies each record."

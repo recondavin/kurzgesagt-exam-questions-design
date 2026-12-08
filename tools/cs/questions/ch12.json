@@ -108,26 +108,253 @@
           "idea": {
             "title": "Agents and rules",
             "text": "An agent-based model simulates many individual agents (people, cars, animals), each following its own simple rules as it moves and interacts. Running it shows what happens to the system as a whole.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Many agents"
+                },
+                {
+                  "id": "r",
+                  "type": "process",
+                  "text": "Each applies its rules"
+                },
+                {
+                  "id": "m",
+                  "type": "process",
+                  "text": "Move and interact"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "Run again?"
+                },
+                {
+                  "id": "o",
+                  "type": "end",
+                  "text": "See the whole system"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "r"
+                ],
+                [
+                  "r",
+                  "m"
+                ],
+                [
+                  "m",
+                  "d"
+                ],
+                [
+                  "d",
+                  "r",
+                  "yes"
+                ],
+                [
+                  "d",
+                  "o",
+                  "no"
+                ]
+              ],
+              "path": [
+                "s",
+                "r",
+                "m",
+                "d",
+                "r",
+                "m",
+                "d",
+                "o"
+              ],
+              "cap": "Simple rules for each agent; watch what the whole system does"
+            }
           },
           "steps": [
             {
               "say": "In an agent-based model each individual is simulated as its own agent, following simple rules.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🧍",
+                    "title": "One agent each",
+                    "text": "Every individual is simulated as its own agent."
+                  },
+                  {
+                    "icon": "📏",
+                    "title": "Simple rules",
+                    "text": "Each agent follows a few simple rules."
+                  }
+                ],
+                "cap": "Agent-based model: individuals, each with its own rules"
+              }
             },
             {
               "say": "So think of a system made of many interacting individuals: people, cars, animals.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "👥",
+                    "title": "People",
+                    "text": "Shoppers in a town, a crowd leaving a stadium."
+                  },
+                  {
+                    "icon": "🚗",
+                    "title": "Cars",
+                    "text": "Drivers on a city's roads."
+                  },
+                  {
+                    "icon": "🐦",
+                    "title": "Animals",
+                    "text": "Birds in a flock, ants in a colony."
+                  }
+                ],
+                "cap": "Systems made of many interacting individuals"
+              }
             },
             {
               "say": "Example: the spread of a virus, where each person is an agent who can catch it and pass it on to the people they meet.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "p1",
+                    "kind": "node",
+                    "name": "1",
+                    "label": "Person 1 (has it)",
+                    "x": 8,
+                    "y": 50
+                  },
+                  {
+                    "id": "p2",
+                    "kind": "node",
+                    "name": "2",
+                    "label": "Person 2",
+                    "x": 32,
+                    "y": 15
+                  },
+                  {
+                    "id": "p3",
+                    "kind": "node",
+                    "name": "3",
+                    "label": "Person 3",
+                    "x": 34,
+                    "y": 82
+                  },
+                  {
+                    "id": "p4",
+                    "kind": "node",
+                    "name": "4",
+                    "label": "Person 4",
+                    "x": 60,
+                    "y": 45
+                  },
+                  {
+                    "id": "p5",
+                    "kind": "node",
+                    "name": "5",
+                    "label": "Person 5",
+                    "x": 70,
+                    "y": 90
+                  },
+                  {
+                    "id": "p6",
+                    "kind": "node",
+                    "name": "6",
+                    "label": "Person 6",
+                    "x": 88,
+                    "y": 12
+                  },
+                  {
+                    "id": "p7",
+                    "kind": "node",
+                    "name": "7",
+                    "label": "Person 7",
+                    "x": 96,
+                    "y": 62
+                  }
+                ],
+                "links": [
+                  [
+                    "p1",
+                    "p2"
+                  ],
+                  [
+                    "p1",
+                    "p3"
+                  ],
+                  [
+                    "p2",
+                    "p4"
+                  ],
+                  [
+                    "p3",
+                    "p4"
+                  ],
+                  [
+                    "p3",
+                    "p5"
+                  ],
+                  [
+                    "p4",
+                    "p6"
+                  ],
+                  [
+                    "p4",
+                    "p7"
+                  ],
+                  [
+                    "p5",
+                    "p7"
+                  ]
+                ],
+                "hl": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "p1",
+                      "p2"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "p1",
+                      "p3"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "p2",
+                      "p4"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  }
+                ],
+                "cap": "Each person is an agent who can catch the virus and pass it on"
+              }
             }
           ],
           "tip": "Name the agents in your example (people, cars, birds): it shows you know what makes a model agent-based."
@@ -190,32 +417,165 @@
           "idea": {
             "title": "Emergent behaviour",
             "text": "Emergent behaviour is a pattern in a whole system that comes from many simple interactions, not from any one rule. No bird is told to make a flock, yet a flock appears.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "📏",
+                  "title": "Simple rules",
+                  "text": "Each bird follows a few rules about its neighbours."
+                },
+                {
+                  "icon": "🔁",
+                  "title": "Many interactions",
+                  "text": "Every bird reacts to the others, again and again."
+                },
+                {
+                  "icon": "🐦",
+                  "title": "A flock appears",
+                  "text": "No bird is told to make a flock, yet one forms.",
+                  "tone": "hl"
+                }
+              ],
+              "cap": "Emergent: a pattern of the whole that no single rule describes"
+            }
           },
           "steps": [
             {
               "say": "Give each agent a few simple rules: for birds, 'stay close to your neighbours, don't crash into them, fly the way they fly'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🧲",
+                    "title": "Stay close",
+                    "text": "Fly towards your neighbours."
+                  },
+                  {
+                    "icon": "↔️",
+                    "title": "Don't crash",
+                    "text": "Keep a little space from them."
+                  },
+                  {
+                    "icon": "➡️",
+                    "title": "Fly the same way",
+                    "text": "Match the direction they fly."
+                  }
+                ],
+                "cap": "Three simple rules for each bird"
+              }
             },
             {
               "say": "Run the simulation: the agents act and interact with each other over and over.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🧲",
+                    "title": "Stay close",
+                    "text": "Fly towards your neighbours."
+                  },
+                  {
+                    "icon": "↔️",
+                    "title": "Don't crash",
+                    "text": "Keep a little space from them."
+                  },
+                  {
+                    "icon": "➡️",
+                    "title": "Fly the same way",
+                    "text": "Match the direction they fly."
+                  },
+                  {
+                    "icon": "🔁",
+                    "title": "Run it",
+                    "text": "Every bird applies the rules, over and over."
+                  }
+                ],
+                "cap": "Run the simulation: the agents interact again and again"
+              }
             },
             {
               "say": "Watch the whole system: a pattern appears that no single rule describes, a flock that swoops and turns together.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🧲",
+                    "title": "Stay close",
+                    "text": "Fly towards your neighbours."
+                  },
+                  {
+                    "icon": "↔️",
+                    "title": "Don't crash",
+                    "text": "Keep a little space from them."
+                  },
+                  {
+                    "icon": "➡️",
+                    "title": "Fly the same way",
+                    "text": "Match the direction they fly."
+                  },
+                  {
+                    "icon": "🔁",
+                    "title": "Run it",
+                    "text": "Every bird applies the rules, over and over."
+                  },
+                  {
+                    "icon": "🐦",
+                    "title": "A flock",
+                    "text": "No rule says 'make a flock', yet they swoop and turn together.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "Watch the whole system: a flock appears"
+              }
             },
             {
               "say": "That system-level pattern, programmed into no agent, is emergent behaviour; the model lets you see it and test what changes it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🧲",
+                    "title": "Stay close",
+                    "text": "Fly towards your neighbours."
+                  },
+                  {
+                    "icon": "↔️",
+                    "title": "Don't crash",
+                    "text": "Keep a little space from them."
+                  },
+                  {
+                    "icon": "➡️",
+                    "title": "Fly the same way",
+                    "text": "Match the direction they fly."
+                  },
+                  {
+                    "icon": "🔁",
+                    "title": "Run it",
+                    "text": "Every bird applies the rules, over and over."
+                  },
+                  {
+                    "icon": "✨",
+                    "title": "Emergent behaviour",
+                    "text": "The flock is programmed into no bird: it comes from the interactions.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "A system-level pattern, in no agent's rules: emergent behaviour"
+              }
             }
           ],
           "tip": "Use an example: 'birds following three simple rules form a flock' shows the idea clearly."
@@ -335,32 +695,175 @@
           "idea": {
             "title": "From plan to product",
             "text": "The design stage is the blueprint: deciding how the solution will work and look. The create stage builds it, turning that design into working code.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "📐",
+                  "title": "Design: the blueprint",
+                  "text": "Decide how the solution will work and how it will look."
+                },
+                {
+                  "icon": "🛠️",
+                  "title": "Create: the build",
+                  "text": "Turn that design into working code."
+                }
+              ],
+              "cap": "Design is planning; create is building"
+            }
           },
           "steps": [
             {
               "say": "Read the diagram: investigate and plan come first, then design, create, evaluate and document, with an arrow to iterate back round.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "inv",
+                    "type": "process",
+                    "text": "Investigate"
+                  },
+                  {
+                    "id": "pl",
+                    "type": "process",
+                    "text": "Plan"
+                  },
+                  {
+                    "id": "de",
+                    "type": "process",
+                    "text": "Design"
+                  },
+                  {
+                    "id": "cr",
+                    "type": "process",
+                    "text": "Create"
+                  },
+                  {
+                    "id": "ev",
+                    "type": "decision",
+                    "text": "Evaluate"
+                  },
+                  {
+                    "id": "do",
+                    "type": "process",
+                    "text": "Document"
+                  }
+                ],
+                "edges": [
+                  [
+                    "inv",
+                    "pl"
+                  ],
+                  [
+                    "pl",
+                    "de"
+                  ],
+                  [
+                    "de",
+                    "cr"
+                  ],
+                  [
+                    "cr",
+                    "ev"
+                  ],
+                  [
+                    "ev",
+                    "do",
+                    "done"
+                  ],
+                  [
+                    "ev",
+                    "pl",
+                    "iterate"
+                  ]
+                ],
+                "path": [
+                  "inv",
+                  "pl",
+                  "de",
+                  "cr",
+                  "ev",
+                  "do"
+                ],
+                "hl": [
+                  "de",
+                  "cr"
+                ],
+                "cap": "The design process: iterate from Evaluate back to Plan"
+              }
             },
             {
               "say": "Design: plan how the solution will work, with its algorithms as flowcharts or pseudocode, before building anything.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📐",
+                    "title": "Design: algorithms",
+                    "text": "How it will work: flowcharts or pseudocode.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "Design: plan how it will work, before building anything"
+              }
             },
             {
               "say": "Design also covers how it will look: sketches or wireframes of the user interface.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📐",
+                    "title": "Design: algorithms",
+                    "text": "How it will work: flowcharts or pseudocode.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🖼️",
+                    "title": "Design: interface",
+                    "text": "How it will look: sketches or wireframes.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "Design: plan how it will look too"
+              }
             },
             {
               "say": "Create: build the solution from the design: write the code and put the artefact together, testing each part as it is made.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📐",
+                    "title": "Design: algorithms",
+                    "text": "How it will work: flowcharts or pseudocode."
+                  },
+                  {
+                    "icon": "🖼️",
+                    "title": "Design: interface",
+                    "text": "How it will look: sketches or wireframes."
+                  },
+                  {
+                    "icon": "🛠️",
+                    "title": "Create",
+                    "text": "Write the code from the design, testing each part as it is made.",
+                    "tone": "good"
+                  }
+                ],
+                "cap": "Create: build the solution from the design"
+              }
             }
           ],
           "tip": "Keep the two apart: design is planning (flowcharts, wireframes); create is building (code)."

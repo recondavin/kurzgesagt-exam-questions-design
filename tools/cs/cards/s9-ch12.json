@@ -1,0 +1,120 @@
+{
+ "chapter": 12,
+ "cards": [
+  {
+   "id": "sample-Q11:(a):1",
+   "from": "sample-Q11",
+   "q": "Which of these is an example of agent-based modelling?",
+   "right": "Simulating a virus spreading through a town",
+   "wrong": [
+    "A spreadsheet totalling monthly sales",
+    "A binary search through a sorted list",
+    "A database query listing all members"
+   ],
+   "why": "In agent-based modelling each individual is an agent with its own rules. In a virus model each person is an agent who moves around and can infect the people they meet, and the spread is watched as it runs.",
+   "hook": "Agents = many individuals, each following its own rules.",
+   "keys": [
+    "agent",
+    "infect"
+   ]
+  },
+  {
+   "id": "sample-Q11:(a):2",
+   "from": "sample-Q11",
+   "q": "A city builds an agent-based model of its traffic. What are the agents in the model?",
+   "right": "The individual cars and their drivers",
+   "wrong": [
+    "The roads and junctions",
+    "The total number of cars per hour",
+    "The computer running the simulation"
+   ],
+   "why": "Agents are the individual things that act on their own rules: each car or driver decides when to speed up, brake or turn. The roads are the environment they move through, not agents.",
+   "hook": "Agents act; the environment is where they act.",
+   "keys": [
+    "individual",
+    "environment"
+   ]
+  },
+  {
+   "id": "sample-Q11:(b):1",
+   "from": "sample-Q11",
+   "q": "In a model each bird follows three rules: stay close to neighbours, do not collide, match their direction. When it runs, a flock forms. Why is the flock emergent behaviour?",
+   "right": "No rule mentions a flock; it comes from interactions",
+   "wrong": [
+    "A flock rule was programmed into each bird",
+    "All the birds follow one leader bird",
+    "The model was run many times and averaged"
+   ],
+   "why": "Emergent behaviour is a pattern in the whole system that no single agent was programmed to make. Each bird only follows simple local rules; the flock appears from their interactions.",
+   "hook": "Simple rules for each agent, a pattern nobody wrote for the whole.",
+   "keys": [
+    "no single agent",
+    "interactions"
+   ]
+  },
+  {
+   "id": "sample-Q11:(b):2",
+   "from": "sample-Q11",
+   "q": "Each car in a traffic model keeps a safe distance and brakes if the car in front slows. What emergent behaviour appears when the model runs?",
+   "right": "A jam that travels backwards along the road",
+   "wrong": [
+    "A jam caused by a rule telling cars to form one",
+    "Every car driving at exactly the same speed",
+    "Cars crashing, because no rule stops them"
+   ],
+   "why": "The cars only follow simple rules, yet when they interact a jam forms and moves backwards down the road. No car was told to make a jam: it is an emergent pattern of the whole system.",
+   "hook": "Emergent = it appears when agents interact, not because it was coded.",
+   "keys": [
+    "emergent pattern"
+   ]
+  },
+  {
+   "id": "sample-Q12::1",
+   "from": "sample-Q12",
+   "q": "What is the main purpose of the design stage of a software development process?",
+   "right": "To plan how the solution will work and look",
+   "wrong": [
+    "To write and test the program's code",
+    "To find out what the users need",
+    "To check the finished product meets the brief"
+   ],
+   "why": "Design plans the solution before any code is written: flowcharts or pseudocode for the algorithms and data, and wireframes or mock-ups for the user interface.",
+   "hook": "Design = the blueprint; nothing is built yet.",
+   "keys": [
+    "before any code is written"
+   ]
+  },
+  {
+   "id": "sample-Q12::2",
+   "from": "sample-Q12",
+   "q": "A team draws wireframes of every screen of their app and writes pseudocode for its search. Which stage of the design process are they in?",
+   "right": "Design",
+   "wrong": [
+    "Create",
+    "Investigate",
+    "Evaluate"
+   ],
+   "why": "Wireframes plan how the user interface will look and pseudocode plans how the algorithms will work: that is design. Investigate finds the requirements, create builds from the design, evaluate checks it.",
+   "hook": "Sketches and pseudocode are plans: design.",
+   "keys": [
+    "plan how the user interface will look"
+   ]
+  },
+  {
+   "id": "sample-Q12::3",
+   "from": "sample-Q12",
+   "q": "What is the main purpose of the create stage of a software development process?",
+   "right": "To build a working solution from the design",
+   "wrong": [
+    "To draw flowcharts of the algorithms",
+    "To decide which problem to solve",
+    "To write the user manual"
+   ],
+   "why": "In the create stage the programmers turn the design into a working artefact: they write the code, testing each part as they go. Flowcharts belong to design; the manual is documentation.",
+   "hook": "Create = build it, following the blueprint.",
+   "keys": [
+    "turn the design into a working artefact"
+   ]
+  }
+ ]
+}

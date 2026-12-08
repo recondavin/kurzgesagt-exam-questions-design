@@ -1,0 +1,71 @@
+{
+ "chapter": 11,
+ "cards": [
+  {
+   "id": "sample-Q10:(a):1",
+   "from": "sample-Q10",
+   "q": "Stevie II is a socially assistive robot for elderly people. Which of these is a positive impact it could have on their lives?",
+   "right": "Chatting with them, so they are less lonely",
+   "wrong": [
+    "Replacing their carers to save money",
+    "Recording everything they do at home",
+    "Doing every task so they never need to"
+   ],
+   "why": "Companionship is a positive impact: a robot that talks with someone who lives alone or in a care home reduces loneliness and isolation. Replacing carers or recording a home are concerns, not benefits.",
+   "hook": "Positive impact = something that makes the person's own life better.",
+   "keys": [
+    "Companionship",
+    "loneliness"
+   ]
+  },
+  {
+   "id": "sample-Q10:(a):2",
+   "from": "sample-Q10",
+   "q": "An elderly man lives alone with a socially assistive robot. He sometimes falls and forgets his tablets. How could the robot help keep him safe?",
+   "right": "Remind him of his tablets and alert a carer if he falls",
+   "wrong": [
+    "Lift him up and carry him to bed",
+    "Lock the doors so he cannot go out",
+    "Diagnose his illness instead of a doctor"
+   ],
+   "why": "Monitoring and reminders are positive impacts: the robot can remind him to take his medication and, if it detects a fall, alert a carer. It assists him; it does not lift, restrain or treat him.",
+   "hook": "Reminders and alerts: the robot watches out, people still care.",
+   "keys": [
+    "alert a carer"
+   ]
+  },
+  {
+   "id": "sample-Q10:(b):1",
+   "from": "sample-Q10",
+   "q": "Which of these is an ethical concern about socially assistive robots such as Stevie II?",
+   "right": "Its cameras record private home life",
+   "wrong": [
+    "Its battery must be charged every night",
+    "Its software needs regular updates",
+    "It walks slowly across a room"
+   ],
+   "why": "An ethical concern is about what is right for people, not how well the machine works. A robot's cameras and microphones collect personal data in someone's home, which could be stored, shared or hacked.",
+   "hook": "Ethical = right and wrong for people; technical = how well it works.",
+   "keys": [
+    "ethical concern",
+    "personal data"
+   ]
+  },
+  {
+   "id": "sample-Q10:(b):2",
+   "from": "sample-Q10",
+   "q": "Outline one ethical concern about a care-home robot that has cameras and microphones (3 marks). Which answer outlines it fully?",
+   "right": "Health data could be stored or hacked without consent",
+   "wrong": [
+    "It is a privacy concern",
+    "The cameras could break and need repairs",
+    "The cameras use a lot of electricity"
+   ],
+   "why": "Outline means name the concern and say what could happen: recordings of a person's health and daily life could be stored, shared or hacked, and an elderly person may not understand or agree to it.",
+   "hook": "Name it, say what could happen, say why it matters.",
+   "keys": [
+    "stored, shared or hacked"
+   ]
+  }
+ ]
+}

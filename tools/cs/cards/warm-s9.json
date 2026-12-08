@@ -1,0 +1,186 @@
+{
+ "chapter": 6,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:6:s9-1",
+   "from": "warm",
+   "slot": 28,
+   "lvl": 1,
+   "q": "Which register holds the address of the next instruction to be fetched?",
+   "right": "The program counter (PC)",
+   "wrong": [
+    "The memory address register (MAR)",
+    "The current instruction register (CIR)",
+    "The accumulator"
+   ],
+   "why": "The program counter holds the address of the next instruction. At the start of each fetch it is copied into the MAR, and then the PC is incremented to point at the one after.",
+   "hook": "PC = the bookmark: where to read next.",
+   "keys": [
+    "program counter"
+   ]
+  },
+  {
+   "id": "warm:6:s9-2",
+   "from": "warm",
+   "slot": 28,
+   "lvl": 2,
+   "q": "The program counter holds 0111 in binary. It is incremented after a fetch. What does it hold now?",
+   "right": "1000",
+   "wrong": [
+    "0112",
+    "0110",
+    "0111"
+   ],
+   "why": "Incrementing adds 1 in binary: 0111 + 1 = 1000, just as 7 + 1 = 8. The carries ripple through all three 1s; there is no digit 2 in binary.",
+   "hook": "Binary has only 0 and 1: 1 + 1 carries.",
+   "keys": [
+    "0111 + 1 = 1000"
+   ]
+  },
+  {
+   "id": "warm:6:s9-3",
+   "from": "warm",
+   "slot": 28,
+   "lvl": 1,
+   "q": "What does the memory data register (MDR) hold?",
+   "right": "Data just read from, or to be written to, memory",
+   "wrong": [
+    "The address of the memory location",
+    "The address of the next instruction",
+    "The result of the last calculation"
+   ],
+   "why": "The memory data register holds the data travelling to or from memory. The address being used is in the MAR, the next instruction's address is in the PC, and results go in the accumulator.",
+   "hook": "MAR = where; MDR = what.",
+   "keys": [
+    "memory data register"
+   ]
+  },
+  {
+   "id": "warm:6:s9-4",
+   "from": "warm",
+   "slot": 28,
+   "lvl": 1,
+   "q": "Which of these is a register inside the CPU?",
+   "right": "The accumulator",
+   "wrong": [
+    "RAM",
+    "ROM",
+    "A solid state drive"
+   ],
+   "why": "Registers are tiny stores inside the CPU that each hold one value: the accumulator, PC, MAR, MDR and CIR. RAM and ROM are main memory, and an SSD is secondary storage.",
+   "hook": "Registers: few, tiny, fastest, inside the CPU.",
+   "keys": [
+    "Registers are tiny stores"
+   ]
+  },
+  {
+   "id": "warm:6:s9-5",
+   "from": "warm",
+   "slot": 28,
+   "lvl": 1,
+   "q": "What does an XOR gate output when both of its inputs are 1?",
+   "right": "0",
+   "wrong": [
+    "1",
+    "2",
+    "10"
+   ],
+   "why": "XOR (exclusive OR) gives 1 only when its inputs are different. With 1 and 1 they are the same, so XOR gives 0; an OR gate would give 1. A gate outputs one bit, never 2.",
+   "hook": "XOR: different gives 1, same gives 0.",
+   "keys": [
+    "inputs are different"
+   ]
+  },
+  {
+   "id": "warm:6:s9-6",
+   "from": "warm",
+   "slot": 28,
+   "lvl": 2,
+   "q": "What is A AND NOT B when A = 1 and B = 1?",
+   "right": "0, because NOT B is 0",
+   "wrong": [
+    "1, because A and B are both 1",
+    "1, because NOT B is 1",
+    "0, because A is 1"
+   ],
+   "why": "Work from the inside out: NOT B = NOT 1 = 0, then A AND 0 = 1 AND 0 = 0. AND gives 1 only when both of its inputs are 1.",
+   "hook": "Do the NOT first, then the AND.",
+   "keys": [
+    "NOT B = NOT 1 = 0"
+   ]
+  },
+  {
+   "id": "warm:6:s9-7",
+   "from": "warm",
+   "slot": 31,
+   "lvl": 1,
+   "q": "A bubble sort puts a list into ascending order. When does it swap two neighbouring values?",
+   "right": "When the left one is bigger",
+   "wrong": [
+    "When the right one is bigger",
+    "When the two values are equal",
+    "Every time it compares them"
+   ],
+   "why": "In an ascending sort a pair is in the wrong order when the left value is bigger, so they swap. Equal values, such as 11 and 11, are left alone, and so is a pair already in order.",
+   "hook": "Bigger on the left? Swap. Otherwise leave it.",
+   "keys": [
+    "left value is bigger"
+   ]
+  },
+  {
+   "id": "warm:6:s9-8",
+   "from": "warm",
+   "slot": 31,
+   "lvl": 2,
+   "q": "With a good pivot, quicksort splits each list into two halves. How many levels of splitting does it take to sort 8 values?",
+   "right": "3, since 2³ = 8",
+   "wrong": [
+    "8, one for each value",
+    "4, half of 8",
+    "7, one fewer than the values"
+   ],
+   "why": "Each level halves the sub-lists: 8, then 4, then 2, then 1, so log₂ 8 = 3 levels. With a bad pivot each level places only one value and it takes up to 7 levels.",
+   "hook": "Halving 8 to 1 takes 3 steps.",
+   "keys": [
+    "log₂ 8 = 3"
+   ]
+  },
+  {
+   "id": "warm:6:s9-9",
+   "from": "warm",
+   "slot": 32,
+   "lvl": 1,
+   "q": "What is a record in a database table?",
+   "right": "One row: all the data about one item",
+   "wrong": [
+    "One column: one kind of data",
+    "The whole table",
+    "The primary key field"
+   ],
+   "why": "A record is one row of a table, holding all the fields for one item, e.g. one member's ID, name and phone. A field is a column: one kind of data for every record.",
+   "hook": "Row = record; column = field.",
+   "keys": [
+    "one row"
+   ]
+  },
+  {
+   "id": "warm:6:s9-10",
+   "from": "warm",
+   "slot": 32,
+   "lvl": 2,
+   "q": "Why store a club's members and their payments in two linked tables instead of one big table?",
+   "right": "Each member's details are stored only once",
+   "wrong": [
+    "Two tables always take up more space",
+    "So payments cannot be traced to members",
+    "A table can hold only 100 rows"
+   ],
+   "why": "In one big table a member's name and phone are repeated on every payment, so a change must be made many times. Linked tables store them once and connect each payment by MemberID.",
+   "hook": "Store each fact once; link to it.",
+   "keys": [
+    "store them once"
+   ]
+  }
+ ]
+}

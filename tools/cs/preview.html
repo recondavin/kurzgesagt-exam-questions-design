@@ -47,7 +47,7 @@
   var problems = [];
   // ```code``` in a question shows as a block (the desk does the same); the rest goes through R.inline.
   function rich(t) { return String(t == null ? '' : t).split(/```(?:\w+)?\n?([\s\S]*?)```/).map(function (b, i) { return i % 2 ? '<pre class="code">' + R.esc(b.replace(/\n$/, '')) + '</pre>' : R.inline(b); }).join(''); }
-  out.innerHTML = '<h1>' + R.esc(q.topic || '') + '</h1><p class="meta">' + q.year + ' Q' + q.q + (q.stem ? ' · ' + rich(q.stem) : '') + '</p>';
+  out.innerHTML = '<h1>' + R.esc(q.topic || '') + '</h1><p class="meta">' + (q.sample ? 'Sample paper' : q.year) + ' Q' + q.q + (q.stem ? ' · ' + rich(q.stem) : '') + '</p>';
   q.parts.forEach(function (p, k) {
     if (only != null && +only !== k) return;
     var sec = document.createElement('section'), grid = document.createElement('div'), seen = {};

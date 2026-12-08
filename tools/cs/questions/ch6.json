@@ -407,38 +407,454 @@
           "idea": {
             "title": "Roads and traffic",
             "text": "The internet is like the road network; the web is one kind of traffic on it (email, video calls and online games are others). The web needs the internet, but the internet is much more than the web.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "🛣️",
+                  "title": "Internet: the roads",
+                  "text": "The network that all the traffic travels on.",
+                  "tone": "hl"
+                },
+                {
+                  "icon": "🌐",
+                  "title": "Web: one kind of traffic",
+                  "text": "Web pages travelling on those roads."
+                },
+                {
+                  "icon": "✉️",
+                  "title": "Email",
+                  "text": "Other traffic on the same roads."
+                },
+                {
+                  "icon": "🎮",
+                  "title": "Video calls, games",
+                  "text": "More traffic that is not the web."
+                }
+              ],
+              "cap": "The web needs the internet; the internet is much more than the web"
+            }
           },
           "steps": [
             {
               "say": "The internet is hardware and connections: a worldwide network of networks (cables, routers, servers) that has been growing since the 1960s.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "lap",
+                    "kind": "laptop",
+                    "label": "Your laptop",
+                    "x": 0,
+                    "y": 78
+                  },
+                  {
+                    "id": "r1",
+                    "kind": "router",
+                    "label": "Home router",
+                    "x": 22,
+                    "y": 78
+                  },
+                  {
+                    "id": "r2",
+                    "kind": "router",
+                    "label": "Router",
+                    "x": 46,
+                    "y": 22
+                  },
+                  {
+                    "id": "r3",
+                    "kind": "router",
+                    "label": "Router",
+                    "x": 58,
+                    "y": 84
+                  },
+                  {
+                    "id": "web",
+                    "kind": "server",
+                    "label": "Web server",
+                    "x": 100,
+                    "y": 8
+                  },
+                  {
+                    "id": "mail",
+                    "kind": "server",
+                    "label": "Mail server",
+                    "x": 100,
+                    "y": 52
+                  },
+                  {
+                    "id": "ph",
+                    "kind": "phone",
+                    "label": "Friend's phone",
+                    "x": 100,
+                    "y": 94
+                  }
+                ],
+                "links": [
+                  [
+                    "lap",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2"
+                  ],
+                  [
+                    "r1",
+                    "r3"
+                  ],
+                  [
+                    "r2",
+                    "r3"
+                  ],
+                  [
+                    "r2",
+                    "web"
+                  ],
+                  [
+                    "r2",
+                    "mail"
+                  ],
+                  [
+                    "r3",
+                    "mail"
+                  ],
+                  [
+                    "r3",
+                    "ph"
+                  ]
+                ],
+                "h": 270,
+                "hl": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "cap": "The internet: networks joined by cables and routers"
+              }
             },
             {
               "say": "The World Wide Web is information: billions of web pages linked by hyperlinks, invented by Tim Berners-Lee from 1989.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "info.cern.ch",
+                "items": [
+                  [
+                    "h1",
+                    "World Wide Web"
+                  ],
+                  [
+                    "p",
+                    "The WorldWideWeb (W3) is a wide-area hypermedia information retrieval initiative."
+                  ],
+                  [
+                    "a",
+                    "What's out there?"
+                  ],
+                  [
+                    "a",
+                    "Help"
+                  ],
+                  [
+                    "a",
+                    "History"
+                  ]
+                ],
+                "hl": [
+                  2,
+                  3,
+                  4
+                ],
+                "cap": "The web: pages joined by hyperlinks (the first website, from 1991)"
+              }
             },
             {
               "say": "The web runs on the internet: browsers fetch pages from web servers over the internet using HTTP, finding them by their URLs.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "lap",
+                    "kind": "laptop",
+                    "label": "Your laptop",
+                    "x": 0,
+                    "y": 78
+                  },
+                  {
+                    "id": "r1",
+                    "kind": "router",
+                    "label": "Home router",
+                    "x": 22,
+                    "y": 78
+                  },
+                  {
+                    "id": "r2",
+                    "kind": "router",
+                    "label": "Router",
+                    "x": 46,
+                    "y": 22
+                  },
+                  {
+                    "id": "r3",
+                    "kind": "router",
+                    "label": "Router",
+                    "x": 58,
+                    "y": 84
+                  },
+                  {
+                    "id": "web",
+                    "kind": "server",
+                    "label": "Web server",
+                    "x": 100,
+                    "y": 8
+                  },
+                  {
+                    "id": "mail",
+                    "kind": "server",
+                    "label": "Mail server",
+                    "x": 100,
+                    "y": 52
+                  },
+                  {
+                    "id": "ph",
+                    "kind": "phone",
+                    "label": "Friend's phone",
+                    "x": 100,
+                    "y": 94
+                  }
+                ],
+                "links": [
+                  [
+                    "lap",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2"
+                  ],
+                  [
+                    "r1",
+                    "r3"
+                  ],
+                  [
+                    "r2",
+                    "r3"
+                  ],
+                  [
+                    "r2",
+                    "web"
+                  ],
+                  [
+                    "r2",
+                    "mail"
+                  ],
+                  [
+                    "r3",
+                    "mail"
+                  ],
+                  [
+                    "r3",
+                    "ph"
+                  ]
+                ],
+                "h": 270,
+                "hl": [
+                  "lap",
+                  "web"
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "lap",
+                      "r1",
+                      "r2",
+                      "web"
+                    ],
+                    "label": "HTTP: GET page at URL"
+                  },
+                  {
+                    "path": [
+                      "web",
+                      "r2",
+                      "r1",
+                      "lap"
+                    ],
+                    "label": "web page",
+                    "c": "blue"
+                  }
+                ],
+                "cap": "The web runs on the internet: pages fetched over it using HTTP"
+              }
             },
             {
               "say": "The web is only one service on the internet; email, VoIP calls and online games use the internet without using the web.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "lap",
+                    "kind": "laptop",
+                    "label": "Your laptop",
+                    "x": 0,
+                    "y": 78
+                  },
+                  {
+                    "id": "r1",
+                    "kind": "router",
+                    "label": "Home router",
+                    "x": 22,
+                    "y": 78
+                  },
+                  {
+                    "id": "r2",
+                    "kind": "router",
+                    "label": "Router",
+                    "x": 46,
+                    "y": 22
+                  },
+                  {
+                    "id": "r3",
+                    "kind": "router",
+                    "label": "Router",
+                    "x": 58,
+                    "y": 84
+                  },
+                  {
+                    "id": "web",
+                    "kind": "server",
+                    "label": "Web server",
+                    "x": 100,
+                    "y": 8
+                  },
+                  {
+                    "id": "mail",
+                    "kind": "server",
+                    "label": "Mail server",
+                    "x": 100,
+                    "y": 52
+                  },
+                  {
+                    "id": "ph",
+                    "kind": "phone",
+                    "label": "Friend's phone",
+                    "x": 100,
+                    "y": 94
+                  }
+                ],
+                "links": [
+                  [
+                    "lap",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2"
+                  ],
+                  [
+                    "r1",
+                    "r3"
+                  ],
+                  [
+                    "r2",
+                    "r3"
+                  ],
+                  [
+                    "r2",
+                    "web"
+                  ],
+                  [
+                    "r2",
+                    "mail"
+                  ],
+                  [
+                    "r3",
+                    "mail"
+                  ],
+                  [
+                    "r3",
+                    "ph"
+                  ]
+                ],
+                "h": 270,
+                "hl": [
+                  "mail",
+                  "ph"
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "web",
+                      "r2",
+                      "r1",
+                      "lap"
+                    ],
+                    "label": "web page",
+                    "c": "blue"
+                  },
+                  {
+                    "path": [
+                      "lap",
+                      "r1",
+                      "r3",
+                      "mail"
+                    ],
+                    "label": "email",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "lap",
+                      "r1",
+                      "r3",
+                      "ph"
+                    ],
+                    "label": "VoIP call",
+                    "c": "green"
+                  }
+                ],
+                "cap": "Same internet, other services: email and VoIP are not the web"
+              }
             },
             {
               "say": "Write it as a contrast: 'The internet is ..., whereas the web is ...'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Internet",
+                  "World Wide Web"
+                ],
+                "rows": [
+                  [
+                    "What it is",
+                    "a network of networks",
+                    "pages linked by hyperlinks"
+                  ],
+                  [
+                    "Made of",
+                    "cables, routers, servers",
+                    "web pages, URLs, HTML"
+                  ],
+                  [
+                    "Since",
+                    "the 1960s",
+                    "1989"
+                  ]
+                ],
+                "cap": "The internet is a network, whereas the web is a service on it"
+              }
             }
           ],
           "tip": "Distinguish means describe both and show the difference: one sentence on each, joined with 'whereas'."
@@ -607,38 +1023,292 @@
           "idea": {
             "title": "Four pieces of the web",
             "text": "To show you a page, your web browser asks a web server for the page at a URL, the server replies using HTTP, and the page that arrives is written in HTML.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "nodes": [
+                {
+                  "id": "lap",
+                  "kind": "laptop",
+                  "label": "Web browser",
+                  "x": 0,
+                  "y": 55
+                },
+                {
+                  "id": "net",
+                  "kind": "cloud",
+                  "label": "Internet",
+                  "x": 50,
+                  "y": 55
+                },
+                {
+                  "id": "web",
+                  "kind": "server",
+                  "label": "Web server",
+                  "ip": "www.example.com",
+                  "x": 100,
+                  "y": 55
+                }
+              ],
+              "links": [
+                [
+                  "lap",
+                  "net"
+                ],
+                [
+                  "net",
+                  "web"
+                ]
+              ],
+              "h": 200,
+              "send": [
+                {
+                  "path": [
+                    "lap",
+                    "net",
+                    "web"
+                  ],
+                  "label": "URL"
+                },
+                {
+                  "path": [
+                    "web",
+                    "net",
+                    "lap"
+                  ],
+                  "label": "HTML page",
+                  "c": "blue",
+                  "stay": true
+                }
+              ],
+              "cap": "Browser asks for a URL; server replies using HTTP; the page is HTML"
+            }
           },
           "steps": [
             {
               "say": "HTML (HyperText Markup Language) is the language web pages are written in. Its tags mark up what each part of a page is: a heading, a paragraph, a link.",
               "math": [],
               "code": "<h1>Survey</h1>\n<p>Thank you for taking part.</p>\n<a href=\"https://www.example.com\">a link</a>",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "survey.html",
+                "items": [
+                  [
+                    "h1",
+                    "Survey"
+                  ],
+                  [
+                    "p",
+                    "Thank you for taking part."
+                  ],
+                  [
+                    "a",
+                    "a link"
+                  ]
+                ],
+                "cap": "<h1> a heading, <p> a paragraph, <a> a link"
+              }
             },
             {
               "say": "A web browser (Chrome, Firefox, Safari) is the program that requests pages and renders their HTML on screen.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "lap",
+                    "kind": "laptop",
+                    "label": "Web browser",
+                    "x": 0,
+                    "y": 55
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 50,
+                    "y": 55
+                  },
+                  {
+                    "id": "web",
+                    "kind": "server",
+                    "label": "Web server",
+                    "ip": "www.example.com",
+                    "x": 100,
+                    "y": 55
+                  }
+                ],
+                "links": [
+                  [
+                    "lap",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "web"
+                  ]
+                ],
+                "h": 200,
+                "hl": [
+                  "lap"
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "lap",
+                      "net",
+                      "web"
+                    ],
+                    "label": "request a page"
+                  },
+                  {
+                    "path": [
+                      "web",
+                      "net",
+                      "lap"
+                    ],
+                    "label": "HTML",
+                    "c": "blue",
+                    "stay": true
+                  }
+                ],
+                "cap": "The browser requests the page, then renders the HTML it gets back"
+              }
             },
             {
               "say": "A URL (Uniform Resource Locator) is a page's address: the protocol, the domain name of the server and the path to the file.",
               "math": [],
               "code": "https://www.example.com/news/index.html\nprotocol: https   domain: www.example.com   path: /news/index.html",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Part of the URL",
+                  "Here",
+                  "It says"
+                ],
+                "rows": [
+                  [
+                    "protocol",
+                    "https",
+                    "how to fetch it"
+                  ],
+                  [
+                    "domain name",
+                    "www.example.com",
+                    "which server"
+                  ],
+                  [
+                    "path",
+                    "/news/index.html",
+                    "which file"
+                  ]
+                ],
+                "cap": "https://www.example.com/news/index.html: a page's address"
+              }
             },
             {
               "say": "HTTP (HyperText Transfer Protocol) is the set of rules for that conversation: the browser sends a request and the server sends back a response with the page.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "lap",
+                    "kind": "laptop",
+                    "label": "Web browser",
+                    "x": 0,
+                    "y": 55
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 50,
+                    "y": 55
+                  },
+                  {
+                    "id": "web",
+                    "kind": "server",
+                    "label": "Web server",
+                    "ip": "www.example.com",
+                    "x": 100,
+                    "y": 55
+                  }
+                ],
+                "links": [
+                  [
+                    "lap",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "web"
+                  ]
+                ],
+                "h": 200,
+                "hl": [
+                  "lap",
+                  "web"
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "lap",
+                      "net",
+                      "web"
+                    ],
+                    "label": "GET /news/index.html"
+                  },
+                  {
+                    "path": [
+                      "web",
+                      "net",
+                      "lap"
+                    ],
+                    "label": "200 OK + page",
+                    "c": "blue",
+                    "stay": true
+                  }
+                ],
+                "cap": "HTTP: the rules for the request and the response"
+              }
             },
             {
               "say": "For each term give the full name, then what it does: the name alone is only a fair answer.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Term",
+                  "Full name",
+                  "What it does"
+                ],
+                "rows": [
+                  [
+                    "HTML",
+                    "HyperText Markup Language",
+                    "its tags structure a page"
+                  ],
+                  [
+                    "Browser",
+                    "(a program, e.g. Chrome)",
+                    "requests and displays pages"
+                  ],
+                  [
+                    "URL",
+                    "Uniform Resource Locator",
+                    "a page's unique address"
+                  ],
+                  [
+                    "HTTP",
+                    "HyperText Transfer Protocol",
+                    "rules to request and send pages"
+                  ]
+                ],
+                "cap": "The full name, then what it does"
+              }
             }
           ],
           "tip": "Expanding the abbreviation is a good start, but the marks are for saying what each one does."
@@ -679,38 +1349,190 @@
           "idea": {
             "title": "Inequity and division",
             "text": "Inequity means unequal access to the web and its benefits (the digital divide). Division means the web pulling people apart, for example algorithms that only show people views they already hold.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "⚖️",
+                  "title": "Inequity",
+                  "text": "Unequal access to the web and its benefits: the digital divide.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "🧱",
+                  "title": "Division",
+                  "text": "Algorithms show people only views they already hold.",
+                  "tone": "bad"
+                }
+              ],
+              "cap": "Two challenges Tim Berners-Lee names"
+            }
           },
           "steps": [
             {
               "say": "Use the image: Berners-Lee says the web has become 'an engine of inequity and division'. You can discuss either of these, or another challenge such as fake news, privacy or online abuse.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "⚖️",
+                    "title": "Inequity",
+                    "text": "Billions can't afford or reach the web.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🧱",
+                    "title": "Division",
+                    "text": "The web pulls people apart.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📰",
+                    "title": "Fake news",
+                    "text": "False stories spread quickly."
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "People are tracked and profiled."
+                  },
+                  {
+                    "icon": "😠",
+                    "title": "Online abuse",
+                    "text": "Bullying, trolling and hate."
+                  }
+                ],
+                "cap": "'An engine of inequity and division' (Tim Berners-Lee)"
+              }
             },
             {
               "say": "Pick one challenge you can explain well, for example division.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "⚖️",
+                    "title": "Inequity",
+                    "text": "Billions can't afford or reach the web."
+                  },
+                  {
+                    "icon": "🧱",
+                    "title": "Division",
+                    "text": "The web pulls people apart.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📰",
+                    "title": "Fake news",
+                    "text": "False stories spread quickly."
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "People are tracked and profiled."
+                  },
+                  {
+                    "icon": "😠",
+                    "title": "Online abuse",
+                    "text": "Bullying, trolling and hate."
+                  }
+                ],
+                "cap": "Pick one you can explain well: division"
+              }
             },
             {
               "say": "Explain how it happens: recommendation algorithms show people more of what they already like, to keep them clicking and seeing adverts.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "stages": [
+                  "You click",
+                  "It learns your likes",
+                  "Shows more of the same",
+                  "More clicks, more ads"
+                ],
+                "at": 2,
+                "done": [
+                  0,
+                  1
+                ],
+                "centre": "Keeps you clicking",
+                "cap": "How: recommendation algorithms feed you more of the same"
+              }
             },
             {
               "say": "Explain its effect: filter bubbles and echo chambers, fake news spreading, people more polarised and less trusting, elections open to manipulation.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🫧",
+                    "title": "Filter bubbles",
+                    "text": "People rarely meet other points of view.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📰",
+                    "title": "Fake news spreads",
+                    "text": "Stories that confirm beliefs spread fast.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🧱",
+                    "title": "Polarised",
+                    "text": "Groups distrust each other and disagree on facts.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🗳️",
+                    "title": "Elections",
+                    "text": "Voters targeted with misleading content.",
+                    "tone": "bad"
+                  }
+                ],
+                "cap": "The effects on people and society"
+              }
             },
             {
               "say": "A 6-mark discussion needs both, the cause and the consequences, ideally with an example.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "⚙️",
+                    "title": "Cause",
+                    "text": "Algorithms show more of what you like, for advert money.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "💥",
+                    "title": "Consequences",
+                    "text": "Filter bubbles, fake news, a polarised society.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📌",
+                    "title": "An example",
+                    "text": "Misleading posts targeted at voters before an election.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "6 marks: the cause and the consequences, with an example"
+              }
             }
           ],
           "tip": "Stay with one challenge and go deep (cause, effect, an example) rather than listing several problems."
@@ -806,25 +1628,149 @@
               "say": "Match the solution to the challenge you discussed in (i).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Challenge",
+                  "One way to tackle it"
+                ],
+                "rows": [
+                  [
+                    "Division, fake news",
+                    "?"
+                  ],
+                  [
+                    "Inequity",
+                    "?"
+                  ],
+                  [
+                    "Privacy",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "cap": "Match the solution to the challenge you discussed"
+              }
             },
             {
               "say": "For division and fake news: regulate or change the algorithms (transparency, a balanced feed), fact-check and label false content, and teach people to judge their sources.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Challenge",
+                  "One way to tackle it"
+                ],
+                "rows": [
+                  [
+                    "Division, fake news",
+                    "balanced algorithms, fact-checks, teaching"
+                  ],
+                  [
+                    "Inequity",
+                    "?"
+                  ],
+                  [
+                    "Privacy",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "cap": "For division: change the algorithms, fact-check, teach"
+              }
             },
             {
               "say": "For inequity: invest in broadband and affordable devices so everyone can get online. For privacy: laws such as GDPR and tools that give users control of their own data.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Challenge",
+                  "One way to tackle it"
+                ],
+                "rows": [
+                  [
+                    "Division, fake news",
+                    "balanced algorithms, fact-checks, teaching"
+                  ],
+                  [
+                    "Inequity",
+                    "broadband and cheap devices"
+                  ],
+                  [
+                    "Privacy",
+                    "laws such as GDPR, control of your data"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "cap": "Inequity: get everyone online. Privacy: laws and control of data"
+              }
             },
             {
               "say": "One way, explained in a sentence or two, is enough: say who would do it and how it helps.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Challenge",
+                  "One way to tackle it"
+                ],
+                "rows": [
+                  [
+                    "Division, fake news",
+                    "balanced algorithms, fact-checks, teaching"
+                  ],
+                  [
+                    "Inequity",
+                    "broadband and cheap devices"
+                  ],
+                  [
+                    "Privacy",
+                    "laws such as GDPR, control of your data"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "cap": "Who does it and how: a law makes platforms give a balanced feed"
+              }
             }
           ],
           "tip": null
@@ -894,26 +1840,210 @@
           "idea": {
             "title": "The brain of the computer",
             "text": "Programs and data sit in memory; the CPU is the part that actually does the work, carrying out instructions one after another.",
-            "vis": null
+            "vis": {
+              "t": "cpu",
+              "mem": [
+                [
+                  "0100",
+                  "LOAD 7"
+                ],
+                [
+                  "0101",
+                  "ADD 8"
+                ],
+                [
+                  "0110",
+                  "STORE 9"
+                ],
+                [
+                  "0111",
+                  "5"
+                ],
+                [
+                  "1000",
+                  "3"
+                ]
+              ],
+              "io": true,
+              "hl": [
+                "cu",
+                "alu"
+              ],
+              "cap": "Programs and data sit in memory; the CPU does the work"
+            }
           },
           "steps": [
             {
               "say": "Every program is a list of instructions stored in main memory.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "io": true,
+                "hl": [
+                  "ram",
+                  "mem0",
+                  "mem1",
+                  "mem2"
+                ],
+                "cap": "A program: a list of instructions in main memory"
+              }
             },
             {
               "say": "The CPU fetches each instruction, decodes it and executes it, billions of times a second.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "io": true,
+                "step": "Fetch",
+                "regs": {
+                  "PC": "0110",
+                  "MAR": "0101",
+                  "MDR": "ADD 8",
+                  "CIR": "ADD 8",
+                  "ACC": "5"
+                },
+                "hl": [
+                  "pc",
+                  "mar",
+                  "mdr",
+                  "cir",
+                  "mem1"
+                ],
+                "flow": [
+                  [
+                    "pc",
+                    "mar",
+                    null,
+                    "0101"
+                  ],
+                  [
+                    "mar",
+                    "ram",
+                    "address",
+                    "0101"
+                  ],
+                  [
+                    "ram",
+                    "mdr",
+                    "data",
+                    "ADD 8"
+                  ],
+                  [
+                    "mdr",
+                    "cir",
+                    null,
+                    "ADD 8"
+                  ]
+                ],
+                "cap": "Fetch an instruction, decode it, execute it: again and again"
+              }
             },
             {
               "say": "Its ALU does the arithmetic and logic, and its control unit coordinates the rest of the computer.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "io": true,
+                "step": "Execute",
+                "regs": {
+                  "PC": "0110",
+                  "MAR": "1000",
+                  "MDR": "3",
+                  "CIR": "ADD 8",
+                  "ACC": "8"
+                },
+                "hl": [
+                  "alu",
+                  "cu",
+                  "control",
+                  "acc",
+                  "mem4"
+                ],
+                "flow": [
+                  [
+                    "mdr",
+                    "alu",
+                    null,
+                    "3"
+                  ],
+                  [
+                    "alu",
+                    "acc",
+                    null,
+                    "5 + 3 = 8"
+                  ]
+                ],
+                "cap": "The ALU does the sums (5 + 3); the control unit runs the rest"
+              }
             }
           ],
           "tip": "Don't just repeat the name ('it processes'): say what it processes and how."
@@ -1028,26 +2158,153 @@
           "idea": {
             "title": "Primary storage",
             "text": "Primary storage is memory the CPU can reach directly: RAM, ROM, cache and registers. It is fast, and RAM is wiped when the power goes off.",
-            "vis": null
+            "vis": {
+              "t": "cpu",
+              "mem": [
+                [
+                  "0100",
+                  "LOAD 7"
+                ],
+                [
+                  "0101",
+                  "ADD 8"
+                ],
+                [
+                  "0110",
+                  "STORE 9"
+                ],
+                [
+                  "0111",
+                  "5"
+                ],
+                [
+                  "1000",
+                  "3"
+                ]
+              ],
+              "cache": true,
+              "io": true,
+              "hl": [
+                "cache",
+                "pc",
+                "mar",
+                "mdr",
+                "cir",
+                "acc",
+                "ram"
+              ],
+              "cap": "Primary storage: registers, cache and RAM (and ROM)"
+            }
           },
           "steps": [
             {
               "say": "Primary storage is the memory the CPU works with directly: the middle box in the diagram, main memory.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "io": true,
+                "hl": [
+                  "ram",
+                  "address",
+                  "data"
+                ],
+                "cap": "Main memory: the CPU reaches it directly, over the buses"
+              }
             },
             {
               "say": "The two main types are RAM, which holds the programs and data being used now, and ROM, which holds start-up instructions permanently.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "RAM",
+                  "ROM"
+                ],
+                "rows": [
+                  [
+                    "Holds",
+                    "programs and data in use now",
+                    "start-up instructions"
+                  ],
+                  [
+                    "Power off",
+                    "contents lost",
+                    "contents kept"
+                  ],
+                  [
+                    "Changed?",
+                    "read and write",
+                    "read only"
+                  ]
+                ],
+                "cap": "The two main types of primary storage"
+              }
             },
             {
               "say": "Cache and the CPU's registers are primary storage too, if you want other answers.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "cache": true,
+                "io": true,
+                "hl": [
+                  "cache",
+                  "pc",
+                  "mar",
+                  "mdr",
+                  "cir",
+                  "acc"
+                ],
+                "cap": "Cache and the CPU's registers: primary storage too"
+              }
             }
           ],
           "tip": null
@@ -1201,19 +2458,85 @@
               "say": "Secondary storage keeps programs and files permanently, even with the power off: the bottom box in the diagram.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "io": true,
+                "hl": [
+                  "storage"
+                ],
+                "cap": "Secondary storage keeps files with the power off"
+              }
             },
             {
               "say": "Magnetic: hard disk drives (HDD). Solid state: SSDs, USB flash drives and SD cards.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🧲",
+                    "title": "Magnetic",
+                    "text": "Hard disk drive (HDD)"
+                  },
+                  {
+                    "icon": "⚡",
+                    "title": "Solid state",
+                    "text": "SSD, USB flash drive, SD card"
+                  }
+                ],
+                "cap": "Magnetic and solid state"
+              }
             },
             {
               "say": "Optical: CDs, DVDs and Blu-ray discs. Any two different types will do.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🧲",
+                    "title": "Magnetic",
+                    "text": "Hard disk drive (HDD)"
+                  },
+                  {
+                    "icon": "⚡",
+                    "title": "Solid state",
+                    "text": "SSD, USB flash drive, SD card"
+                  },
+                  {
+                    "icon": "💿",
+                    "title": "Optical",
+                    "text": "CD, DVD, Blu-ray disc"
+                  }
+                ],
+                "cap": "Any two different types will do"
+              }
             }
           ],
           "tip": "Name two different types, not two brands or sizes of the same one."
@@ -1382,32 +2705,224 @@
           "idea": {
             "title": "Fast and forgetful, slow and permanent",
             "text": "Primary storage is close to the CPU: fast, small and (for RAM) wiped when the power goes. Secondary storage is further away: slower and bigger, and it keeps data permanently.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "⚡",
+                  "title": "Primary",
+                  "text": "Close to the CPU: fast and small. RAM is wiped when the power goes."
+                },
+                {
+                  "icon": "🗄️",
+                  "title": "Secondary",
+                  "text": "Further away: slower and bigger. It keeps data permanently."
+                }
+              ],
+              "cap": "Fast and forgetful, slow and permanent"
+            }
           },
           "steps": [
             {
               "say": "Compare them under a few headings: does it keep data without power? How fast is it? How much does it hold? What does it cost?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Primary",
+                  "Secondary"
+                ],
+                "rows": [
+                  [
+                    "Keeps data, power off?",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Speed",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Size",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Cost per GB",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "cap": "Compare them under a few headings"
+              }
             },
             {
               "say": "Power: RAM is volatile (its contents are lost when it is switched off); secondary storage is non-volatile.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Primary",
+                  "Secondary"
+                ],
+                "rows": [
+                  [
+                    "Keeps data, power off?",
+                    "no: volatile (RAM)",
+                    "yes: non-volatile"
+                  ],
+                  [
+                    "Speed",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Size",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Cost per GB",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "cap": "Power: RAM is volatile, secondary storage is not"
+              }
             },
             {
               "say": "Speed and size: primary storage is much faster but much smaller; secondary storage is slower but holds far more.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Primary",
+                  "Secondary"
+                ],
+                "rows": [
+                  [
+                    "Keeps data, power off?",
+                    "no: volatile (RAM)",
+                    "yes: non-volatile"
+                  ],
+                  [
+                    "Speed",
+                    "much faster",
+                    "slower"
+                  ],
+                  [
+                    "Size",
+                    "smaller, e.g. 16 GB",
+                    "far bigger, e.g. 1 TB"
+                  ],
+                  [
+                    "Cost per GB",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "cap": "Speed and size: faster but smaller, slower but bigger"
+              }
             },
             {
               "say": "Write each difference with both sides: 'primary storage is ..., whereas secondary storage is ...'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Primary",
+                  "Secondary"
+                ],
+                "rows": [
+                  [
+                    "Keeps data, power off?",
+                    "no: volatile (RAM)",
+                    "yes: non-volatile"
+                  ],
+                  [
+                    "Speed",
+                    "much faster",
+                    "slower"
+                  ],
+                  [
+                    "Size",
+                    "smaller, e.g. 16 GB",
+                    "far bigger, e.g. 1 TB"
+                  ],
+                  [
+                    "Cost per GB",
+                    "more",
+                    "less"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "cap": "Both sides: primary is faster, whereas secondary is slower"
+              }
             }
           ],
           "tip": "A difference has two sides: 'RAM is faster' is half of one; 'RAM is faster than a hard disk' is a difference."
@@ -1475,14 +2990,67 @@
           "idea": {
             "title": "Fetch, decode, execute",
             "text": "The CPU repeats three steps billions of times a second: fetch the next instruction from memory, decode it to work out what it means, then execute it. Small, fast stores inside the CPU called registers hold the addresses, instructions and data on the way.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "stages": [
+                "Fetch",
+                "Decode",
+                "Execute"
+              ],
+              "at": 0,
+              "centre": "Billions of times a second",
+              "cap": "Registers hold the addresses, instructions and data on the way"
+            }
           },
           "steps": [
             {
               "say": "Fetch, part 1: the Program Counter (PC) holds the address of the next instruction. That address is copied into the MAR (Memory Address Register).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "step": "Fetch",
+                "regs": {
+                  "PC": "0101",
+                  "MAR": "0101",
+                  "ACC": "5"
+                },
+                "hl": [
+                  "pc",
+                  "mar"
+                ],
+                "flow": [
+                  [
+                    "pc",
+                    "mar",
+                    null,
+                    "0101"
+                  ]
+                ],
+                "cap": "PC holds 0101, the next instruction's address: copied to the MAR"
+              }
             },
             {
               "say": "Fetch, part 2: memory sends back the instruction stored at that address into the MDR (Memory Data Register); it is copied into the CIR (Current Instruction Register) and the PC goes up by 1.",
@@ -1491,25 +3059,245 @@
                 "\\text{PC} \\leftarrow \\text{PC} + 1"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "step": "Fetch",
+                "regs": {
+                  "PC": "0110",
+                  "MAR": "0101",
+                  "MDR": "ADD 8",
+                  "CIR": "ADD 8",
+                  "ACC": "5"
+                },
+                "hl": [
+                  "mdr",
+                  "cir",
+                  "pc",
+                  "mem1"
+                ],
+                "flow": [
+                  [
+                    "mar",
+                    "ram",
+                    "address",
+                    "0101"
+                  ],
+                  [
+                    "ram",
+                    "mdr",
+                    "data",
+                    "ADD 8"
+                  ],
+                  [
+                    "mdr",
+                    "cir",
+                    null,
+                    "ADD 8"
+                  ]
+                ],
+                "cap": "ADD 8 comes back to the MDR, then the CIR; the PC goes up to 0110"
+              }
             },
             {
               "say": "Decode: the control unit works out what the instruction in the CIR means: which operation (opcode) and what data (operand).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "step": "Decode",
+                "regs": {
+                  "PC": "0110",
+                  "MAR": "0101",
+                  "MDR": "ADD 8",
+                  "CIR": "ADD 8",
+                  "ACC": "5"
+                },
+                "hl": [
+                  "cu",
+                  "cir"
+                ],
+                "flow": [
+                  [
+                    "cir",
+                    "cu",
+                    null,
+                    "ADD 8"
+                  ]
+                ],
+                "cap": "Decode: ADD (the opcode) the value at address 8 (the operand)"
+              }
             },
             {
               "say": "Execute: the instruction is carried out, for example the ALU does a calculation and the result goes into the accumulator.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "step": "Execute",
+                "regs": {
+                  "PC": "0110",
+                  "MAR": "1000",
+                  "MDR": "3",
+                  "CIR": "ADD 8",
+                  "ACC": "8"
+                },
+                "hl": [
+                  "alu",
+                  "acc",
+                  "mem4"
+                ],
+                "flow": [
+                  [
+                    "cir",
+                    "mar",
+                    null,
+                    "1000"
+                  ],
+                  [
+                    "mar",
+                    "ram",
+                    "address",
+                    "1000"
+                  ],
+                  [
+                    "ram",
+                    "mdr",
+                    "data",
+                    "3"
+                  ],
+                  [
+                    "mdr",
+                    "alu",
+                    null,
+                    "3"
+                  ],
+                  [
+                    "alu",
+                    "acc",
+                    null,
+                    "8"
+                  ]
+                ],
+                "cap": "Execute: the ALU adds 5 + 3 and the result, 8, goes into the ACC"
+              }
             },
             {
               "say": "Then the cycle repeats from the address now in the PC, billions of times a second.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "mem": [
+                  [
+                    "0100",
+                    "LOAD 7"
+                  ],
+                  [
+                    "0101",
+                    "ADD 8"
+                  ],
+                  [
+                    "0110",
+                    "STORE 9"
+                  ],
+                  [
+                    "0111",
+                    "5"
+                  ],
+                  [
+                    "1000",
+                    "3"
+                  ]
+                ],
+                "step": "Fetch",
+                "regs": {
+                  "PC": "0110",
+                  "MAR": "0110",
+                  "MDR": "3",
+                  "CIR": "ADD 8",
+                  "ACC": "8"
+                },
+                "hl": [
+                  "pc",
+                  "mar",
+                  "mem2"
+                ],
+                "flow": [
+                  [
+                    "pc",
+                    "mar",
+                    null,
+                    "0110"
+                  ]
+                ],
+                "cap": "Repeat: fetch the next instruction, from 0110"
+              }
             }
           ],
           "tip": "Name each register and say what it holds: that is what 'refer to the role of registers' is asking for."
@@ -1528,38 +3316,191 @@
           "idea": {
             "title": "Expression to circuit",
             "text": "Each operator in a Boolean expression is a gate: NOT is a triangle with a small circle, AND is a D shape, OR is a curved shield. Build each bracket, then join the brackets' outputs with the operator between them.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Operator",
+                "Gate",
+                "Output is 1 when"
+              ],
+              "rows": [
+                [
+                  "NOT",
+                  "triangle with a small circle",
+                  "the input is 0"
+                ],
+                [
+                  "AND",
+                  "D shape",
+                  "both inputs are 1"
+                ],
+                [
+                  "OR",
+                  "curved shield",
+                  "either input is 1"
+                ]
+              ],
+              "cap": "Each operator in the expression is a gate"
+            }
           },
           "steps": [
             {
               "say": "Match the circuit to SUM = (A AND NOT B) OR (NOT A AND B). The top AND gate already makes A AND NOT B, using the first NOT gate on B.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "gates": [
+                  {
+                    "id": "nb",
+                    "type": "NOT",
+                    "in": [
+                      "B"
+                    ]
+                  },
+                  {
+                    "id": "g1",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "nb"
+                    ]
+                  }
+                ],
+                "out": [
+                  "g1"
+                ],
+                "outName": [
+                  "A AND NOT B"
+                ],
+                "cap": "Already drawn: A AND NOT B, with a NOT gate on B"
+              }
             },
             {
               "say": "The second bracket needs NOT A: join input A to the unconnected NOT gate.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "gates": [
+                  {
+                    "id": "na",
+                    "type": "NOT",
+                    "in": [
+                      "A"
+                    ]
+                  }
+                ],
+                "out": [
+                  "na"
+                ],
+                "outName": [
+                  "NOT A"
+                ],
+                "cap": "Join A to the second NOT gate: NOT A"
+              }
             },
             {
               "say": "Join NOT A and input B to the unconnected AND gate: it now makes NOT A AND B.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "gates": [
+                  {
+                    "id": "na",
+                    "type": "NOT",
+                    "in": [
+                      "A"
+                    ]
+                  },
+                  {
+                    "id": "g2",
+                    "type": "AND",
+                    "in": [
+                      "na",
+                      "B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "g2"
+                ],
+                "outName": [
+                  "NOT A AND B"
+                ],
+                "cap": "NOT A and B into the second AND gate"
+              }
             },
             {
               "say": "Take that AND gate's output to the OR gate's second input, so SUM is one bracket OR the other.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A AND NOT B",
+                  "NOT A AND B"
+                ],
+                "gates": [
+                  {
+                    "id": "s",
+                    "type": "OR",
+                    "in": [
+                      "A AND NOT B",
+                      "NOT A AND B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "s"
+                ],
+                "outName": [
+                  "SUM"
+                ],
+                "cap": "Both AND outputs into the OR gate: SUM"
+              }
             },
             {
               "say": "CARRY = A AND B: draw an AND gate where the A and B lines end and join its output to CARRY.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "gates": [
+                  {
+                    "id": "c",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "c"
+                ],
+                "outName": [
+                  "CARRY"
+                ],
+                "cap": "A new AND gate on the A and B lines: CARRY"
+              }
             }
           ],
           "tip": "This circuit is a half adder: it adds two bits, giving a sum bit and a carry bit."
@@ -1637,7 +3578,40 @@
           "idea": {
             "title": "A half adder",
             "text": "SUM is 1 when exactly one input is 1 (that is XOR); CARRY is 1 only when both are 1. Together they add two bits: 1 + 1 = 10 gives SUM 0 and CARRY 1.",
-            "vis": null
+            "vis": {
+              "t": "gates",
+              "inputs": {
+                "A": 1,
+                "B": 1
+              },
+              "gates": [
+                {
+                  "id": "x",
+                  "type": "XOR",
+                  "in": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "y",
+                  "type": "AND",
+                  "in": [
+                    "A",
+                    "B"
+                  ]
+                }
+              ],
+              "out": [
+                "x",
+                "y"
+              ],
+              "outName": [
+                "SUM",
+                "CARRY"
+              ],
+              "cap": "1 + 1 = 10 in binary: SUM 0, CARRY 1"
+            }
           },
           "steps": [
             {
@@ -1646,7 +3620,37 @@
                 "A \\text{ AND NOT } B = 0 \\text{ AND } 0 = 0"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": {
+                  "A": 0,
+                  "B": 1
+                },
+                "gates": [
+                  {
+                    "id": "nb",
+                    "type": "NOT",
+                    "in": [
+                      "B"
+                    ]
+                  },
+                  {
+                    "id": "g1",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "nb"
+                    ]
+                  }
+                ],
+                "out": [
+                  "g1"
+                ],
+                "outName": [
+                  "A AND NOT B"
+                ],
+                "cap": "NOT B = 0, so A AND NOT B = 0 AND 0 = 0"
+              }
             },
             {
               "say": "Now the second bracket, NOT A AND B. NOT A is 1.",
@@ -1654,7 +3658,37 @@
                 "\\text{NOT } A \\text{ AND } B = 1 \\text{ AND } 1 = 1"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": {
+                  "A": 0,
+                  "B": 1
+                },
+                "gates": [
+                  {
+                    "id": "na",
+                    "type": "NOT",
+                    "in": [
+                      "A"
+                    ]
+                  },
+                  {
+                    "id": "g2",
+                    "type": "AND",
+                    "in": [
+                      "na",
+                      "B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "g2"
+                ],
+                "outName": [
+                  "NOT A AND B"
+                ],
+                "cap": "NOT A = 1, so NOT A AND B = 1 AND 1 = 1"
+              }
             },
             {
               "say": "SUM is the first bracket OR the second.",
@@ -1662,7 +3696,30 @@
                 "\\text{SUM} = 0 \\text{ OR } 1 = 1"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": {
+                  "A AND NOT B": 0,
+                  "NOT A AND B": 1
+                },
+                "gates": [
+                  {
+                    "id": "s",
+                    "type": "OR",
+                    "in": [
+                      "A AND NOT B",
+                      "NOT A AND B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "s"
+                ],
+                "outName": [
+                  "SUM"
+                ],
+                "cap": "SUM = 0 OR 1 = 1"
+              }
             },
             {
               "say": "CARRY is A AND B, and AND needs both inputs to be 1.",
@@ -1670,13 +3727,98 @@
                 "\\text{CARRY} = 0 \\text{ AND } 1 = 0"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": {
+                  "A": 0,
+                  "B": 1
+                },
+                "gates": [
+                  {
+                    "id": "c",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  }
+                ],
+                "out": [
+                  "c"
+                ],
+                "outName": [
+                  "CARRY"
+                ],
+                "cap": "CARRY = 0 AND 1 = 0: AND needs both inputs to be 1"
+              }
             },
             {
               "say": "That matches binary addition: 0 + 1 = 1, with nothing to carry into the next column.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "A",
+                  "B",
+                  "CARRY",
+                  "SUM",
+                  "A + B"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "0",
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "0",
+                    "0",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "1",
+                    "0",
+                    "10"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "cap": "0 + 1 = 1: SUM 1, nothing to carry"
+              }
             }
           ],
           "tip": null

@@ -1037,26 +1037,161 @@
           "idea": {
             "title": "Step by step",
             "text": "An algorithm is like a recipe: a fixed list of clear steps that, followed in order, solves the problem every time. It can be written in words, pseudocode, a flowchart or code.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "b",
+                  "type": "process",
+                  "text": "Boil the water"
+                },
+                {
+                  "id": "t",
+                  "type": "process",
+                  "text": "Put tea bag in cup"
+                },
+                {
+                  "id": "p",
+                  "type": "process",
+                  "text": "Pour on the water"
+                },
+                {
+                  "id": "w",
+                  "type": "process",
+                  "text": "Wait 3 minutes"
+                },
+                {
+                  "id": "r",
+                  "type": "process",
+                  "text": "Take out tea bag"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "End"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "b"
+                ],
+                [
+                  "b",
+                  "t"
+                ],
+                [
+                  "t",
+                  "p"
+                ],
+                [
+                  "p",
+                  "w"
+                ],
+                [
+                  "w",
+                  "r"
+                ],
+                [
+                  "r",
+                  "e"
+                ]
+              ],
+              "path": [
+                "s",
+                "b",
+                "t",
+                "p",
+                "w",
+                "r",
+                "e"
+              ],
+              "cap": "Like a recipe: clear steps, in order, that always finish"
+            }
           },
           "steps": [
             {
               "say": "An algorithm is a set of steps (instructions) carried out one after another.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📋",
+                    "title": "Steps",
+                    "text": "Instructions carried out one after another."
+                  }
+                ],
+                "cap": "A set of instructions, carried out in order"
+              }
             },
             {
               "say": "It has a purpose: to solve a problem or complete a task, such as sorting a list or finding the quickest route.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📋",
+                    "title": "Steps",
+                    "text": "Instructions carried out one after another."
+                  },
+                  {
+                    "icon": "🎯",
+                    "title": "A purpose",
+                    "text": "Solves a problem or does a task, e.g. sorting a list."
+                  }
+                ],
+                "hl": [
+                  1
+                ],
+                "cap": "It has a purpose: a problem to solve or a task to do"
+              }
             },
             {
               "say": "Add what makes it an algorithm: the steps are precise (unambiguous) and there is a finite number of them, so it finishes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📋",
+                    "title": "Steps",
+                    "text": "Instructions carried out one after another."
+                  },
+                  {
+                    "icon": "🎯",
+                    "title": "A purpose",
+                    "text": "Solves a problem or does a task, e.g. sorting a list."
+                  },
+                  {
+                    "icon": "🔎",
+                    "title": "Precise",
+                    "text": "Each step means one thing only: unambiguous."
+                  },
+                  {
+                    "icon": "🏁",
+                    "title": "Finite",
+                    "text": "A fixed number of steps, so it always finishes."
+                  }
+                ],
+                "hl": [
+                  2,
+                  3
+                ],
+                "cap": "Precise and finite: an algorithm"
+              }
             }
           ],
           "tip": "An example helps: 'like a recipe', or 'e.g. a bubble sort'."
@@ -1183,25 +1318,157 @@
               "say": "Think of an app or system you use in each area and the decision it makes for you automatically.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🗺️",
+                    "title": "Travel: a sat-nav",
+                    "text": "It decides which route you take."
+                  },
+                  {
+                    "icon": "🛒",
+                    "title": "Retail: an online shop",
+                    "text": "It decides which products you are shown."
+                  }
+                ],
+                "cap": "Each one makes a decision for you automatically"
+              }
             },
             {
               "say": "Travel: a sat-nav or Google Maps runs a shortest-path algorithm over a map of the roads, with live traffic data, to choose the quickest route.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "kind": "node",
+                    "name": "S",
+                    "label": "Start",
+                    "x": 0,
+                    "y": 50
+                  },
+                  {
+                    "id": "a",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 45,
+                    "y": 8
+                  },
+                  {
+                    "id": "b",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 92
+                  },
+                  {
+                    "id": "d",
+                    "kind": "node",
+                    "name": "D",
+                    "label": "Destination",
+                    "x": 100,
+                    "y": 50
+                  }
+                ],
+                "links": [
+                  [
+                    "s",
+                    "a",
+                    "5 min"
+                  ],
+                  [
+                    "a",
+                    "d",
+                    "20 min (jam)"
+                  ],
+                  [
+                    "s",
+                    "b",
+                    "9 min"
+                  ],
+                  [
+                    "b",
+                    "d",
+                    "7 min"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "s",
+                      "b",
+                      "d"
+                    ],
+                    "label": "quickest",
+                    "c": "green",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "s",
+                  "b",
+                  "d"
+                ],
+                "cap": "With live traffic: S → B → D takes 16 min, S → A → D takes 25"
+              }
             },
             {
               "say": "Retail: an online shop's recommendation algorithm compares what you bought and viewed with other customers' purchases to suggest products.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🛍️",
+                    "title": "You bought",
+                    "text": "Hiking boots and a tent."
+                  },
+                  {
+                    "icon": "👥",
+                    "title": "Similar customers",
+                    "text": "People who bought a tent also bought a sleeping bag."
+                  },
+                  {
+                    "icon": "💡",
+                    "title": "Recommended",
+                    "text": "A sleeping bag is suggested to you.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "A recommendation algorithm compares you with other customers"
+              }
             },
             {
               "say": "Outline each in a sentence: what the algorithm does and what data it uses.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Travel: sat-nav",
+                  "Retail: online shop"
+                ],
+                "rows": [
+                  [
+                    "What it does",
+                    "finds the quickest route",
+                    "suggests products"
+                  ],
+                  [
+                    "Data it uses",
+                    "road map, live traffic",
+                    "what you and others bought"
+                  ]
+                ],
+                "cap": "For each: what the algorithm does and the data it uses"
+              }
             }
           ],
           "tip": "Be specific: name the system (a sat-nav, Amazon's recommendations) and what the algorithm decides."
@@ -1228,26 +1495,103 @@
           "idea": {
             "title": "Spotting a sort from its passes",
             "text": "Bubble sort: after pass k the k largest values are in place at the end. Insertion sort: the front of the list grows sorted. Selection sort: the smallest remaining value is moved to the front on each pass.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Sort",
+                "After each pass"
+              ],
+              "rows": [
+                [
+                  "Bubble sort",
+                  "the largest values are in place at the end"
+                ],
+                [
+                  "Insertion sort",
+                  "the front of the list grows sorted"
+                ],
+                [
+                  "Selection sort",
+                  "the smallest value left moves to the front"
+                ]
+              ],
+              "cap": "Each sort leaves its own pattern in the passes"
+            }
           },
           "steps": [
             {
               "say": "Look at pass 1: the largest value, 88, has moved all the way to the end.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  46,
+                  25,
+                  11,
+                  18,
+                  11,
+                  22,
+                  88
+                ],
+                "sorted": [
+                  6,
+                  6
+                ],
+                "label": "Pass 1: 88, the largest, has moved to the end"
+              }
             },
             {
               "say": "Pass 2 moves the next largest, 46, to second last, and pass 3 puts 25 in place: the big values 'bubble' to the end, one each pass.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  11,
+                  18,
+                  11,
+                  22,
+                  25,
+                  46,
+                  88
+                ],
+                "sorted": [
+                  4,
+                  6
+                ],
+                "label": "Pass 3: 25, 46 and 88 are in place at the end"
+              }
             },
             {
               "say": "Swapping neighbours so that the largest remaining value reaches the end on each pass is a bubble sort.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  11,
+                  11,
+                  18,
+                  22,
+                  25,
+                  46,
+                  88
+                ],
+                "swap": [
+                  1,
+                  2
+                ],
+                "cmp": [
+                  1,
+                  2
+                ],
+                "sorted": [
+                  3,
+                  6
+                ],
+                "label": "Pass 4: neighbours 18 and 11 swap: a bubble sort"
+              }
             }
           ],
           "tip": null
@@ -1297,32 +1641,118 @@
           "idea": {
             "title": "Bubble sort",
             "text": "Bubble sort repeatedly steps through the list comparing neighbours and swapping any pair that is in the wrong order. Each pass carries the largest remaining value to the end, like a bubble rising.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "stages": [
+                "Compare neighbours",
+                "Swap if wrong order",
+                "Move on one place"
+              ],
+              "at": 0,
+              "centre": "Repeat to the end of the pass",
+              "cap": "Each pass carries the largest value left to the end"
+            }
           },
           "steps": [
             {
               "say": "Start at the front and compare the first two values, 88 and 46. They are in the wrong order (88 > 46), so swap them.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  46,
+                  88,
+                  25,
+                  11,
+                  18,
+                  11,
+                  22
+                ],
+                "swap": [
+                  0,
+                  1
+                ],
+                "cmp": [
+                  0,
+                  1
+                ],
+                "label": "88 > 46: wrong order, so swap them"
+              }
             },
             {
               "say": "Then compare the 2nd and 3rd values, then the 3rd and 4th, and so on to the end of the list. 88 is swapped every time, so it travels to the end.",
               "math": [],
               "code": "[88, 46, 25, 11, 18, 11, 22]   88 > 46: swap\n[46, 88, 25, 11, 18, 11, 22]   88 > 25: swap\n[46, 25, 88, 11, 18, 11, 22]   88 > 11: swap\n[46, 25, 11, 88, 18, 11, 22]   88 > 18: swap\n[46, 25, 11, 18, 88, 11, 22]   88 > 11: swap\n[46, 25, 11, 18, 11, 88, 22]   88 > 22: swap\n[46, 25, 11, 18, 11, 22, 88]   end of pass 1",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  46,
+                  25,
+                  11,
+                  18,
+                  11,
+                  22,
+                  88
+                ],
+                "swap": [
+                  5,
+                  6
+                ],
+                "cmp": [
+                  5,
+                  6
+                ],
+                "sorted": [
+                  6,
+                  6
+                ],
+                "label": "88 > 22: swap. 88 has reached the end"
+              }
             },
             {
               "say": "After pass 1 the largest value is in its final place. Pass 2 does the same and carries the next largest, 46, to second last.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  25,
+                  11,
+                  18,
+                  11,
+                  22,
+                  46,
+                  88
+                ],
+                "sorted": [
+                  5,
+                  6
+                ],
+                "label": "Pass 2: 46 moves to second last"
+              }
             },
             {
               "say": "The passes repeat, each one putting the next largest value in place, until the list is sorted.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  11,
+                  11,
+                  18,
+                  22,
+                  25,
+                  46,
+                  88
+                ],
+                "sorted": [
+                  0,
+                  6
+                ],
+                "label": "The passes repeat until the list is sorted"
+              }
             }
           ],
           "tip": "Use the data: pointing out that 88 reaches the end in pass 1 shows you can see the algorithm at work."
@@ -1362,19 +1792,156 @@
               "say": "Compare passes 4 to 7: the list is the same every time, [11, 11, 18, 22, 25, 46, 88].",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Pass",
+                  "List after the pass"
+                ],
+                "rows": [
+                  [
+                    "4",
+                    "11, 11, 18, 22, 25, 46, 88"
+                  ],
+                  [
+                    "5",
+                    "11, 11, 18, 22, 25, 46, 88"
+                  ],
+                  [
+                    "6",
+                    "11, 11, 18, 22, 25, 46, 88"
+                  ],
+                  [
+                    "7",
+                    "11, 11, 18, 22, 25, 46, 88"
+                  ]
+                ],
+                "cap": "Passes 4 to 7: the same list every time"
+              }
             },
             {
               "say": "So the list was fully sorted after pass 4, yet passes 5, 6 and 7 still compared every pair and swapped nothing.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Pass",
+                  "List after the pass",
+                  "Swaps"
+                ],
+                "rows": [
+                  [
+                    "4",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "1"
+                  ],
+                  [
+                    "5",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "0"
+                  ],
+                  [
+                    "6",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "0"
+                  ],
+                  [
+                    "7",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "0"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "cap": "Sorted after pass 4, yet passes 5, 6 and 7 still run"
+              }
             },
             {
               "say": "The limitation: the algorithm doesn't notice the list is sorted, so it wastes time on unnecessary passes (here it always does 7 passes for 7 values).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Pass",
+                  "List after the pass",
+                  "Swaps"
+                ],
+                "rows": [
+                  [
+                    "4",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "1"
+                  ],
+                  [
+                    "5",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "0"
+                  ],
+                  [
+                    "6",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "0"
+                  ],
+                  [
+                    "7",
+                    "11, 11, 18, 22, 25, 46, 88",
+                    "0"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "cap": "Wasted passes: it always does 7 passes for 7 values"
+              }
             }
           ],
           "tip": null
@@ -1422,20 +1989,118 @@
           "idea": {
             "title": "Stop when nothing changes",
             "text": "If a whole pass makes no swaps, every pair of neighbours is already in order, so the list is sorted and there is no need to keep going.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "p",
+                  "type": "process",
+                  "text": "Do one pass"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "Any swaps?"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Sorted: stop"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "p"
+                ],
+                [
+                  "p",
+                  "d"
+                ],
+                [
+                  "d",
+                  "p",
+                  "yes"
+                ],
+                [
+                  "d",
+                  "e",
+                  "no"
+                ]
+              ],
+              "path": [
+                "s",
+                "p",
+                "d",
+                "p",
+                "d",
+                "e"
+              ],
+              "cap": "A pass with no swaps means the list is sorted"
+            }
           },
           "steps": [
             {
               "say": "The algorithm needs a way to notice the list is sorted: a pass with no swaps means every pair of neighbours is already in order.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  11,
+                  11,
+                  18,
+                  22,
+                  25,
+                  46,
+                  88
+                ],
+                "cmp": [
+                  5,
+                  6
+                ],
+                "sorted": [
+                  0,
+                  6
+                ],
+                "label": "Pass 5: every pair of neighbours in order, 0 swaps"
+              }
             },
             {
               "say": "Add a Boolean flag, swapped: set it to false at the start of each pass and to true whenever a swap happens.",
               "math": [],
               "code": "let swapped = true;\nwhile (swapped) {\n  swapped = false;\n  for (let i = 0; i < list.length - 1; i++) {\n    if (list[i] > list[i+1]) {\n      [list[i], list[i+1]] = [list[i+1], list[i]];\n      swapped = true;\n    }\n  }\n}",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let swapped = true;",
+                  "while (swapped) {",
+                  "  swapped = false;",
+                  "  for (let i = 0; i < list.length - 1; i++) {",
+                  "    if (list[i] > list[i+1]) {",
+                  "      [list[i], list[i+1]] = [list[i+1], list[i]];",
+                  "      swapped = true;",
+                  "    }",
+                  "  }",
+                  "}"
+                ],
+                "at": 7,
+                "hl": [
+                  3,
+                  7
+                ],
+                "vars": {
+                  "list": "[11,11,18,22,25,46,88]",
+                  "i": 1,
+                  "swapped": true
+                },
+                "cap": "Pass 4: list[1] = 18 > 11, they swap, so swapped = true"
+              },
               "codeHl": [
                 3,
                 7
@@ -1445,7 +2110,31 @@
               "say": "Keep doing passes only while swapped is true. Here pass 5 makes no swaps, so the sort stops there, saving passes 6 and 7.",
               "math": [],
               "code": "let swapped = true;\nwhile (swapped) {\n  swapped = false;\n  for (let i = 0; i < list.length - 1; i++) {\n    if (list[i] > list[i+1]) {\n      [list[i], list[i+1]] = [list[i+1], list[i]];\n      swapped = true;\n    }\n  }\n}",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let swapped = true;",
+                  "while (swapped) {",
+                  "  swapped = false;",
+                  "  for (let i = 0; i < list.length - 1; i++) {",
+                  "    if (list[i] > list[i+1]) {",
+                  "      [list[i], list[i+1]] = [list[i+1], list[i]];",
+                  "      swapped = true;",
+                  "    }",
+                  "  }",
+                  "}"
+                ],
+                "at": 2,
+                "hl": [
+                  1,
+                  2
+                ],
+                "vars": {
+                  "list": "[11,11,18,22,25,46,88]",
+                  "swapped": false
+                },
+                "cap": "Pass 5 made no swaps: swapped is false, so the loop stops"
+              },
               "codeHl": [
                 1,
                 2
@@ -1538,7 +2227,24 @@
           "idea": {
             "title": "Divide and conquer",
             "text": "Quicksort picks a pivot, splits the list into the values smaller and larger than it, and puts the pivot in its final place between them. It then quicksorts each smaller list the same way until every piece has one value.",
-            "vis": null
+            "vis": {
+              "t": "array",
+              "vals": [
+                2,
+                4,
+                5,
+                7,
+                9,
+                6
+              ],
+              "done": [
+                2
+              ],
+              "ptr": {
+                "pivot": 2
+              },
+              "label": "7 9 2 6 4 5, pivot 5: smaller | 5 | larger"
+            }
           },
           "steps": [
             {
@@ -1547,13 +2253,56 @@
                 "[24, 45, 17, 31]\\ \\ 50\\ \\ [85, 63, 96]"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  24,
+                  45,
+                  17,
+                  31,
+                  50,
+                  85,
+                  63,
+                  96
+                ],
+                "done": [
+                  4
+                ],
+                "ptr": {
+                  "pivot": 4
+                },
+                "label": "Pass 1, pivot 50: [24 45 17 31] 50 [85 63 96]"
+              }
             },
             {
               "say": "50 is now in its final place. Quicksort each sub-list the same way, using the last value of each sub-list as its pivot.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  24,
+                  45,
+                  17,
+                  31,
+                  50,
+                  85,
+                  63,
+                  96
+                ],
+                "done": [
+                  4
+                ],
+                "hl": [
+                  3,
+                  7
+                ],
+                "ptr": {
+                  "pivot 31": 3,
+                  "pivot 96": 7
+                },
+                "label": "Next pivots: the last value of each sub-list"
+              }
             },
             {
               "say": "Pass 2: the left sub-list with pivot 31 gives [24, 17] 31 [45]; the right sub-list with pivot 96 gives [85, 63] 96.",
@@ -1561,7 +2310,30 @@
                 "[24, 17]\\ 31\\ [45]\\ \\ 50\\ \\ [85, 63]\\ 96"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  24,
+                  17,
+                  31,
+                  45,
+                  50,
+                  85,
+                  63,
+                  96
+                ],
+                "done": [
+                  2,
+                  3,
+                  4,
+                  7
+                ],
+                "ptr": {
+                  "pivot 31": 2,
+                  "pivot 96": 7
+                },
+                "label": "Pass 2: [24 17] 31 [45] 50 [85 63] 96"
+              }
             },
             {
               "say": "Pass 3: [24, 17] with pivot 17 gives 17, 24, and [85, 63] with pivot 63 gives 63, 85. Every sub-list now holds one value, so the list is sorted.",
@@ -1569,7 +2341,34 @@
                 "17\\ \\ 24\\ \\ 31\\ \\ 45\\ \\ 50\\ \\ 63\\ \\ 85\\ \\ 96"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  17,
+                  24,
+                  31,
+                  45,
+                  50,
+                  63,
+                  85,
+                  96
+                ],
+                "done": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "ptr": {
+                  "pivot 17": 0,
+                  "pivot 63": 5
+                },
+                "label": "Pass 3, pivots 17 and 63: sorted"
+              }
             }
           ],
           "tip": "Only the first pivot is given: say which pivot you use for each sub-list (e.g. 'the last value') and stick to it."
@@ -1626,20 +2425,81 @@
           "idea": {
             "title": "Balanced and unbalanced splits",
             "text": "Quicksort's speed depends on its pivots. Good pivots halve the list each time, giving about log n levels of splitting; bad pivots peel off one value at a time, giving n levels.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Pivots",
+                "Each split",
+                "Levels for n values"
+              ],
+              "rows": [
+                [
+                  "good",
+                  "halves the list",
+                  "about log₂ n"
+                ],
+                [
+                  "bad",
+                  "peels off one value",
+                  "about n"
+                ]
+              ],
+              "cap": "Quicksort is only as fast as its pivots are good"
+            }
           },
           "steps": [
             {
               "say": "Quicksort is fast when each pivot splits its list into two halves: about log n levels of splitting, each doing about n comparisons, so $O(n \\log n)$.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Level",
+                  "Sub-lists (8 values)",
+                  "Comparisons"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "8",
+                    "about 8"
+                  ],
+                  [
+                    "2",
+                    "4 and 4",
+                    "about 8"
+                  ],
+                  [
+                    "3",
+                    "2, 2, 2 and 2",
+                    "about 8"
+                  ]
+                ],
+                "cap": "Good pivots: log₂ 8 = 3 levels × about 8 comparisons"
+              }
             },
             {
               "say": "The worst case is a pivot that is always the smallest or largest value, for example a list that is already sorted, with the last value as the pivot.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  17,
+                  24,
+                  31,
+                  45,
+                  50
+                ],
+                "hl": [
+                  4
+                ],
+                "ptr": {
+                  "pivot": 4
+                },
+                "label": "Already sorted: the last value, 50, is the largest"
+              }
             },
             {
               "say": "Then one sub-list gets every other value and the other is empty: each pass fixes only one value, so it takes n passes.",
@@ -1647,7 +2507,24 @@
                 "[17, 24, 31, 45, 50] \\to [17, 24, 31, 45]\\ 50 \\to [17, 24, 31]\\ 45\\ 50 \\to \\dots"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  17,
+                  24,
+                  31,
+                  45,
+                  50
+                ],
+                "done": [
+                  3,
+                  4
+                ],
+                "ptr": {
+                  "next pivot": 2
+                },
+                "label": "[17 24 31] 45 50: each pass fixes only one value"
+              }
             },
             {
               "say": "Each pass compares the pivot with every value left in its sub-list.",
@@ -1655,7 +2532,23 @@
                 "(n-1) + (n-2) + \\dots + 2 + 1 = \\frac{n(n-1)}{2}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  4,
+                  3,
+                  2,
+                  1
+                ],
+                "labels": [
+                  "pass 1",
+                  "pass 2",
+                  "pass 3",
+                  "pass 4"
+                ],
+                "ylab": "comparisons",
+                "cap": "5 values: 4 + 3 + 2 + 1 = 10 = 5 × 4 ÷ 2"
+              }
             },
             {
               "say": "For large n the $n^2$ term is what matters, so the worst case is $O(n^2)$. For 1000 values that is 499,500 comparisons, against about 10,000 for good pivots.",
@@ -1664,7 +2557,19 @@
                 "n = 1000:\\ \\frac{1000 \\times 999}{2} = 499\\,500"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  499500,
+                  10000
+                ],
+                "labels": [
+                  "bad pivots",
+                  "good pivots"
+                ],
+                "ylab": "comparisons, 1000 values",
+                "cap": "1000 × 999 ÷ 2 = 499,500 against about 10,000: O(n²)"
+              }
             }
           ],
           "tip": "Say when the worst case happens (a pivot that is always the smallest or largest) and why that gives n × n."

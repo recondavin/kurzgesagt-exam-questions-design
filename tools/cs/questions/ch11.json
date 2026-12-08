@@ -201,32 +201,189 @@
           "idea": {
             "title": "Socially assistive robots",
             "text": "These robots help people mainly through social interaction (talking, reminding, encouraging, playing games) rather than heavy physical work.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "💬",
+                  "title": "Talking",
+                  "text": "Chats with the person and keeps them company."
+                },
+                {
+                  "icon": "⏰",
+                  "title": "Reminding",
+                  "text": "Reminds them about tablets and appointments."
+                },
+                {
+                  "icon": "👏",
+                  "title": "Encouraging",
+                  "text": "Encourages them to move and keep active."
+                },
+                {
+                  "icon": "🎲",
+                  "title": "Playing games",
+                  "text": "Plays games and quizzes that keep the mind busy."
+                }
+              ],
+              "cap": "Help through social interaction, not heavy physical work"
+            }
           },
           "steps": [
             {
               "say": "Think about everyday difficulties many elderly people face: loneliness, remembering medication, falls, getting things done.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "😔",
+                    "title": "Loneliness",
+                    "text": "Many live alone with few people to talk to.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "💊",
+                    "title": "Medication",
+                    "text": "It is easy to forget a tablet or an appointment.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🚑",
+                    "title": "Falls",
+                    "text": "A fall at home can go unnoticed for hours.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🧺",
+                    "title": "Daily tasks",
+                    "text": "Fetching and carrying get harder.",
+                    "tone": "bad"
+                  }
+                ],
+                "cap": "Everyday difficulties many elderly people face"
+              }
             },
             {
               "say": "A socially assistive robot can talk and interact: company that reduces loneliness.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Company",
+                    "text": "Stevie II chats with them, so they feel less lonely.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💊",
+                    "title": "Medication",
+                    "text": "It is easy to forget a tablet or an appointment.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🚑",
+                    "title": "Falls",
+                    "text": "A fall at home can go unnoticed for hours.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🧺",
+                    "title": "Daily tasks",
+                    "text": "Fetching and carrying get harder.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  0
+                ],
+                "cap": "Way 1: company that reduces loneliness"
+              }
             },
             {
               "say": "It can also help practically: reminders to take medication, or alerting a carer if someone falls.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Company",
+                    "text": "Stevie II chats with them, so they feel less lonely.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⏰",
+                    "title": "Reminders",
+                    "text": "Stevie II reminds them to take their medication.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔔",
+                    "title": "Alerts",
+                    "text": "Stevie II alerts a carer if they fall.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧺",
+                    "title": "Daily tasks",
+                    "text": "Fetching and carrying get harder.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  1,
+                  2
+                ],
+                "cap": "Way 2: safety, with reminders and alerts"
+              }
             },
             {
               "say": "Write two clearly different ways, each in a short sentence.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Company",
+                    "text": "Stevie II chats with them, so they feel less lonely.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⏰",
+                    "title": "Reminders",
+                    "text": "Stevie II reminds them to take their medication.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔔",
+                    "title": "Alerts",
+                    "text": "Stevie II alerts a carer if they fall.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧺",
+                    "title": "Daily tasks",
+                    "text": "Fetching and carrying get harder.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  0,
+                  1
+                ],
+                "cap": "Two clearly different ways: 1. company  2. reminders"
+              }
             }
           ],
           "tip": null
@@ -334,19 +491,72 @@
               "say": "An ethical concern is about what is right or fair for the people affected, not about whether the technology works.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⚖️",
+                    "title": "Ethical",
+                    "text": "Is it right and fair for the elderly person and their family?",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🔧",
+                    "title": "Technical",
+                    "text": "Does the robot work? That is not an ethical question."
+                  }
+                ],
+                "cap": "An ethical concern is about people, not whether it works"
+              }
             },
             {
               "say": "Pick one concern, for example privacy: the robot has cameras and microphones in someone's home.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "Stevie II has cameras and microphones in someone's home.",
+                    "tone": "bad"
+                  }
+                ],
+                "cap": "Pick one concern (others: less human contact, consent, deception)"
+              }
             },
             {
               "say": "Outline it: say what could happen (personal data recorded, shared or hacked) and why it matters (the elderly person may not understand it or have agreed to it).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "Stevie II has cameras and microphones in someone's home.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📼",
+                    "title": "What could happen",
+                    "text": "Personal data is recorded, shared or hacked.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "👵",
+                    "title": "Why it matters",
+                    "text": "The person may not understand it or have agreed to it.",
+                    "tone": "bad"
+                  }
+                ],
+                "cap": "Outline it: the concern, what could happen, why it matters"
+              }
             }
           ],
           "tip": "Outline means name the concern and explain its effect: one word like 'privacy' only earns a fair mark."
