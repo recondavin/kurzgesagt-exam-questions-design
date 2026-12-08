@@ -3,6 +3,546 @@
   "title": "Computers and society",
   "questions": [
     {
+      "id": "2020-Q14",
+      "year": 2020,
+      "q": 14,
+      "section": "B",
+      "total": 20,
+      "pages": [
+        16,
+        17,
+        18
+      ],
+      "topic": "Alan Turing: Turing machines and AI",
+      "sub": "history",
+      "stem": "Alan Turing is widely regarded as one of the founders of computer science because of his work on the development of the Turing Machine and the Turing Test.",
+      "fig": "A photo of Alan Turing. In (b) a finite state machine: state S1 with two loops labelled (0,0) and (1,1) and an arrow labelled (B,0) to S2, which is drawn as a double circle (B = blank cell). In (b)(iii) the tape 1 0 1 1 0 B with the read/write head under the first cell, then five more rows of tape and current state, the second row done and the last state S2.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Explain the importance of Turing Machines as a computational tool.",
+          "ask": "Explain why the Turing machine matters as a tool for thinking about computing.",
+          "marks": 4,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "A Turing machine can compute anything that is possible to be computed (any algorithm can be carried out by one)",
+                "marks": 4,
+                "alts": [
+                  [
+                    "anything|any problem|any algorithm|any computation|any calculation|any task|any program|every algorithm|every problem|all algorithm|all problem|everything"
+                  ],
+                  [
+                    "computab|can be computed|cannot be computed|decidab|undecidab|halting"
+                  ],
+                  [
+                    "universal",
+                    "simulat|any|other|every"
+                  ]
+                ]
+              },
+              {
+                "text": "(Fair: it is a simple, abstract model of a computer, the theoretical basis of modern computers)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "model|abstract|theoretic|mathematic|blueprint|basis|foundation|stored program|stored-program|modern computer"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Can compute anything that is possible to be computed, or any similar explanation. Very good description, clear understanding demonstrated 4 marks; good description lacking full understanding 3 marks; fair description, limited understanding 2 marks.",
+          "model": "A Turing machine is a simple, abstract model of a computer: a tape, a read/write head and a table of rules. Turing showed that it can compute anything that can be computed, so any algorithm can be carried out by one. That makes it the theoretical basis of modern computers, and a way of proving what can and cannot be computed at all.",
+          "idea": {
+            "title": "A Turing machine",
+            "text": "An imaginary machine with an endless tape of cells, a head that reads and writes one cell at a time, and a table of rules: in this state, reading this symbol, write that symbol, move, and go to that state.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A Turing machine is very simple: a tape of cells, a read/write head, and a small table of rules (state and symbol read give the symbol to write, the move and the next state).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Turing argued that, simple as it is, it can carry out any algorithm at all: anything that can be computed can be computed by a Turing machine.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So it is a tool for reasoning about every computer at once: if no Turing machine can solve a problem (such as deciding whether any program will halt), no real computer can either.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A universal Turing machine reads another machine's rules from its tape and runs them, the idea behind the stored-program computers we use today.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Build the answer around the key phrase: it can compute anything that is computable."
+        },
+        {
+          "l": "(b)(i)",
+          "q": "The illustration below depicts a Finite State Machine which, for a particular Turing Machine, defines two states, S1 and S2, and three transitions.\nStudy the illustration and answer the questions that follow.\n\nWhat is the significance of state S2?",
+          "ask": "Say what reaching state S2 means for the machine.",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "S2 is the end / final / halt state: the machine has finished computing (the problem is computable if it reaches it)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "end|final|halt|stop|accept|finish|terminat|last|done|complet"
+                  ],
+                  [
+                    "computab"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "S2 is the end/final/halt state; the FSM is finished computing; the problem is computable if it reaches this state (deterministic); any similar explanation. Good explanation, clear information 2 marks; fair explanation, limited understanding 1 mark.",
+          "model": "S2 is the final (halt) state, shown by its double circle. When the machine reaches S2 it stops: the computation is finished.",
+          "idea": {
+            "title": "Reading a state diagram",
+            "text": "Circles are states and arrows are transitions. An arrow labelled (0,1) means: if the head reads 0, write 1 and follow the arrow to the next state. A double circle marks a final (halt) state.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "S2 is drawn with a double circle: in a state diagram that marks a final (accepting) state.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "No arrows leave S2, so once the machine is there it has no more rules to follow: it halts.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The only way into S2 is (B,0), reading the blank after the input. So reaching S2 means the whole input has been processed and the computation is complete.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(ii)",
+          "q": "Complete the state transition table below based on the above Finite State Machine.\nThe first row has already been completed.",
+          "ask": "Fill in the two missing rows of the transition table.",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "table",
+            "head": [
+              "Current State",
+              "Input",
+              "Output",
+              "Next State"
+            ],
+            "rows": [
+              [
+                "S1",
+                "0",
+                "0",
+                "S1"
+              ],
+              [
+                "S1",
+                "1",
+                "1",
+                "S1"
+              ],
+              [
+                "S1",
+                "B",
+                "0",
+                "S2"
+              ]
+            ],
+            "blank": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "scheme": "S1, 1 (read), 1 (write), S1; S1, B (read), 0 (write), S2. Each correct row 1 mark (rows can be in any order).",
+          "model": "S1 | 1 | 1 | S1, and S1 | B | 0 | S2",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Each arrow is labelled (input read, output written). The row given is the top loop, (0,0): in S1, read 0, write 0, stay in S1.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The bottom loop, (1,1): in S1, read 1, write 1 and come back to S1.",
+              "math": [
+                "\\text{S1} \\xrightarrow{(1,\\,1)} \\text{S1}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The arrow (B,0) goes from S1 to S2: in S1, read a blank, write 0 and move to S2.",
+              "math": [
+                "\\text{S1} \\xrightarrow{(B,\\,0)} \\text{S2}"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Each row comes from one arrow: the state it starts at, the two symbols on it (read, then write), and the state it points to."
+        },
+        {
+          "l": "(b)(iii)",
+          "q": "Starting from an initial state of S1 and an input of 10110B, as shown on the tape diagram below, show how the Turing Machine produces an output of 101100.\nIn your answer you should trace the computation clearly by showing the contents of the tape at the end of each state transition. You should complete the tape and the current state for each row. You can assume that the read/write head is moved one place to the right at the end of each step.\nThe first two rows have been completed for you.",
+          "ask": "Fill in each row's tape (all six cells) and its current state.",
+          "marks": 4,
+          "chapter": 7,
+          "answer": {
+            "type": "table",
+            "head": [
+              "Row",
+              "Tape",
+              "Current State"
+            ],
+            "rows": [
+              [
+                "1",
+                "10110B",
+                "S1"
+              ],
+              [
+                "2",
+                "10110B",
+                "S1"
+              ],
+              [
+                "3",
+                "10110B",
+                "S1"
+              ],
+              [
+                "4",
+                "10110B",
+                "S1"
+              ],
+              [
+                "5",
+                "10110B",
+                "S1"
+              ],
+              [
+                "6",
+                "101100",
+                "S2"
+              ]
+            ],
+            "blank": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          "scheme": "Rows 3 to 6 (the head one cell further right each time): 1 0 1 1 0 B, S1; 1 0 1 1 0 B, S1; 1 0 1 1 0 B, S1; 1 0 1 1 0 0, S2. Each correct row 1 mark.",
+          "model": "Row 3: 1 0 1 1 0 B, S1. Row 4: 1 0 1 1 0 B, S1. Row 5: 1 0 1 1 0 B, S1. Row 6: 1 0 1 1 0 0, S2.",
+          "idea": {
+            "title": "One step of a Turing machine",
+            "text": "Read the symbol under the head, find the rule for that symbol in the current state, write the rule's output in the cell, change to the rule's next state, then move the head one cell to the right.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "In S1, reading 0 writes 0 and reading 1 writes 1: each digit is written back unchanged and the machine stays in S1.",
+              "math": [
+                "\\text{S1}:\\ 0 \\to 0,\\quad 1 \\to 1"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So as the head moves right over 1, 0, 1, 1, 0 the tape never changes and the state stays S1: rows 3, 4 and 5 are all 10110B in S1.",
+              "math": [
+                "\\texttt{10\\underline{1}10B},\\quad \\texttt{101\\underline{1}0B},\\quad \\texttt{1011\\underline{0}B}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "When the head reaches the blank B, the rule (B,0) writes 0 there and moves to S2, the halt state. Row 6: 101100 in S2.",
+              "math": [
+                "\\texttt{10110\\underline{0}}\\quad \\text{S2}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The machine has put a 0 on the end of the binary number, which doubles it: 10110 is 22 and 101100 is 44.",
+              "math": [
+                "10110_2 = 22",
+                "101100_2 = 44 = 2 \\times 22"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Write out the whole tape in every row, even when nothing has changed: each correct row earns a mark."
+        },
+        {
+          "l": "(c)",
+          "q": "In the mid-20th century, Turing carried out what is now generally regarded as the earliest substantial work in the field of Artificial Intelligence (AI). There is a lot of controversy and discussion about the area of AI in recent times.\nBill Gates stated that “humans should be worried about the threat posed by artificial intelligence”.\nDiscuss the quotation above, focusing on the potential positive and negative effects of AI on society.",
+          "ask": "Discuss the quote: give positive and negative effects of AI on society.",
+          "marks": 8,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 4,
+            "points": [
+              {
+                "text": "Positive impact on human life, e.g. identifying cancer or predicting the weather",
+                "marks": 2,
+                "alts": [
+                  [
+                    "cancer|diseas|diagnos|medic|health|hospital|doctor|tumour|tumor|drug|weather|forecast|disaster|save lives|saving lives|life saving|surgery|scan"
+                  ]
+                ]
+              },
+              {
+                "text": "Improving daily life, e.g. traffic management or shopping suggestions",
+                "marks": 2,
+                "alts": [
+                  [
+                    "traffic|shopping|recommend|suggest|self-driving|self driving|driverless|autonomous|assistant|siri|alexa|navigat|daily life|everyday|smart home|translat|chatbot"
+                  ]
+                ]
+              },
+              {
+                "text": "Analysing large data sets and self-learning (machine learning) in ways humans could not",
+                "marks": 2,
+                "alts": [
+                  [
+                    "data",
+                    "analys|analyz|process|pattern|huge|large|big|vast"
+                  ],
+                  [
+                    "machine learning|self-learning|self learning|learns"
+                  ]
+                ]
+              },
+              {
+                "text": "Always available, faster and more accurate decisions, no emotional decisions",
+                "marks": 2,
+                "alts": [
+                  [
+                    "24/7|24 7|always available|around the clock|never tire|never get tired|tireless|without breaks|no breaks|never sleep"
+                  ],
+                  [
+                    "fast|quick|speed|accura|precis|fewer mistakes|fewer errors|less error|efficien|productiv"
+                  ]
+                ]
+              },
+              {
+                "text": "New inventions, solutions or ideas that humans may not think of",
+                "marks": 2,
+                "alts": [
+                  [
+                    "invent|discover|new idea|new solution|breakthrough|scientific|research"
+                  ]
+                ]
+              },
+              {
+                "text": "Taking over dangerous or repetitive work",
+                "marks": 2,
+                "alts": [
+                  [
+                    "danger|hazard|repetitiv|boring|tedious|dirty|mundane"
+                  ]
+                ]
+              },
+              {
+                "text": "Data privacy issues and possible misuse of existing data sets",
+                "marks": 2,
+                "alts": [
+                  [
+                    "privacy|private|personal data|personal information|surveillance|tracking|misuse|spying|spy|data protection|gdpr|monitor"
+                  ]
+                ]
+              },
+              {
+                "text": "Ethical issues: decisions made with no emotion, e.g. in law or drones in war",
+                "marks": 2,
+                "alts": [
+                  [
+                    "ethic|moral|emotion|empathy|weapon|drone|war|military|soldier|kill|court|judge|law"
+                  ]
+                ]
+              },
+              {
+                "text": "Unemployment: AI replacing humans in jobs",
+                "marks": 2,
+                "alts": [
+                  [
+                    "unemploy|job loss|lose their job|lose jobs|losing jobs|lost jobs|redundan|out of work|fewer jobs"
+                  ],
+                  [
+                    "replac",
+                    "job|worker|human|people|staff"
+                  ]
+                ]
+              },
+              {
+                "text": "No innovation or creativity: AI is limited by the algorithms it is based on",
+                "marks": 2,
+                "alts": [
+                  [
+                    "creativ|innovat|imaginat|limited by|only as good|original thought|common sense"
+                  ]
+                ]
+              },
+              {
+                "text": "The risk of creating sentient machines that develop a conscience (and could escape human control)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "sentien|conscious|conscience|self-aware|self aware|take over|takeover|out of control|lose control|losing control|loss of control|turn against|superintelligen|smarter than|terminator|rogue|threat to humanity|wipe out|extinct"
+                  ]
+                ]
+              },
+              {
+                "text": "Bias: AI trained on biased data can make unfair decisions",
+                "marks": 2,
+                "alts": [
+                  [
+                    "bias|discriminat|unfair|prejudic|racist|sexist"
+                  ]
+                ]
+              },
+              {
+                "text": "Misinformation: deepfakes and fake news",
+                "marks": 2,
+                "alts": [
+                  [
+                    "deepfake|deep fake|fake news|fake video|fake image|misinformation|disinformation|propaganda|manipulat|scam"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Mark the 2 best positive and the 2 best negative points; for each: good description, clear information 2 marks; fair description 1 mark. Positives: positive impact on human life (identifying cancer, predicting weather); improving daily life (traffic management, shopping suggestions); analysing large data sets, self-learning (machine learning) that humans could not do; always available, no emotional decisions, faster decisions, more accuracy; new inventions, solutions or ideas humans may not think of. Negatives: data privacy issues and misuse of existing data sets; ethical issues (no emotion in decisions, e.g. law, drones in war); unemployment (replacing humans in jobs); no innovation or creativity (AI is limited by its algorithms); risk of creating sentient machines that develop a conscience. Any similar suitable answer.",
+          "model": "AI has real benefits. In healthcare it can spot cancer in scans earlier and more accurately than doctors, which saves lives. It can also analyse huge amounts of data that no person could get through, finding patterns that predict the weather or manage traffic. But Gates is right that there are threats. AI could replace people in many jobs, from drivers to call-centre staff, causing unemployment. It depends on vast amounts of personal data, which raises privacy issues and the risk of that data being misused. And handing life-or-death decisions, such as those made by military drones, to a machine with no empathy is an ethical problem. So the danger lies in how AI is used, and it needs careful regulation.",
+          "idea": {
+            "title": "Artificial intelligence",
+            "text": "AI is software that does tasks that normally need human intelligence, such as recognising images, understanding speech or making decisions. Most modern AI uses machine learning: it learns patterns from large amounts of data instead of following rules written by a programmer.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Plan four developed points: two positive effects and two negative ones. Each earns 2 marks when it is explained, not just named.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Positive: AI can improve and save lives, e.g. spotting cancer in medical scans or predicting extreme weather.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Positive: AI analyses huge data sets far faster than people, finding patterns humans would miss, and makes daily life easier (traffic management, shopping suggestions).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Negative: AI could replace humans in many jobs, from drivers to office work, causing unemployment.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Negative: AI needs vast amounts of personal data, which raises privacy issues, and it raises ethical questions when it makes life-or-death decisions with no emotion, such as drones in war.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Finish with your view of the quote, e.g. that the threat comes from how AI is used, so it needs regulation rather than fear.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Balance the answer: only the two best positive and two best negative points are marked, so four negatives cannot earn full marks."
+        }
+      ]
+    },
+    {
       "id": "2022-Q7",
       "year": 2022,
       "q": 7,

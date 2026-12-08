@@ -3,6 +3,440 @@
   "title": "Databases",
   "questions": [
     {
+      "id": "2020-Q9",
+      "year": 2020,
+      "q": 9,
+      "section": "A",
+      "total": 5,
+      "pages": [
+        7
+      ],
+      "topic": "Problems in a raw data set",
+      "sub": "analytics",
+      "stem": "The data set below shows the raw data collected from the result of a 100m school race.",
+      "fig": "A table with columns Surname, Gender, Age and Time and eight records: Murphy M 17 13,12; Ogene M 16 12.14; Ogene M 16 12.14; Mc Intyre F. 17 12.87; Lopez F -18 14.01; (no surname) F 17 1 329; McCarthy M 77 13.65; Ó Brádaigh f 16 13.09.",
+      "parts": [
+        {
+          "l": "",
+          "q": "```\nSurname      Gender  Age   Time\nMurphy       M       17    13,12\nOgene        M       16    12.14\nOgene        M       16    12.14\nMc Intyre    F.      17    12.87\nLopez        F       -18   14.01\n             F       17    1 329\nMcCarthy     M       77    13.65\nÓ Brádaigh   f       16    13.09\n```\nList three problems with the data in the data set.",
+          "ask": "Find three different mistakes in the race data.",
+          "marks": 5,
+          "chapter": 8,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A repeated record: Ogene, M, 16, 12.14 appears twice",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "ogene"
+                        ],
+                        [
+                          "repeat|duplicat|twice|two times|copied|same record|same row|same entry|entered two"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A blank surname (the sixth record has no surname)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "blank|missing|empty|no|null|absent|without|left out|not given|not entered|unknown|nameless",
+                          "surname|name"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A dot after the F (F.) in a gender",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "dot|full stop|fullstop|period|punctuation"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A small f in a gender (the others are capitals)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "small|lower|lowercase|capital|upper|uppercase"
+                        ],
+                        [
+                          "gender",
+                          "inconsist|format|different|invalid|wrong|incorrect|mistake|error|not consistent|varies|vary"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A negative age (-18)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "negativ|minus|below zero|less than zero|less than 0"
+                        ],
+                        [
+                          "18",
+                          "age"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "An age of 77, an anomaly for a school race",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "77|seventy"
+                        ],
+                        [
+                          "mccarthy",
+                          "age"
+                        ],
+                        [
+                          "age",
+                          "unrealistic|impossib|too old|too high|anomal|outlier|unlikely|not possible|not realistic|implausib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A comma in a time (13,12) instead of a decimal point",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "comma"
+                        ],
+                        [
+                          "13 12"
+                        ],
+                        [
+                          "murphy",
+                          "time"
+                        ],
+                        [
+                          "time",
+                          "format|inconsist"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A space in a time and no decimal point (1 329)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "space",
+                          "time|329"
+                        ],
+                        [
+                          "no|missing|without|lack",
+                          "decimal|point"
+                        ],
+                        [
+                          "329"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "marks": 2,
+                "model": "Ogene, M, 16, 12.14 is a repeated record: it appears twice."
+              },
+              {
+                "label": "2.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A repeated record: Ogene, M, 16, 12.14 appears twice",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "ogene"
+                        ],
+                        [
+                          "repeat|duplicat|twice|two times|copied|same record|same row|same entry|entered two"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A blank surname (the sixth record has no surname)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "blank|missing|empty|no|null|absent|without|left out|not given|not entered|unknown|nameless",
+                          "surname|name"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A dot after the F (F.) in a gender",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "dot|full stop|fullstop|period|punctuation"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A small f in a gender (the others are capitals)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "small|lower|lowercase|capital|upper|uppercase"
+                        ],
+                        [
+                          "gender",
+                          "inconsist|format|different|invalid|wrong|incorrect|mistake|error|not consistent|varies|vary"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A negative age (-18)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "negativ|minus|below zero|less than zero|less than 0"
+                        ],
+                        [
+                          "18",
+                          "age"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "An age of 77, an anomaly for a school race",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "77|seventy"
+                        ],
+                        [
+                          "mccarthy",
+                          "age"
+                        ],
+                        [
+                          "age",
+                          "unrealistic|impossib|too old|too high|anomal|outlier|unlikely|not possible|not realistic|implausib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A comma in a time (13,12) instead of a decimal point",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "comma"
+                        ],
+                        [
+                          "13 12"
+                        ],
+                        [
+                          "murphy",
+                          "time"
+                        ],
+                        [
+                          "time",
+                          "format|inconsist"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A space in a time and no decimal point (1 329)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "space",
+                          "time|329"
+                        ],
+                        [
+                          "no|missing|without|lack",
+                          "decimal|point"
+                        ],
+                        [
+                          "329"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "marks": 2,
+                "model": "Lopez has a negative age, -18, which is impossible."
+              },
+              {
+                "label": "3.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A repeated record: Ogene, M, 16, 12.14 appears twice",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "ogene"
+                        ],
+                        [
+                          "repeat|duplicat|twice|two times|copied|same record|same row|same entry|entered two"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A blank surname (the sixth record has no surname)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "blank|missing|empty|no|null|absent|without|left out|not given|not entered|unknown|nameless",
+                          "surname|name"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A dot after the F (F.) in a gender",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "dot|full stop|fullstop|period|punctuation"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A small f in a gender (the others are capitals)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "small|lower|lowercase|capital|upper|uppercase"
+                        ],
+                        [
+                          "gender",
+                          "inconsist|format|different|invalid|wrong|incorrect|mistake|error|not consistent|varies|vary"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A negative age (-18)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "negativ|minus|below zero|less than zero|less than 0"
+                        ],
+                        [
+                          "18",
+                          "age"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "An age of 77, an anomaly for a school race",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "77|seventy"
+                        ],
+                        [
+                          "mccarthy",
+                          "age"
+                        ],
+                        [
+                          "age",
+                          "unrealistic|impossib|too old|too high|anomal|outlier|unlikely|not possible|not realistic|implausib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A comma in a time (13,12) instead of a decimal point",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "comma"
+                        ],
+                        [
+                          "13 12"
+                        ],
+                        [
+                          "murphy",
+                          "time"
+                        ],
+                        [
+                          "time",
+                          "format|inconsist"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A space in a time and no decimal point (1 329)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "space",
+                          "time|329"
+                        ],
+                        [
+                          "no|missing|without|lack",
+                          "decimal|point"
+                        ],
+                        [
+                          "329"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "marks": 1,
+                "model": "The sixth record has a blank surname."
+              }
+            ]
+          },
+          "scheme": "Any three of: repeated record (Ogene); blank surname; dot after F; small f; negative age; 77 age anomaly; comma in time; space in time, no decimal point. First two problems 2 marks each, third problem 1 mark.",
+          "model": "1. Ogene, M, 16, 12.14 is a repeated record. 2. Lopez has a negative age (-18). 3. The sixth record has a blank surname.",
+          "idea": {
+            "title": "Cleaning data",
+            "text": "Raw data usually has mistakes: duplicate records, missing values, impossible values and values written in different formats. They must be found and fixed (the data cleaned) before the data can be analysed.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Compare the records with each other: Ogene, M, 16, 12.14 appears twice, so the same result was entered twice (a duplicate).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Look for missing values: the sixth record has no surname.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check every Gender is written the same way, M or F: Mc Intyre has F. (with a dot) and Ó Brádaigh has a small f.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check every Age is possible for a school race: -18 is negative and 77 is far too old.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check every Time has the same format, like 12.14: 13,12 uses a comma and 1 329 has a space and no decimal point.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Say exactly which value is wrong and why (e.g. \"Lopez's age, -18, is negative\"), and give three different problems."
+        }
+      ]
+    },
+    {
       "id": "2021-Q12",
       "year": 2021,
       "q": 12,

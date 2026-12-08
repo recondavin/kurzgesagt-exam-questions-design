@@ -1,0 +1,2909 @@
+{
+  "chapter": 10,
+  "title": "Section C: programming",
+  "questions": [
+    {
+      "id": "2020-Q16",
+      "year": 2020,
+      "q": 16,
+      "section": "C",
+      "total": 80,
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "topic": "Password strength meter",
+      "sub": "program",
+      "stem": "A password strength meter is a mechanism that can be used to safeguard against setting weak passwords. When a user is creating a password for the first time or changing an existing password, a password strength meter can be used to show how resistant the password is to attack.\n\nMeters have rules they use to assign points for password strengthening measures such as including combinations of uppercase and lowercase letters as well as numbers and special symbols.\n\n(a) Open the program called Question16_A.py from your device. The source code is shown on the next page and described briefly below.\n\nBefore making any changes, you should use the format CandidateNumberQuestion16_A.py to save your file. For example, if your candidate number was 123456 you would save the file as 123456Question16_A.py.\n\nEnter your Examination Number in the space provided on line 2.\n\nThis program is designed to calculate and display a score that indicates the strength of a password entered by the user.\n\nThe variable score is used to store the password strength. This variable is initially set to zero and additional points are added based on the following rules:\n1. The password contains more than seven characters: +5 points\n2. The password contains at least one lowercase letter: +1 point\n3. The password contains a mix of lowercase and uppercase letters. +5 points\n\nA sample run of the program is shown below:\n```\nEnter a password: sunshine\n6\n```\nHere the user enters the password sunshine and the program calculates and displays a score of 6. This is because the password contains more than seven characters (5 points) and contains lowercase letters (1 point).\n\nMake the following changes to the program:",
+      "fig": "Two Python programs: Question16_A.py (42 lines) reads a password, loops through its characters setting lowercase and uppercase flags, adds points for rules 1 to 3 and prints the score; Question16_B.py (44 lines) puts the same scoring in a function calculate_score(password) and prints the score of each password in the list test_passwords. Two tables give the new rule 1 scores and test passwords.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Insert a comment to say ‘initialise score’ in an appropriate location in the program.",
+          "ask": "Add a comment saying 'initialise score' in the right place",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(a)\n# Examination Number:\n\n# Prompt the user to enter a password and store the ...\n# value entered in the variable password\npassword = input(\"Enter a password: \")\n\n# A variable to store all the lowercase letters in the alphabet\nLOWER_CASE_LETTERS = \"abcdefghijklmnopqrstuvwxyz\"\n\n# The variables lowercase and uppercase indicate the presence or ...\n# absence of lowercase and uppercase characters in the password\nlowercase = False # True if password contains a lowercase letter\nuppercase = False # True if password contains an uppercase letter\n\n# Loop through each character in the password and ...\n# check the password for specific characters\nfor character in password:\n  if character in LOWER_CASE_LETTERS:\n    lowercase = True\n  if character in \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\":\n    uppercase = True\n\n# Calculate the score based on the rules\n\nscore = 0\n\n# Rule 1\nif len(password) > 7:\n    score = score + 5\n\n# Rule 2\nif lowercase:\n    score = score + 1\n\n# Rule 3\nif lowercase and uppercase:\n    score = score + 5\n\n# Display the score\nprint(score)",
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "A comment (starting with #) that says initialise score",
+                "marks": 3,
+                "alts": [
+                  [
+                    "# initialise score|# initialize score"
+                  ]
+                ]
+              },
+              {
+                "text": "Placed beside, or just above, score = 0",
+                "marks": 2,
+                "alts": [
+                  [
+                    "score = 0 # initiali"
+                  ],
+                  [
+                    "# initialise score\nscore = 0|# initialize score\nscore = 0"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (A-5 scale): a comment saying initialise score in an appropriate place (the scheme's solution: score = 0 # Ans (i): initialise score). 3 marks: the comment in an inappropriate location. 2 marks: any reasonable attempt at inserting a comment.",
+          "model": "score = 0 # initialise score",
+          "idea": {
+            "title": "Comments",
+            "text": "A comment starts with # and runs to the end of the line. Python skips it, so it changes nothing when the program runs: it explains the code to a person reading it.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A comment is a note for people reading the code. The program already has some, like # Rule 1 on line 28: Python ignores everything from the # to the end of the line.",
+              "math": [],
+              "code": "# Rule 1\nif len(password) > 7:\n    score = score + 5",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "To initialise a variable is to give it its first value. Here that happens on line 26, score = 0, so the comment belongs on that line.",
+              "math": [],
+              "code": "# Calculate the score based on the rules\n\nscore = 0\n\n# Rule 1",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Put the comment at the end of that line (or on its own line just above it).",
+              "math": [],
+              "code": "# Calculate the score based on the rules\n\nscore = 0 # initialise score\n\n# Rule 1",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Run it: sunshine still scores 6. A comment is never run, so the output can't change.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Put a comment right next to the code it describes: the scheme gives only 3 of the 5 marks for one in the wrong place."
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Amend the program so that is displays two lines of output as follows:\n- the first line will display the word Password: followed by the password that was entered by the user, and\n- the second line will display the word Score: followed by the calculated score for that password.\n\nWhen the program is run the output may look as follows:\n```\nEnter a password: sunshine\nPassword: sunshine\nScore: 6\n```",
+          "ask": "Print the password and the score on two labelled lines",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints Password: followed by the password",
+                "marks": 3,
+                "alts": [
+                  [
+                    "\"Password:",
+                    "password)|password}"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints Score: followed by the score, on a second line",
+                "marks": 2,
+                "alts": [
+                  [
+                    "\"Score:",
+                    "score)|score}"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): both lines, e.g. print(\"Password:\", password) and print(\"Score:\", score). 4 marks: only one of the two outputs correct, or a minor string concatenation error. 3 marks: correct but one syntax error, only the two variables printed (without the text), or the text and variable on separate lines. 2 marks: an attempted use of print.",
+          "model": "# Display the score\nprint(\"Password:\", password)\nprint(\"Score:\", score)",
+          "idea": {
+            "title": "Printing text and variables",
+            "text": "print() can take several values separated by commas. It shows them on one line with a space between each, so print(\"Score:\", 6) shows Score: 6. Each print() starts a new line.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "At the moment the last line, print(score), shows only the number.",
+              "math": [],
+              "code": "# Display the score\nprint(score)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Replace it with two prints: the label Password: with the password, then the label Score: with the score. The labels are in quotes; the variables are not, so their values are shown.",
+              "math": [],
+              "code": "# Display the score\nprint(\"Password:\", password)\nprint(\"Score:\", score)",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "The comma puts a space after each label, so sunshine gives Password: sunshine and then Score: 6, as in the sample.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Currently in the program, the uppercase letters are hard-coded as the string:\n\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\nReplace the use of this string with a variable, in a manner similar to that used to represent the lowercase letters. The output of the program should not be changed. You should name the variable UPPER_CASE_LETTERS.",
+          "ask": "Store the capital letters in a variable UPPER_CASE_LETTERS and use it",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Declares UPPER_CASE_LETTERS holding the uppercase letters",
+                "marks": 3,
+                "alts": [
+                  [
+                    "UPPER_CASE_LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\""
+                  ],
+                  [
+                    "UPPER_CASE_LETTERS = string.ascii_uppercase"
+                  ],
+                  [
+                    "UPPER_CASE_LETTERS = LOWER_CASE_LETTERS.upper()"
+                  ]
+                ]
+              },
+              {
+                "text": "Uses it in the if statement in place of the string",
+                "marks": 2,
+                "alts": [
+                  [
+                    "in UPPER_CASE_LETTERS"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): UPPER_CASE_LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" declared and used in the if statement. 4 marks: correct design but a syntax/semantic error. 3 marks: the variable declared but not used in the if, or the name changed in the if but not declared. 2 marks: any attempt at creating the variable or any relevant attempt at changing the if.",
+          "model": "LOWER_CASE_LETTERS = \"abcdefghijklmnopqrstuvwxyz\"\nUPPER_CASE_LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\nfor character in password:\n  if character in LOWER_CASE_LETTERS:\n    lowercase = True\n  if character in UPPER_CASE_LETTERS:\n    uppercase = True",
+          "idea": {
+            "title": "Constants",
+            "text": "A variable in capitals, like LOWER_CASE_LETTERS, holds a value that never changes. A name makes the code easier to read than a long string, and the value is kept in one place.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "See how the lowercase letters are done: line 9 stores them in LOWER_CASE_LETTERS, and line 19 checks each character against that name.",
+              "math": [],
+              "code": "LOWER_CASE_LETTERS = \"abcdefghijklmnopqrstuvwxyz\"\n\nfor character in password:\n  if character in LOWER_CASE_LETTERS:\n    lowercase = True",
+              "vis": null,
+              "codeHl": [
+                1,
+                4
+              ]
+            },
+            {
+              "say": "Do the same for the capitals: add UPPER_CASE_LETTERS under line 9, holding the 26 uppercase letters.",
+              "math": [],
+              "code": "# A variable to store all the lowercase letters in the alphabet\nLOWER_CASE_LETTERS = \"abcdefghijklmnopqrstuvwxyz\"\nUPPER_CASE_LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "In the loop, use the new name in place of the string on line 21. Keep the loop's two-space indent.",
+              "math": [],
+              "code": "for character in password:\n  if character in LOWER_CASE_LETTERS:\n    lowercase = True\n  if character in UPPER_CASE_LETTERS:\n    uppercase = True",
+              "vis": null,
+              "codeHl": [
+                4
+              ]
+            },
+            {
+              "say": "Run it: sunshine still gives Password: sunshine and Score: 6, because exactly the same letters are checked.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Implement a new rule (rule 4) so that the score is increased by 2 points if the password contains at least one uppercase letter.\n\nWhen the program is run the output may look as follows:\n```\nEnter a password: Sunshine\nPassword: Sunshine\nScore: 13\n```",
+          "ask": "Add rule 4: 2 more points if there is an uppercase letter",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "An if that tests the uppercase flag",
+                "marks": 3,
+                "alts": [
+                  [
+                    "if uppercase|if (uppercase"
+                  ]
+                ]
+              },
+              {
+                "text": "Adds 2 to the score inside it",
+                "marks": 2,
+                "alts": [
+                  [
+                    "score = score + 2|score += 2"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): if uppercase: score = score + 2 or similar. 4 marks: correct design but a syntax/semantic error. 3 marks: an attempted use of a conditional statement. 2 marks: the score changed correctly but not inside a conditional statement.",
+          "model": "# Rule 4\nif uppercase:\n    score = score + 2",
+          "idea": {
+            "title": "Flags",
+            "text": "A flag is a True/False variable that remembers whether something happened. The loop sets uppercase to True as soon as it meets a capital, so after the loop one if can test it.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The loop has already done the work: after it, uppercase is True if the password has at least one capital.",
+              "math": [],
+              "code": "  if character in UPPER_CASE_LETTERS:\n    uppercase = True",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Add rule 4 after rule 3, at the left margin like the other rules: if uppercase is True, add 2.",
+              "math": [],
+              "code": "# Rule 3\nif lowercase and uppercase:\n    score = score + 5\n\n# Rule 4\nif uppercase:\n    score = score + 2",
+              "vis": null,
+              "codeHl": [
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "say": "Check with Sunshine: more than 7 characters, a lowercase letter, a mix, and now a capital.",
+              "math": [
+                "5 + 1 + 5 + 2 = 13"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Implement a new rule (rule 5) so that the score is increased by 5 points if the password contains at least one digit (any integer in the range 0 to 9: +5 points).\n\nWhen the program is run the output may look as follows:\n```\nEnter a password: 3Sunshine\nPassword: 3Sunshine\nScore: 18\n```",
+          "ask": "Add rule 5: 5 more points if the password has a digit",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Has the digits 0 to 9 to check each character against (a string of them, or isdigit())",
+                "marks": 3,
+                "alts": [
+                  [
+                    "\"0123456789\""
+                  ],
+                  [
+                    ".isdigit()"
+                  ],
+                  [
+                    ".isnumeric()"
+                  ],
+                  [
+                    "string.digits"
+                  ]
+                ]
+              },
+              {
+                "text": "A flag set to False before the loop and to True when a character is a digit",
+                "marks": 3,
+                "alts": [
+                  [
+                    "= False",
+                    "= True"
+                  ],
+                  [
+                    "any("
+                  ]
+                ]
+              },
+              {
+                "text": "After the loop, tests the flag and adds 5 to the score",
+                "marks": 4,
+                "alts": [
+                  [
+                    "score = score + 5|score += 5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): a digits flag initialised, set by searching the password for digits, then tested to add 5. 8 marks: correct design but a syntax/semantic error, or the flag not initialised. 6 marks: the flag set correctly by searching the string for digits, but not tested. 4 marks: an attempted conditional to test the flag, any reasonable attempt at a digits variable, list or flag, or isdigit() used on the whole password. 2 marks: the score changed correctly but no attempt to set or test a flag.",
+          "model": "DIGITS = \"0123456789\"\n\ndigits = False # True if password contains a digit\n\nfor character in password:\n  if character in LOWER_CASE_LETTERS:\n    lowercase = True\n  if character in UPPER_CASE_LETTERS:\n    uppercase = True\n  if character in DIGITS:\n    digits = True\n\n# Rule 5\nif digits:\n    score = score + 5",
+          "idea": {
+            "title": "Setting a flag in a loop",
+            "text": "To find out whether any character is a digit, start a flag at False, look at each character in turn, and set the flag to True when one is a digit. After the loop the flag holds the answer.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Store the digits the same way as the letters: add DIGITS under the other two strings.",
+              "math": [],
+              "code": "LOWER_CASE_LETTERS = \"abcdefghijklmnopqrstuvwxyz\"\nUPPER_CASE_LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Make a digits flag beside the other two, starting at False: no digit found yet.",
+              "math": [],
+              "code": "lowercase = False # True if password contains a lowercase letter\nuppercase = False # True if password contains an uppercase letter\ndigits = False # True if password contains a digit",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Inside the loop, set the flag to True when the character is in DIGITS. Use the loop's two-space indent.",
+              "math": [],
+              "code": "for character in password:\n  if character in LOWER_CASE_LETTERS:\n    lowercase = True\n  if character in UPPER_CASE_LETTERS:\n    uppercase = True\n  if character in DIGITS:\n    digits = True",
+              "vis": null,
+              "codeHl": [
+                6,
+                7
+              ]
+            },
+            {
+              "say": "After the loop, with the other rules, add rule 5: if the flag is True, add 5.",
+              "math": [],
+              "code": "# Rule 5\nif digits:\n    score = score + 5",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Check with 3Sunshine: the four rules so far give 13, and the digit 3 adds 5.",
+              "math": [
+                "5 + 1 + 5 + 2 + 5 = 18"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "password.isdigit() asks whether the whole password is digits, not whether it has one, and the scheme gives it only 4 of the 10 marks here. Check each character instead."
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Implement a new rule (rule 6) so that the score is increased by:\n- 1 point if the first character of the password is a digit\n- 1 point if the last character of the password is a digit\n- 2 extra points if both the first and the last characters of the password are digits\n\nWhen the program is run the output may look as follows:\n```\nEnter a password: 3Sunshine7\nPassword: 3Sunshine7\nScore: 22\n```",
+          "ask": "Add rule 6: points for a digit at the start and/or end",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Checks the first character, password[0]",
+                "marks": 2,
+                "alts": [
+                  [
+                    "password[0]"
+                  ]
+                ]
+              },
+              {
+                "text": "Checks the last character, password[-1]",
+                "marks": 2,
+                "alts": [
+                  [
+                    "password[-1]|password[len(password) - 1]"
+                  ]
+                ]
+              },
+              {
+                "text": "Adds 2 more when both are digits",
+                "marks": 1,
+                "alts": [
+                  [
+                    "and",
+                    "score + 2|+= 2"
+                  ],
+                  [
+                    "score + 4|+= 4"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): all three parts of the rule, outside the for loop (optimal); full marks are not given if it is inside the for loop. 4 marks: correct design but a syntax/semantic error, or correct but the ifs are inside the for loop (suboptimal). 3 marks: any part of the rule implemented correctly. 2 marks: an attempted conditional with a string index, conditionals with an attempt at finding a character in the string, or the score changed correctly.",
+          "model": "# Rule 6\nif password[0] in DIGITS:\n    score = score + 1\nif password[-1] in DIGITS:\n    score = score + 1\nif password[0] in DIGITS and password[-1] in DIGITS:\n    score = score + 2",
+          "idea": {
+            "title": "Indexing a string",
+            "text": "password[0] is the first character of a string and password[-1] is the last (negative indexes count back from the end). in DIGITS then checks whether that one character is a digit.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Pick out the two ends of the password by their index: for 3Sunshine7, password[0] is 3 and password[-1] is 7.",
+              "math": [],
+              "code": "password = \"3Sunshine7\"\nprint(password[0])    # 3\nprint(password[-1])   # 7",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Give 1 point for each end that is a digit. Use two separate ifs, not elif, so that both can score.",
+              "math": [],
+              "code": "# Rule 6\nif password[0] in DIGITS:\n    score = score + 1\nif password[-1] in DIGITS:\n    score = score + 1",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "say": "A third if, joined with and, adds the 2 extra points only when both ends are digits.",
+              "math": [],
+              "code": "if password[0] in DIGITS and password[-1] in DIGITS:\n    score = score + 2",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Put rule 6 after the loop with the other rules. 3Sunshine7 scores 18 as before, plus 1, 1 and 2.",
+              "math": [
+                "5 + 1 + 5 + 2 + 5 + 1 + 1 + 2 = 22"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Inside the for loop the rule would be checked once per character; the scheme takes a mark off for that. It only needs to run once, after the loop."
+        },
+        {
+          "l": "(a)(vii)",
+          "q": "Implement a new rule (rule 7) so that the score is reduced by 10 points if the password contains only digits.\n\nWhen the program is run the output may look as follows:\n```\nEnter a password: 1234\nPassword: 1234\nScore: -1\n```",
+          "ask": "Add rule 7: take 10 points off a password that is only digits",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Tests that the password is only digits (a digit and no letters, or isdigit())",
+                "marks": 3,
+                "alts": [
+                  [
+                    "not lowercase",
+                    "not uppercase"
+                  ],
+                  [
+                    "lowercase == False",
+                    "uppercase == False"
+                  ],
+                  [
+                    ".isdigit()"
+                  ],
+                  [
+                    ".isnumeric()"
+                  ]
+                ]
+              },
+              {
+                "text": "Takes 10 off the score",
+                "marks": 2,
+                "alts": [
+                  [
+                    "score = score - 10|score -= 10"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): if digits and not lowercase and not uppercase: score = score - 10 or similar. 4 marks: correct design but a syntax/semantic error. 3 marks: a relevant attempt at a condition testing any of digits, lowercase and uppercase. 2 marks: the score changed correctly.",
+          "model": "# Rule 7\nif digits and not lowercase and not uppercase:\n    score = score - 10",
+          "idea": {
+            "title": "Combining flags",
+            "text": "and is True only when both sides are; not turns True into False. So digits and not lowercase and not uppercase means: a digit, and no letters of either case.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The flags from the loop already say what the password holds. Only digits means: digits is True, lowercase is False and uppercase is False.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write that as one condition with and and not, and take 10 points off.",
+              "math": [],
+              "code": "# Rule 7\nif digits and not lowercase and not uppercase:\n    score = score - 10",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "password.isdigit() works here too: it is True only when every character is a digit, which is exactly this rule.",
+              "math": [],
+              "code": "# Rule 7\nif password.isdigit():\n    score = score - 10",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Check with 1234: 4 characters is not more than 7, so rule 1 gives nothing; the digit gives 5, first and last 1 each, both 2, then 10 off.",
+              "math": [
+                "5 + 1 + 1 + 2 - 10 = -1"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(viii)",
+          "q": "Change rule 1 so that the score is adjusted according to the password lengths as shown in the following table.\n```\nPassword Length             Score\nGreater than 7 characters   +5 points\nFrom 4 to 7 characters      +2 points\nLess than 4 characters      -2 points\n```\nThe table below shows the scores that would be awarded for a variety of passwords. You could use this information to test your program.\n```\nPassword      Score\nsun            -1\nSun             6\nsun2            9\n2sun3          12\n3Sunshine      19\n3Sunshine7     22\n```",
+          "ask": "Change rule 1 to give points for three ranges of length",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "From 4 to 7 characters: +2 points",
+                "marks": 4,
+                "alts": [
+                  [
+                    ">= 4|> 3|4 <=|3 <",
+                    "score + 2|+= 2"
+                  ]
+                ]
+              },
+              {
+                "text": "Less than 4 characters: -2 points",
+                "marks": 4,
+                "alts": [
+                  [
+                    "else",
+                    "score - 2|-= 2"
+                  ],
+                  [
+                    "< 4|<= 3",
+                    "score - 2|-= 2"
+                  ]
+                ]
+              },
+              {
+                "text": "Uses elif (and else) so only one length rule runs",
+                "marks": 2,
+                "alts": [
+                  [
+                    "elif"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): if/elif/else giving +5, +2 and -2 (optimal). 8 marks: correct but with multiple if statements instead of elif (suboptimal). 6 marks: runs but one semantic error (e.g. in a condition), any two parts correct, or correct with one syntax error. 4 marks: an attempted conditional with the relational operators correctly identified. 2 marks: the score changed correctly.",
+          "model": "# Rule 1\nif len(password) > 7:\n    score = score + 5\nelif len(password) >= 4:\n    score = score + 2\nelse:\n    score = score - 2",
+          "idea": {
+            "title": "if, elif, else",
+            "text": "When only one of several cases can be true, chain them. if tests the first case, each elif is tried only if everything above it was False, and else catches whatever is left, so exactly one branch runs.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Every length falls into exactly one of the three rows of the table, so rule 1 becomes one if/elif/else chain. The first case stays as it is.",
+              "math": [],
+              "code": "# Rule 1\nif len(password) > 7:\n    score = score + 5",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "The elif is only tried when the length is not more than 7, so len(password) >= 4 is enough for 4 to 7.",
+              "math": [],
+              "code": "# Rule 1\nif len(password) > 7:\n    score = score + 5\nelif len(password) >= 4:\n    score = score + 2",
+              "vis": null,
+              "codeHl": [
+                4,
+                5
+              ]
+            },
+            {
+              "say": "Whatever is left is fewer than 4 characters: else takes 2 off.",
+              "math": [],
+              "code": "# Rule 1\nif len(password) > 7:\n    score = score + 5\nelif len(password) >= 4:\n    score = score + 2\nelse:\n    score = score - 2",
+              "vis": null,
+              "codeHl": [
+                6,
+                7
+              ]
+            },
+            {
+              "say": "Test it against the table: sun now loses 2, sun2 gains 2, and the long passwords are unchanged.",
+              "math": [
+                "\\text{sun}: -2 + 1 = -1",
+                "\\text{sun2}: 2 + 1 + 5 + 1 = 9",
+                "\\text{3Sunshine}: 5 + 1 + 5 + 2 + 5 + 1 = 19"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Three separate ifs give the right scores here but lose 2 marks: use elif and else when the cases can't overlap."
+        },
+        {
+          "l": "(b)(i)",
+          "q": "Open the program called Question16_B.py from your device. The source code is shown on the next page and described briefly below.\n\nBefore making any changes, you should use the format CandidateNumberQuestion16_B.py to save your file. For example, if your candidate number was 123456 you would save the file as 123456Question16_B.py.\n\nEnter your Examination Number in the space provided on line 2.\n\nThis program is very similar to that provided for part (a) with two main differences:\n- The code to calculate the password score is contained in a function definition called calculate_score. This function accepts a parameter called password and returns the calculated score.\n- Instead of prompting the user to enter a single password this program, uses a list of hard-coded passwords called test_passwords.\n\nWhen the program is run it loops through each password in the list test_passwords. As it does so, it calculates and displays the score of each password.\n\nA sample run of the program is shown below:\n```\n1\n6\n11\n0\n5\n```\nMake the following changes to the program:\n\nAmend the program so that the output is displayed in the following format:\n```\nScore   Password\n-----   --------\n1       sun\n6       Sun\n11      Sunshine\n0       12345\n5       123456789\n```",
+          "ask": "Print the scores and passwords as a two-column table with headings",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(b)\n# Examination Number:\n\n# A variable to store all the lower case letters in the alphabet\nLOWER_CASE_LETTERS = \"abcdefghijklmnopqrstuvwxyz\"\n\ndef calculate_score(password):\n\n    # The variables lowercase and uppercase indicate the presence or\n    # absence of lowercase and uppercase characters in the password\n    lowercase = False #True if password contains a lowercase letter\n    uppercase = False #True if password contains an uppercase letter\n\n    # Loop through each character in the password and ...\n    # ... check the password for specific characters\n    for character in password:\n      if character in LOWER_CASE_LETTERS:\n        lowercase = True\n      if character in \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\":\n        uppercase = True\n\n    # Calculate the score based on the rules\n\n    score = 0\n\n    # Rule 1\n    if len(password) > 7:\n        score = score + 5\n\n    # Rule 2\n    if lowercase:\n        score = score + 1\n\n    # Rule 3\n    if lowercase and uppercase:\n        score = score + 5\n\n    return score\n\n# Test driver\ntest_passwords = [\"sun\", \"Sun\", \"Sunshine\", \"12345\", \"123456789\"]\nfor password in test_passwords:\n    pass_score = calculate_score(password)\n    print(pass_score)",
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Prints the heading Score / Password once, before the loop",
+                "marks": 2,
+                "alts": [
+                  [
+                    "\"Score"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints the line of dashes under it",
+                "marks": 1,
+                "alts": [
+                  [
+                    "-----"
+                  ]
+                ]
+              },
+              {
+                "text": "Uses a tab (\\t) to line up the columns",
+                "marks": 1,
+                "alts": [
+                  [
+                    "\\t"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints each score and its password on one line inside the loop",
+                "marks": 1,
+                "alts": [
+                  [
+                    "print(pass_score,|print(str(pass_score)|print(f\"{pass_score}"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): the headings and each score and password displayed as shown (the scheme's solution: print(\"Score\\tPassword\"), print(\"-----\\t--------\") and print(pass_score, \"\\t\", password) in the loop). 4 marks: correct design but a syntax/semantic error, or the display not as shown (e.g. \\t not used). 3 marks: only one print statement correct, or the variables displayed on separate lines. 2 marks: an attempt at using print.",
+          "model": "print(\"Score\\tPassword\")\nprint(\"-----\\t--------\")\nfor password in test_passwords:\n    pass_score = calculate_score(password)\n    print(pass_score, \"\\t\", password)",
+          "idea": {
+            "title": "Tabs",
+            "text": "\\t inside a string is a tab: it moves on to the next tab stop (every 8 characters), so what comes after it starts in the same column on every line.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Print the two heading lines once, before the loop, with a tab (\\t) between the words.",
+              "math": [],
+              "code": "# Test driver\ntest_passwords = [\"sun\", \"Sun\", \"Sunshine\", \"12345\", \"123456789\"]\nprint(\"Score\\tPassword\")\nprint(\"-----\\t--------\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "In the loop, replace print(pass_score) with a print of the score, a tab and the password.",
+              "math": [],
+              "code": "for password in test_passwords:\n    pass_score = calculate_score(password)\n    print(pass_score, \"\\t\", password)",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "The tab pushes every password into the column under Password, whatever the length of the score: 1 sun, 6 Sun, 11 Sunshine, 0 12345, 5 123456789.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Inside the loop goes only what is printed once per password; the headings go before it, or they are printed five times."
+        },
+        {
+          "l": "(b)(ii)",
+          "q": "Insert a line of code to change the password contained at index 4 of the list test_passwords from 123456789 to Moonlight.\n\nWhen the program is run the output may look as follows:\n```\nScore   Password\n-----   --------\n1       sun\n6       Sun\n11      Sunshine\n0       12345\n11      Moonlight\n```",
+          "ask": "Add one line that changes the password at index 4 to Moonlight",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Assigns to index 4 of test_passwords",
+                "marks": 3,
+                "alts": [
+                  [
+                    "test_passwords[4] =|test_passwords[-1] ="
+                  ]
+                ]
+              },
+              {
+                "text": "the new value \"Moonlight\"",
+                "marks": 2,
+                "alts": [
+                  [
+                    "= \"Moonlight\""
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): test_passwords[4] = \"Moonlight\" or similar. 4 marks: correct design but a syntax/semantic error, or the wrong password changed (e.g. index 5). 3 marks: a good attempt at changing the password. 2 marks: a hard-coded change of the password in the list.",
+          "model": "test_passwords = [\"sun\", \"Sun\", \"Sunshine\", \"12345\", \"123456789\"]\ntest_passwords[4] = \"Moonlight\"",
+          "idea": {
+            "title": "Changing a list item",
+            "text": "Each item in a list has an index, counting from 0. list[4] = value puts a new value in place of the item at index 4.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Count the indexes from 0: sun is 0, Sun 1, Sunshine 2, 12345 3, and 123456789 is at index 4.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Straight after the list is made, add one line that assigns the new password to index 4.",
+              "math": [],
+              "code": "test_passwords = [\"sun\", \"Sun\", \"Sunshine\", \"12345\", \"123456789\"]\ntest_passwords[4] = \"Moonlight\"",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "The loop now meets Moonlight last: 9 characters, lowercase letters and a mix of cases.",
+              "math": [
+                "5 + 1 + 5 = 11"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Don't retype the list on line 41: the question asks for a line of code that changes it, and the scheme gives an edit of the list itself only 2 marks."
+        },
+        {
+          "l": "(b)(iii)",
+          "q": "Amend the program so that it determines and displays the weakest password in the list along with its score.\n\nWhen the program is run the output may look as follows:\n```\nScore   Password\n-----   --------\n1       sun\n6       Sun\n11      Sunshine\n0       12345\n11      Moonlight\n\nThe weakest password is: 12345\nScore: 0\n```",
+          "ask": "Find the weakest password in the list and print it with its score",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Compares each score with the lowest so far",
+                "marks": 2,
+                "alts": [
+                  [
+                    "if pass_score <"
+                  ],
+                  [
+                    "min("
+                  ]
+                ]
+              },
+              {
+                "text": "Remembers the password that has that score",
+                "marks": 1,
+                "alts": [
+                  [
+                    "= password"
+                  ],
+                  [
+                    "key="
+                  ],
+                  [
+                    ".index("
+                  ]
+                ]
+              },
+              {
+                "text": "Prints The weakest password is: and Score: after the loop",
+                "marks": 2,
+                "alts": [
+                  [
+                    "\"The weakest password is:",
+                    "\"Score:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): the lowest score and its password found in the loop and displayed. 4 marks: correct design but a syntax/semantic error, or evidence of an attempt to use the loop to find the weakest password. 3 marks: runs but the wrong password identified, having used variables and a conditional. 2 marks: not working but creates variables and uses a conditional, a link between the weakest password and its score, the password hard-coded in the correct message, or an attempt at sorting the scores.",
+          "model": "lowest_score = 999\nweakest_password = \"\"\nfor password in test_passwords:\n    pass_score = calculate_score(password)\n    if pass_score < lowest_score:\n        lowest_score = pass_score\n        weakest_password = password\n    print(pass_score, \"\\t\", password)\n\nprint()\nprint(\"The weakest password is:\", weakest_password)\nprint(\"Score:\", lowest_score)",
+          "idea": {
+            "title": "Finding the smallest",
+            "text": "Keep the lowest value so far. Start it higher than any real value; each time round the loop, if the new value is lower, it becomes the lowest so far, and you note which item it came from.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Before the loop, set up the lowest score so far, starting higher than any score can be, and the password it belongs to.",
+              "math": [],
+              "code": "lowest_score = 999\nweakest_password = \"\"\nfor password in test_passwords:",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "In the loop, once the score is worked out, compare it with the lowest so far. If it is lower, remember both the score and the password.",
+              "math": [],
+              "code": "for password in test_passwords:\n    pass_score = calculate_score(password)\n    if pass_score < lowest_score:\n        lowest_score = pass_score\n        weakest_password = password\n    print(pass_score, \"\\t\", password)",
+              "vis": null,
+              "codeHl": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "say": "After the loop, print a blank line and the two results.",
+              "math": [],
+              "code": "print()\nprint(\"The weakest password is:\", weakest_password)\nprint(\"Score:\", lowest_score)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Trace it: 1 (sun) beats 999; 6 and 11 don't beat 1; 0 (12345) does; 11 doesn't. So the weakest is 12345, with a score of 0.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Never start lowest_score at 0: no score here is below 0, so it would never change. Start high, or at the first password's score."
+        },
+        {
+          "l": "(b)(iv)",
+          "q": "Write a function definition called is_strong which accepts a password as a parameter and returns True if the password is strong; False otherwise.\n\nA password is deemed strong if it contains more than seven characters and both lowercase and uppercase letters.\n\nThe first line of the function definition will look like this:\n```\ndef is_strong(password):\n```",
+          "ask": "Write is_strong: True for a long password with both cases of letter",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 5,
+            "points": [
+              {
+                "text": "The function header def is_strong(password):",
+                "marks": 2,
+                "alts": [
+                  [
+                    "def is_strong(password):"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests that the password has more than 7 characters",
+                "marks": 2,
+                "alts": [
+                  [
+                    "len(password) > 7|len(password) >= 8"
+                  ],
+                  [
+                    "== 11"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests for a lowercase letter",
+                "marks": 2,
+                "alts": [
+                  [
+                    "lower"
+                  ],
+                  [
+                    "== 11"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests for an uppercase letter",
+                "marks": 2,
+                "alts": [
+                  [
+                    "upper"
+                  ],
+                  [
+                    "== 11"
+                  ]
+                ]
+              },
+              {
+                "text": "Returns True or False",
+                "marks": 2,
+                "alts": [
+                  [
+                    "return"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): correct function. 8 marks: correct design but a syntax/semantic error. 6 marks: correct tests for any two of length, lowercase and uppercase inside the function, or the function returns a Boolean value. 4 marks: a correct test for any one of length, lowercase and uppercase. 2 marks: a reasonable attempt at defining the function (header and body in an appropriate place). The scheme's solutions include return (calculate_score(password) == 11).",
+          "model": "def is_strong(password):\n    lowercase = False\n    uppercase = False\n    for character in password:\n        if character in LOWER_CASE_LETTERS:\n            lowercase = True\n        if character in \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\":\n            uppercase = True\n    return len(password) > 7 and lowercase and uppercase",
+          "idea": {
+            "title": "Functions that return True or False",
+            "text": "A function can work something out and hand back a Boolean with return. The caller can use it straight in an if, as in if is_strong(password):",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start with the header the question gives. Put the function above the test driver, so it is defined before the program uses it.",
+              "math": [],
+              "code": "def is_strong(password):\n\n# Test driver",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Find out which letters the password has the way calculate_score does: two flags and a loop.",
+              "math": [],
+              "code": "def is_strong(password):\n    lowercase = False\n    uppercase = False\n    for character in password:\n        if character in LOWER_CASE_LETTERS:\n            lowercase = True\n        if character in \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\":\n            uppercase = True",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "say": "Strong means all three at once, so join the tests with and. The result is already True or False, so return it.",
+              "math": [],
+              "code": "    return len(password) > 7 and lowercase and uppercase",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Check: Sunshine and Moonlight give True; sun, Sun and 12345 give False.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A shortcut the scheme accepts: in this program only a long password with both cases scores 11, so return calculate_score(password) == 11 works too."
+        },
+        {
+          "l": "(b)(v)",
+          "q": "Modify the program so that it calls the function is_strong for each password in the list test_passwords and displays all the strong passwords.\n\nWhen the program is run the output may look as follows:\n```\nScore   Password\n-----   --------\n1       sun\n6       Sun\n11      Sunshine\n0       12345\n11      Moonlight\n\nThe weakest password is: 12345\nScore: 0\n\nThe strong passwords are:\nSunshine\nMoonlight\n```",
+          "ask": "Use is_strong to print every strong password in the list",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Prints the heading The strong passwords are:",
+                "marks": 1,
+                "alts": [
+                  [
+                    "\"The strong passwords are:"
+                  ]
+                ]
+              },
+              {
+                "text": "Loops through test_passwords calling is_strong on each",
+                "marks": 2,
+                "alts": [
+                  [
+                    "for ",
+                    "in test_passwords",
+                    "is_strong("
+                  ]
+                ]
+              },
+              {
+                "text": "Prints the password only when is_strong returns True",
+                "marks": 2,
+                "alts": [
+                  [
+                    "if is_strong(",
+                    "print("
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): is_strong called for each password in the list and the strong ones displayed (full marks too if a wrong is_strong from (iv) gives a wrong list: no double penalty). 4 marks: correct design but a syntax/semantic error. 3 marks: a correct solution without function calls, or a correct loop and conditional only. 2 marks: an attempt at a function call (outside a loop or conditional), or use of print.",
+          "model": "print()\nprint(\"The strong passwords are:\")\nfor password in test_passwords:\n    if is_strong(password):\n        print(password)",
+          "idea": {
+            "title": "Calling a function in a loop",
+            "text": "A loop can call the same function on every item of a list. Here is_strong(password) runs once per password, and its True or False decides whether that password is printed.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "At the end of the program, after the weakest-password lines, print a blank line and the heading.",
+              "math": [],
+              "code": "print(\"Score:\", lowest_score)\n\nprint()\nprint(\"The strong passwords are:\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Loop through the list again. For each password call is_strong, and print the password only when it returns True.",
+              "math": [],
+              "code": "for password in test_passwords:\n    if is_strong(password):\n        print(password)",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "It prints Sunshine and Moonlight: the only passwords with more than 7 characters and both cases.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "2021-Q16",
+      "year": 2021,
+      "q": 16,
+      "section": "C",
+      "total": 50,
+      "pages": [
+        35,
+        36,
+        37
+      ],
+      "topic": "Anagram checker",
+      "sub": "program",
+      "stem": "(a) Open the program called Question16_A.py from your device. The source code is shown below.\n\nBefore making any changes, you should save your working copy of the file using the format CandidateNumberQuestion16_A.py. For example, you would save the file as 123456Question16_A.py if your candidate number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nThe Python program shown below tests whether the strings stored in the variables word1 and word2 are anagrams of each other and displays YES if they are.\n\nTwo words are anagrams of each other if they both use exactly the same letters. For example, the words LISTEN and SILENT are anagrams of one another. ELVIS and LIVES are also anagrams.\n\nThe function definition is_anagram(w1, w2) determines whether or not two words are anagrams of one another and will not be used until part (v).\n\nWhen the program is run, the user is prompted to enter a word. If the user enters the word LISTEN (in uppercase) the output should look as follows because LISTEN and SILENT are anagrams of each other.\n```\nEnter the first word: LISTEN\nYES\n```\nMake the following changes to the program:",
+      "fig": "The Python program Question16_A.py (17 lines): a function is_anagram(w1, w2) that compares sorted(w1) with sorted(w2), then word1 read with input(), word2 set to \"SILENT\", and an if that prints YES when the sorted words are the same.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Currently the value of the variable word2 is hard-coded to SILENT. Modify the program so that it prompts the user to ‘Enter the second word:’, and then assign whatever value the user enters to the variable word2.\n\nWhen the program is run the output may look as follows:\n```\nEnter the first word: LISTEN\nEnter the second word: SILENT\nYES\n```",
+          "ask": "Ask the user for the second word instead of fixing it as SILENT",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(a)\n# Examination Number:\n\n# function definition used in part (v)\ndef is_anagram(w1, w2):\n    if sorted(w1) == sorted(w2):\n        return True\n    else:\n        return False\n\nword1 = input(\"Enter the first word: \")\nword2 = \"SILENT\"\n\n# test whether the sorted strings are the same as each other\n# if the sorted strings are the same then they must be anagrams\nif (sorted(word1) == sorted(word2)):\n    print(\"YES\")",
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Assigns what input() returns to word2",
+                "marks": 3,
+                "alts": [
+                  [
+                    "word2 = input("
+                  ]
+                ]
+              },
+              {
+                "text": "with the prompt Enter the second word:",
+                "marks": 2,
+                "alts": [
+                  [
+                    "\"Enter the second word:"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (A-5 scale): word2 = input(\"Enter the second word: \") or similar. 3 marks: correct but with a syntax error, an attempted use of input in an assignment statement, or a minor error in the string. 2 marks: any other reasonable attempt.",
+          "model": "word1 = input(\"Enter the first word: \")\nword2 = input(\"Enter the second word: \")",
+          "idea": {
+            "title": "input()",
+            "text": "input(\"prompt\") shows the prompt, waits for the user to type and press Enter, and gives back what they typed as a string, ready to store in a variable.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 12 fixes word2 as SILENT, so the program can only ever test against that one word.",
+              "math": [],
+              "code": "word1 = input(\"Enter the first word: \")\nword2 = \"SILENT\"",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Replace the fixed value with input(), exactly like line 11 but with the new prompt.",
+              "math": [],
+              "code": "word1 = input(\"Enter the first word: \")\nword2 = input(\"Enter the second word: \")",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Run it with LISTEN and SILENT: both prompts appear, and it still prints YES.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "If both words entered are anagrams the program should display the first word followed by the phrase ‘is an anagram of’ and then the second word.\n\nWhen the program is run the output may look as follows:\n```\nEnter the first word: LISTEN\nEnter the second word: SILENT\nLISTEN is an anagram of SILENT\n```",
+          "ask": "Print the two words in a sentence instead of YES",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints the phrase is an anagram of",
+                "marks": 3,
+                "alts": [
+                  [
+                    "is an anagram of"
+                  ]
+                ]
+              },
+              {
+                "text": "with word1 before it and word2 after it",
+                "marks": 2,
+                "alts": [
+                  [
+                    "word1, \"is an anagram of\", word2"
+                  ],
+                  [
+                    "word1 + \" is an anagram of \" + word2"
+                  ],
+                  [
+                    "{word1} is an anagram of {word2}"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (A-5 scale): print(word1, \"is an anagram of\", word2) or similar. 3 marks: correct but with a syntax error, an attempted use of print with both word1 and word2, or a minor error in the string. 2 marks: any other reasonable attempt.",
+          "model": "if (sorted(word1) == sorted(word2)):\n    print(word1, \"is an anagram of\", word2)",
+          "idea": {
+            "title": "Printing text with variables",
+            "text": "Separate the parts of a print() with commas to mix fixed text and variables: print(word1, \"is an anagram of\", word2). Python puts a space between each part.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "YES is printed on line 17, inside the if, so it only runs when the words are anagrams.",
+              "math": [],
+              "code": "if (sorted(word1) == sorted(word2)):\n    print(\"YES\")",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Replace it with the first word, the phrase and the second word, separated by commas.",
+              "math": [],
+              "code": "if (sorted(word1) == sorted(word2)):\n    print(word1, \"is an anagram of\", word2)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "word1 and word2 have no quotes, so their values are printed: LISTEN is an anagram of SILENT.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Extend the program so that if the words entered are not anagrams of each other the program displays the first word followed by the phrase ‘is NOT an anagram of’ and then the second word.\n\nWhen the program is run the output may look as follows:\n```\nEnter the first word: LIST\nEnter the second word: ARRAY\nLIST is NOT an anagram of ARRAY\n```",
+          "ask": "Print a NOT message when the words are not anagrams",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "An else (or a second test) for words that are not anagrams",
+                "marks": 2,
+                "alts": [
+                  [
+                    "else"
+                  ],
+                  [
+                    "elif"
+                  ],
+                  [
+                    "!="
+                  ]
+                ]
+              },
+              {
+                "text": "Prints word1, is NOT an anagram of, then word2",
+                "marks": 3,
+                "alts": [
+                  [
+                    "word1, \"is NOT an anagram of\", word2"
+                  ],
+                  [
+                    "word1 + \" is NOT an anagram of \" + word2"
+                  ],
+                  [
+                    "{word1} is NOT an anagram of {word2}"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (A-5 scale): an else (or elif, or a separate if) printing word1, \"is NOT an anagram of\", word2. 3 marks: correct but with a syntax error, an attempted use of print with both word1 and word2, or a minor error in the string. 2 marks: any other reasonable attempt.",
+          "model": "if (sorted(word1) == sorted(word2)):\n    print(word1, \"is an anagram of\", word2)\nelse:\n    print(word1, \"is NOT an anagram of\", word2)",
+          "idea": {
+            "title": "else",
+            "text": "An if can have an else: its code runs only when the if's condition is False. One of the two branches always runs, never both.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The if only says something when the sorted words match. Add an else straight after it, at the same indent as the if, for every other case.",
+              "math": [],
+              "code": "if (sorted(word1) == sorted(word2)):\n    print(word1, \"is an anagram of\", word2)\nelse:\n    print(word1, \"is NOT an anagram of\", word2)",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "LIST and ARRAY sort to different letters, so the condition is False and the else prints LIST is NOT an anagram of ARRAY.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "The program currently treats words as case-sensitive. Modify the program so that the case of the words entered does not matter.\n\nWhen the program is run the output may look as follows:\n```\nEnter the first word: Listen\nEnter the second word: Silent\nListen is an anagram of Silent\n```",
+          "ask": "Make the anagram test ignore capital and small letters",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Converts word1 to one case for the comparison",
+                "marks": 5,
+                "alts": [
+                  [
+                    "word1.upper()|word1.lower()|word1.casefold()"
+                  ]
+                ]
+              },
+              {
+                "text": "Converts word2 to the same case",
+                "marks": 5,
+                "alts": [
+                  [
+                    "word2.upper()|word2.lower()|word2.casefold()"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): both words converted to the same case in the test, e.g. sorted(word1.upper()) == sorted(word2.upper()). 8 marks: correct but with a syntax or semantic error. 5 marks: an attempt to convert the case of either variable. 3 marks: any other reasonable attempt.",
+          "model": "if (sorted(word1.upper()) == sorted(word2.upper())):\n    print(word1, \"is an anagram of\", word2)",
+          "idea": {
+            "title": "Case and comparing strings",
+            "text": "To Python 'L' and 'l' are different characters, so Listen and Silent don't sort to the same letters. Converting both words to one case with .upper() (or .lower()) before comparing makes the case not matter.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Try Listen and Silent now: the program says NOT, because a capital L and a small l are different characters.",
+              "math": [],
+              "code": "sorted(\"Listen\")   # ['L', 'e', 'i', 'n', 's', 't']\nsorted(\"Silent\")   # ['S', 'e', 'i', 'l', 'n', 't']",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": ".upper() gives a copy of the string in capitals, so both words become the same six letters.",
+              "math": [],
+              "code": "sorted(\"Listen\".upper())   # ['E', 'I', 'L', 'N', 'S', 'T']\nsorted(\"Silent\".upper())   # ['E', 'I', 'L', 'N', 'S', 'T']",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Use .upper() on both words inside the test only. word1 and word2 keep the case the user typed, so the message still shows Listen and Silent.",
+              "math": [],
+              "code": "if (sorted(word1.upper()) == sorted(word2.upper())):\n    print(word1, \"is an anagram of\", word2)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "Don't write word1 = word1.upper(): the message would then show LISTEN, not Listen as in the sample."
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Extend the program to use the function is_anagram to determine whether or not the two words entered are anagrams of each other. You should not delete any code you wrote in previous parts. The program will now check twice if the words are anagrams of each other.\n\nWhen the program is run the output may look as follows:\n```\nEnter the first word: Listen\nEnter the second word: Silent\nListen is an anagram of Silent\nListen is an anagram of Silent\n```",
+          "ask": "Check the words a second time, this time by calling is_anagram",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Calls is_anagram with word1 and word2",
+                "marks": 3,
+                "alts": [
+                  [
+                    "is_anagram(word1",
+                    "word2"
+                  ]
+                ]
+              },
+              {
+                "text": "Uses the True or False it returns in an if",
+                "marks": 4,
+                "alts": [
+                  [
+                    "if is_anagram(|if (is_anagram(|if(is_anagram("
+                  ],
+                  [
+                    "= is_anagram(",
+                    "if "
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the result",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print(word1"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct (even if the case is ignored). 8 marks: any 3 of: a call to the function is_anagram, the correct arguments passed to is_anagram, correct processing of the return value, the result displayed. 5 marks: any 2 of those. 3 marks: any other reasonable attempt.",
+          "model": "# part (v)\nif is_anagram(word1.upper(), word2.upper()):\n    print(word1, \"is an anagram of\", word2)\nelse:\n    print(word1, \"is NOT an anagram of\", word2)",
+          "idea": {
+            "title": "Calling a function",
+            "text": "A function runs only when it is called. is_anagram(a, b) sends a and b into w1 and w2, runs the function's code and gives back what it returns: here True or False.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "is_anagram (lines 5 to 9) does the same sorted test and returns True or False, but nothing calls it yet.",
+              "math": [],
+              "code": "def is_anagram(w1, w2):\n    if sorted(w1) == sorted(w2):\n        return True\n    else:\n        return False",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "At the end of the program, call it with the two words, in capitals so the case still doesn't matter. Its True or False goes straight into an if.",
+              "math": [],
+              "code": "if is_anagram(word1.upper(), word2.upper()):",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Print the same two messages as before. Keep the old test too: the question wants the words checked twice.",
+              "math": [],
+              "code": "# part (v)\nif is_anagram(word1.upper(), word2.upper()):\n    print(word1, \"is an anagram of\", word2)\nelse:\n    print(word1, \"is NOT an anagram of\", word2)",
+              "vis": null,
+              "codeHl": [
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "say": "Listen and Silent now give the message twice: once from the old test, once from the function.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Anagrams of words can also be phrases. For example, Moon starer is an anagram of Astronomer, and Voices rant on is an anagram of the two words, Conversation and Conservation. Note that the spaces in the phrases are ignored.\n\nExtend the program so that it prompts the user to ‘Enter a phrase:’. The program should display two additional messages to say whether or not word1 is an anagram of the phrase and, whether or not word2 is an anagram of the phrase.\n\nSome example outputs are shown below. You could use this data to test your program.\n```\nEnter the first word: Listen\nEnter the second word: Silent\nListen is an anagram of Silent\nListen is an anagram of Silent\n\nEnter a phrase: Silence of the lambs\nListen is NOT an anagram of Silence of the lambs\nSilent is NOT an anagram of Silence of the lambs\n```\n```\nEnter the first word: conversation\nEnter the second word: conservation\nconversation is an anagram of conservation\nconversation is an anagram of conservation\n\nEnter a phrase: voices rant on\nconversation is an anagram of voices rant on\nconservation is an anagram of voices rant on\n```\n```\nEnter the first word: Astronomer\nEnter the second word: Moon\nAstronomer is NOT an anagram of Moon\nAstronomer is NOT an anagram of Moon\n\nEnter a phrase: moon starer\nAstronomer is an anagram of moonstarer\nMoon is NOT an anagram of moon starer\n```",
+          "ask": "Ask for a phrase and say whether each word is an anagram of it",
+          "marks": 15,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Reads the phrase with the prompt Enter a phrase:",
+                "marks": 4,
+                "alts": [
+                  [
+                    "input(\"Enter a phrase:"
+                  ]
+                ]
+              },
+              {
+                "text": "Removes the spaces from the phrase",
+                "marks": 4,
+                "alts": [
+                  [
+                    ".replace(\" \", \"\")"
+                  ],
+                  [
+                    ".split()",
+                    "join("
+                  ]
+                ]
+              },
+              {
+                "text": "Tests word1 against the phrase and displays the result",
+                "marks": 4,
+                "alts": [
+                  [
+                    "is_anagram(word1",
+                    "print(word1"
+                  ],
+                  [
+                    "sorted(word1",
+                    "print(word1"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests word2 against the phrase and displays the result",
+                "marks": 3,
+                "alts": [
+                  [
+                    "is_anagram(word2",
+                    "print(word2"
+                  ],
+                  [
+                    "sorted(word2",
+                    "print(word2"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "15 marks (B-15 scale): correct. 10 marks: any 3 of: the phrase correctly read, the spaces removed, the processing for word1 an anagram of the phrase, the processing for word2 an anagram of the phrase. 5 marks: any 2 of those. 2 marks: any other reasonable attempt.",
+          "model": "# part (vi)\nprint()\nphrase = input(\"Enter a phrase: \")\nphrase_no_spaces = phrase.replace(\" \", \"\")\nif is_anagram(word1.upper(), phrase_no_spaces.upper()):\n    print(word1, \"is an anagram of\", phrase)\nelse:\n    print(word1, \"is NOT an anagram of\", phrase)\nif is_anagram(word2.upper(), phrase_no_spaces.upper()):\n    print(word2, \"is an anagram of\", phrase)\nelse:\n    print(word2, \"is NOT an anagram of\", phrase)",
+          "idea": {
+            "title": "Removing spaces",
+            "text": "A phrase's spaces aren't letters, so take them out before comparing: phrase.replace(\" \", \"\") gives a copy with every space replaced by nothing.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "At the end of the program, print a blank line (the samples have one) and read the phrase.",
+              "math": [],
+              "code": "print()\nphrase = input(\"Enter a phrase: \")",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Make a copy without the spaces: moon starer becomes moonstarer, which has the same letters as Astronomer.",
+              "math": [],
+              "code": "phrase_no_spaces = phrase.replace(\" \", \"\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Test word1 against the spaceless copy with is_anagram, both in capitals, and print the phrase as the user typed it.",
+              "math": [],
+              "code": "if is_anagram(word1.upper(), phrase_no_spaces.upper()):\n    print(word1, \"is an anagram of\", phrase)\nelse:\n    print(word1, \"is NOT an anagram of\", phrase)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Do the same for word2. With conversation, conservation and voices rant on, both say is an anagram of voices rant on.",
+              "math": [],
+              "code": "if is_anagram(word2.upper(), phrase_no_spaces.upper()):\n    print(word2, \"is an anagram of\", phrase)\nelse:\n    print(word2, \"is NOT an anagram of\", phrase)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "tip": "The paper's last sample prints moonstarer in one line and moon starer in the next. Printing the phrase as typed (moon starer), as the scheme's solution does, is fine."
+        }
+      ]
+    },
+    {
+      "id": "2022-Q16",
+      "year": 2022,
+      "q": 16,
+      "section": "C",
+      "total": 50,
+      "pages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "topic": "Dice simulation and frequencies",
+      "sub": "program",
+      "stem": "(a) Open the program called Question16_A.py from your device. The source code is shown below.\n\nBefore making any changes, you should save your working copy of the file using the format ExaminationNumberQuestion16_A.py. For example, you would save the file as 123456Question16_A.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nThe program simulates the rolling of a die 100 times.\n\nThe result of each roll (throw) is stored in a variable called throw_result. Each of the 100 results are appended to a list called results as they are generated.\n\nThe program also contains code to keep track of the number of times a one and a two are rolled. These are stored in a list called frequencies.\n\nWhen the program is run, the output may look as follows:\n(Your output will be different because the dice numbers are generated randomly.)\n```\nDice simulation program\n\nResults: [1, 4, 1, 4, 2, 3, 2, 2, 2, 4, 3, 1, 6, 1, 3, 3, 5,\n1, 1, 3, 2, 2, 4, 1, 6, 4, 4, 5, 2, 2, 4, 2, 1, 2, 4, 2, 6, 6,\n5, 4, 3, 5, 5, 1, 1, 6, 5, 1, 3, 3, 5, 3, 1, 5, 3, 5, 3, 2, 1,\n1, 1, 1, 4, 2, 5, 6, 4, 3, 4, 6, 4, 5, 2, 5, 5, 3, 1, 5, 4, 3,\n2, 2, 6, 2, 2, 3, 3, 2, 3, 1, 5, 2, 5, 4, 6, 4, 3, 5, 5, 2]\n```\nMake the following changes to the program:",
+      "fig": "A picture of a die, and the Python program Question16_A.py (21 lines): a loop that rolls randint(1,6) 100 times, appends each throw to results and counts the ones and twos in frequencies = [0, 0, 0, 0, 0, 0], then prints the results list.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Currently the first line in the program output is Dice simulation program.\n\nChange the program so that the first line in the output is Dice simulation and analysis program.\n\nWhen the program is run the output may now look as follows:\n```\nDice simulation and analysis program\n\nResults: [1, 4, 1, 5, 3, 6, 2, 6, 6, 1, 3, 6, 4, 5, 1, 2, 5,\n3, 5, 6, 5, 6, 5, 3, 3, 3, 4, 1, 2, 6, 1, 2, 4, 4, 6, 2, 4, 6,\n5, 3, 4, 6, 4, 1, 4, 5, 6, 1, 1, 3, 5, 6, 6, 1, 2, 2, 5, 4, 3,\n2, 6, 2, 2, 2, 2, 1, 2, 3, 4, 3, 3, 4, 3, 1, 6, 4, 1, 2, 4, 1,\n3, 4, 1, 5, 3, 3, 5, 4, 4, 1, 2, 4, 4, 5, 6, 5, 6, 1, 5, 3]\n```",
+          "ask": "Change the program's first line of output to the new title",
+          "marks": 5,
+          "chapter": 10,
+          "program": "# Question 16(a)\n# Examination Number:\nfrom random import randint\n\nprint(\"Dice simulation program\")\nresults = []\nfrequencies = [0, 0, 0, 0, 0, 0]\n\n# Loop 100 times\nfor i in range (100):\n    throw_result = randint(1,6) # store a random value between 1 and 6\n    results.append(throw_result) # append each value to results\n\n    # Start to build up a list of frequencies for each value thrown\n    if throw_result == 1:\n        frequencies[0] = frequencies[0] + 1\n    elif throw_result == 2:\n        frequencies[1] = frequencies[1] + 1\n\nprint()\nprint(\"Results:\", results)",
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Prints Dice simulation and analysis program",
+                "marks": 5,
+                "alts": [
+                  [
+                    "\"Dice simulation and analysis program\""
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (A-5 scale): print(\"Dice simulation and analysis program\").",
+          "model": "print(\"Dice simulation and analysis program\")",
+          "idea": null,
+          "steps": [
+            {
+              "say": "The first line of output comes from line 5.",
+              "math": [],
+              "code": "print(\"Dice simulation program\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Change the text inside the quotes to the new title, word for word.",
+              "math": [],
+              "code": "print(\"Dice simulation and analysis program\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Insert a new line of code at the end of the program to display the list of dice frequencies.\n\nWhen the program is run the output may now look as follows:\n```\nDice simulation and analysis program\n\nResults: [1, 3, 5, 1, 5, 1, 2, 4, 2, 5, 5, 5, 6, 4, 1, 1, 6,\n4, 2, 1, 2, 6, 5, 3, 6, 5, 3, 6, 3, 3, 2, 1, 4, 2, 3, 4, 6, 6,\n3, 3, 6, 5, 6, 6, 6, 5, 3, 2, 1, 3, 3, 6, 1, 4, 2, 5, 6, 4, 2,\n1, 6, 6, 6, 4, 2, 2, 4, 5, 6, 3, 2, 6, 2, 2, 3, 3, 3, 1, 5, 6,\n3, 6, 2, 5, 5, 1, 4, 5, 4, 1, 5, 4, 6, 4, 4, 5, 3, 3, 1, 4]\nFrequencies: [14, 15, 0, 0, 0, 0]\n```\nThe frequencies list tells us that the number one has been rolled 14 times and the number two has been rolled 15 times.\n\nThe frequencies for the numbers three, four, five and six are not calculated by the program yet. This is the reason they are all zero.",
+          "ask": "Add a line at the end that prints the frequencies list",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints the label Frequencies:",
+                "marks": 3,
+                "alts": [
+                  [
+                    "\"Frequencies:"
+                  ]
+                ]
+              },
+              {
+                "text": "and the frequencies list on the same line",
+                "marks": 2,
+                "alts": [
+                  [
+                    "frequencies)|{frequencies}|str(frequencies)"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): print(\"Frequencies:\", frequencies) at the end of the program. 3 marks: correct but with a syntax error, the output spread over more than a single line, or the output in the wrong position. 2 marks: any other reasonable attempt.",
+          "model": "print()\nprint(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
+          "idea": {
+            "title": "Printing a list",
+            "text": "print() can show a whole list at once: it comes out with its square brackets and commas, like [14, 15, 0, 0, 0, 0].",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "frequencies holds six counts: index 0 for the ones up to index 5 for the sixes. So far only the first two ever go up.",
+              "math": [],
+              "code": "frequencies = [0, 0, 0, 0, 0, 0]",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "At the very end of the program, below the Results line and not indented, print a label and the list.",
+              "math": [],
+              "code": "print()\nprint(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Every run is random, but you'll see something like Frequencies: [14, 15, 0, 0, 0, 0]: the last four stay at 0 until part (iii).",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Indented, the line would be inside the for loop and print the list 100 times."
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Complete the code to calculate the frequencies for the numbers three, four, five and six.\n\nWhen the program is run the output may now look as follows:\n```\nDice simulation and analysis program\n\nResults: [2, 4, 6, 2, 1, 4, 1, 3, 1, 3, 3, 6, 5, 5, 4, 3, 2,\n2, 2, 1, 3, 4, 4, 3, 4, 6, 4, 2, 3, 1, 3, 3, 1, 5, 3, 3, 6, 5,\n4, 6, 1, 5, 3, 4, 2, 1, 6, 6, 5, 2, 6, 4, 5, 2, 2, 6, 6, 5, 5,\n6, 2, 3, 5, 6, 4, 1, 6, 2, 2, 6, 2, 6, 3, 3, 4, 2, 5, 5, 5, 3,\n1, 2, 3, 4, 2, 6, 2, 1, 5, 6, 6, 2, 5, 2, 3, 2, 5, 2, 2, 6]\nFrequencies: [11, 23, 18, 13, 16, 19]\n```\nIn this case the frequencies list tells us that the number one has been rolled 11 times, the number two has been rolled 23 times, the number three has been rolled 18 times, the number four has been rolled 13 times, the number five has been rolled 16 times and the number six has been rolled 19 times.",
+          "ask": "Count the threes, fours, fives and sixes as well",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "A test for each of 3, 4, 5 and 6",
+                "marks": 2,
+                "alts": [
+                  [
+                    "== 3",
+                    "== 4",
+                    "== 5",
+                    "== 6"
+                  ],
+                  [
+                    "throw_result - 1"
+                  ]
+                ]
+              },
+              {
+                "text": "Adds 1 at the right index: 2 for a three, up to 5 for a six",
+                "marks": 3,
+                "alts": [
+                  [
+                    "frequencies[2] = frequencies[2] + 1|frequencies[2] += 1",
+                    "frequencies[5] = frequencies[5] + 1|frequencies[5] += 1"
+                  ],
+                  [
+                    "frequencies[throw_result - 1] = frequencies[throw_result - 1] + 1|frequencies[throw_result - 1] += 1"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): the counts for 3, 4, 5 and 6 added, e.g. elif throw_result == 3: frequencies[2] = frequencies[2] + 1 and so on. 3 marks: correct but with a syntax error or an 'off by one' index error. 2 marks: any other reasonable attempt.",
+          "model": "    if throw_result == 1:\n        frequencies[0] = frequencies[0] + 1\n    elif throw_result == 2:\n        frequencies[1] = frequencies[1] + 1\n    elif throw_result == 3:\n        frequencies[2] = frequencies[2] + 1\n    elif throw_result == 4:\n        frequencies[3] = frequencies[3] + 1\n    elif throw_result == 5:\n        frequencies[4] = frequencies[4] + 1\n    elif throw_result == 6:\n        frequencies[5] = frequencies[5] + 1",
+          "idea": {
+            "title": "Counting with a list",
+            "text": "A list of counters keeps one count per value. The count for a throw of n is at index n - 1, because lists start at 0, and each throw adds 1 to its own counter.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Look at the pattern: a 1 adds to frequencies[0] and a 2 adds to frequencies[1]. The index is always one less than the number thrown.",
+              "math": [],
+              "code": "    if throw_result == 1:\n        frequencies[0] = frequencies[0] + 1\n    elif throw_result == 2:\n        frequencies[1] = frequencies[1] + 1",
+              "vis": null,
+              "codeHl": [
+                2,
+                4
+              ]
+            },
+            {
+              "say": "Carry the elif chain on for 3 to 6, inside the loop at the same indent: a 3 goes to index 2, and so on up to a 6 at index 5.",
+              "math": [],
+              "code": "    elif throw_result == 2:\n        frequencies[1] = frequencies[1] + 1\n    elif throw_result == 3:\n        frequencies[2] = frequencies[2] + 1\n    elif throw_result == 4:\n        frequencies[3] = frequencies[3] + 1\n    elif throw_result == 5:\n        frequencies[4] = frequencies[4] + 1\n    elif throw_result == 6:\n        frequencies[5] = frequencies[5] + 1",
+              "vis": null,
+              "codeHl": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            {
+              "say": "Because the index is the throw minus 1, one line could replace the whole chain.",
+              "math": [],
+              "code": "    frequencies[throw_result - 1] = frequencies[throw_result - 1] + 1",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Now no count stays at 0, and the six counts always add up to 100, one for each throw.",
+              "math": [
+                "11 + 23 + 18 + 13 + 16 + 19 = 100"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Watch the index: a three goes in frequencies[2], not frequencies[3]. An off-by-one costs 2 marks."
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Comment out the line that displays the list of individual results.\n\nWhen the program is run the output may now look as follows:\n```\nDice simulation and analysis program\n\nFrequencies: [17, 21, 17, 18, 11, 16]\n```",
+          "ask": "Stop the program printing the list of 100 results",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 1,
+            "points": [
+              {
+                "text": "Puts # in front of the line that prints the results",
+                "marks": 5,
+                "alts": [
+                  [
+                    "#print(\"Results:\", results)"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (A-5 scale): #print(\"Results:\", results).",
+          "model": "print()\n#print(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
+          "idea": {
+            "title": "Commenting out",
+            "text": "A # at the start of a line turns it into a comment, so Python skips it. The code stays in the file, ready to bring back by deleting the #.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The long list comes from print(\"Results:\", results).",
+              "math": [],
+              "code": "print()\nprint(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Put a # in front of it. The line stays in the file but no longer runs.",
+              "math": [],
+              "code": "print()\n#print(\"Results:\", results)\nprint(\"Frequencies:\", frequencies)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "The output is now the title, a blank line (from print()) and the Frequencies line.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Comment the line out rather than deleting it: that is what the question asks for."
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Extend the program to display the frequency of each number in a tabular format as shown in the sample output here.\n```\nDice simulation and analysis program\n\nFrequencies: [15, 10, 25, 15, 15, 20]\nDice Frequency\n---- ---------\n1     15\n2     10\n3     25\n4     15\n5     15\n6     20\n```",
+          "ask": "Print each dice number and its frequency as a table",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 4,
+            "points": [
+              {
+                "text": "Prints the heading line Dice / Frequency",
+                "marks": 2,
+                "alts": [
+                  [
+                    "\"Dice\\tFrequency|\"Dice Frequency|\"Dice\", \"Frequency"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints the line of dashes under it",
+                "marks": 2,
+                "alts": [
+                  [
+                    "----"
+                  ]
+                ]
+              },
+              {
+                "text": "Loops over the six frequencies",
+                "marks": 3,
+                "alts": [
+                  [
+                    "for ",
+                    "range(6)|range(len(frequencies))|range(1, 7)|in frequencies"
+                  ],
+                  [
+                    "enumerate("
+                  ]
+                ]
+              },
+              {
+                "text": "Each row shows the dice number and its frequency",
+                "marks": 3,
+                "alts": [
+                  [
+                    "+ 1",
+                    "frequencies["
+                  ],
+                  [
+                    "range(1, 7)",
+                    "frequencies["
+                  ],
+                  [
+                    "enumerate("
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct table. 7 marks: the actual frequency values displayed correctly and any 2 of: the first header row correct, the second header row correct, correct column alignment, the dice values correct. 3 marks: any other reasonable attempt.",
+          "model": "print(\"Dice\\tFrequency\")\nprint(\"----\\t---------\")\nfor i in range(6):\n    print(i + 1, \"\\t\", frequencies[i])",
+          "idea": {
+            "title": "Looping over indexes",
+            "text": "for i in range(6) runs with i = 0, 1, 2, 3, 4, 5: exactly the indexes of a six-item list. frequencies[i] is a count, and i + 1 is the dice number it belongs to.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Print the two heading lines once, before a loop. A tab (\\t) between the words lines the columns up.",
+              "math": [],
+              "code": "print(\"Dice\\tFrequency\")\nprint(\"----\\t---------\")",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Loop over the six indexes of the list with range(6).",
+              "math": [],
+              "code": "for i in range(6):",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Each time round, print the dice number i + 1 (index 0 holds the ones), a tab, and its count frequencies[i].",
+              "math": [],
+              "code": "for i in range(6):\n    print(i + 1, \"\\t\", frequencies[i])",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "With Frequencies: [15, 10, 25, 15, 15, 20] the rows read 1 15, 2 10, 3 25 and so on down to 6 20.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Extend the program so that it determines and displays the number that was rolled most often along with its frequency. For example, in the output below the number five was rolled most often (25 times). You can ignore the possibility of ties.\n\nWhen the program is run the output may now look as follows:\n```\nDice simulation and analysis program\n\nFrequencies: [16, 14, 12, 20, 25, 13]\nDice Frequency\n---- ---------\n1     16\n2     14\n3     12\n4     20\n5     25\n6     13\n\n5 was rolled the most often (25 times)\n```",
+          "ask": "Find the number rolled most often and print it with its frequency",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Finds the largest frequency",
+                "marks": 4,
+                "alts": [
+                  [
+                    "max(frequencies)"
+                  ],
+                  [
+                    "if ",
+                    ">"
+                  ]
+                ]
+              },
+              {
+                "text": "Finds which number it belongs to (its index + 1)",
+                "marks": 3,
+                "alts": [
+                  [
+                    ".index("
+                  ],
+                  [
+                    "= i"
+                  ]
+                ]
+              },
+              {
+                "text": "Prints the number and its frequency in the message",
+                "marks": 3,
+                "alts": [
+                  [
+                    "was rolled the most often"
+                  ],
+                  [
+                    "was rolled most often"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct (the scheme's solution: largest = max(frequencies), then frequencies.index(largest)+1 printed with largest). 7 marks: the most frequent value determined but not correctly displayed, or a minor error in the code that finds it or displays the number. 3 marks: any other reasonable attempt.",
+          "model": "print()\nlargest = max(frequencies)\nprint(frequencies.index(largest) + 1, \"was rolled the most often (\" + str(largest) + \" times)\")",
+          "idea": {
+            "title": "max() and index()",
+            "text": "max(frequencies) gives the biggest count in the list. frequencies.index(value) gives the position of that value, and adding 1 turns the position into the dice number.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "max() finds the largest count: for [16, 14, 12, 20, 25, 13] it is 25.",
+              "math": [],
+              "code": "largest = max(frequencies)   # 25",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": ".index() says where that count is in the list: 25 is at index 4. Add 1 to get the dice number.",
+              "math": [],
+              "code": "frequencies.index(largest)       # 4\nfrequencies.index(largest) + 1   # 5",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Print a blank line, then the message. str() turns the count into text so + can join it inside the brackets.",
+              "math": [],
+              "code": "print()\nlargest = max(frequencies)\nprint(frequencies.index(largest) + 1, \"was rolled the most often (\" + str(largest) + \" times)\")",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "The output ends 5 was rolled the most often (25 times). With a tie, index() would give the first, but the question says to ignore ties.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Without max(), a loop that keeps the index of the biggest count so far does the same job."
+        },
+        {
+          "l": "(a)(vii)",
+          "q": "Extend the program to display a horizontal bar chart of the frequencies.\n\nThe number of asterisks (*) in each row should correspond to each frequency. For example, in the output below there are eight asterisks in row one because the frequency for the number one is eight.\n\nEach asterisk (*) can be printed using the single statement: print(\"*\", end=\"\")\n\nWhen the program is run the output may now look as follows:\n```\nDice simulation and analysis program\n\nDice frequencies: [8, 12, 22, 26, 22, 10]\nDice Frequency\n---- ---------\n1     8\n2     12\n3     22\n4     26\n5     22\n6     10\n\n4 was rolled most often - 26 times\n\n********\n************\n**********************\n****************************\n**********************\n**********\n```",
+          "ask": "Print a row of asterisks for each frequency",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "An outer loop over the six frequencies",
+                "marks": 3,
+                "alts": [
+                  [
+                    "for ",
+                    "in frequencies|range(6)|range(len(frequencies))"
+                  ]
+                ]
+              },
+              {
+                "text": "An inner loop that prints one * for each throw counted",
+                "marks": 4,
+                "alts": [
+                  [
+                    "range(freq|range(frequencies[",
+                    "print(\"*\", end=\"\")"
+                  ],
+                  [
+                    "\"*\" *|* \"*\""
+                  ]
+                ]
+              },
+              {
+                "text": "A print() after each row to start a new line",
+                "marks": 3,
+                "alts": [
+                  [
+                    "print()"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): correct bar chart (the scheme's solution: a nested loop, for freq in frequencies: for i in range(freq): print(\"*\", end=\"\"), then print()). 8 marks: correct structure but a problem with the newline, e.g. a separate newline for each row or no new lines between rows. 5 marks: correct structure but the wrong number of asterisks. 3 marks: any other reasonable attempt.",
+          "model": "print()\nfor freq in frequencies:\n    for i in range(freq):\n        print(\"*\", end=\"\")\n    print()",
+          "idea": {
+            "title": "Nested loops",
+            "text": "A loop inside a loop: the outer loop goes through the six frequencies, and for each one the inner loop prints that many asterisks. end=\"\" keeps them on one line, and a plain print() then ends the row.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "print(\"*\", end=\"\") prints one * and stays on the same line, because end=\"\" replaces the usual newline with nothing.",
+              "math": [],
+              "code": "print(\"*\", end=\"\")\nprint(\"*\", end=\"\")\nprint()   # the output so far: **",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "To print freq asterisks, repeat that freq times with a loop.",
+              "math": [],
+              "code": "for i in range(freq):\n    print(\"*\", end=\"\")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Put that loop inside one over the frequencies, and after each row call print() to end the line.",
+              "math": [],
+              "code": "print()\nfor freq in frequencies:\n    for i in range(freq):\n        print(\"*\", end=\"\")\n    print()",
+              "vis": null,
+              "codeHl": [
+                2,
+                5
+              ]
+            },
+            {
+              "say": "A frequency of 8 gives ********. The paper's sample shows 28 asterisks for the 26 in row 4, a printing slip: your rows will match the counts.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "2023-Q16",
+      "year": 2023,
+      "q": 16,
+      "section": "C",
+      "total": 80,
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "topic": "Number guessing game",
+      "sub": "program",
+      "stem": "(a) Open the program called Question16_A.py from your device. The source code is shown below.\n\nBefore making any changes, you should save your working copy of the file using the format ExaminationNumberQuestion16_A.py. For example, you would save the file as 123456Question16_A.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nThe program defines a function called guess_game which simulates a guessing game.\n\nWhen the function is called, the program generates a secret number between 1 and 5 inclusive. This is stored in a variable called secret_number.\n\nThe program then enters a loop in which the user is prompted to guess the number. The user’s guess is stored in the variable user_guess. Every time the user enters a guess the program increases the variable guess_count by one. If the user’s guess matches the computer’s secret number, the message ‘Congratulations! You win!’ is displayed. The loop continues until the user guesses the secret number.\n\nWhen the program is run, the output may look as follows.\nYour output may be different as the secret number is generated randomly.\n```\nWelcome to the guessing game!\nEnter your guess: 2\nEnter your guess: 3\nEnter your guess: 1\nCongratulations! You win!\n```\nMake the following changes to the program:",
+      "fig": "A cartoon of a person at a computer showing ???, and the Python program Question16_A.py (19 lines): a function guess_game(max_guesses_allowed) that sets secret_number = randint(1, 5) and loops while user_guess != secret_number, reading each guess and counting it; the program prints a welcome and calls guess_game(3). Part (b) starts from a file holding only two comments.",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Change the program to display an extra line of output when the user wins, showing the number of guesses taken.\n\nWhen the program is run the output may now look as follows:\n```\nWelcome to the guessing game!\nEnter your guess: 2\nEnter your guess: 3\nEnter your guess: 1\nCongratulations! You win!\nYou took 3 guesses.\n```",
+          "ask": "When the user wins, also print how many guesses they took",
+          "marks": 10,
+          "chapter": 10,
+          "program": "# Question 16(a)\n# Examination Number:\nfrom random import randint\n\ndef guess_game(max_guesses_allowed):\n\n    secret_number = randint(1, 5)\n    guess_count = 0\n    user_guess = 0\n\n    while (user_guess != secret_number):\n\n        user_guess = int(input(\"Enter your guess: \"))\n        guess_count += 1   #Increase guess_count by 1\n        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n\nprint(\"Welcome to the guessing game!\")\nguess_game(3)",
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "Prints You took ... guesses. when the user wins",
+                "marks": 5,
+                "alts": [
+                  [
+                    "\"You took",
+                    "guesses"
+                  ]
+                ]
+              },
+              {
+                "text": "with the value of guess_count in the middle",
+                "marks": 5,
+                "alts": [
+                  [
+                    "\"You took\", guess_count|\"You took \" + str(guess_count)|You took {guess_count}"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct, e.g. print(\"You took\", guess_count, \"guesses\") inside the if. 7 marks: correct but with a minor syntax or semantic error. 3 marks: any other reasonable attempt.",
+          "model": "        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n            print(\"You took\", guess_count, \"guesses.\")",
+          "idea": {
+            "title": "Counting in a loop",
+            "text": "guess_count starts at 0 and += 1 adds one every time round the loop, so when the user wins it holds the number of guesses taken.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "guess_count goes up by 1 for every guess, so at the moment the user wins it is the number of guesses.",
+              "math": [],
+              "code": "        user_guess = int(input(\"Enter your guess: \"))\n        guess_count += 1   #Increase guess_count by 1",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "The win message is printed inside the if. Add a second print just below it, at the same indent, so it only appears on a win.",
+              "math": [],
+              "code": "        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n            print(\"You took\", guess_count, \"guesses.\")",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "The commas add the spaces, so after the guesses 2, 3 and 1 it prints You took 3 guesses.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Line the new print up with the Congratulations one. Indented less, it would run after every guess, not only on a win."
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "The program does not display a message unless the user guesses the secret number.\n\nChange the program so that it displays one of the following messages as a hint to the user:\n‘Sorry! Your guess was too low’ or ‘Sorry! Your guess was too high’\n\nWhen the program is run the output may now look as follows:\n```\nWelcome to the guessing game!\nEnter your guess: 1\nSorry! Your guess was too low\nEnter your guess: 5\nSorry! Your guess was too high\nEnter your guess: 3\nSorry! Your guess was too low\nEnter your guess: 4\nCongratulations! You win!\nYou took 4 guesses.\n```",
+          "ask": "Tell the user whether a wrong guess was too low or too high",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Tests whether the guess is lower than the secret number",
+                "marks": 4,
+                "alts": [
+                  [
+                    "user_guess < secret_number|secret_number > user_guess"
+                  ]
+                ]
+              },
+              {
+                "text": "and if so prints Sorry! Your guess was too low",
+                "marks": 3,
+                "alts": [
+                  [
+                    "\"Sorry! Your guess was too low"
+                  ]
+                ]
+              },
+              {
+                "text": "otherwise prints Sorry! Your guess was too high",
+                "marks": 3,
+                "alts": [
+                  [
+                    "\"Sorry! Your guess was too high"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (B-10 scale): correct, e.g. elif user_guess < secret_number: print(\"Sorry! Your guess was too low\") else: print(\"Sorry! Your guess was too high\"). 7 marks: correct but with a minor syntax or semantic error. 3 marks: any other reasonable attempt.",
+          "model": "        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n            print(\"You took\", guess_count, \"guesses.\")\n        elif user_guess < secret_number:\n            print(\"Sorry! Your guess was too low\")\n        else:\n            print(\"Sorry! Your guess was too high\")",
+          "idea": {
+            "title": "elif and else",
+            "text": "if ... elif ... else runs exactly one branch: the first condition that is True, or the else when none is. A guess is right, too low or too high: three branches.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A wrong guess is either below the secret number or above it, so the if needs two more branches.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "elif user_guess < secret_number catches a guess that is too low.",
+              "math": [],
+              "code": "        if user_guess == secret_number:\n            print(\"Congratulations! You win!\")\n            print(\"You took\", guess_count, \"guesses.\")\n        elif user_guess < secret_number:\n            print(\"Sorry! Your guess was too low\")",
+              "vis": null,
+              "codeHl": [
+                4,
+                5
+              ]
+            },
+            {
+              "say": "A guess that is not right and not too low must be too high, so a plain else is enough.",
+              "math": [],
+              "code": "        elif user_guess < secret_number:\n            print(\"Sorry! Your guess was too low\")\n        else:\n            print(\"Sorry! Your guess was too high\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "With a secret number of 4: 1 is too low, 5 too high, 3 too low, and 4 wins in 4 guesses, as in the sample.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Currently the program has no way of ending unless the user guesses the secret number.\nChange the program so that it does not allow the user more than three guesses. This is the value currently being passed into the function.\n\nHint: You will need to change the loop so that it continues as long as the user’s guess is not equal to the secret number and the number of guesses is less than max_guesses_allowed.\n\nWhen the program is run the output may now look as follows:\n```\nWelcome to the guessing game!\nEnter your guess: 1\nSorry! Your guess was too low\nEnter your guess: 5\nSorry! Your guess was too high\nEnter your guess: 2\nSorry! Your guess was too low\n```",
+          "ask": "Stop the game after the number of guesses passed into the function",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 2,
+            "points": [
+              {
+                "text": "The loop also needs guess_count to be less than max_guesses_allowed",
+                "marks": 3,
+                "alts": [
+                  [
+                    "guess_count < max_guesses_allowed|max_guesses_allowed > guess_count"
+                  ]
+                ]
+              },
+              {
+                "text": "joined to the old condition with and",
+                "marks": 2,
+                "alts": [
+                  [
+                    "!= secret_number) and|!= secret_number and"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): while (user_guess != secret_number) and (guess_count < max_guesses_allowed):. 3 marks: correct but with a minor syntax or semantic error. 2 marks: any other reasonable attempt.",
+          "model": "    while (user_guess != secret_number) and (guess_count < max_guesses_allowed):",
+          "idea": {
+            "title": "Two conditions on a loop",
+            "text": "A while loop runs as long as its condition is True. Joining two tests with and keeps it going only while both hold: not guessed yet, and guesses left.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The loop checks only one thing, whether the user has guessed it yet, so nothing stops it after three wrong guesses.",
+              "math": [],
+              "code": "    while (user_guess != secret_number):",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "max_guesses_allowed is the 3 passed in by guess_game(3). The user may guess again only while guess_count is less than it.",
+              "math": [],
+              "code": "def guess_game(max_guesses_allowed):\n    ...\n\nguess_game(3)",
+              "vis": null,
+              "codeHl": [
+                1,
+                4
+              ]
+            },
+            {
+              "say": "Join the two tests with and.",
+              "math": [],
+              "code": "    while (user_guess != secret_number) and (guess_count < max_guesses_allowed):",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "After three wrong guesses guess_count is 3, 3 < 3 is False, and the loop ends, as in the sample with 1, 5 and 2.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Use <, not <=: with <= the user would get a fourth guess."
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Currently the number of guesses that the user is allowed is hard coded to three.\n\nModify the program so that the user is presented with the prompt:\n\nEnter the maximum number of guesses allowed.\n\nStore the value entered as an integer and pass this value into the function guess_game.\n\nWhen the program is run the output may now look as follows:\n```\nWelcome to the guessing game!\nEnter the maximum number of guesses allowed: 2\nEnter your guess: 1\nSorry! Your guess was too low\nEnter your guess: 5\nSorry! Your guess was too high\n```",
+          "ask": "Ask how many guesses are allowed and pass it into guess_game",
+          "marks": 5,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Prompts Enter the maximum number of guesses allowed",
+                "marks": 2,
+                "alts": [
+                  [
+                    "input(\"Enter the maximum number of guesses allowed"
+                  ]
+                ]
+              },
+              {
+                "text": "Turns the value into an integer with int()",
+                "marks": 1,
+                "alts": [
+                  [
+                    "int("
+                  ]
+                ]
+              },
+              {
+                "text": "Passes it into guess_game in place of the 3",
+                "marks": 2,
+                "alts": [
+                  [
+                    "guess_game("
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "5 marks (B-5 scale): the prompt, the value stored as an integer and passed into guess_game. 3 marks: correct but with a minor syntax or semantic error. 2 marks: any other reasonable attempt.",
+          "model": "print(\"Welcome to the guessing game!\")\nmax_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))\nguess_game(max_guesses)",
+          "idea": {
+            "title": "int(input())",
+            "text": "input() always gives back a string. int() turns it into a whole number, which is what the comparison guess_count < max_guesses_allowed needs.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "guess_game(3) fixes the limit at 3. The number should come from the user instead.",
+              "math": [],
+              "code": "print(\"Welcome to the guessing game!\")\nguess_game(3)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "After the welcome, read the limit and turn it into an int straight away.",
+              "math": [],
+              "code": "print(\"Welcome to the guessing game!\")\nmax_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Pass that variable into the function in place of the 3. Inside guess_game its value becomes max_guesses_allowed.",
+              "math": [],
+              "code": "max_guesses = int(input(\"Enter the maximum number of guesses allowed: \"))\nguess_game(max_guesses)",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Entering 2 now ends the game after two wrong guesses, as in the sample.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Without int() the limit is a string, and guess_count < \"2\" stops the program with a TypeError."
+        },
+        {
+          "l": "(a)(v)",
+          "q": "Currently the secret number is always between 1 and 5 inclusive.\n\nModify the program so that it prompts the user to enter a difficulty level – ‘E’ for easy and ‘H’ for hard. If the user chooses ‘H’ the secret number should be between 1 and 100 inclusive. A value of anything other than ‘H’ can be interpreted as easy.\n\nWhen the program is run the output may now look as follows:\n```\nWelcome to the guessing game!\nEnter the maximum number of guesses allowed: 3\nEnter difficulty E(asy) or H(ard): H\nEnter your guess: 50\nSorry! Your guess was too low\nEnter your guess: 75\nSorry! Your guess was too low\nEnter your guess: 95\nSorry! Your guess was too low\n```",
+          "ask": "Let the user pick easy (1 to 5) or hard (1 to 100)",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Prompts Enter difficulty E(asy) or H(ard):",
+                "marks": 3,
+                "alts": [
+                  [
+                    "input(\"Enter difficulty"
+                  ]
+                ]
+              },
+              {
+                "text": "Tests whether the answer is H",
+                "marks": 3,
+                "alts": [
+                  [
+                    "== \"H\"|!= \"H\""
+                  ]
+                ]
+              },
+              {
+                "text": "randint(1, 100) for hard, randint(1, 5) otherwise",
+                "marks": 4,
+                "alts": [
+                  [
+                    "randint(1, 100)",
+                    "randint(1, 5)"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): correct (the scheme's solution reads the difficulty at the start of guess_game and uses randint(1, 100) if difficulty.upper() == \"H\", else randint(1, 5)). 7 marks: correct but with a minor syntax or semantic error. 5 marks: partially correct but with a significant syntax or semantic error. 3 marks: any other reasonable attempt.",
+          "model": "def guess_game(max_guesses_allowed):\n\n    difficulty = input(\"Enter difficulty E(asy) or H(ard): \")\n    if difficulty == \"H\":\n        secret_number = randint(1, 100)\n    else:\n        secret_number = randint(1, 5)",
+          "idea": {
+            "title": "Choosing with if/else",
+            "text": "Read the choice first, then let an if/else decide which randint() makes the secret number. Anything that isn't H falls into the else, which is easy.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The difficulty must be known before the secret number is made, so ask for it at the start of guess_game.",
+              "math": [],
+              "code": "def guess_game(max_guesses_allowed):\n\n    difficulty = input(\"Enter difficulty E(asy) or H(ard): \")",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "If the answer is H, pick the secret number from 1 to 100.",
+              "math": [],
+              "code": "    if difficulty == \"H\":\n        secret_number = randint(1, 100)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Otherwise keep the old range, 1 to 5: the old line 7 moves into the else.",
+              "math": [],
+              "code": "    if difficulty == \"H\":\n        secret_number = randint(1, 100)\n    else:\n        secret_number = randint(1, 5)",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "The prompts now come in the sample's order: the guesses allowed (before the call), then the difficulty, then the guesses.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "The scheme's solution tests difficulty.upper() == \"H\", which also takes a small h."
+        },
+        {
+          "l": "(a)(vi)",
+          "q": "Modify the code so that if the user guesses a number that was already guessed the following message is displayed: ‘You already guessed this number.’\n\nWhen the program is run the output may now look as follows:\n```\nWelcome to the guessing game!\nEnter the maximum number of guesses allowed: 3\nEnter difficulty E(asy) or H(ard): E\nEnter your guess: 1\nSorry! Your guess was too low\nEnter your guess: 1\nYou already guessed this number.\nSorry! Your guess was too low\nEnter your guess: 3\nCongratulations! You win!\nYou took 3 guesses.\n```",
+          "ask": "Warn the user when they guess a number they already tried",
+          "marks": 10,
+          "chapter": 10,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "An empty list for the guesses, made before the loop",
+                "marks": 3,
+                "alts": [
+                  [
+                    "= []"
+                  ],
+                  [
+                    "= set()"
+                  ]
+                ]
+              },
+              {
+                "text": "Adds each guess to it",
+                "marks": 3,
+                "alts": [
+                  [
+                    ".append(user_guess)"
+                  ],
+                  [
+                    ".add(user_guess)"
+                  ]
+                ]
+              },
+              {
+                "text": "Checks if the guess is already there and prints You already guessed this number.",
+                "marks": 4,
+                "alts": [
+                  [
+                    "if user_guess in",
+                    "\"You already guessed this number."
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "10 marks (C-10 scale): correct (the scheme's solution: guesses = [] before the loop; in it, if user_guess in guesses: print(\"You already guessed this number.\"), then guesses.append(user_guess)). 7 marks: correct but with a minor syntax or semantic error. 5 marks: partially correct but with a significant syntax or semantic error. 3 marks: any other reasonable attempt.",
+          "model": "    guesses = []   # every number guessed so far\n\n    while (user_guess != secret_number) and (guess_count < max_guesses_allowed):\n\n        user_guess = int(input(\"Enter your guess: \"))\n        guess_count += 1   #Increase guess_count by 1\n        if user_guess in guesses:\n            print(\"You already guessed this number.\")\n        guesses.append(user_guess)",
+          "idea": {
+            "title": "A list as a memory",
+            "text": "An empty list made before the loop can remember every guess: append adds each new one, and x in guesses is True if x has been guessed before.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Make an empty list before the loop, beside the other starting values.",
+              "math": [],
+              "code": "    guess_count = 0\n    user_guess = 0\n    guesses = []   # every number guessed so far",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "After reading a guess, check whether it is already in the list, and if so print the warning.",
+              "math": [],
+              "code": "        user_guess = int(input(\"Enter your guess: \"))\n        guess_count += 1   #Increase guess_count by 1\n        if user_guess in guesses:\n            print(\"You already guessed this number.\")",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Then add the guess to the list, so later guesses are checked against it too.",
+              "math": [],
+              "code": "        if user_guess in guesses:\n            print(\"You already guessed this number.\")\n        guesses.append(user_guess)",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Check first, then append: the other way round, every guess would already be in the list. A repeat still counts, so 1, 1, 3 wins in 3 guesses.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Open the program called Question16_B.py from your device. This file contains only two comments, on lines 1 and 2.\n\nBefore adding any code, you should save your working copy of the file using the format ExaminationNumberQuestion16_B.py. For example, you would save the file as 123456Question16_B.py if your Examination Number was 123456.\n\nEnter your Examination Number in the space provided on line 2 in your Python file.\n\nImplement a number guessing game in Python. The game requires the user to guess a random number between 1 and 100 and they are awarded points based on how close they get to the number.\n\nYou should use comments throughout your program to explain your code. You may wish to reuse some of the code you used in part (a) as part of your solution.\n\nThe game should proceed according to the following sequence:\n• The user’s score is set to zero.\n• At the start of every new round the computer generates a random number between 1 and 100. This is the secret number that the user is trying to guess.\n• The user is then prompted to enter a guess as shown below.\n```\nEnter your guess:\n```\n• Calculate the difference between the secret number and the user guess.\n• The numbers are then displayed in a meaningful message on a single line as shown below.\n```\nSecret number is 55. You guessed 50. Difference is 5.\n```\n• The numbers are compared and the score is updated according the following rules:\n  - If the user’s guess and the secret number are the same then the score is increased by 100 and the message \"JACKPOT!!! You score 100 points\" is displayed.\n  - If the user’s guess is within 20 (either side) of the secret number the user’s score is increased by 20 and the message \"You score 20 points\" is displayed.\n  - If the user’s guess is more than 30 away from the secret number the user’s score is decreased by 30 and the message \"You lose 30 points\" is displayed.\n• At the end of each round the score is displayed and user is prompted with the message “Play again? (Y/N):”\n• The game ends when the user enters anything other than the single letter ‘Y’.\n\nAn example output is shown on the next page.\n\nExample:\n```\nEnter your guess: 35\nSecret number is 31. You guessed 35. Difference is 4.\nYou score 20 points\nYour total score is: 20\nPlay again? (Y/N): Y\nEnter your guess: 91\nSecret number is 6. You guessed 91. Difference is 85.\nYou lose 30 points\nYour total score is: -10\nPlay again? (Y/N): Y\nEnter your guess: 54\nSecret number is 54. You guessed 54. Difference is 0.\nJACKPOT!!! You score 100 points\nYour total score is: 90\nPlay again? (Y/N): Y\nEnter your guess: 50\nSecret number is 28. You guessed 50. Difference is 22.\nYour total score is: 90\nPlay again? (Y/N): N\n```",
+          "ask": "Write a points-scoring guessing game that plays rounds until the user stops",
+          "marks": 30,
+          "chapter": 10,
+          "program": "# Question 16(b)\n# Examination Number:",
+          "answer": {
+            "type": "code",
+            "need": 10,
+            "points": [
+              {
+                "text": "A new secret number from 1 to 100 each round",
+                "marks": 3,
+                "alts": [
+                  [
+                    "randint(1, 100)"
+                  ]
+                ]
+              },
+              {
+                "text": "The guess read with input() and turned into an int",
+                "marks": 2,
+                "alts": [
+                  [
+                    "int(input("
+                  ]
+                ]
+              },
+              {
+                "text": "A game loop that asks Play again? (Y/N): and stops on anything but Y",
+                "marks": 3,
+                "alts": [
+                  [
+                    "Play again? (Y/N):",
+                    "while"
+                  ]
+                ]
+              },
+              {
+                "text": "The difference between the numbers, whichever is bigger",
+                "marks": 3,
+                "alts": [
+                  [
+                    "abs("
+                  ],
+                  [
+                    "* -1|= -"
+                  ]
+                ]
+              },
+              {
+                "text": "100 points and JACKPOT!!! You score 100 points for an exact guess",
+                "marks": 4,
+                "alts": [
+                  [
+                    "+= 100|score + 100",
+                    "JACKPOT!!! You score 100 points"
+                  ]
+                ]
+              },
+              {
+                "text": "20 points and You score 20 points when the guess is within 20",
+                "marks": 4,
+                "alts": [
+                  [
+                    "< 20|<= 20|< 21",
+                    "+= 20|score + 20",
+                    "You score 20 points"
+                  ]
+                ]
+              },
+              {
+                "text": "30 points off and You lose 30 points when it is more than 30 away",
+                "marks": 4,
+                "alts": [
+                  [
+                    "> 30|>= 31",
+                    "-= 30|score - 30",
+                    "You lose 30 points"
+                  ]
+                ]
+              },
+              {
+                "text": "One line showing the secret number, the guess and the difference",
+                "marks": 3,
+                "alts": [
+                  [
+                    "Secret number is",
+                    "You guessed",
+                    "Difference is"
+                  ]
+                ]
+              },
+              {
+                "text": "Your total score is: shown at the end of each round",
+                "marks": 2,
+                "alts": [
+                  [
+                    "Your total score is:"
+                  ]
+                ]
+              },
+              {
+                "text": "Comments that explain the code",
+                "marks": 2,
+                "alts": [
+                  [
+                    "#"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "30 marks, each area marked high / moderate / low achievement: programming standards 5 / 4 / 3 (runs with no syntax or runtime errors, meets the requirements, design explained with comments, meaningful variable/function names); program inputs 5 / 4 / 3 (random number between 1 and 100, user prompted to enter a guess, user prompted to play again, variables initialised and assignment statements used); program logic 10 / 7 / 5 (game loop and play-again logic, the score for each round, the total score correctly calculated); program outputs 10 / 7 / 5 (message showing the secret number, the guess and the difference; message showing the outcome of the round; the total score at the end of each round).",
+          "model": "# Question 16(b)\n# Examination Number:\nfrom random import randint\n\nscore = 0           # the user's score starts at zero\nplay_again = \"Y\"    # so that the first round is played\n\n# play one round each time through the loop\nwhile play_again == \"Y\":\n    secret_number = randint(1, 100)   # a new secret number for this round\n    user_guess = int(input(\"Enter your guess: \"))\n\n    # how far apart the two numbers are (abs makes it positive either way)\n    difference = abs(secret_number - user_guess)\n    print(f\"Secret number is {secret_number}. You guessed {user_guess}. Difference is {difference}.\")\n\n    # update the score using the rules\n    if difference == 0:\n        score = score + 100\n        print(\"JACKPOT!!! You score 100 points\")\n    elif difference <= 20:\n        score = score + 20\n        print(\"You score 20 points\")\n    elif difference > 30:\n        score = score - 30\n        print(\"You lose 30 points\")\n\n    # end of the round: show the total and ask to play again\n    print(\"Your total score is:\", score)\n    play_again = input(\"Play again? (Y/N): \")",
+          "idea": {
+            "title": "A game loop",
+            "text": "A while loop plays one round each time through. Everything for a round goes inside it, and the player's answer to Play again? at the end of the round decides whether it goes round again.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Before the loop: import randint, set the score to 0, and set play_again to \"Y\" so the first round is played.",
+              "math": [],
+              "code": "from random import randint\n\nscore = 0\nplay_again = \"Y\"",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Each round, inside while play_again == \"Y\": a new secret number, then the guess read as an int.",
+              "math": [],
+              "code": "while play_again == \"Y\":\n    secret_number = randint(1, 100)\n    user_guess = int(input(\"Enter your guess: \"))",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "say": "abs() gives the distance between the numbers whichever is bigger: abs(31 - 35) is 4. An f-string puts all three numbers in one line.",
+              "math": [],
+              "code": "    difference = abs(secret_number - user_guess)\n    print(f\"Secret number is {secret_number}. You guessed {user_guess}. Difference is {difference}.\")",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Score the round with if/elif: 0 is the jackpot (+100), 20 or less +20, more than 30 loses 30. A difference from 21 to 30 changes nothing.",
+              "math": [],
+              "code": "    if difference == 0:\n        score = score + 100\n        print(\"JACKPOT!!! You score 100 points\")\n    elif difference <= 20:\n        score = score + 20\n        print(\"You score 20 points\")\n    elif difference > 30:\n        score = score - 30\n        print(\"You lose 30 points\")",
+              "vis": null,
+              "codeHl": [
+                1,
+                4,
+                7
+              ]
+            },
+            {
+              "say": "End the round: show the total and ask to play again. Any answer but Y makes the while condition False, and the game ends.",
+              "math": [],
+              "code": "    print(\"Your total score is:\", score)\n    play_again = input(\"Play again? (Y/N): \")",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Add comments as you go: they count towards the 5 marks for programming standards. Against secret numbers 31, 6, 54 and 28, the guesses 35, 91, 54 and 50 give totals 20, -10, 90 and 90, as in the example.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Test the edges: a difference of exactly 20 should score 20, and exactly 30 should lose nothing."
+        }
+      ]
+    }
+  ]
+}
