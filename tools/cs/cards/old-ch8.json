@@ -1,0 +1,297 @@
+{
+ "chapter": 8,
+ "cards": [
+  {
+   "id": "2025-Q13:(a)(i):1",
+   "from": "2025-Q13",
+   "q": "You are project manager for a Deposit Return Scheme (DRS) app, where Reverse Vending Machines take back drink containers. Which responsibility belongs to the software developer?",
+   "right": "Writes the code and debugs it",
+   "wrong": [
+    "Documents the requirements with stakeholders",
+    "Plans and runs the system tests",
+    "Gives users support after launch"
+   ],
+   "why": "The software developer implements the design: writes the application's code, debugs it and unit tests each part as it is written.",
+   "hook": "Analyst: what. Designer: plan. Developer: build. Tester: check.",
+   "keys": [
+    "writes the application's code"
+   ]
+  },
+  {
+   "id": "2025-Q13:(a)(i):2",
+   "from": "2025-Q13",
+   "q": "On the project team for a Deposit Return Scheme (DRS) app, what does the software tester do?",
+   "right": "Plans and runs tests, and records bugs",
+   "wrong": [
+    "Writes the app's code",
+    "Draws the wireframes and flowcharts",
+    "Chooses the technology stack"
+   ],
+   "why": "The software tester plans and runs the unit, system and functional tests, records the results and tracks the bugs found, so they can be fixed before launch.",
+   "hook": "Analyst: what. Designer: plan. Developer: build. Tester: check.",
+   "keys": [
+    "records the results and tracks the bugs"
+   ]
+  },
+  {
+   "id": "2025-Q13:(a)(i):3",
+   "from": "2025-Q13",
+   "q": "Which role on the team for a Deposit Return Scheme (DRS) app works with stakeholders to find and document the requirements and use cases?",
+   "right": "Analyst",
+   "wrong": [
+    "Software tester",
+    "System architect",
+    "IT support technician"
+   ],
+   "why": "The analyst works with the stakeholders, such as store staff and customers, to find out and document what the system must do: the requirements and use cases.",
+   "hook": "Analyst: what. Designer: plan. Developer: build. Tester: check.",
+   "keys": [
+    "document what the system must do"
+   ]
+  },
+  {
+   "id": "2025-Q13:(a)(i):4",
+   "from": "2025-Q13",
+   "q": "Which role on the team for a Deposit Return Scheme (DRS) app produces the pseudo-code, flowcharts, wireframes, prototypes and database design?",
+   "right": "Designer",
+   "wrong": [
+    "Analyst",
+    "Software developer",
+    "Software tester"
+   ],
+   "why": "The designer turns the requirements into plans: pseudo-code, flowcharts, wireframes, prototypes and the database design that the developers then build.",
+   "hook": "Analyst: what. Designer: plan. Developer: build. Tester: check.",
+   "keys": [
+    "turns the requirements into plans"
+   ]
+  },
+  {
+   "id": "2025-Q13:(a)(ii):1",
+   "from": "2025-Q13",
+   "q": "Which two are software development processes the team for a Deposit Return Scheme (DRS) app could choose?",
+   "right": "Waterfall and Agile",
+   "wrong": [
+    "Unit and system testing",
+    "Black box and white box",
+    "Analysis and design"
+   ],
+   "why": "A software development process is the order the team works in: Waterfall goes through its stages once, in order; Agile repeats short cycles called sprints.",
+   "hook": "Process = how the whole project is run, not one stage or one kind of test.",
+   "keys": [
+    "the order the team works in"
+   ]
+  },
+  {
+   "id": "2025-Q13:(a)(iii):1",
+   "from": "2025-Q13",
+   "q": "A new Deposit Return Scheme (DRS) app's requirements may change (new container types, new deposits, store feedback). Which process suits it, and why?",
+   "right": "Agile: short sprints, so plans can change",
+   "wrong": [
+    "Waterfall: it handles changing needs best",
+    "Agile: it needs no documentation at all",
+    "Waterfall: the customer reviews each sprint"
+   ],
+   "why": "Agile splits the work into short sprints, each delivering a working part; the customer reviews each one, so changing requirements go into the next plan.",
+   "hook": "Changing needs: Agile. Fixed needs: Waterfall.",
+   "keys": [
+    "short sprints",
+    "the customer reviews each one"
+   ]
+  },
+  {
+   "id": "2025-Q13:(a)(iii):2",
+   "from": "2025-Q13",
+   "q": "Which is a key feature of the Waterfall software development process?",
+   "right": "Each phase is finished before the next",
+   "wrong": [
+    "Work is delivered in short sprints",
+    "The customer reviews every iteration",
+    "Testing is done before the design"
+   ],
+   "why": "Waterfall is a structured sequence of phases, each completed and documented before the next begins. It suits large projects whose requirements are unlikely to change.",
+   "hook": "Changing needs: Agile. Fixed needs: Waterfall.",
+   "keys": [
+    "each completed and documented before the next begins"
+   ]
+  },
+  {
+   "id": "2025-Q13:(b)(i):1",
+   "from": "2025-Q13",
+   "q": "Store staff are stakeholders in a Deposit Return Scheme (DRS) app. Which is a goal they may want from the system?",
+   "right": "Fast, automatic returns, alerts when full",
+   "wrong": [
+    "An immediate refund for their containers",
+    "A cleaner environment with less litter",
+    "Writing up the returns by hand"
+   ],
+   "why": "Store staff want a reliable, automated system that registers returned containers quickly, updates stock and alerts them when a machine is full. The refund is the customers' goal.",
+   "hook": "Goal: what they want it to do. Benefit: what they gain.",
+   "keys": [
+    "registers returned containers quickly",
+    "alerts them when a machine is full"
+   ]
+  },
+  {
+   "id": "2025-Q13:(b)(i):2",
+   "from": "2025-Q13",
+   "q": "Customers are stakeholders in a Deposit Return Scheme (DRS) app. What do they want from it, and what do they gain?",
+   "right": "A quick refund; deposit back, less litter",
+   "wrong": [
+    "A reduced workload and faster service",
+    "Alerts when the machine is full",
+    "Paying no deposit on drinks at all"
+   ],
+   "why": "Customers want to scan their containers quickly and get an immediate refund; they gain their deposit back and a cleaner environment. Less work and alerts are the staff's.",
+   "hook": "Goal: what they want it to do. Benefit: what they gain.",
+   "keys": [
+    "get an immediate refund",
+    "a cleaner environment"
+   ]
+  },
+  {
+   "id": "2025-Q13:(b)(ii):1",
+   "from": "2025-Q13",
+   "q": "Store staff and customers are stakeholders in a Deposit Return Scheme (DRS) app. Which is another stakeholder once it goes live?",
+   "right": "The store manager",
+   "wrong": [
+    "The machine's barcode scanner",
+    "The database of returns",
+    "The plastic bottles returned"
+   ],
+   "why": "A stakeholder is anyone who uses or is affected by the system: the store manager, a government regulator, a maintenance technician. Machines and data are components.",
+   "hook": "Stakeholders are people or groups, not parts of the system.",
+   "keys": [
+    "anyone who uses or is affected by the system"
+   ]
+  },
+  {
+   "id": "2025-Q13:(b)(iv):1",
+   "from": "2025-Q13",
+   "q": "How could AI image recognition be used in a Deposit Return Scheme (DRS) app?",
+   "right": "A camera identifies the container and logo",
+   "wrong": [
+    "The barcode is looked up in a fixed table",
+    "A sensor counts the containers",
+    "A voucher is printed for the refund"
+   ],
+   "why": "An AI model trained on images of containers lets a camera in the machine recognise each container's type and check for the Re-turn logo, not just rely on the barcode.",
+   "hook": "AI learns patterns from data; a fixed rule just follows instructions.",
+   "keys": [
+    "trained on images of containers"
+   ]
+  },
+  {
+   "id": "2025-Q13:(b)(iv):2",
+   "from": "2025-Q13",
+   "q": "Which is AI predictive maintenance in a Deposit Return Scheme (DRS) app?",
+   "right": "Predicting from data when a machine will fail",
+   "wrong": [
+    "Repairing each machine after it breaks",
+    "Servicing every machine on a fixed date",
+    "Showing an error when a machine jams"
+   ],
+   "why": "AI analyses each machine's data, such as jams and motor readings, for patterns that come before a breakdown, so the machine is repaired before it fails, not after.",
+   "hook": "AI learns patterns from data; a fixed rule just follows instructions.",
+   "keys": [
+    "patterns that come before a breakdown"
+   ]
+  },
+  {
+   "id": "2025-Q13:(b)(iv):3",
+   "from": "2025-Q13",
+   "q": "Which use of AI could help a Deposit Return Scheme (DRS) app plan when to collect containers from stores?",
+   "right": "Predicting demand from past return data",
+   "wrong": [
+    "Collecting every Monday, whatever happens",
+    "Staff phoning when a machine is full",
+    "Weighing the bins when collected"
+   ],
+   "why": "AI can learn from past returns, the season and local events to predict when each store's machines will fill up, so collections are planned in time.",
+   "hook": "AI learns patterns from data; a fixed rule just follows instructions.",
+   "keys": [
+    "predict when each store's machines will fill up"
+   ]
+  },
+  {
+   "id": "2025-Q13:(c)(i):1",
+   "from": "2025-Q13",
+   "q": "A visually impaired user needs help navigating a Deposit Return Scheme (DRS) app. What does a screen reader do for them?",
+   "right": "Reads the screen's text aloud",
+   "wrong": [
+    "Lets them speak commands to the app",
+    "Shows the text as raised Braille dots",
+    "Makes the buttons bigger and bolder"
+   ],
+   "why": "A screen reader reads aloud the text on the screen, such as the instructions and the deposit for each container, so the user can hear what to do.",
+   "hook": "Match the technology to the sense it uses: hearing, touch or better sight.",
+   "keys": [
+    "reads aloud the text on the screen"
+   ]
+  },
+  {
+   "id": "2025-Q13:(c)(i):2",
+   "from": "2025-Q13",
+   "q": "Which assistive technology lets a blind user of a Deposit Return Scheme (DRS) app read its text by touch?",
+   "right": "A Braille display",
+   "wrong": [
+    "A screen magnifier",
+    "Haptic vibration alerts",
+    "Voice recognition"
+   ],
+   "why": "A Braille display shows the screen's text as raised Braille dots that the user reads with their fingers. Haptic vibrations only confirm actions; they can't show text.",
+   "hook": "Match the technology to the sense it uses: hearing, touch or better sight.",
+   "keys": [
+    "raised Braille dots"
+   ]
+  },
+  {
+   "id": "2025-Q13:(c)(i):3",
+   "from": "2025-Q13",
+   "q": "A visually impaired user of a Deposit Return Scheme (DRS) app can't tell which container they are holding. Which feature would help?",
+   "right": "Camera recognition that says what it is",
+   "wrong": [
+    "A larger touchscreen",
+    "A printed voucher with the total",
+    "Higher-contrast colours on the screen"
+   ],
+   "why": "Object recognition with a camera can identify the container and announce it aloud, helping someone who can't read the label. A bigger or clearer screen doesn't identify the container.",
+   "hook": "Match the technology to the sense it uses: hearing, touch or better sight.",
+   "keys": [
+    "identify the container and announce it aloud"
+   ]
+  },
+  {
+   "id": "2025-Q13:(c)(ii):1",
+   "from": "2025-Q13",
+   "q": "A Deposit Return Scheme (DRS) app will get unit testing and functional testing. What does unit testing check?",
+   "right": "One component alone, e.g. the deposit code",
+   "wrong": [
+    "All the features together, as the user sees",
+    "That users accept the finished app",
+    "How modules pass data to each other"
+   ],
+   "why": "Unit testing tests one component of the program on its own, such as the code that works out a deposit. The developers do it as they write the code.",
+   "hook": "Unit: one part, early, by developers. Functional: the whole, later, as a user.",
+   "keys": [
+    "one component of the program on its own"
+   ]
+  },
+  {
+   "id": "2025-Q13:(c)(ii):2",
+   "from": "2025-Q13",
+   "q": "What does functional testing of a Deposit Return Scheme (DRS) app check?",
+   "right": "All the features work together for the user",
+   "wrong": [
+    "Each function on its own as it is coded",
+    "How fast it runs under heavy load",
+    "That the code is well commented"
+   ],
+   "why": "Functional testing checks the whole system from the user's side, e.g. from inserting a container to redeeming the voucher, against what it should do. It is done later than unit testing.",
+   "hook": "Unit: one part, early, by developers. Functional: the whole, later, as a user.",
+   "keys": [
+    "from the user's side",
+    "done later than unit testing"
+   ]
+  }
+ ]
+}

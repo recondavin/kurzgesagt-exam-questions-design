@@ -1,0 +1,453 @@
+{
+ "chapter": 6,
+ "cards": [
+  {
+   "id": "2021-Q13:(a)(i):1",
+   "from": "2021-Q13",
+   "q": "An Eircode is a 3-character Routing Key (letter, digit, digit), a space, then a 4-character alpha-numeric Unique Identifier. Why is GA5 AOK1 not valid?",
+   "right": "The second character, A, is not a digit",
+   "wrong": [
+    "The first character, G, is not a digit",
+    "AOK1 has a letter O, which isn't allowed",
+    "The Unique Identifier must be all digits"
+   ],
+   "why": "The Routing Key must be letter, digit, digit. G is a letter and 5 is a digit, but A is a letter where a digit must be. AOK1 is fine: letters and digits are both allowed.",
+   "hook": "Routing Key pattern: letter, digit, digit. Check each position in turn.",
+   "keys": [
+    "letter, digit, digit",
+    "A is a letter where a digit must be"
+   ]
+  },
+  {
+   "id": "2021-Q13:(a)(ii):1",
+   "from": "2021-Q13",
+   "q": "An Eircode is a 3-character Routing Key (letter, digit, digit), a space, then a 4-character alpha-numeric Unique Identifier. Why is X234 Y56 not valid?",
+   "right": "It is split 4 + 3 instead of 3 + 4",
+   "wrong": [
+    "The first character must be a digit, not X",
+    "It has too many characters in total",
+    "The Unique Identifier can't start with a letter"
+   ],
+   "why": "X234 has four characters and Y56 only three. The Routing Key must be exactly 3 and the Unique Identifier exactly 4: the total of 7 is right, but the split is wrong.",
+   "hook": "Count each part: 3 then 4, not just 7 in total.",
+   "keys": [
+    "exactly 3",
+    "exactly 4"
+   ]
+  },
+  {
+   "id": "2021-Q13:(a)(iii):1",
+   "from": "2021-Q13",
+   "q": "An Eircode is a 3-character Routing Key (letter, digit, digit), a space, then a 4-character alpha-numeric Unique Identifier. Why is 8XT A43Y not valid?",
+   "right": "It starts with a digit, not a letter",
+   "wrong": [
+    "A43Y mixes letters and digits",
+    "It must end in a digit, not Y",
+    "The space must come after 4 characters"
+   ],
+   "why": "8XT is digit, letter, letter: the first character, 8, should be a letter, and X and T should be digits. A43Y is fine: alpha-numeric means letters or digits in any mix.",
+   "hook": "Alpha-numeric = letters or digits, in any order.",
+   "keys": [
+    "the first character, 8, should be a letter",
+    "letters or digits in any mix"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(i):1",
+   "from": "2021-Q13",
+   "q": "A Python function is_valid_eircode checks that an entered Eircode is a letter, two digits, then four alpha-numeric characters. What is meant by a 'validation check'?",
+   "right": "Testing that data follows the rules",
+   "wrong": [
+    "Checking the Eircode really exists",
+    "Typing the Eircode twice to compare",
+    "Running the code with test cases"
+   ],
+   "why": "A validation check is a test the program runs on input to make sure it is in the correct format: here letter, digit, digit, then four alpha-numeric. It can't prove the address exists.",
+   "hook": "Validation: does it follow the rules? Verification: was it typed correctly?",
+   "keys": [
+    "correct format",
+    "can't prove the address exists"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(i):2",
+   "from": "2021-Q13",
+   "q": "A form asks a user to type their Eircode twice, and the program checks the two entries match. Is this a validation check?",
+   "right": "No: it is verification of the typing",
+   "wrong": [
+    "Yes: it checks the Eircode follows the rules",
+    "Yes: it proves the Eircode exists",
+    "No: it is unit testing of the code"
+   ],
+   "why": "Matching two entries checks the data was typed correctly: verification. Validation checks the data follows the rules, e.g. the first character is a letter. Neither proves it exists.",
+   "hook": "Validation: does it follow the rules? Verification: was it typed correctly?",
+   "keys": [
+    "typed correctly: verification",
+    "follows the rules"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(ii):1",
+   "from": "2021-Q13",
+   "q": "is_valid_eircode should return True for a valid Eircode and False otherwise. How could a test case be used to test it?",
+   "right": "Run an input, compare with the expected result",
+   "wrong": [
+    "Run it once and check it doesn't crash",
+    "Read through the code looking for errors",
+    "Let users type in their own Eircodes"
+   ],
+   "why": "Choose an input whose result you know, e.g. A65 F4E2 should give True. Call the function with it and compare the value returned with the expected one: a mismatch means a bug.",
+   "hook": "A test case = an input + the output you expect.",
+   "keys": [
+    "compare the value returned with the expected one"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(ii):2",
+   "from": "2021-Q13",
+   "q": "A tester writes a test case for is_valid_eircode (True if valid, False if not) with the input 8XT A43Y. What expected result should it record?",
+   "right": "False: it starts with a digit",
+   "wrong": [
+    "True: it has 7 characters",
+    "True: every character is alpha-numeric",
+    "An error message, as it's invalid"
+   ],
+   "why": "8XT A43Y breaks the rule that the first character is a letter, so the expected result is False. If the function returns True instead, the test has found a bug.",
+   "hook": "Decide the expected result before you run the test.",
+   "keys": [
+    "the expected result is False"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(iii):1",
+   "from": "2021-Q13",
+   "q": "Unit testing and system testing could both be carried out on is_valid_eircode. What is unit testing?",
+   "right": "Testing one function on its own",
+   "wrong": [
+    "Testing the whole system against the requirements",
+    "Testing how separate modules work together",
+    "Testing by end-users before handover"
+   ],
+   "why": "Unit testing tests one small unit of code, such as is_valid_eircode, on its own. It is usually done by the programmer, often automated, as white-box testing.",
+   "hook": "Unit: one piece, by the programmer. System: the whole thing, by testers.",
+   "keys": [
+    "one small unit of code",
+    "white-box testing"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(iii):2",
+   "from": "2021-Q13",
+   "q": "Which describes system testing, as distinct from unit testing?",
+   "right": "The whole system against the requirements",
+   "wrong": [
+    "One function at a time, by its programmer",
+    "Re-running old tests after a change",
+    "Checking how two modules pass data"
+   ],
+   "why": "System testing tests the whole finished system to check it meets the user requirements, even in abnormal conditions like no internet. Testers do it as black-box testing.",
+   "hook": "System testing: the whole system, from the outside, against the requirements.",
+   "keys": [
+    "meets the user requirements",
+    "black-box testing"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(iv):1",
+   "from": "2021-Q13",
+   "q": "is_valid_eircode(s) returns True if `s[0].isalpha()`, `s[1].isdigit()`, `s[2].isdigit()` and `s[-4:].isalnum()` all hold, else False. Why does it say A99 SP@M A1OK is valid?",
+   "right": "It never checks the length or the middle",
+   "wrong": [
+    "isalnum() treats @ as alpha-numeric",
+    "s[-4:] checks SP@M, which passes",
+    "It stops checking at the first space"
+   ],
+   "why": "s[0], s[1] and s[2] are A, 9 and 9, and s[-4:] is the last four, A1OK: all pass. Nothing checks the length or the characters in between, so SP@M is never looked at.",
+   "hook": "Ask what the code checks, then ask what it skips.",
+   "keys": [
+    "Nothing checks the length"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(iv):2",
+   "from": "2021-Q13",
+   "q": "s = \"A99 SP@M A1OK\". What is `s[-4:]`?",
+   "right": "\"A1OK\"",
+   "wrong": [
+    "\"A99 \"",
+    "\"A1O\"",
+    "\"SP@M\""
+   ],
+   "why": "A negative index counts from the end, and a slice with no stop runs to the end: s[-4:] is the last four characters, A1OK. s[-4:-1] would stop one short, at A1O.",
+   "hook": "Negative indexes count from the end: -1 is the last character.",
+   "keys": [
+    "the last four characters, A1OK"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(v):1",
+   "from": "2021-Q13",
+   "q": "After code has been changed it is important to carry out regression testing. Why?",
+   "right": "A change may break code that worked before",
+   "wrong": [
+    "It tests the new code for the first time",
+    "It checks the program now runs faster",
+    "It lets the users accept the system"
+   ],
+   "why": "Regression testing re-runs the tests that already passed. A change in one part can break other parts that had been tested and worked, so it checks no new bugs have crept in.",
+   "hook": "Regression = going backwards: check that nothing which worked is now broken.",
+   "keys": [
+    "re-runs the tests that already passed",
+    "no new bugs"
+   ]
+  },
+  {
+   "id": "2021-Q13:(b)(v):2",
+   "from": "2021-Q13",
+   "q": "A programmer fixes a bug in is_valid_eircode. Which tests should regression testing run?",
+   "right": "All the earlier tests, run again",
+   "wrong": [
+    "Only a new test for the fixed bug",
+    "Only the tests that failed before",
+    "No tests: the fix was only small"
+   ],
+   "why": "Code is connected, so even a small fix can break something else. Regression testing re-runs the earlier tests after every change: if they still pass, nothing that worked is broken.",
+   "hook": "Every change, re-run the old tests.",
+   "keys": [
+    "re-runs the earlier tests after every change"
+   ]
+  },
+  {
+   "id": "2021-Q13:(c)(i):1",
+   "from": "2021-Q13",
+   "q": "In is_valid_eircode, what do these lines do? `if not test_eircode[0].isalpha(): return False`",
+   "right": "False if the 1st character isn't a letter",
+   "wrong": [
+    "False if the 1st character is a letter",
+    "False if no character is a letter",
+    "False if the 2nd character isn't a letter"
+   ],
+   "why": "test_eircode[0] is the first character and .isalpha() is True for a letter. not flips it, so the condition is True only when it isn't a letter, and False is returned straight away.",
+   "hook": "Index 0 is the first character; not flips True and False.",
+   "keys": [
+    "test_eircode[0] is the first character",
+    "not flips it"
+   ]
+  },
+  {
+   "id": "2021-Q13:(c)(v):1",
+   "from": "2021-Q13",
+   "q": "Line 16 of is_valid_eircode(s) is `if (not s[1].isdigit()) or (not s[2].isdigit()):`. Which slice tests the 2nd and 3rd characters in one go?",
+   "right": "`if not s[1:3].isdigit():`",
+   "wrong": [
+    "`if not s[1:2].isdigit():`",
+    "`if not s[2:3].isdigit():`",
+    "`if not s[1:4].isdigit():`"
+   ],
+   "why": "s[1:3] takes indexes 1 and 2 (the stop, 3, is left out): for A65 F4E2 that is '65'. isdigit() on the slice is True only if both are digits, so one test replaces two.",
+   "hook": "A slice stops before its end index: [1:3] is two characters.",
+   "keys": [
+    "the stop, 3, is left out",
+    "one test replaces two"
+   ]
+  },
+  {
+   "id": "2021-Q13:(c)(v):2",
+   "from": "2021-Q13",
+   "q": "Why does `s[1:3].isdigit()` give the same result as testing `s[1].isdigit()` and `s[2].isdigit()` separately?",
+   "right": "True only if every character is a digit",
+   "wrong": [
+    "It checks only the first character",
+    "True if any one character is a digit",
+    "The slice turns '65' into the number 65"
+   ],
+   "why": "On a string, isdigit() is True only if every character is a digit: '65' gives True, but '6A' gives False. So one test on the slice does the work of two.",
+   "hook": "String tests like isdigit() check every character.",
+   "keys": [
+    "True only if every character is a digit"
+   ]
+  },
+  {
+   "id": "2021-Q15:(b)(ii):1",
+   "from": "2021-Q15",
+   "q": "In the context of mobile devices such as smartphones, what is the 'user interface'?",
+   "right": "How the user interacts: touch, swipes, voice",
+   "wrong": [
+    "Designing it so anyone can use it",
+    "The phone's processor, memory and sensors",
+    "Making apps run on every brand of phone"
+   ],
+   "why": "The user interface is the means of interaction: on a phone, the touchscreen, swipes and gestures, the virtual keyboard and voice input. Universal design is about who can use it.",
+   "hook": "UI = how you use it. Universal design = who can use it.",
+   "keys": [
+    "the means of interaction"
+   ]
+  },
+  {
+   "id": "2021-Q15:(b)(ii):2",
+   "from": "2021-Q15",
+   "q": "In the context of mobile devices such as smartphones, what is 'universal design'?",
+   "right": "Design usable by as many people as possible",
+   "wrong": [
+    "The touchscreen, swipes and virtual keyboard",
+    "Making an app work on every brand of phone",
+    "One look shared by every app on the phone"
+   ],
+   "why": "Universal design means designing the device so it can be used by as many people as possible, whatever their age or ability, e.g. with a screen reader or adjustable text size.",
+   "hook": "Universal = for all users, not for all phones.",
+   "keys": [
+    "as many people as possible",
+    "whatever their age or ability"
+   ]
+  },
+  {
+   "id": "2021-Q15:(b)(iii):1",
+   "from": "2021-Q15",
+   "q": "A microwave, an embedded system, shows the time left in large high-contrast digits and also beeps when it is done. Which principle of universal design is this?",
+   "right": "Perceptible information",
+   "wrong": [
+    "Tolerance for error",
+    "Low physical effort",
+    "Flexibility in use"
+   ],
+   "why": "Perceptible information means the information reaches the user whatever their senses: big clear digits for poor eyesight, and a beep for anyone who can't see the display.",
+   "hook": "Perceptible: can every user perceive it, by sight, sound or touch?",
+   "keys": [
+    "reaches the user whatever their senses"
+   ]
+  },
+  {
+   "id": "2021-Q15:(b)(iii):2",
+   "from": "2021-Q15",
+   "q": "A microwave asks you to confirm before it starts and has a clear Cancel button, so a wrong press does no harm. Which principle of universal design is this?",
+   "right": "Tolerance for error",
+   "wrong": [
+    "Perceptible information",
+    "Equitable use",
+    "Simple and intuitive use"
+   ],
+   "why": "Tolerance for error means the design keeps accidents from doing harm: a confirmation step and an easy Cancel let a user undo a wrong press.",
+   "hook": "Tolerance for error: mistakes are easy to undo.",
+   "keys": [
+    "keeps accidents from doing harm"
+   ]
+  },
+  {
+   "id": "2021-Q15:(c):1",
+   "from": "2021-Q15",
+   "q": "Embedded systems drive the Internet of Things, smart homes and smart cities. Which is a positive impact of them on citizens?",
+   "right": "Wearables can spot heart problems early",
+   "wrong": [
+    "Devices collect constant data on people",
+    "Smart cameras make mass surveillance possible",
+    "Not everyone can afford smart devices"
+   ],
+   "why": "Health is a real benefit: a fitness watch with sensors can spot an irregular heartbeat and warn the wearer early. The other three are the concerns a balanced answer sets against it.",
+   "hook": "For each stakeholder: a benefit, then the other side.",
+   "keys": [
+    "spot an irregular heartbeat",
+    "the concerns"
+   ]
+  },
+  {
+   "id": "2021-Q15:(c):2",
+   "from": "2021-Q15",
+   "q": "A citizen's smart home has a thermostat, cameras and a voice assistant, all embedded systems. Which is an alternative perspective (a concern) for that citizen?",
+   "right": "Data on their life could be misused or hacked",
+   "wrong": [
+    "The thermostat cuts their heating bills",
+    "The cameras let them check home remotely",
+    "These systems often have no user interface"
+   ],
+   "why": "The devices record when people are home, what they say and do. That data could be misused, sold or hacked: a privacy concern. Lower bills and remote checks are benefits.",
+   "hook": "Every smart device is also a sensor on you.",
+   "keys": [
+    "a privacy concern",
+    "Lower bills and remote checks are benefits"
+   ]
+  },
+  {
+   "id": "2021-Q15:(c):3",
+   "from": "2021-Q15",
+   "q": "The government uses smart-city cameras, sensors and drones to cut traffic and help emergency services respond faster. What alternative perspective should a balanced answer give?",
+   "right": "They enable mass surveillance of citizens",
+   "wrong": [
+    "They help emergency services respond faster",
+    "They cost less than human patrols",
+    "They receive analogue and digital input"
+   ],
+   "why": "The same networks of cameras and drones make mass surveillance possible, raising questions about privacy and civil liberties. Faster response and lower cost are more benefits.",
+   "hook": "Same technology, other side: who is watching, and who decides?",
+   "keys": [
+    "mass surveillance possible",
+    "privacy and civil liberties"
+   ]
+  },
+  {
+   "id": "2021-Q15:(c):4",
+   "from": "2021-Q15",
+   "q": "Discuss the impact of embedded systems on society from two stakeholders' views (4 marks each). What does each stakeholder's part need?",
+   "right": "Name them, then a benefit and a concern",
+   "wrong": [
+    "As many benefits as you can list",
+    "One line each on four stakeholders",
+    "Benefits for one, risks for the other"
+   ],
+   "why": "Each stakeholder is worth 4: name them (1), then discuss the impact on them (3), giving both a benefit and the alternative perspective, e.g. health monitoring but data privacy.",
+   "hook": "Stakeholder + benefit + concern, twice over.",
+   "keys": [
+    "name them (1)",
+    "both a benefit and the alternative perspective"
+   ]
+  },
+  {
+   "id": "2023-Q14:(b)(iv):1",
+   "from": "2023-Q14",
+   "q": "Sarah is the Business Analyst on a school project to build software for a local business. Which is a typical Business Analyst activity?",
+   "right": "Find out what the business needs to improve",
+   "wrong": [
+    "Write the program's code",
+    "Run the unit tests on each function",
+    "Design the database tables and screens"
+   ],
+   "why": "A Business Analyst is the link between the client business and the software team. They investigate how the business works now and identify what needs improving: the requirements.",
+   "hook": "Business Analyst: finds out what the business needs, then tells the team.",
+   "keys": [
+    "investigate how the business works now",
+    "the requirements"
+   ]
+  },
+  {
+   "id": "2023-Q14:(b)(iv):2",
+   "from": "2023-Q14",
+   "q": "A Business Analyst has gathered a local business's requirements for new software. What do they typically do with them next?",
+   "right": "Report them to the development team",
+   "wrong": [
+    "Code them straight into the program",
+    "Keep them until the system is built",
+    "Test each function against them"
+   ],
+   "why": "The analyst writes the requirements up in reports and presentations and communicates them to the designers, programmers and testers, so the team builds what the business needs.",
+   "hook": "Business Analyst: finds out what the business needs, then tells the team.",
+   "keys": [
+    "communicates them to the designers, programmers and testers"
+   ]
+  },
+  {
+   "id": "2023-Q14:(b)(iv):3",
+   "from": "2023-Q14",
+   "q": "A software team has built a new system for a local business. Which activity might the Business Analyst organise so it fits into the business?",
+   "right": "Staff training on the new system",
+   "wrong": [
+    "Rewriting the code to run faster",
+    "Fixing the bugs found in testing",
+    "Choosing the server's processor"
+   ],
+   "why": "A Business Analyst also organises staff training so the new system fits into how the business works. Coding, debugging and choosing hardware are other roles' jobs.",
+   "hook": "The analyst links the business and the team, before and after the build.",
+   "keys": [
+    "organises staff training"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1280 @@
+{
+ "chapter": 7,
+ "cards": [
+  {
+   "id": "2020-Q13:(a)(ii):1",
+   "from": "2020-Q13",
+   "q": "A linear search sets `found = False` at the start and `found = True` when the name matches. What is the data type of the variable found?",
+   "right": "Boolean",
+   "wrong": [
+    "String",
+    "Integer",
+    "Character"
+   ],
+   "why": "found only ever holds True or False (with no quotes), so it is a Boolean (bool in Python). Answering just 'True/False' earned 1 mark, not 2: name the type.",
+   "hook": "Only True or False? It's a Boolean.",
+   "keys": [
+    "only ever holds True or False"
+   ]
+  },
+  {
+   "id": "2022-Q14:(b)(iii):1",
+   "from": "2022-Q14",
+   "q": "A list that is already reversed is a good test case for an insertion sort. Which is another good test case?",
+   "right": "A list that is already sorted",
+   "wrong": [
+    "The same reversed list, run again",
+    "Timing the sort on a reversed list",
+    "Reading the code for syntax errors"
+   ],
+   "why": "Good test cases are unusual inputs that might break the algorithm. An already-sorted list is the best case: the output must be exactly the same as the input.",
+   "hook": "Test the edges: sorted, reversed, empty, one item, all the same.",
+   "keys": [
+    "unusual inputs that might break the algorithm",
+    "the best case"
+   ]
+  },
+  {
+   "id": "2022-Q14:(b)(iii):2",
+   "from": "2022-Q14",
+   "q": "Why is an empty list a good test case for an insertion sort?",
+   "right": "It checks it copes with nothing to sort",
+   "wrong": [
+    "It is the worst case, with the most swaps",
+    "It checks equal values keep their order",
+    "It checks the list ends up reversed"
+   ],
+   "why": "An empty list (or a list of one element) has nothing to insert. It is an edge case that checks the code doesn't crash, e.g. by looking at an element that isn't there.",
+   "hook": "Test the edges: sorted, reversed, empty, one item, all the same.",
+   "keys": [
+    "nothing to insert",
+    "doesn't crash"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(i):1",
+   "from": "2022-Q15",
+   "q": "Line 1 of a Python program is `# A program to determine a check digit for a number`. Why do programmers write comments?",
+   "right": "So others, or they later, can understand it",
+   "wrong": [
+    "So Python runs the program faster",
+    "So the computer knows what the code does",
+    "So the program has no syntax errors"
+   ],
+   "why": "Python ignores everything after #, so comments are only for people: they explain the code so other programmers, or the same one later, can understand and maintain it.",
+   "hook": "Comments are for humans; Python skips them.",
+   "keys": [
+    "Python ignores everything after #",
+    "understand and maintain it"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(i):2",
+   "from": "2022-Q15",
+   "q": "Besides explaining what the code does, which is another reason programmers use comments?",
+   "right": "To comment out lines while testing",
+   "wrong": [
+    "To declare each variable's data type",
+    "To make the program check its input",
+    "To hide the code from other users"
+   ],
+   "why": "Putting # in front of lines comments them out, isolating parts while testing. Comments can also record the author, date and version, or become docstrings in the documentation.",
+   "hook": "Comments are for humans; Python skips them.",
+   "keys": [
+    "comments them out",
+    "the author, date and version"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(ii):1",
+   "from": "2022-Q15",
+   "q": "A program has `isbn = \"102004110\"`, `total = 0` and `for i in range(10, 1, -1): total = total + int(isbn[10-i]) * i`. What is a variable, such as total?",
+   "right": "A named store whose value can change",
+   "wrong": [
+    "A value that is fixed for the whole program",
+    "The kind of data, such as integer",
+    "A built-in function such as int or range"
+   ],
+   "why": "A variable is a name for a value stored in memory that can change as the program runs: total starts at 0 and grows on every pass of the loop. Its kind of value is its data type.",
+   "hook": "Variable = a labelled box; data type = what kind of thing goes in it.",
+   "keys": [
+    "a name for a value stored in memory that can change"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(ii):2",
+   "from": "2022-Q15",
+   "q": "A program has `isbn = \"102004110\"` and `total = 0`. What are the data types of isbn and total?",
+   "right": "isbn is a string; total is an integer",
+   "wrong": [
+    "Both are integers",
+    "isbn is an integer; total is a string",
+    "Both are strings"
+   ],
+   "why": "The quotes make \"102004110\" a string even though it holds digits; total = 0 has no quotes, so it is an integer. A data type is the kind of value, which decides what can be done with it.",
+   "hook": "Quotes make a string, even of digits.",
+   "keys": [
+    "The quotes make",
+    "the kind of value"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(iii):1",
+   "from": "2022-Q15",
+   "q": "With `isbn = \"102004110\"`, a loop runs `total = total + int(isbn[10-i]) * i`. What is int() for here?",
+   "right": "Turning a digit character into an integer",
+   "wrong": [
+    "Rounding the result down to a whole number",
+    "Checking that the character is a digit",
+    "Turning the whole isbn into one number"
+   ],
+   "why": "isbn is a string, so isbn[10-i] is one character such as \"2\". int() converts it to the integer 2 on each pass, so it can be multiplied by its position i and added to total.",
+   "hook": "Characters can't do sums: convert them with int() first.",
+   "keys": [
+    "int() converts it to the integer 2 on each pass"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(iii):2",
+   "from": "2022-Q15",
+   "q": "With `isbn = \"102004110\"` and `total = 0`, what happens if int() is left out, so the loop runs `total = total + isbn[10-i] * i`?",
+   "right": "A TypeError: can't add an int and a str",
+   "wrong": [
+    "The same total: Python converts for you",
+    "total becomes the digits joined up",
+    "A SyntaxError before the program runs"
+   ],
+   "why": "isbn[10-i] * i repeats the character (\"1\" * 10 is \"1111111111\"), and 0 + \"1111111111\" tries to add an int to a string, so Python stops with a TypeError when it runs.",
+   "hook": "A digit in quotes is text: \"2\" * 3 is \"222\", not 6.",
+   "keys": [
+    "tries to add an int to a string"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(iv):1",
+   "from": "2022-Q15",
+   "q": "In `for i in range(10, 1, -1): total = total + int(isbn[10-i]) * i`, i takes the values 10, 9, 8, … 2. How is i used?",
+   "right": "As each digit's position, the multiplier",
+   "wrong": [
+    "As the digit itself, added to total",
+    "As the check digit printed at the end",
+    "As the length of the isbn string"
+   ],
+   "why": "i is the digit's position: the digit isbn[10-i] is multiplied by i. Through 10-i it is also the index, so the 1st digit (index 0) is ×10, the 2nd ×9, down to the 9th ×2.",
+   "hook": "Weight = position: each digit times where it sits.",
+   "keys": [
+    "i is the digit's position",
+    "Through 10-i it is also the index"
+   ]
+  },
+  {
+   "id": "2022-Q15:(b)(iv):2",
+   "from": "2022-Q15",
+   "q": "isbn = \"102004110\" and the loop is `for i in range(10, 1, -1): total = total + int(isbn[10-i]) * i`. On the first pass, i = 10. Which character does `isbn[10-i]` give?",
+   "right": "\"1\", the first digit (index 0)",
+   "wrong": [
+    "\"0\", the second digit (index 1)",
+    "\"0\", the last digit (index 8)",
+    "An IndexError: there is no index 10"
+   ],
+   "why": "10 − 10 = 0 and indexes start at 0, so isbn[0] is the first character, \"1\". As i drops to 2, 10-i rises to 8, the last index of the 9-character string.",
+   "hook": "Indexes start at 0: the first character is s[0].",
+   "keys": [
+    "10 − 10 = 0",
+    "the last index"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(ii):1",
+   "from": "2022-Q15",
+   "q": "A program sets `isbn = 102004110` and `isbn1 = isbn`, then loops `digit = isbn % 10; total = total + digit*i; isbn = isbn//10`, and at the end prints isbn1. Why is isbn1 needed?",
+   "right": "It keeps the original, as isbn changes",
+   "wrong": [
+    "It holds the check digit for printing",
+    "It counts the passes of the loop",
+    "It is a string copy for slicing"
+   ],
+   "why": "isbn // 10 removes a digit each pass, so isbn ends at 0. isbn1 saved a copy of the original number first, so the print at the end can still show 102004110.",
+   "hook": "Changing a variable? Save a copy first if you need the original later.",
+   "keys": [
+    "isbn ends at 0",
+    "saved a copy of the original number first"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(ii):2",
+   "from": "2022-Q15",
+   "q": "`isbn = 102004110`, then `for i in range(2, 11):` runs `digit = isbn % 10; isbn = isbn // 10`. What is isbn after the loop?",
+   "right": "0",
+   "wrong": [
+    "102004110",
+    "1",
+    "10"
+   ],
+   "why": "The loop runs 9 times (i = 2 to 10) and each // 10 drops one of the 9 digits: …, 10, 1, 0. So isbn ends at 0, which is why the program keeps a copy in isbn1.",
+   "hook": "range(2, 11) stops before 11: 9 passes.",
+   "keys": [
+    "each // 10 drops one of the 9 digits",
+    "isbn ends at 0"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(iii):1",
+   "from": "2022-Q15",
+   "q": "What does the Python operator % do? For example, what is 9 % 4?",
+   "right": "The remainder: 9 % 4 is 1",
+   "wrong": [
+    "Floor division: 9 % 4 is 2",
+    "Division: 9 % 4 is 2.25",
+    "Percentage: 9 % of 4 is 0.36"
+   ],
+   "why": "% is the modulus operator: the remainder after dividing. 9 ÷ 4 is 2 remainder 1, so 9 % 4 is 1. In the ISBN program, isbn % 10 gives the last digit.",
+   "hook": "% keeps the remainder; // keeps the whole part.",
+   "keys": [
+    "the remainder after dividing",
+    "isbn % 10 gives the last digit"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(iii):2",
+   "from": "2022-Q15",
+   "q": "What does the Python operator // do? For example, what is 9 // 4?",
+   "right": "Floor division: 9 // 4 is 2",
+   "wrong": [
+    "The remainder: 9 // 4 is 1",
+    "Division: 9 // 4 is 2.25",
+    "It starts a comment, as in Java"
+   ],
+   "why": "// divides and rounds down to a whole number: 9 ÷ 4 = 2.25, so 9 // 4 is 2. In the ISBN program, isbn // 10 drops the last digit. Python comments start with #.",
+   "hook": "% keeps the remainder; // keeps the whole part.",
+   "keys": [
+    "rounds down to a whole number",
+    "isbn // 10 drops the last digit"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(iv):1",
+   "from": "2022-Q15",
+   "q": "Program B: `isbn = \"102004110\"`, reading `isbn[10-i]`. Program C: `isbn = 102004110`, taking `isbn % 10` then `isbn // 10`. Which is a key difference?",
+   "right": "B stores the ISBN as a string, C as an integer",
+   "wrong": [
+    "B stores it as an integer, C as a string",
+    "B gets a different check digit from C",
+    "C needs no loop to get the digits"
+   ],
+   "why": "In B the quotes make isbn a string, so each digit is picked out by its index. In C isbn is an integer, so digits are peeled off with % 10 and // 10. Both give check digit 2.",
+   "hook": "Quotes make a string, even of digits.",
+   "keys": [
+    "the quotes make isbn a string",
+    "peeled off with % 10 and // 10"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(iv):2",
+   "from": "2022-Q15",
+   "q": "Program B reads `isbn[10-i]` with i counting 10 down to 2. Program C takes `isbn % 10`, then `isbn // 10`, with i counting 2 up to 10. In which order does each read the digits?",
+   "right": "B: left to right; C: right to left",
+   "wrong": [
+    "B: right to left; C: left to right",
+    "Both read left to right",
+    "Both read right to left"
+   ],
+   "why": "B's index 10-i goes 0, 1, … 8: first digit to last. C's isbn % 10 takes the last digit each time, then // 10 removes it: right to left. So i counts down in B and up in C.",
+   "hook": "% 10 always grabs the last digit.",
+   "keys": [
+    "first digit to last",
+    "right to left"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(v):1",
+   "from": "2022-Q15",
+   "q": "A check digit can catch data entry errors. Which of these is a transposition error?",
+   "right": "Typing 12 as 21",
+   "wrong": [
+    "Typing 11 as 22",
+    "Typing 1 as 2",
+    "Typing the letter O for 0"
+   ],
+   "why": "A transposition error swaps two neighbouring digits: 12 typed as 21. With each digit weighted by its position, the total changes, so the check digit no longer matches.",
+   "hook": "Transpose = swap places.",
+   "keys": [
+    "swaps two neighbouring digits",
+    "the check digit no longer matches"
+   ]
+  },
+  {
+   "id": "2022-Q15:(c)(v):2",
+   "from": "2022-Q15",
+   "q": "An ISBN check multiplies each digit by its position, adds the results and divides by 11. Why does it catch two swapped digits when a plain sum wouldn't?",
+   "right": "Each digit is weighted by its position",
+   "wrong": [
+    "The check digit is the sum of the digits",
+    "Swapping digits changes how many there are",
+    "Dividing by 11 always shows a swap"
+   ],
+   "why": "Each digit is multiplied by its position, so swapping two digits changes the weighted total and its remainder ÷ 11. A plain sum stays the same whichever order the digits are in.",
+   "hook": "Weight by position, and order matters.",
+   "keys": [
+    "multiplied by its position",
+    "A plain sum stays the same"
+   ]
+  },
+  {
+   "id": "2023-Q11:(b):1",
+   "from": "2023-Q11",
+   "q": "A username flowchart has the step `first_name = first_name[0:2]`. If first_name is \"Joe\", what does it become?",
+   "right": "\"Jo\"",
+   "wrong": [
+    "\"Joe\"",
+    "\"oe\"",
+    "\"J\""
+   ],
+   "why": "A slice s[a:b] runs from index a up to, but not including, b: [0:2] is indexes 0 and 1, the first two characters, \"Jo\".",
+   "hook": "A slice stops before its end index.",
+   "keys": [
+    "up to, but not including, b"
+   ]
+  },
+  {
+   "id": "2023-Q11:(b):2",
+   "from": "2023-Q11",
+   "q": "Dates of birth are entered as ddmmyyyy, e.g. \"26112003\". What does the step `date_of_birth[4:8]` give?",
+   "right": "\"2003\"",
+   "wrong": [
+    "\"1200\"",
+    "\"12003\"",
+    "\"003\""
+   ],
+   "why": "Indexes start at 0: dd is 0-1, mm is 2-3 and yyyy is 4-7. [4:8] stops before index 8, so it gives the four-digit year, \"2003\".",
+   "hook": "Count from 0, and stop one before the end index.",
+   "keys": [
+    "yyyy is 4-7",
+    "the four-digit year"
+   ]
+  },
+  {
+   "id": "2023-Q11:(b):3",
+   "from": "2023-Q11",
+   "q": "The step `username = first_name + surname + date_of_birth` runs with \"Jo\", \"Soap\" and \"2003\". What is username?",
+   "right": "\"JoSoap2003\"",
+   "wrong": [
+    "\"Jo, Soap, 2003\"",
+    "An error: + only adds numbers",
+    "[\"Jo\", \"Soap\", \"2003\"]"
+   ],
+   "why": "+ between strings is concatenation: it joins them end to end, with no spaces or commas added, so \"Jo\" + \"Soap\" + \"2003\" is \"JoSoap2003\".",
+   "hook": "String + string: glued together, no spaces added.",
+   "keys": [
+    "joins them end to end"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(i):1",
+   "from": "2023-Q13",
+   "q": "Digital working hubs with high-speed internet open in rural Irish towns. Which is an argument in support of them, for the community?",
+   "right": "People can work locally instead of leaving",
+   "wrong": [
+    "Well-paid newcomers could push up house prices",
+    "More people could strain local schools",
+    "Hubs need high-speed internet connections"
+   ],
+   "why": "People who commuted or moved to a city for work can now work in their own area, so families stay and spend locally, keeping the community and its businesses alive.",
+   "hook": "Say who it affects and how: the point, then its effect.",
+   "keys": [
+    "work in their own area",
+    "spend locally"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(i):2",
+   "from": "2023-Q13",
+   "q": "Digital working hubs open in rural Irish towns. Which is an argument against them, for the local community?",
+   "right": "Rising house prices could price out locals",
+   "wrong": [
+    "Local shops get more customers",
+    "Fewer young people need to emigrate",
+    "Remote workers get reliable IT facilities"
+   ],
+   "why": "Well-paid remote workers moving in can push up house prices and rents, so young local people may no longer afford to live in their own community.",
+   "hook": "Say who it affects and how: the point, then its effect.",
+   "keys": [
+    "push up house prices and rents"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(i):3",
+   "from": "2023-Q13",
+   "q": "Which is another argument against rural digital hubs, about the community's services and way of life?",
+   "right": "Newcomers could strain schools and roads",
+   "wrong": [
+    "The hub attracts new people to the area",
+    "It boosts spending in the local economy",
+    "The hub's desks may be empty at weekends"
+   ],
+   "why": "A sudden rise in population can drain the area's infrastructure, such as schools, doctors and roads, and change the local culture and way of life.",
+   "hook": "Say who it affects and how: the point, then its effect.",
+   "keys": [
+    "drain the area's infrastructure"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(i):4",
+   "from": "2023-Q13",
+   "q": "An argument for or against rural digital hubs is worth 4 marks. What does a 4-mark answer need?",
+   "right": "The point and its effect on the community",
+   "wrong": [
+    "Just the point, named in a few words",
+    "A list of several different short points",
+    "A figure copied from the question's stem"
+   ],
+   "why": "Very good earns 4, fair 2: explain the effect on the community, e.g. families stay, so local shops and schools survive, not just name the point.",
+   "hook": "Point, then 'so…': the effect is where the marks are.",
+   "keys": [
+    "explain the effect on the community"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(ii):1",
+   "from": "2023-Q13",
+   "q": "The Government will use computer modelling to plan where to open new digital hubs. A student suggests collecting each area's population. Which justification earns the marks?",
+   "right": "It predicts demand, showing if a hub is viable",
+   "wrong": [
+    "Population figures are easy to find online",
+    "Every town in Ireland deserves a hub",
+    "It is a number, so it is easy to store"
+   ],
+   "why": "The model can use population to predict how many people would use a hub there, so the Government can tell whether a new hub is viable and whether local services could cope.",
+   "hook": "Justify a data item by what the model decides with it.",
+   "keys": [
+    "predict how many people would use a hub",
+    "viable"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(iii):1",
+   "from": "2023-Q13",
+   "q": "Digital hubs provide assistive technology. Which one reads aloud the text, buttons and menus on the screen for a blind user?",
+   "right": "Screen reader",
+   "wrong": [
+    "Screen magnifier",
+    "Speech recognition",
+    "Braille keyboard"
+   ],
+   "why": "A screen reader is software that reads out what is on the screen, so a person who is blind or has a severe visual impairment can hear it and work the computer from the keyboard.",
+   "hook": "Match the technology to the need: sight, hearing, movement.",
+   "keys": [
+    "reads out what is on the screen"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(iii):2",
+   "from": "2023-Q13",
+   "q": "A hub user cannot use their hands because of paralysis. Which assistive technology lets them control the computer?",
+   "right": "Sip-and-puff device",
+   "wrong": [
+    "Screen reader",
+    "Screen magnifier",
+    "Braille keyboard"
+   ],
+   "why": "A sip-and-puff device is a tube the user sips or puffs into to send commands, so someone who can't use their hands can still control the computer.",
+   "hook": "Match the technology to the need: sight, hearing, movement.",
+   "keys": [
+    "sips or puffs into to send commands"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(iii):3",
+   "from": "2023-Q13",
+   "q": "A hub user with low vision can see the screen but struggles to read small text and icons. Which assistive technology suits them best?",
+   "right": "Screen magnifier",
+   "wrong": [
+    "Sip-and-puff device",
+    "Speech recognition",
+    "Word prediction software"
+   ],
+   "why": "A screen magnifier enlarges part of the screen, so a partially sighted user who can still see can read small text and icons. A screen reader suits someone who can't see it at all.",
+   "hook": "Match the technology to the need: sight, hearing, movement.",
+   "keys": [
+    "enlarges part of the screen"
+   ]
+  },
+  {
+   "id": "2023-Q13:(a)(iii):4",
+   "from": "2023-Q13",
+   "q": "What does speech recognition software do for a hub user with a physical disability?",
+   "right": "Lets them type and give commands by voice",
+   "wrong": [
+    "Reads the screen's text aloud to them",
+    "Makes the text on the screen larger",
+    "Predicts words as they type them"
+   ],
+   "why": "Speech recognition turns the user's spoken words into text and commands, so someone who can't use a keyboard or mouse can dictate and control the computer by voice.",
+   "hook": "Speech recognition is input (you speak); a screen reader is output (it speaks).",
+   "keys": [
+    "turns the user's spoken words into text and commands"
+   ]
+  },
+  {
+   "id": "2023-Q13:(c):1",
+   "from": "2023-Q13",
+   "q": "Gardaí may be given powers to use Facial Recognition Software (FRS). Which is an argument for its use in law enforcement?",
+   "right": "It scans hours of CCTV footage in minutes",
+   "wrong": [
+    "Innocent people may be wrongly identified",
+    "Faces are scanned in public without consent",
+    "It is less accurate for some groups"
+   ],
+   "why": "Video surveillance is already used. FRS can search the footage far faster than Gardaí watching it manually, so suspects are identified rapidly.",
+   "hook": "For: speed and results. Against: privacy, errors, bias.",
+   "keys": [
+    "far faster than Gardaí watching it manually"
+   ]
+  },
+  {
+   "id": "2023-Q13:(c):2",
+   "from": "2023-Q13",
+   "q": "The ICCL opposes Gardaí using Facial Recognition Software. Which is an argument against it on privacy grounds?",
+   "right": "Faces are scanned and kept without consent",
+   "wrong": [
+    "It identifies criminals more rapidly",
+    "It could lead to more convictions",
+    "GDPR and codes of practice limit misuse"
+   ],
+   "why": "Everyone in a public space has their face scanned without consent. Who owns that data, how long it is kept and what it can be used for are serious privacy and data-protection risks.",
+   "hook": "For: speed and results. Against: privacy, errors, bias.",
+   "keys": [
+    "without consent",
+    "privacy and data-protection risks"
+   ]
+  },
+  {
+   "id": "2023-Q13:(c):3",
+   "from": "2023-Q13",
+   "q": "A facial recognition system used by police was trained mostly on photos of white men. What is the likely problem?",
+   "right": "It's less accurate for other groups: bias",
+   "wrong": [
+    "None: it works equally well on everyone",
+    "Its programmers wrote biased rules into it",
+    "It only makes errors in poor lighting"
+   ],
+   "why": "AI learns from its training data. Trained mostly on white men, it is less accurate on other demographics, so innocent people in those groups are misidentified more often: discrimination.",
+   "hook": "AI bias comes from the training data, not from a rule someone wrote.",
+   "keys": [
+    "learns from its training data",
+    "less accurate on other demographics"
+   ]
+  },
+  {
+   "id": "2023-Q13:(c):4",
+   "from": "2023-Q13",
+   "q": "One argument for Gardaí using Facial Recognition Software is that it saves time searching CCTV. Which second argument for it would also score?",
+   "right": "More convictions and less crime",
+   "wrong": [
+    "It finds suspects in footage faster",
+    "It speeds up reviewing video by hand",
+    "Innocent people may be misidentified"
+   ],
+   "why": "Equivalent arguments score only once. Faster searching is one point; a different one is the outcome: quicker identification leads to more convictions and may deter crime.",
+   "hook": "Two arguments must be two different ideas, not one idea twice.",
+   "keys": [
+    "Equivalent arguments score only once",
+    "more convictions"
+   ]
+  },
+  {
+   "id": "2023-Q15:(b)(ii):1",
+   "from": "2023-Q15",
+   "q": "binary_search1(v, L) has `return mid` on line 14 and `return len(L)` on line 16. What is the purpose of a return statement?",
+   "right": "End the function and send a result back",
+   "wrong": [
+    "Print the result on the screen",
+    "Go back to the start of the loop",
+    "Restart the function with new values"
+   ],
+   "why": "return ends the function straight away and passes a value back to the code that called it: here, the position where v was found, or len(L) if it wasn't.",
+   "hook": "print shows a value; return hands it back.",
+   "keys": [
+    "ends the function straight away",
+    "passes a value back"
+   ]
+  },
+  {
+   "id": "2023-Q15:(b)(ii):2",
+   "from": "2023-Q15",
+   "q": "A function is `def f(x): return x * 2; print(\"done\")`. What happens when f(3) is called?",
+   "right": "Returns 6; \"done\" never prints",
+   "wrong": [
+    "It prints done, then returns 6",
+    "It prints 6 and then prints done",
+    "It returns 6, then prints done"
+   ],
+   "why": "return ends the function there and then, so any line after it in the function never runs. f(3) sends 6 back to the caller and nothing is printed.",
+   "hook": "Nothing after return runs.",
+   "keys": [
+    "ends the function there and then"
+   ]
+  },
+  {
+   "id": "2023-Q15:(b)(iii):1",
+   "from": "2023-Q15",
+   "q": "binary_search1(v, L) loops `while lo <= hi:`, returning mid when `L[mid] == v`. After the loop, line 16 is `return len(L)`. Why len(L)?",
+   "right": "It signals that v was not found",
+   "wrong": [
+    "It is the index of the last item",
+    "It is the number of comparisons made",
+    "It is the position where v should go"
+   ],
+   "why": "Line 16 is only reached if the loop ends without finding v. Indexes go from 0 to len(L) − 1, so len(L) can never be a real position: it tells the caller 'not found'.",
+   "hook": "An impossible index makes a safe 'not found' signal.",
+   "keys": [
+    "only reached if the loop ends without finding v",
+    "never be a real position"
+   ]
+  },
+  {
+   "id": "2023-Q15:(b)(iii):2",
+   "from": "2023-Q15",
+   "q": "`names = [\"Amir\", \"Dean\", \"Eoin\", \"Helen\", \"Natalia\", \"Steve\", \"Terry\"]`. binary_search1, which returns len(L) when the value isn't found, searches it for \"Zoe\". What does it return?",
+   "right": "7",
+   "wrong": [
+    "6",
+    "-1",
+    "None"
+   ],
+   "why": "The list has 7 names, at indexes 0 to 6. Not finding \"Zoe\", the function returns len(L), which is 7: one past the last index, so it can't be mistaken for a position.",
+   "hook": "An impossible index makes a safe 'not found' signal.",
+   "keys": [
+    "returns len(L), which is 7"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(i):1",
+   "from": "2023-Q15",
+   "q": "A recursive binary search, binary_search2(v, L, lo, hi), has the line `return binary_search2(v, L, lo, mid-1)`. Which property of recursive functions does it show?",
+   "right": "The function calls itself",
+   "wrong": [
+    "This is the base case that stops it",
+    "It is iteration, like a while loop",
+    "It ends the search: v is found"
+   ],
+   "why": "A recursive function calls itself: binary_search2 calls binary_search2 on lines 9 and 11, each time on half the list. Each call's details go onto the call stack.",
+   "hook": "Recursion: calls itself, has a base case, gets closer to it.",
+   "keys": [
+    "calls itself"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(i):2",
+   "from": "2023-Q15",
+   "q": "binary_search2(v, L, lo, hi) starts with `if lo > hi: return len(L)`. Which property of recursive functions is this?",
+   "right": "The base case, which stops the recursion",
+   "wrong": [
+    "The recursive case, where it calls itself",
+    "Input validation of lo and hi",
+    "A loop condition, like while lo <= hi"
+   ],
+   "why": "Every recursive function needs a base case that stops it calling itself. When lo > hi there is nothing left to search, so it returns len(L) without another call.",
+   "hook": "Recursion: calls itself, has a base case, gets closer to it.",
+   "keys": [
+    "a base case that stops it calling itself"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(i):3",
+   "from": "2023-Q15",
+   "q": "binary_search2's recursive calls are `binary_search2(v, L, lo, mid-1)` and `binary_search2(v, L, mid+1, hi)`. Why mid-1 and mid+1, not mid?",
+   "right": "So the range shrinks each call",
+   "wrong": [
+    "So L[mid] is checked a second time",
+    "So the list is sorted as it searches",
+    "No reason: mid would work the same"
+   ],
+   "why": "A recursive function must move towards its base case. L[mid] has already been checked, so mid-1 or mid+1 makes the range smaller every call until lo > hi. With mid it can repeat forever.",
+   "hook": "Recursion: calls itself, has a base case, gets closer to it.",
+   "keys": [
+    "move towards its base case",
+    "smaller every call"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(ii):1",
+   "from": "2023-Q15",
+   "q": "State one advantage of using recursion.",
+   "right": "Short, elegant, readable code",
+   "wrong": [
+    "It always runs faster than a loop",
+    "It uses less memory than a loop",
+    "It never needs a stopping condition"
+   ],
+   "why": "Recursion suits problems that break into smaller copies of themselves, like halving a list, so the code is short, elegant and readable, as in a recursive binary search.",
+   "hook": "Recursion: neat to write, costly to run.",
+   "keys": [
+    "break into smaller copies of themselves",
+    "short, elegant and readable"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(ii):2",
+   "from": "2023-Q15",
+   "q": "State one disadvantage of using recursion.",
+   "right": "Each call uses stack memory, so it's slower",
+   "wrong": [
+    "It can't solve problems that a loop can",
+    "Its code is always longer than a loop",
+    "It only works on sorted lists"
+   ],
+   "why": "Every call keeps its own frame on the call stack, so recursion uses more memory and runs slower than a loop. Too deep, and the stack runs out: a stack overflow crash.",
+   "hook": "Recursion: neat to write, costly to run.",
+   "keys": [
+    "its own frame on the call stack",
+    "stack overflow"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(iii):1",
+   "from": "2023-Q15",
+   "q": "`def binary_search2(v, L, lo, hi)` searches L between indexes lo and hi. `names = [\"Amir\", \"Dean\", \"Eoin\", \"Helen\", \"Natalia\", \"Steve\", \"Terry\"]`. Which line finds Natalia and stores the result?",
+   "right": "`result = binary_search2(\"Natalia\", names, 0, 6)`",
+   "wrong": [
+    "`result = binary_search2(\"Natalia\", names, 0, 7)`",
+    "`result = binary_search2(names, \"Natalia\", 0, 6)`",
+    "`binary_search2(\"Natalia\", names, 0, 6) = result`"
+   ],
+   "why": "Arguments go in the order of the parameters: v, L, lo, hi. The whole list runs from 0 to the last index, len(names)-1, which is 6; 7 is one past the end. result = goes on the left.",
+   "hook": "Match the arguments to the parameters, in order.",
+   "keys": [
+    "in the order of the parameters",
+    "the last index, len(names)-1, which is 6"
+   ]
+  },
+  {
+   "id": "2023-Q15:(c)(iii):2",
+   "from": "2023-Q15",
+   "q": "`names = [\"Amir\", \"Dean\", \"Eoin\", \"Helen\", \"Natalia\", \"Steve\", \"Terry\"]`. binary_search2 returns the index where the value is found. What is stored by `result = binary_search2(\"Natalia\", names, 0, 6)`?",
+   "right": "4",
+   "wrong": [
+    "5",
+    "True",
+    "\"Natalia\""
+   ],
+   "why": "The function returns mid, the index where Natalia is found. Counting from 0: Amir 0, Dean 1, Eoin 2, Helen 3, Natalia 4.",
+   "hook": "A search returns where, not what.",
+   "keys": [
+    "Natalia 4"
+   ]
+  },
+  {
+   "id": "2024-Q14:(b)(i):1",
+   "from": "2024-Q14",
+   "q": "A bubble sort starts with `values = [50, 70, 30, 60, 20]`. What is the data type of the variable values?",
+   "right": "List",
+   "wrong": [
+    "Integer",
+    "Tuple",
+    "Dictionary"
+   ],
+   "why": "Square brackets around comma-separated items make a list: an ordered collection whose items are reached by index. Its items are integers, but values itself is a list.",
+   "hook": "[ ] list, ( ) tuple, { } dictionary.",
+   "keys": [
+    "Square brackets",
+    "values itself is a list"
+   ]
+  },
+  {
+   "id": "2024-Q14:(b)(ii):1",
+   "from": "2024-Q14",
+   "q": "`values = [50, 70, 30, 60, 20]`. What is the index of the element 70?",
+   "right": "1",
+   "wrong": [
+    "2",
+    "70",
+    "4"
+   ],
+   "why": "Python numbers list positions from 0: 50 is index 0, 70 is index 1, 30 index 2, 60 index 3 and 20 index 4.",
+   "hook": "First item, index 0.",
+   "keys": [
+    "from 0",
+    "70 is index 1"
+   ]
+  },
+  {
+   "id": "2024-Q14:(b)(iii):1",
+   "from": "2024-Q14",
+   "q": "`values = [50, 70, 30, 60, 20]`. What does `len(values)` return?",
+   "right": "5",
+   "wrong": [
+    "4",
+    "230",
+    "70"
+   ],
+   "why": "len() returns the number of items in a list. There are five, so len(values) is 5, one more than the last index, 4.",
+   "hook": "len counts the items; the last index is len − 1.",
+   "keys": [
+    "the number of items"
+   ]
+  },
+  {
+   "id": "2024-Q14:(b)(iv):1",
+   "from": "2024-Q14",
+   "q": "`values = [50, 70, 30, 60, 20]`. What does the slice `values[2:4]` return?",
+   "right": "[30, 60]",
+   "wrong": [
+    "[30, 60, 20]",
+    "[70, 30]",
+    "[70, 30, 60]"
+   ],
+   "why": "values[2:4] starts at index 2 and stops before index 4, taking indexes 2 and 3: 30 and 60. So it returns the list [30, 60].",
+   "hook": "A slice stops before its end index: [2:4] is two items.",
+   "keys": [
+    "stops before index 4"
+   ]
+  },
+  {
+   "id": "2024-Q14:(b)(v):1",
+   "from": "2024-Q14",
+   "q": "`values = [50, 70, 30, 60, 20]`. Why does the expression `values[5]` cause a runtime error?",
+   "right": "Index 5 is out of bounds: they go 0 to 4",
+   "wrong": [
+    "5 is not one of the values in the list",
+    "Lists can't be indexed by a number",
+    "It's a syntax error, found before running"
+   ],
+   "why": "values has 5 items, indexes 0 to 4. values[5] asks for a sixth item that isn't there: the line is valid Python, but it fails when it runs, with an IndexError.",
+   "hook": "n items: indexes 0 to n − 1.",
+   "keys": [
+    "indexes 0 to 4",
+    "IndexError"
+   ]
+  },
+  {
+   "id": "2025-Q14:(a)(i):1",
+   "from": "2025-Q14",
+   "q": "Line 1 of Euclid's GCD program is `def gcd(a, b):`. What is the purpose of the def keyword?",
+   "right": "It defines a function called gcd",
+   "wrong": [
+    "It calls the function gcd",
+    "It returns the GCD of a and b",
+    "It sets default values for a and b"
+   ],
+   "why": "def introduces a function definition: its name, gcd, its parameters a and b, then the indented body. The body only runs when the function is called, as in gcd(45,18).",
+   "hook": "def defines; gcd(45, 18) calls.",
+   "keys": [
+    "introduces a function definition",
+    "only runs when the function is called"
+   ]
+  },
+  {
+   "id": "2025-Q14:(a)(iii):1",
+   "from": "2025-Q14",
+   "q": "Euclid's GCD by subtraction repeats `while a != b:`, taking the smaller number from the larger each time. Why would a for loop not suit this algorithm?",
+   "right": "The number of passes isn't known in advance",
+   "wrong": [
+    "A for loop can't change a and b inside it",
+    "A while loop always runs faster",
+    "A for loop can only count upwards"
+   ],
+   "why": "A for loop needs its count up front. Here the number of subtractions depends on a and b and isn't known until a == b, so a while loop that repeats until a != b is false is needed.",
+   "hook": "Known count: for. Until something happens: while.",
+   "keys": [
+    "needs its count up front",
+    "isn't known until a == b"
+   ]
+  },
+  {
+   "id": "2025-Q14:(a)(iii):2",
+   "from": "2025-Q14",
+   "q": "gcd(a, b) runs `while a != b:` taking the smaller from the larger. gcd(45, 18) takes 3 passes. How many passes does gcd(100, 1) take?",
+   "right": "99",
+   "wrong": [
+    "3",
+    "100",
+    "1"
+   ],
+   "why": "Each pass takes 1 from a: 100 → 99 → … → 1, so 99 passes, against 3 for (45, 18). The count depends on the arguments, which is why a while loop is used.",
+   "hook": "Known count: for. Until something happens: while.",
+   "keys": [
+    "99 passes",
+    "The count depends on the arguments"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(i):1",
+   "from": "2025-Q14",
+   "q": "recursive_gcd(a, b) returns a if `b == 0`; otherwise it returns `recursive_gcd(b, a%b)`. What is its base case?",
+   "right": "b == 0: answered directly, so it stops",
+   "wrong": [
+    "The call recursive_gcd(b, a%b)",
+    "The first call, recursive_gcd(45, 18)",
+    "a%b, the remainder"
+   ],
+   "why": "The base case is the simplest version, answered directly with no further call: when b == 0 the GCD is a. It stops the function calling itself forever.",
+   "hook": "Base case: the answer you already know. Recursive case: a smaller copy.",
+   "keys": [
+    "answered directly with no further call",
+    "stops the function calling itself"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(i):2",
+   "from": "2025-Q14",
+   "q": "recursive_gcd(a, b) returns a if `b == 0`; otherwise it returns `recursive_gcd(b, a%b)`. What is its recursive case?",
+   "right": "The call to itself on smaller values",
+   "wrong": [
+    "The check b == 0",
+    "The print that shows the GCD",
+    "The first call, from the main program"
+   ],
+   "why": "The recursive case is the part that calls the function itself on a smaller version of the problem, (b, a%b), getting closer to the base case b == 0 with every call.",
+   "hook": "Base case: the answer you already know. Recursive case: a smaller copy.",
+   "keys": [
+    "calls the function itself on a smaller version"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(ii):1",
+   "from": "2025-Q14",
+   "q": "recursive_gcd(45, 18) returns `recursive_gcd(b, a%b)`. What does `a%b` work out here?",
+   "right": "The remainder of 45 ÷ 18: 9",
+   "wrong": [
+    "45 ÷ 18 rounded down: 2",
+    "45 as a percentage of 18: 250%",
+    "45 ÷ 18: 2.5"
+   ],
+   "why": "% gives the remainder: 45 = 2 × 18 + 9, so 45 % 18 is 9. It is passed as the second argument, so it becomes the new b in the next call.",
+   "hook": "% keeps the remainder; // keeps the whole part.",
+   "keys": [
+    "45 = 2 × 18 + 9",
+    "becomes the new b"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(ii):2",
+   "from": "2025-Q14",
+   "q": "recursive_gcd(a, b) returns `recursive_gcd(b, a%b)`. In the next call, what happens to the current b?",
+   "right": "It becomes the new a",
+   "wrong": [
+    "It stays as the new b",
+    "It is discarded: only a%b goes on",
+    "It is divided into a again"
+   ],
+   "why": "Arguments match parameters by position: b is first, so it becomes the new a; a%b is second, so it becomes the new b. The pair gets smaller every call.",
+   "hook": "Arguments fill parameters in order: first to first, second to second.",
+   "keys": [
+    "match parameters by position"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(ii):3",
+   "from": "2025-Q14",
+   "q": "recursive_gcd(a, b) returns a if `b == 0`; otherwise it returns `recursive_gcd(b, a%b)`. Which calls are made for recursive_gcd(45, 18)?",
+   "right": "(45, 18) → (18, 9) → (9, 0): returns 9",
+   "wrong": [
+    "(45, 18) → (27, 18) → (9, 18) → (9, 9): 9",
+    "(45, 18) → (18, 9) → (9, 0): returns 0",
+    "(45, 18) → (18, 9): returns 9"
+   ],
+   "why": "45 % 18 = 9, so (45, 18) calls (18, 9). 18 % 9 = 0, so that calls (9, 0). Now b == 0, the base case, and a, which is 9, is returned.",
+   "hook": "Trace each call: new a = old b, new b = old a % old b.",
+   "keys": [
+    "45 % 18 = 9",
+    "18 % 9 = 0"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(iii):1",
+   "from": "2025-Q14",
+   "q": "To find the GCD of very large numbers on a machine with little RAM, which would you choose, gcd (a while loop) or recursive_gcd, in terms of memory?",
+   "right": "gcd: its memory use stays the same",
+   "wrong": [
+    "recursive_gcd: it has fewer lines of code",
+    "recursive_gcd: each call frees the last",
+    "Either: both use the same memory"
+   ],
+   "why": "gcd's while loop reuses the same two variables, so its memory stays constant. Each call of recursive_gcd adds a frame to the call stack, so memory grows with every call.",
+   "hook": "Loop: one set of variables. Recursion: a new set every call.",
+   "keys": [
+    "reuses the same two variables",
+    "adds a frame to the call stack"
+   ]
+  },
+  {
+   "id": "2025-Q14:(b)(iii):2",
+   "from": "2025-Q14",
+   "q": "Why can a recursive function run out of memory when a loop doing the same job doesn't?",
+   "right": "Each unfinished call keeps a stack frame",
+   "wrong": [
+    "Each call makes a copy of the program",
+    "Recursion saves every value to disk",
+    "Loops use no memory for variables"
+   ],
+   "why": "Every call that hasn't finished keeps a stack frame holding its own a and b. Deep recursion piles up frames until the stack runs out: a stack overflow. A loop just updates one set.",
+   "hook": "Loop: one set of variables. Recursion: a new set every call.",
+   "keys": [
+    "keeps a stack frame",
+    "a stack overflow"
+   ]
+  },
+  {
+   "id": "2025-Q15:(a)(i):1",
+   "from": "2025-Q15",
+   "q": "A model of driving test results uses the columns ID, Gender, Age, Transmission, Instructor experience (years) and Test outcome (PASS/FAIL). What is the model's output variable?",
+   "right": "Test outcome",
+   "wrong": [
+    "ID",
+    "Instructor experience (years)",
+    "Transmission"
+   ],
+   "why": "The output variable is the result the model predicts from the inputs: whether a candidate passes or fails, the Test outcome column.",
+   "hook": "Inputs go in and can be changed; the output is what you predict.",
+   "keys": [
+    "the result the model predicts"
+   ]
+  },
+  {
+   "id": "2025-Q15:(a)(ii):1",
+   "from": "2025-Q15",
+   "q": "A model of driving test results uses the columns ID, Gender, Age, Transmission, Instructor experience (years) and Test outcome (PASS/FAIL). Which are two input variables?",
+   "right": "Age and Transmission",
+   "wrong": [
+    "ID and Age",
+    "Gender and Test outcome",
+    "ID and Test outcome"
+   ],
+   "why": "Input variables are factors that might affect the result: gender, age, transmission and instructor experience. ID only labels a row, and Test outcome is the output.",
+   "hook": "Inputs go in and can be changed; the output is what you predict.",
+   "keys": [
+    "factors that might affect the result",
+    "ID only labels a row"
+   ]
+  },
+  {
+   "id": "2025-Q15:(a)(iv):1",
+   "from": "2025-Q15",
+   "q": "A model predicts driving test outcomes from gender, age, transmission and instructor experience. Which additional variable would enhance it?",
+   "right": "Number of lessons taken",
+   "wrong": [
+    "The candidate's ID number",
+    "Instructor experience in months",
+    "Whether they passed or failed"
+   ],
+   "why": "A good extra variable plausibly changes the result and isn't already in the table: lessons taken, previous attempts, the weather or the time of day of the test.",
+   "hook": "New variables: new factors, not new labels or repeats.",
+   "keys": [
+    "plausibly changes the result",
+    "isn't already in the table"
+   ]
+  },
+  {
+   "id": "2025-Q15:(a)(iv):2",
+   "from": "2025-Q15",
+   "q": "A driving test model already uses gender, age, transmission and instructor experience. Which pair of variables would enhance it?",
+   "right": "Previous attempts and the weather",
+   "wrong": [
+    "Age and transmission",
+    "Candidate's name and ID number",
+    "Test outcome and instructor experience"
+   ],
+   "why": "Previous attempts and the weather on the day could affect whether someone passes and aren't columns yet. Age and transmission are already inputs; names and IDs only label people.",
+   "hook": "New variables: new factors, not new labels or repeats.",
+   "keys": [
+    "aren't columns yet"
+   ]
+  },
+  {
+   "id": "2025-Q15:(b)(i):1",
+   "from": "2025-Q15",
+   "q": "George Box: \"All models are wrong, but some are useful.\" Which is a limitation of modelling and simulation?",
+   "right": "Models simplify, so never match reality",
+   "wrong": [
+    "Scenarios can be tested safely and cheaply",
+    "They help reveal patterns and relationships",
+    "They can only be built on a computer"
+   ],
+   "why": "A model is an abstraction: it leaves out details of the real system, and its assumptions or data may be imperfect, so its predictions are never exactly right. That is why it is 'wrong'.",
+   "hook": "Wrong: it leaves things out. Useful: it can still predict.",
+   "keys": [
+    "leaves out details of the real system"
+   ]
+  },
+  {
+   "id": "2025-Q15:(b)(i):2",
+   "from": "2025-Q15",
+   "q": "George Box: \"All models are wrong, but some are useful.\" Which is a benefit of modelling and simulation?",
+   "right": "'What if' scenarios tested safely, cheaply",
+   "wrong": [
+    "It gives exactly the real-world result",
+    "It removes the need for real data",
+    "Its assumptions always hold true"
+   ],
+   "why": "A model is 'useful' because changes, like new traffic-light timings, can be tried on it safely and cheaply first, and it helps predict outcomes and understand patterns.",
+   "hook": "Wrong: it leaves things out. Useful: it can still predict.",
+   "keys": [
+    "safely and cheaply"
+   ]
+  },
+  {
+   "id": "2025-Q15:(b)(iii):1",
+   "from": "2025-Q15",
+   "q": "How could modelling and simulation be used to improve traffic management in a city?",
+   "right": "Simulate traffic to find jams and tune lights",
+   "wrong": [
+    "Fit every car with a speed camera",
+    "Close the busiest roads at rush hour",
+    "Count the cars once and publish the total"
+   ],
+   "why": "A simulation of vehicles moving through the junctions shows where congestion builds up, and new traffic-signal timings can be tested on it before the real lights are changed.",
+   "hook": "Problem, what the model simulates, the better outcome.",
+   "keys": [
+    "tested on it before the real lights are changed"
+   ]
+  },
+  {
+   "id": "2025-Q15:(b)(iii):2",
+   "from": "2025-Q15",
+   "q": "How could modelling and simulation help with an environmental problem such as climate change?",
+   "right": "Simulate emissions to compare policies",
+   "wrong": [
+    "Plant trees wherever there is space",
+    "Record today's temperature in each county",
+    "Ban all cars from city centres"
+   ],
+   "why": "A climate model simulates how emissions affect temperatures and flooding, so the effect of different policies can be predicted and the best one chosen before acting.",
+   "hook": "Problem, what the model simulates, the better outcome.",
+   "keys": [
+    "the effect of different policies can be predicted"
+   ]
+  },
+  {
+   "id": "2025-Q15:(b)(iii):3",
+   "from": "2025-Q15",
+   "q": "How could modelling and simulation be used to improve outcomes in education?",
+   "right": "Simulate teaching methods to see what works",
+   "wrong": [
+    "Give every student a laptop for class",
+    "Move every exam online to save time",
+    "Record each student's grades once a year"
+   ],
+   "why": "Simulating different teaching methods or learning environments, e.g. a virtual classroom, shows which approach best improves engagement and results before schools change.",
+   "hook": "Problem, what the model simulates, the better outcome.",
+   "keys": [
+    "shows which approach best improves engagement and results"
+   ]
+  },
+  {
+   "id": "2025-Q15:(b)(iii):4",
+   "from": "2025-Q15",
+   "q": "Describe how modelling could address a problem in an area such as mental wellbeing (4 marks). What should the description include?",
+   "right": "Problem, what's simulated, the outcome",
+   "wrong": [
+    "Just the name of the area chosen",
+    "A list of modelling software to use",
+    "Why the area matters to society today"
+   ],
+   "why": "Each area is worth 4: name a problem (e.g. anxiety), say what the model would simulate (stress, sleep, social contact) and the improved outcome (well-targeted supports).",
+   "hook": "Problem, what the model simulates, the better outcome.",
+   "keys": [
+    "name a problem",
+    "what the model would simulate",
+    "the improved outcome"
+   ]
+  },
+  {
+   "id": "2025-Q15:(c)(i):1",
+   "from": "2025-Q15",
+   "q": "A health agency builds an agent-based model to simulate how an infectious disease spreads in a school. What are the agents in the model?",
+   "right": "Each student and teacher",
+   "wrong": [
+    "The classrooms and the canteen",
+    "The disease itself",
+    "The health agency's staff"
+   ],
+   "why": "In an agent-based model every individual is an agent with its own attributes, e.g. infected or vaccinated: each student and teacher. The classrooms and canteen are where they meet.",
+   "hook": "Agents = individuals with attributes and rules.",
+   "keys": [
+    "every individual is an agent with its own attributes"
+   ]
+  },
+  {
+   "id": "2025-Q15:(c)(i):2",
+   "from": "2025-Q15",
+   "q": "A health agency builds an agent-based model to simulate how an infectious disease spreads in a school. How does the infection spread in the simulation?",
+   "right": "Rules decide if it passes on when agents meet",
+   "wrong": [
+    "A fixed number are infected each day",
+    "The programmer infects agents one by one",
+    "It copies last year's real spread"
+   ],
+   "why": "The agents move between classrooms, the canteen and corridors. When they meet, rules on contact time, distance and masks decide whether the infection passes on, and the spread emerges.",
+   "hook": "Agents = individuals with attributes and rules.",
+   "keys": [
+    "rules on contact time, distance and masks"
+   ]
+  },
+  {
+   "id": "2025-Q15:(c)(ii):1",
+   "from": "2025-Q15",
+   "q": "A health agency builds an agent-based model to simulate how an infectious disease spreads in a school. Which is an emergent behaviour it could reveal?",
+   "right": "Clusters of infection in crowded corridors",
+   "wrong": [
+    "Each agent has an 'infected' attribute",
+    "A rule that masks halve the risk",
+    "The canteen holds 200 students"
+   ],
+   "why": "Emergent behaviour is a pattern no single rule describes: clusters of infection appear in crowded places from many individual contacts, though no rule mentions clusters.",
+   "hook": "Emergent: nobody programmed it; it appears from the crowd.",
+   "keys": [
+    "a pattern no single rule describes"
+   ]
+  },
+  {
+   "id": "2025-Q15:(c)(iii):1",
+   "from": "2025-Q15",
+   "q": "A health agency builds an agent-based model to simulate how an infectious disease spreads in a school. Which is a strategy it could test to reduce infections?",
+   "right": "Staggered lunch breaks to cut crowding",
+   "wrong": [
+    "Counting the infections each day",
+    "Running the simulation more times",
+    "Leaving infected agents out of results"
+   ],
+   "why": "A strategy changes the model's rules or attributes: staggered lunch breaks put fewer students in the canteen at once, so fewer contacts can pass on the infection.",
+   "hook": "Test one change at a time against a baseline.",
+   "keys": [
+    "changes the model's rules or attributes"
+   ]
+  },
+  {
+   "id": "2025-Q15:(c)(iii):2",
+   "from": "2025-Q15",
+   "q": "A school disease simulation tests staggered lunch breaks. How would you measure whether they worked?",
+   "right": "Compare infections with and without them",
+   "wrong": [
+    "Run it once with the breaks and see",
+    "Ask students if they liked the breaks",
+    "Count how many lunch breaks there are"
+   ],
+   "why": "Run the simulation without the change for a baseline, then with it, keeping everything else the same. It worked if the number of infections is lower and the spread stops sooner.",
+   "hook": "Test one change at a time against a baseline.",
+   "keys": [
+    "keeping everything else the same",
+    "the number of infections is lower"
+   ]
+  },
+  {
+   "id": "2025-Q15:(c)(iii):3",
+   "from": "2025-Q15",
+   "q": "Besides a lower infection rate, what else in a school disease simulation would show a containment strategy succeeded?",
+   "right": "The outbreak ends sooner",
+   "wrong": [
+    "More agents get infected faster",
+    "The simulation runs faster",
+    "The model has more variables"
+   ],
+   "why": "Analyse how long the disease takes to stop spreading: if the outbreak dies out sooner with the strategy than without it, the strategy has worked.",
+   "hook": "Test one change at a time against a baseline.",
+   "keys": [
+    "how long the disease takes to stop spreading"
+   ]
+  }
+ ]
+}
