@@ -1474,7 +1474,7 @@
           "q": "Explain why each of the following are not valid Eircodes.\n\nGA5 AOK1",
           "ask": "Say which Eircode rule GA5 AOK1 breaks.",
           "marks": 1,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -1525,7 +1525,7 @@
           "q": "X234 Y56",
           "ask": "Say which Eircode rule X234 Y56 breaks.",
           "marks": 1,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -1574,7 +1574,7 @@
           "q": "8XT A43Y",
           "ask": "Say which Eircode rule 8XT A43Y breaks.",
           "marks": 1,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -1619,7 +1619,7 @@
           "q": "The intention of the Python code shown below is to implement a validation check for an Eircode.\n```python\ndef is_valid_eircode(test_eircode):\n\n# This function checks whether 'test_eircode' is a valid Eircode or not\n# It returns True if 'test_eircode' is a valid Eircode. False otherwise.\n\n# Uses:\n#    s.isalpha() -> True if s contains alphabetic only; False otherwise\n#    s.idigit() -> True if s contains digits only; False otherwise\n#    s.isalnum() -> True if s contains alpha-numeric only; False otherwise\n\n    if not test_eircode[0].isalpha():\n        return False\n\n    # if the second character isn’t a digit or the third character isn’t a\n    # digit the Eircode is invalid so return False\n    if ((not test_eircode[1].isdigit()) or (not test_eircode[2].isdigit())):\n        return False\n\n    if not test_eircode[-4:].isalnum():\n        return False\n\n    return True\n```\nWhat is meant by the term ‘validation check’?",
           "ask": "Say what a validation check is.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -1667,7 +1667,7 @@
           "q": "Outline briefly how a test case could be used to test the above code.",
           "ask": "Explain how you would use a test case on this function.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -1716,7 +1716,7 @@
           "q": "Two types of testing that could be performed on the code are unit testing and system testing. Distinguish between these two types of testing.",
           "ask": "Explain the difference between unit testing and system testing.",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -1779,7 +1779,7 @@
           "q": "This Python code will show that the Eircode, A99 SP@M A1OK, is valid even though it is not. Why does the code indicate that this Eircode is valid?",
           "ask": "Explain why the function wrongly accepts A99 SP@M A1OK.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -1832,7 +1832,7 @@
           "q": "After code has been changed it is important to conduct regression testing. Why is this important?",
           "ask": "Explain why regression testing matters after code changes.",
           "marks": 5,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -1897,7 +1897,7 @@
           "q": "The following questions are based on the code in part (b).\n\nExplain what the following code does:\n```python\nif not test_eircode[0].isalpha():\n    return False\n```",
           "ask": "Explain what these two lines check and do.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -2206,7 +2206,7 @@
           "q": "Explain how the technique of string slicing could be used to provide an alternative to the statement on line 16.\n```python\nif ((not test_eircode[1].isdigit()) or (not test_eircode[2].isdigit())):\n```",
           "ask": "Explain how a slice could replace the two separate digit tests.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -2770,7 +2770,7 @@
           "q": "In the context of mobile devices distinguish clearly between the terms, ‘user interface’ and ‘universal design’.",
           "ask": "Explain the difference between user interface and universal design.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -2819,7 +2819,7 @@
           "q": "State two principles of universal design. For each principle you should describe how it relates to the design of an embedded system of your choice.",
           "ask": "Name two universal design principles and apply each to an embedded system.",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3011,7 +3011,7 @@
           "q": "The market for embedded systems is likely to continue to grow for the foreseeable future as they are seen as key drivers of current and emerging trends in computing such as the Internet of Things (IoT), smart homes, smart cities, drones and surveillance technology.\n\nDiscuss the potential impact of embedded systems on society. In your answer you should provide evidence that you have considered alternative perspectives of any two stakeholders that you think are relevant.",
           "ask": "Discuss how embedded systems affect society from two stakeholders' views.",
           "marks": 8,
-          "chapter": null,
+          "chapter": 11,
           "answer": {
             "type": "none"
           },

@@ -5103,7 +5103,7 @@
           "q": "The Deposit Return Scheme (DRS) was introduced in Ireland in February 2024. It is designed to encourage recycling and reduce litter. Under this scheme, when a consumer buys a drink in a container with the Re-turn logo they are charged a small refundable deposit. The cost of the deposit depends on the size of the container.\n\nContainers can be returned using a Reverse Vending Machine (RVM), such as that shown in Figure 3. The RVM issues a voucher that can be redeemed at the till against store purchases or for a cash deposit refund.\n\nYou are tasked with designing a software application that supports the DRS for a retail environment. The application should manage all stages of the lifecycle of drink containers.\n\nAs project manager one of your first responsibilities will be to assemble your project team. Identify two other roles on the project team and outline two responsibilities you would assign to each role.",
           "ask": "Name two team roles and give each two jobs",
           "marks": 6,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -5711,7 +5711,7 @@
           "q": "Once you have the project team in place you will need to decide on a software development process. State the name of two software development processes available to you.",
           "ask": "Name two software development processes",
           "marks": 2,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -5995,7 +5995,7 @@
           "q": "Choose the software development process that should be used for this project and justify your choice by describing two key features of the methodology you chose.",
           "ask": "Choose a process and describe two of its features",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -6410,7 +6410,7 @@
           "q": "You have identified store staff and customers as two key stakeholders in the system.\n\nFor each stakeholder outline one goal they may want from the system and one benefit they should gain from the system.",
           "ask": "Give a goal and a benefit for store staff and for customers",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -6608,7 +6608,7 @@
           "q": "State the name of one other stakeholder of the system once it goes live.",
           "ask": "Name one more stakeholder",
           "marks": 1,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -7038,7 +7038,7 @@
           "q": "Suggest two ways artificial intelligence (AI) technology could be used in the DRS application.",
           "ask": "Suggest two uses of AI in the DRS app",
           "marks": 6,
-          "chapter": null,
+          "chapter": 11,
           "answer": {
             "type": "fields",
             "fields": [
@@ -7393,7 +7393,7 @@
           "q": "You are keen to adopt a user-centred approach to the design of the system and ensure that it provides an inclusive user experience for all users.\n\nRead the following scenario and answer the question that follows.\n\nScenario: A visually impaired user needs assistance in identifying containers and navigating the DRS application.\n\nIdentify and explain two appropriate assistive technology solutions that could be used in the DRS system to enhance accessibility for this user.",
           "ask": "Name two assistive technologies for a visually impaired user and explain them",
           "marks": 6,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -7771,7 +7771,7 @@
           "q": "The system will need to be thoroughly tested before going live. This will include unit testing and functional testing. Distinguish between unit testing and functional testing.",
           "ask": "Explain how unit testing differs from functional testing",
           "marks": 5,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 2,

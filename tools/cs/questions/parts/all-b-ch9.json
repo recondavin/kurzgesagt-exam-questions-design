@@ -1,0 +1,429 @@
+{
+  "chapter": 9,
+  "title": "Programming",
+  "questions": [
+    {
+      "id": "2022-Q1",
+      "year": 2022,
+      "q": 1,
+      "section": "A",
+      "total": 5,
+      "pages": [
+        3
+      ],
+      "topic": "Output of a function call",
+      "sub": "output",
+      "stem": "",
+      "fig": "A 13-line Python program: a function func(a) that adds 1 to a, sets b = 15, prints a and b and returns a; the main program sets a = 5 and b = 10, prints a, runs b = func(a), then prints a and b. An empty Output box.",
+      "parts": [
+        {
+          "l": "",
+          "q": "What is the output of the following Python program?",
+          "program": "def func(a):\n    a = a + 1\n    b = 15\n    print(a)\n    print(b)\n    return(a)\n\na = 5\nb = 10\nprint(a)\nb = func(a)\nprint(a)\nprint(b)",
+          "ask": "Write the lines the program prints, in order.",
+          "marks": 5,
+          "chapter": 9,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Line 1",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "5"
+                }
+              },
+              {
+                "label": "Line 2",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "6"
+                }
+              },
+              {
+                "label": "Line 3",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "15"
+                }
+              },
+              {
+                "label": "Line 4",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "5"
+                }
+              },
+              {
+                "label": "Line 5",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "6"
+                }
+              }
+            ]
+          },
+          "scheme": "Output 5, 6, 15, 5, 6, one value per line. Each correct response in the correct order 1 mark.",
+          "model": "5\n6\n15\n5\n6",
+          "idea": {
+            "title": "Local variables",
+            "text": "A variable given a value inside a function is local: it belongs to that function only, even when it has the same name as one outside. So the a and b inside func are separate from the a and b of the main program, and only the value the function returns comes back out.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Python skips the function definition and starts at line 8: a is 5 and b is 10. Line 10 prints a, so the first line is 5.",
+              "math": [],
+              "code": "a = 5\nb = 10\nprint(a)",
+              "vis": null,
+              "codeHl": [
+                3
+              ]
+            },
+            {
+              "say": "Line 11 calls func(a), passing in the value 5. Inside the function a is a new local variable: a = a + 1 makes it 6, and b = 15 is a new local b.",
+              "math": [],
+              "code": "def func(a):\n    a = a + 1\n    b = 15",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Lines 4 and 5 print the function's own a and b: 6, then 15.",
+              "math": [],
+              "code": "    print(a)\n    print(b)\n    return(a)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "The function returns 6 and line 11 stores it in the main program's b. The main a was never changed: the function changed only its own copy.",
+              "math": [],
+              "code": "b = func(a)",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Line 12 prints the main a, still 5, and line 13 prints b, now 6. Output: 5, 6, 15, 5, 6.",
+              "math": [],
+              "code": "print(a)\nprint(b)",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            }
+          ],
+          "tip": "Write one value per line in the order they are printed: each correct line in the right place earns a mark."
+        }
+      ]
+    },
+    {
+      "id": "2023-Q1",
+      "year": 2023,
+      "q": 1,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        3
+      ],
+      "topic": "Data types",
+      "sub": "coding",
+      "stem": "",
+      "fig": "A two-column table: Column A (Value) lists Ciara, 255, 083-1234567, 1.5, 1.7, 1.2, 0.9, 1.3, False and −99.99; Column B (Data Type) is empty.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Enter the appropriate data type in Column B to match the values in Column A.",
+          "ask": "Name the data type of each value.",
+          "marks": 6,
+          "chapter": 9,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Ciara",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "String",
+                  "accept": [
+                    "str"
+                  ]
+                }
+              },
+              {
+                "label": "255",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "Integer",
+                  "accept": [
+                    "int"
+                  ]
+                }
+              },
+              {
+                "label": "083-1234567",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "String",
+                  "accept": [
+                    "str"
+                  ]
+                }
+              },
+              {
+                "label": "1.5, 1.7, 1.2, 0.9, 1.3",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "List",
+                  "accept": [
+                    "array",
+                    "list of floats",
+                    "array of floats",
+                    "list/array"
+                  ]
+                }
+              },
+              {
+                "label": "False",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "Boolean",
+                  "accept": [
+                    "bool"
+                  ]
+                }
+              },
+              {
+                "label": "−99.99",
+                "marks": 1,
+                "answer": {
+                  "type": "text",
+                  "value": "Float",
+                  "accept": [
+                    "real",
+                    "floating point",
+                    "floating-point",
+                    "float/real"
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Ciara: String/str; 255: int/integer; 083-1234567: String/str; 1.5, 1.7, 1.2, 0.9, 1.3: List/array; False: Boolean/Bool; −99.99: Float/real. Each correct response 1 mark.",
+          "model": "Ciara: String; 255: Integer; 083-1234567: String; 1.5, 1.7, 1.2, 0.9, 1.3: List; False: Boolean; −99.99: Float",
+          "idea": {
+            "title": "Data types",
+            "text": "A data type says what kind of value a variable holds and what can be done with it: a string is text, an integer a whole number, a float a number with a decimal point, a Boolean is True or False, and a list holds several values in order.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Ciara is a name, made of letters: text is a String.",
+              "math": [],
+              "code": "name = \"Ciara\"\nprint(type(name))    # <class 'str'>",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "For numbers, look for a decimal point: 255 is a whole number, an Integer; −99.99 has a decimal point, so it is a Float (the minus sign only makes it negative).",
+              "math": [],
+              "code": "print(type(255))     # <class 'int'>\nprint(type(-99.99))  # <class 'float'>",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "083-1234567 is a phone number. It starts with 0 and has a dash, and you never do sums with it, so it is stored as a String.",
+              "math": [],
+              "code": "phone = \"083-1234567\"\nprint(type(phone))   # <class 'str'>",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "1.5, 1.7, 1.2, 0.9, 1.3 is several values in order, separated by commas: a List (an array).",
+              "math": [],
+              "code": "heights = [1.5, 1.7, 1.2, 0.9, 1.3]\nprint(type(heights)) # <class 'list'>",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "False is one of the only two Boolean values, True and False.",
+              "math": [],
+              "code": "print(type(False))   # <class 'bool'>",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "A phone number is a String, not an Integer: as a number the leading 0 would be lost and the dash isn't allowed."
+        }
+      ]
+    },
+    {
+      "id": "2023-Q7",
+      "year": 2023,
+      "q": 7,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        6
+      ],
+      "topic": "Trace table: a while loop",
+      "sub": "output",
+      "stem": "",
+      "fig": "A six-line Python program (x = 10, y = 5, then while x >= y: x = x - 1, y = y + 1) and a trace table with columns x and y, its first row 10 and 5, and three empty rows.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Complete the trace table for the Python code shown below.",
+          "program": "x = 10\ny = 5\n\nwhile x >= y:\n   x = x - 1\n   y = y + 1",
+          "ask": "Fill in x and y after each pass of the loop.",
+          "marks": 6,
+          "chapter": 9,
+          "answer": {
+            "type": "table",
+            "head": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "10",
+                "5"
+              ],
+              [
+                "9",
+                "6"
+              ],
+              [
+                "8",
+                "7"
+              ],
+              [
+                "7",
+                "8"
+              ]
+            ],
+            "blank": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          },
+          "scheme": "Rows 9 6, 8 7 and 7 8 under the given 10 5. Each correct response 1 mark.",
+          "model": "x: 10, 9, 8, 7; y: 5, 6, 7, 8",
+          "idea": {
+            "title": "Tracing a while loop",
+            "text": "A trace table records the variables' values as the program runs. A while loop checks its condition before every pass; as soon as the condition is False the loop stops, and the last row holds the values that made it False.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start: x is 10 and y is 5, the row already filled in. The loop runs while x >= y: 10 >= 5 is True, so it goes in.",
+              "math": [
+                "10 \\geq 5 \\;\\text{True}"
+              ],
+              "code": "x = 10\ny = 5\n\nwhile x >= y:\n   x = x - 1\n   y = y + 1",
+              "vis": null,
+              "codeHl": [
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "say": "First pass: x goes down by 1 and y goes up by 1. Write 9 and 6 in the next row.",
+              "math": [
+                "x = 10 - 1 = 9",
+                "y = 5 + 1 = 6"
+              ],
+              "code": "   x = x - 1\n   y = y + 1",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Check again: 9 >= 6 is True, so the second pass gives x = 8 and y = 7.",
+              "math": [
+                "9 \\geq 6 \\;\\text{True}",
+                "x = 8,\\; y = 7"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check: 8 >= 7 is True, so the third pass gives x = 7 and y = 8.",
+              "math": [
+                "8 \\geq 7 \\;\\text{True}",
+                "x = 7,\\; y = 8"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check: 7 >= 8 is False, so the loop stops. The table ends with 7 and 8.",
+              "math": [
+                "7 \\geq 8 \\;\\text{False}"
+              ],
+              "code": "while x >= y:",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "Check the condition before every pass, the last one too: 7 >= 8 is False, so there is no fifth row."
+        }
+      ]
+    }
+  ]
+}

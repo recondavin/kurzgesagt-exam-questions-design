@@ -32,3 +32,18 @@ body.maths-desk .hf-guide .cs-code, body.maths-desk .hf-guide .cs-code *:not(#hf
 .cs-code__ln i { display: inline-block; width: 2em; color: #5E727B; font-style: normal; }
 .cs-code__ln.is-hl { background: rgba(255, 200, 0, .2); color: #FFFFFF; }
 body.maths-desk .hf-guide :is(.cs-field__label, .cs-points, .cs-table, .cs-cell) { font-family: Nunito, system-ui, sans-serif !important; }
+/* Code the student writes (Section C and code parts): monospace, the indents kept. */
+.cs-try__code { min-height: 140px; white-space: pre; overflow-x: auto; tab-size: 4; }
+body.maths-desk .hf-guide .cs-try__code:not(#hf-weight) { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace !important; font-weight: 500 !important; font-size: .82em; }
+/* The program a part works on: open on the part that brings it in, folded on the ones after. */
+.cs-prog { margin: 8px 0 10px; border-radius: 10px; background: rgba(5, 10, 12, .55); }
+.cs-prog > summary { cursor: pointer; padding: 8px 12px; color: #DCE7EC; font: 600 calc(15px * var(--hf-s, 1)) Nunito, sans-serif; list-style: none; }
+.cs-prog > summary::-webkit-details-marker { display: none; }
+.cs-prog > summary::before { content: '▸'; display: inline-block; width: 1.1em; transition: transform .2s; }
+.cs-prog[open] > summary::before { transform: rotate(90deg); }
+.cs-prog > summary span { color: #9EB0B9; font-weight: 500; margin-left: 6px; }
+.cs-prog .cs-code { margin: 0; max-height: 46vh; overflow: auto; border-radius: 0 0 10px 10px; font-size: calc(12px * var(--hf-s, 1)); }
+.cs-end__code .cs-code { margin-top: 2px; }
+/* The guide makes everything 800: code in the pictures stays its own weight. */
+body .hf-guide .mx-svg :is(.cs-codet, .cs-codeno, .cs-consolet, .cs-weburlt):not(#hf-weight) { font-weight: 500 !important; }
+body .hf-guide .mx-svg :is(.cs-webp, .cs-weba):not(#hf-weight) { font-weight: 500 !important; }

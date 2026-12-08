@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-8';
+  var V = 'cs-all-1';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -128,9 +128,30 @@
   // The answer box for one part: one value, an explanation, one box per printed prompt, a table's blank cells, or
   // options to pick; then the marks it gets and the scheme's points it made.
   function field(a, attrs, label) {
+    if (a.type === 'code') return '<textarea class="mx-try__in cs-try__long cs-try__code" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" data-cs-code' + attrs +
+      ' aria-label="' + esc(label || 'Your code') + '" placeholder="Write your code"></textarea>';
     var long = a.type === 'keys';
     return (long ? '<textarea class="mx-try__in cs-try__long" rows="3"' : '<input class="mx-try__in" type="text" autocomplete="off" spellcheck="false"') + attrs +
       ' aria-label="' + esc(label || 'Your answer') + '" placeholder="' + esc(long ? 'Write your answer' : a.type === 'number' ? 'e.g. 4096' : 'Your answer') + '"' + (long ? '></textarea>' : '>');
+  }
+  // Code with its lines numbered, the lit ones glowing (a step's code, a program, a full-marks answer in code).
+  function codeHtml(code, hl, cls) {
+    var hlL = (hl || []).map(Number);
+    return '<pre class="cs-code' + (cls ? ' ' + cls : '') + '">' + String(code).replace(/\s+$/, '').split('\n').map(function (ln, j) {
+      return '<span class="cs-code__ln' + (hlL.indexOf(j + 1) >= 0 ? ' is-hl' : '') + '"><i>' + (j + 1) + '</i>' + esc(ln) + '</span>';
+    }).join('') + '</pre>';
+  }
+  // The program a part works on (Section C, and questions printed as a numbered listing): the part that brings it in
+  // shows it open; the parts after it keep it, folded away.
+  function programOf(parts, k) {
+    for (var i = k; i >= 0; i--) if (parts[i] && parts[i].program) return { code: parts[i].program, fresh: i === k };
+    return null;
+  }
+  function programHtml(parts, k) {
+    var pr = programOf(parts, k);
+    if (!pr) return '';
+    var n = String(pr.code).replace(/\s+$/, '').split('\n').length;
+    return '<details class="cs-prog" data-hf-still' + (pr.fresh ? ' open' : '') + '><summary>The program <span>' + n + ' lines</span></summary>' + codeHtml(pr.code) + '</details>';
   }
   // redo: the same box again, under the end card, once the working is covered (cover). again: the part was short and
   // isn't fixed yet, so its box, fresh with the working out of sight, is the go that fixes it.
@@ -146,10 +167,11 @@
       body = '<div class="cs-tablebox"><table class="cs-table">' + (a.head ? '<thead><tr>' + a.head.map(function (h) { return '<th>' + R().inline(h) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' +
         (a.rows || []).map(function (r, ri) { return '<tr>' + r.map(function (c, ci) { var b = blanks[ri + ',' + ci]; return b == null ? '<td>' + R().inline(String(c)) + '</td>' : '<td class="is-blank"><input class="cs-cell" type="text" autocomplete="off" spellcheck="false" data-cs-cell="' + b + '" aria-label="Row ' + (ri + 1) + ', column ' + (ci + 1) + '"></td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table></div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
-    } else if (a.type === 'keys') body = '<div class="cs-long">' + field(a, '', 'Your answer') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
+    } else if (a.type === 'keys' || a.type === 'code') body = '<div class="cs-long">' + field(a, '', a.type === 'code' ? 'Your code' : 'Your answer') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
     else body = '<div class="mx-try__row">' + field(a, '', 'Your answer') + '<button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
-    var lead = a.type === 'choice' ? 'Pick one.' : a.type === 'table' ? 'Fill in the blank cells.' : a.type === 'fields' ? 'Fill in each box.' : a.type === 'keys' ? 'Write it as you would in the exam.' : 'Type your answer.';
-    lead = redo ? '<b>Your turn.</b> ' + (a.type === 'keys' ? 'Write the whole answer again from memory.' : 'Work it out from the start. ' + lead)
+    var lead = a.type === 'choice' ? 'Pick one.' : a.type === 'table' ? 'Fill in the blank cells.' : a.type === 'fields' ? 'Fill in each box.' : a.type === 'keys' ? 'Write it as you would in the exam.' :
+      a.type === 'code' ? 'Write the code you would add or change.' : 'Type your answer.';
+    lead = redo ? '<b>Your turn.</b> ' + (a.type === 'keys' ? 'Write the whole answer again from memory.' : a.type === 'code' ? 'Write the code again from memory.' : 'Work it out from the start. ' + lead)
       : again ? '<b>Do it yourself now.</b> You didn\'t get full marks before. ' + lead : '<b>Have a go.</b> ' + lead;
     return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + '</p>' + body +
       '<div class="cs-points" hidden></div><p class="mx-try__say" hidden></p></div>';
@@ -174,10 +196,13 @@
           (s.idea ? '' : '<b class="mx-n">' + (i + 1 - (list[0] && list[0].idea ? 1 : 0)) + '</b>') + sayHtml(s.say) + '</span></li>';
       }).join('') + '</ul>';
       var ans = p.model || a.show || (a.type === 'choice' ? a.options[a.value] : a.value != null ? String(a.value) : '');
+      // The sample paper has no marking scheme: its points follow the real schemes, and it says so.
+      var schemeHead = q.official === false ? '<b>The marks would go for</b> (the sample paper has no official scheme; these follow the real ones):' : '<b>The marks go for:</b>';
       var end = '<div class="mx-end" data-hf-still data-hf-gate="The answer" data-mx-end="' + k + '">' +
         (p.marks ? '<span class="mx-end__marks">' + p.marks + ' marks</span>' : '') +
-        '<p class="mx-end__ans">' + (ans ? '<span class="cs-end__label">A full-marks answer</span>' + R().inline(ans) : 'Model answer') + '</p>' +
-        (p.scheme ? '<p class="mx-end__scheme"><b>The marks go for:</b> ' + R().inline(p.scheme) + '</p>' : '') +
+        (a.type === 'code' && ans ? '<div class="mx-end__ans cs-end__code"><span class="cs-end__label">A full-marks answer</span>' + codeHtml(ans) + '</div>'
+          : '<p class="mx-end__ans">' + (ans ? '<span class="cs-end__label">A full-marks answer</span>' + R().inline(ans) : 'Model answer') + '</p>') +
+        (p.scheme ? '<p class="mx-end__scheme">' + schemeHead + ' ' + R().inline(p.scheme) + '</p>' : '') +
         (p.tip ? '<p class="mx-end__tip"><b>Tip:</b> ' + R().inline(p.tip) + '</p>' : '') + '<div class="mx-fix" data-mx-fix="' + k + '" hidden></div></div>';
       var step = {
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
@@ -190,7 +215,7 @@
       // without its short line shows the question as printed.
       function visual() {
         return (p.ask ? '<div class="mx-q mx-q--ask" data-hf-still>' + R().inline(p.ask) + (p.marks ? ' <span class="mx-q__marks">' + p.marks + ' marks</span>' : '') + '</div>'
-          : '<div class="mx-q" data-hf-still>' + R().inline(p.q) + (p.marks ? ' <b>(' + p.marks + ')</b>' : '') + '</div>') + tryHtml(p, k) +
+          : '<div class="mx-q" data-hf-still>' + R().inline(p.q) + (p.marks ? ' <b>(' + p.marks + ')</b>' : '') + '</div>') + programHtml(parts, k) + tryHtml(p, k) +
           (n ? '<div class="mx-stage" data-hf-still data-hf-gate="Show me how" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
             return '<span class="mx-pace__seg' + (i ? '' : ' is-now') + '" data-mx-seg="' + i + '"></span>';
           }).join('') + '</div><div class="mx-visbox"></div><div class="mx-boardhost"></div></div>' + steps : '') + end;
@@ -262,7 +287,7 @@
     });
     // What the marker found: the scheme's points made (or each box, each cell).
     var pts = box.querySelector('.cs-points'), html = '';
-    if (a.type === 'keys') html = (a.points || []).map(function (pt, i) { return '<li class="' + (res.points[i] ? 'is-hit' : '') + '">' + (res.points[i] ? '✓ ' : '') + R().inline(pt.text || '') + '</li>'; }).join('');
+    if (a.type === 'keys' || a.type === 'code') html = (a.points || []).map(function (pt, i) { return '<li class="' + (res.points[i] ? 'is-hit' : '') + '">' + (res.points[i] ? '✓ ' : '') + R().inline(pt.text || '') + '</li>'; }).join('');
     markBoxes(box, a, res);
     if (html) { pts.hidden = false; pts.innerHTML = '<p>The scheme\'s points' + ((a.need || 0) < (a.points || []).length ? ' (any ' + a.need + ')' : '') + ':</p><ul>' + html + '</ul>'; }
     say.hidden = false;
@@ -391,7 +416,7 @@
     current = { ch: ch, qid: qid, q: q, P: P, short: {}, fixed: {}, ended: {}, nudged: {}, at: null };
     if (window.ExamHyperFocus) window.ExamHyperFocus.exit();
     document.body.classList.add('maths-desk');
-    document.title = 'Computer Science ' + q.year + ' Q' + q.q + ' | Leaving Cert revision';
+    document.title = 'Computer Science ' + (q.sample ? 'sample paper' : q.year) + ' Q' + q.q + ' | Leaving Cert revision';
     img.src = P.img + '?v=' + V;
     img.alt = P.label;
     var target = document.querySelector('.geography-focus-target:not(.geography-focus-target--3b)');
@@ -421,7 +446,7 @@
     var Q = (window.CsQuestions || {})[ch], q = list[at];
     var b = el('div', 'bio-deskbar mx-deskbar');
     b.innerHTML = '<a class="bio-deskbar__back" href="' + PAGE + '#ch' + ch + '">' + esc(Q ? Q.title : 'Chapter ' + ch) + '</a>' +
-      '<span class="bio-deskbar__where">' + (q ? q.year + ' Q' + q.q + ' · ' : '') + (at + 1) + ' of ' + list.length + '</span>' +
+      '<span class="bio-deskbar__where">' + (q ? (q.sample ? 'Sample' : q.year) + ' Q' + q.q + ' · ' : '') + (at + 1) + ' of ' + list.length + '</span>' +
       (prev ? '<a class="bio-deskbar__btn" href="#cs/' + ch + '/' + encodeURIComponent(prev.id) + '" aria-label="Previous question">‹</a>' : '') +
       (next ? '<a class="bio-deskbar__btn" href="#cs/' + ch + '/' + encodeURIComponent(next.id) + '" aria-label="Next question">›</a>' : '') +
       '<button type="button" class="bio-deskbar__write" data-mx-again>Explain it</button>';

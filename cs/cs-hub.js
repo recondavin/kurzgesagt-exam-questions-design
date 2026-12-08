@@ -1,5 +1,5 @@
-// computer-science.html: Leaving Cert Computer Science, Higher Level, chapters 6 and 7 of the student's book (Computer
-// Science for Leaving Certificate). The same shell as Maths and Biology (a sidebar of chapters, a top bar, the canvas):
+// computer-science.html: Leaving Cert Computer Science, Higher Level: every question on the 2020-2026 papers and the
+// sample paper. Chapters 6 and 7 are the student's book's (Computer Science for Leaving Certificate); 8-12 are ours. The same shell as Maths and Biology (a sidebar of chapters, a top bar, the canvas):
 // Home shows the chapters with how you're doing and the games; a chapter shows its real exam questions (2020-2025)
 // grouped by topic as tiles, and a tile opens that question on the desk (cs/cs-desk.js), explained part by part.
 (function () {
@@ -8,15 +8,23 @@
   var CHAPTERS = [
     { n: 6, title: 'Computer systems', c: '#1CB0F6' },
     { n: 7, title: 'Computational thinking, algorithms and data representation', short: 'Algorithms and data', c: '#CE82FF' },
-    { n: 8, title: 'Databases', c: '#2BD4BD' }
+    { n: 8, title: 'Databases', c: '#2BD4BD' },
+    { n: 9, title: 'Programming', c: '#FF9600' },
+    { n: 10, title: 'Section C: programming', short: 'Section C', c: '#FFC800' },
+    { n: 11, title: 'Computers and society', short: 'Society', c: '#FF86D0' },
+    { n: 12, title: 'Design, development and testing', short: 'Design and testing', c: '#7C83FD' }
   ];
   // The topics inside each chapter (a question's "sub"), in the book's order.
   // A chapter shows once it has questions (cs/q<N>.js).
   CHAPTERS = CHAPTERS.filter(function (c) { var d = (window.CsQuestions || {})[c.n]; return d && d.questions && d.questions.length; });
   var SUBS = { systems: 'Computer systems', architecture: 'Computer architecture', electronics: 'Electronics and logic gates', os: 'Operating systems',
     internet: 'The Internet and the web', thinking: 'Computational thinking', algorithms: 'Algorithms', data: 'Representing data',
-    databases: 'Databases', sql: 'Queries and SQL', analytics: 'Data and analytics' };
-  var SUB_ORDER = ['systems', 'architecture', 'electronics', 'os', 'internet', 'thinking', 'algorithms', 'data', 'databases', 'sql', 'analytics'];
+    databases: 'Databases', sql: 'Queries and SQL', analytics: 'Data and analytics',
+    output: 'What does the code do?', coding: 'Writing and fixing code', web: 'HTML and JavaScript', program: 'The programs',
+    history: 'History of computing', ai: 'Artificial intelligence', ethics: 'Ethics, privacy and society', security: 'Cyber security', trends: 'Emerging technologies',
+    sdlc: 'Developing software', testing: 'Testing', hci: 'Designing for people', modelling: 'Modelling and simulation' };
+  var SUB_ORDER = ['systems', 'architecture', 'electronics', 'os', 'internet', 'thinking', 'algorithms', 'data', 'databases', 'sql', 'analytics',
+    'output', 'coding', 'web', 'program', 'history', 'ai', 'ethics', 'security', 'trends', 'sdlc', 'testing', 'hci', 'modelling'];
   var side = document.getElementById('mx-side'), bar = document.getElementById('mx-top'), app = document.getElementById('mx-app');
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function qs(n) { var d = (window.CsQuestions || {})[n]; return d ? d.questions.slice() : []; }
@@ -116,12 +124,21 @@
     var groups = SUB_ORDER.map(function (k) { return { k: k, qs: list.filter(function (q) { return q.sub === k; }) }; }).filter(function (g) { return g.qs.length; });
     var rest = list.filter(function (q) { return SUB_ORDER.indexOf(q.sub) < 0; });
     if (rest.length) groups.push({ k: 'other', qs: rest });
+    // Questions filed in another chapter (most of their marks are there) with parts on this one.
+    var also = [];
+    CHAPTERS.forEach(function (o) {
+      if (o.n === n) return;
+      qs(o.n).forEach(function (q) { if ((q.parts || []).some(function (p) { return p.chapter === n; })) also.push({ n: o.n, q: q, c: o }); });
+    });
+    also.sort(function (a, b) { return b.q.year - a.q.year || a.q.q - b.q.q; });
     app.innerHTML = '<div class="cv-title rise" style="--i:0"><h1 class="cv-h1">' + esc(c.title) + '</h1>' +
       (next ? '<a class="btn-primary" href="' + deskLink(n, next) + '">' + (result(n, next) ? 'Go again' : 'Start the next question') + '</a>' : '') + '</div>' +
       (list.length ? groups.map(function (g, i) {
         return '<section class="cs-sub rise" style="--i:' + (i + 1) + '"><h2 class="mx-h2">' + esc(SUBS[g.k] || 'Other parts') + ' <span class="cs-sub__n">' + g.qs.length + '</span></h2>' +
           '<ul class="bio-qlist mx-qlist">' + g.qs.map(function (q) { return tile(n, q, c); }).join('') + '</ul></section>';
-      }).join('') : '<p class="bio-empty">The exam questions for this chapter are on their way.</p>');
+      }).join('') : '<p class="bio-empty">The exam questions for this chapter are on their way.</p>') +
+      (also.length ? '<section class="cs-sub rise" style="--i:' + (groups.length + 1) + '"><h2 class="mx-h2">Parts of other chapters’ questions <span class="cs-sub__n">' + also.length + '</span></h2>' +
+        '<ul class="bio-qlist mx-qlist">' + also.map(function (a) { return tile(a.n, a.q, a.c); }).join('') + '</ul></section>' : '');
   }
   function route() {
     document.body.classList.remove('sh-open');

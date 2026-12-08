@@ -1,0 +1,458 @@
+{
+  "chapter": 11,
+  "title": "Computers and society",
+  "questions": [
+    {
+      "id": "2022-Q7",
+      "year": 2022,
+      "q": 7,
+      "section": "A",
+      "total": 5,
+      "pages": [
+        7,
+        8
+      ],
+      "topic": "Ransomware and cyber security",
+      "sub": "security",
+      "stem": "On 14 May 2021, the Health Service Executive (HSE) of Ireland suffered a major ransomware cyberattack which caused all of its IT systems nationwide to be shut down.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Explain the term ransomware.",
+          "ask": "Explain what ransomware is and what it does.",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 3,
+            "points": [
+              {
+                "text": "A type of malicious software (malware)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "malware|malicious|virus|trojan|worm|harmful|hack"
+                  ]
+                ]
+              },
+              {
+                "text": "It blocks access to data or a computer system, usually by encrypting it, or threatens to publish the data",
+                "marks": 1,
+                "alts": [
+                  [
+                    "encrypt|lock|block|scrambl|hostage|inaccessib|restrict"
+                  ],
+                  [
+                    "access",
+                    "prevent|deny|denies|stop|lose|lost|cannot|cant|unable|no"
+                  ],
+                  [
+                    "publish|leak|release|expose",
+                    "data|file|information|record"
+                  ],
+                  [
+                    "hold|held",
+                    "data|file|system|computer|hostage|information|record"
+                  ]
+                ]
+              },
+              {
+                "text": "Until the victim pays a ransom fee to the attacker",
+                "marks": 1,
+                "alts": [
+                  [
+                    "pay|paid|payment|money|fee|bitcoin|crypto|demand|extort|ask for|asks for|asking for|ransom fee|ransom payment"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Ransomware is a type of malicious software (malware) that threatens to publish, or blocks access to, data or a computer system, usually by encrypting it, until the victim pays a ransom fee to the attacker; often with a deadline, after which the data is gone forever or the ransom increases. Very good description 3 marks; fair description 1 mark.",
+          "model": "Ransomware is malicious software (malware) that encrypts a victim's files or locks their computer system so they cannot use it, or threatens to publish their data, until the victim pays a ransom fee to the attacker.",
+          "idea": {
+            "title": "Data held to ransom",
+            "text": "Ransomware takes an organisation's own data hostage: it scrambles the files with a key only the attacker has. Without the key, nobody can use them, which is why the HSE had to shut its IT systems down.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Say what it is: a type of malware (malicious software), often let in through a phishing email or a weak password.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Say what it does: it encrypts the victim's files or locks the whole system so they can't be used, or threatens to publish the data.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Say where the name comes from: the attacker demands a ransom, usually in cryptocurrency, to unlock the data, often with a deadline.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Give all three ideas, malware, encrypts or blocks the data, a ransom is demanded, for a 'very good description'."
+        },
+        {
+          "l": "(b)",
+          "q": "State two measures individuals or companies can take to reduce the risk of a cyberattack.",
+          "ask": "State two ways to lower the risk of a cyberattack.",
+          "marks": 2,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Company policy and procedures (people controls)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "policy|policies|procedure|people control|rules for staff"
+                  ]
+                ]
+              },
+              {
+                "text": "Password policies",
+                "marks": 1,
+                "alts": [
+                  [
+                    "password|passphrase"
+                  ]
+                ]
+              },
+              {
+                "text": "Anti-virus software",
+                "marks": 1,
+                "alts": [
+                  [
+                    "anti-virus|antivirus|anti virus|anti-malware|antimalware|virus scan|virus protect"
+                  ]
+                ]
+              },
+              {
+                "text": "Security systems, e.g. firewall, VPN",
+                "marks": 1,
+                "alts": [
+                  [
+                    "firewall|vpn|virtual private|intrusion"
+                  ]
+                ]
+              },
+              {
+                "text": "Encryption",
+                "marks": 1,
+                "alts": [
+                  [
+                    "encrypt"
+                  ]
+                ]
+              },
+              {
+                "text": "Cloud (security services may be better than local organisations')",
+                "marks": 1,
+                "alts": [
+                  [
+                    "cloud"
+                  ]
+                ]
+              },
+              {
+                "text": "Staff training to spot phishing emails and suspicious links (any acceptable measure)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "train|educat|aware|phishing|suspicious"
+                  ]
+                ]
+              },
+              {
+                "text": "Regular backups of data (any acceptable measure)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "backup|back up|back-up|copies of"
+                  ]
+                ]
+              },
+              {
+                "text": "Keeping software updated and patched (any acceptable measure)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "updat|patch|upgrad"
+                  ]
+                ]
+              },
+              {
+                "text": "Two-factor or multi-factor authentication (any acceptable measure)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "two-factor|two factor|2fa|multi-factor|multi factor|mfa|authenticat"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "1 mark for each correct measure: company policy and procedures (people controls); password policies; anti-virus software; security systems (e.g. firewall, VPN); encryption; cloud (security services may be better than local organisations'); any acceptable measure.",
+          "model": "1. Install anti-virus software on every computer and keep it up to date. 2. Have a strong password policy: long, unique passwords for every account.",
+          "idea": {
+            "title": "Defence in layers",
+            "text": "No one measure stops every attack, so organisations stack them: technology (firewalls, anti-virus, encryption, updates), rules (password policies) and people (staff who can spot a phishing email). Backups mean that even if ransomware gets in, the data can be restored.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Think of how attackers get in: weak passwords, unpatched software, staff opening infected email attachments.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Match a measure to each: a strong password policy, anti-virus software and a firewall, updates, staff training, encryption, backups.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pick two that are clearly different and state each in a line.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Make the two measures clearly different: 'anti-virus' and 'anti-malware' are the same idea."
+        }
+      ]
+    },
+    {
+      "id": "2022-Q9",
+      "year": 2022,
+      "q": 9,
+      "section": "A",
+      "total": 5,
+      "pages": [
+        9
+      ],
+      "topic": "Machine learning: benefits and bias",
+      "sub": "ai",
+      "stem": "",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Provide two examples of how machine learning can be used to benefit society.",
+          "ask": "Give two ways machine learning can benefit society.",
+          "marks": 2,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Self-driving vehicles: safety, more accessible",
+                "marks": 1,
+                "alts": [
+                  [
+                    "self-driving|self driving|driverless|autonomous|car|vehicle"
+                  ]
+                ]
+              },
+              {
+                "text": "Healthcare: early detection of chronic illnesses, modelling disease spread",
+                "marks": 1,
+                "alts": [
+                  [
+                    "health|medic|disease|illness|cancer|diagnos|hospital|doctor|patient|x-ray|tumour|tumor"
+                  ]
+                ]
+              },
+              {
+                "text": "Entertainment: music, concert, movie and book recommender systems",
+                "marks": 1,
+                "alts": [
+                  [
+                    "recommend|music|movie|film|netflix|spotify|song|entertain|youtube"
+                  ]
+                ]
+              },
+              {
+                "text": "Online shopping: product recommender systems, ads",
+                "marks": 1,
+                "alts": [
+                  [
+                    "shop|advert|ads|amazon|retail|purchas"
+                  ]
+                ]
+              },
+              {
+                "text": "Facial recognition in home or business security systems",
+                "marks": 1,
+                "alts": [
+                  [
+                    "facial|face|security|surveillance|cctv"
+                  ]
+                ]
+              },
+              {
+                "text": "Environmental protection",
+                "marks": 1,
+                "alts": [
+                  [
+                    "environment|climate|weather|pollution|wildlife|forecast"
+                  ]
+                ]
+              },
+              {
+                "text": "Fairer justice systems",
+                "marks": 1,
+                "alts": [
+                  [
+                    "justice|court|crime|police"
+                  ]
+                ]
+              },
+              {
+                "text": "Arts: music, literature",
+                "marks": 1,
+                "alts": [
+                  [
+                    "artwork|artist|paint|literat|poem|poetry|compos|the arts"
+                  ]
+                ]
+              },
+              {
+                "text": "Education",
+                "marks": 1,
+                "alts": [
+                  [
+                    "educat|school|student|teach|tutor|pupil"
+                  ]
+                ]
+              },
+              {
+                "text": "Detecting fraud or spam (any valid example)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "fraud|scam|spam"
+                  ]
+                ]
+              },
+              {
+                "text": "Translation and speech recognition (any valid example)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "translat|speech|voice|language"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "1 mark for each valid example: self-driving vehicles (safety, more accessible); healthcare (early detection of chronic illnesses, modelling disease spread); entertainment (music, concert, movie, book recommender systems); online shopping (product recommenders, ads); facial recognition in home or business security systems; environmental protection; fairer justice systems; arts (music, literature); education; any valid example of how machine learning can benefit society.",
+          "model": "1. In healthcare, machine learning can analyse X-rays and scans to detect diseases such as cancer earlier. 2. Self-driving cars use machine learning to spot pedestrians and other vehicles, which could make roads safer.",
+          "idea": {
+            "title": "Learning from data",
+            "text": "A machine learning system is not given rules: it is trained on many examples (scans labelled 'cancer' or 'no cancer', say), finds the patterns itself, then uses them to make predictions about new data.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Machine learning finds patterns in large amounts of data and uses them to make predictions or decisions.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Think of areas where spotting patterns helps people: health, transport, the environment, education, security.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For each example say what it does and how that helps, e.g. reading X-rays to catch cancer early.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Give two examples from different areas, and say how each one benefits people."
+        },
+        {
+          "l": "(b)",
+          "q": "Outline briefly the issue of ‘bias’ in relation to machine learning.",
+          "ask": "Explain how bias gets into machine learning and what it causes.",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "The data the algorithm learns from (makes its decisions on) contains bias",
+                "marks": 2,
+                "alts": [
+                  [
+                    "data|dataset|trained|training|examples",
+                    "bias|unrepresent|prejud|skew|unbalanc|imbalanc|not diverse|lack|mostly|unfair|discriminat|stereotyp"
+                  ]
+                ]
+              },
+              {
+                "text": "So the algorithm's output will also be biased (unfair to some groups)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "output|decision|result|prediction|outcome|answer|recommend|choice",
+                    "bias|unfair|discriminat|prejud|wrong|skew|inaccura|favour|favor|against"
+                  ],
+                  [
+                    "unfair|discriminat|prejud|disadvantag|favour|favor"
+                  ],
+                  [
+                    "bias",
+                    "against|women|race|gender|ethnic|minorit|certain group|some group|groups"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "If the data on which the algorithm makes its decision contains bias, the algorithm's output will also be biased. Very good description 3 marks; fair description 1 mark.",
+          "model": "A machine learning algorithm learns from the data it is trained on. If that data contains bias, for example a hiring system trained on past decisions that mostly favoured men, the algorithm learns the bias and its output will also be biased, treating some groups unfairly.",
+          "idea": {
+            "title": "Bias in, bias out",
+            "text": "An algorithm has no opinions of its own: it copies the patterns in its training data. Unfair patterns in the data become unfair decisions, made automatically and at scale.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A machine learning algorithm learns its patterns from training data, so it can only be as fair as that data.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "If the data is biased, unrepresentative or reflecting past human prejudice, the algorithm learns that bias too.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So its output is biased: e.g. face recognition trained mostly on light-skinned faces makes more mistakes on darker-skinned faces.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Link cause to effect: biased data in, biased decisions out. Saying only 'AI can be biased' is a fair description, 1 mark."
+        }
+      ]
+    }
+  ]
+}

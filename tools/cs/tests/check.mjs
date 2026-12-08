@@ -36,7 +36,7 @@ function answerOk(P, a, model, marks) {
   if (!a || !a.type) { fail(P, 'no answer'); return; }
   const t = a.type;
   if (t === 'none') return;
-  if (t === 'keys') {
+  if (t === 'keys' || t === 'code') {
     (a.points || []).forEach((p, i) => { if (!(p.alts || []).length) fail(P, 'point ' + (i + 1) + ' has no alts'); });
     if (model) {
       const r = CM.check(a, model, marks);
@@ -72,13 +72,14 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
     const W = 'ch' + m[1] + ' ' + q.id;
     if (ids.has(q.id)) fail(W, 'duplicate id');
     ids.add(q.id);
-    if (q.id !== q.year + '-Q' + q.q) fail(W, 'id should be year-Qnumber');
+    if (q.id !== (q.sample ? 'sample' : q.year) + '-Q' + q.q) fail(W, 'id should be year-Qnumber (sample-Qnumber on the sample paper)');
     if (!Array.isArray(q.pages) || !q.pages.length) fail(W, 'no pages');
     inlineOk(W + ' stem', q.stem);
     (q.parts || []).forEach(p => {
       parts++;
       const P = W + ' ' + (p.l || '(whole)');
-      ['q', 'ask', 'scheme', 'tip', 'model'].forEach(k => inlineOk(P + ' ' + k, p[k]));
+      ['q', 'ask', 'scheme', 'tip'].concat(p.answer && p.answer.type === 'code' ? [] : ['model']).forEach(k => inlineOk(P + ' ' + k, p[k]));
+      if (![6, 7, 8, 9, 10, 11, 12].includes(p.chapter)) fail(P, 'chapter should be 6-12, not ' + JSON.stringify(p.chapter));
       if (p.ask && String(p.ask).length > 90) fail(P, 'ask over 90 characters');
       if (p.idea) { inlineOk(P + ' idea', p.idea.text); visOk(P + ' idea', p.idea.vis); }
       if (!p.steps || !p.steps.length) fail(P, 'no steps');
@@ -86,6 +87,8 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
         inlineOk(P + ' step ' + (i + 1), s.say);
         (s.math || []).forEach(line => texOk(P + ' step ' + (i + 1), line));
         visOk(P + ' step ' + (i + 1), s.vis);
+        const n = s.code ? String(s.code).replace(/\s+$/, '').split('\n').length : 0;
+        (s.codeHl || []).forEach(l => { if (!(l >= 1 && l <= n)) fail(P + ' step ' + (i + 1), 'codeHl line ' + l + ' is not in its code'); });
       });
       answerOk(P, p.answer, p.model, p.marks);
     });

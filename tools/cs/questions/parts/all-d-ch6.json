@@ -1,0 +1,395 @@
+{
+  "chapter": 6,
+  "title": "Computer systems",
+  "questions": [
+    {
+      "id": "2026-Q2",
+      "year": 2026,
+      "q": 2,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        3
+      ],
+      "topic": "Cache and RAM",
+      "sub": "architecture",
+      "stem": "Cache and RAM are both important types of computer memory.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "Compare cache and RAM under the headings: purpose and speed.",
+          "ask": "Compare what cache and RAM are for, and how fast each is",
+          "marks": 6,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Purpose:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "Cache stores frequently accessed data close to the CPU to reduce access times and improve performance",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "cache",
+                          "frequent|often|most used|commonly|common|repeated|regular|recent"
+                        ],
+                        [
+                          "cache",
+                          "close|closer|near|beside|next to|inside|on the cpu|built into|access time|wait"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "RAM stores the larger set of programs and data currently being used by the operating system and applications",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "RAM",
+                          "current|in use|running|open|program|applicat|operating system|larger|bigger|working"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Both are volatile memory holding data and instructions for the CPU. Cache holds the most frequently used data close to the CPU to cut access times, while RAM holds the larger set of programs and data currently in use."
+              },
+              {
+                "label": "Speed:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Cache is significantly faster than RAM; RAM gives slower access to a larger amount of working memory",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "cache",
+                          "fast|quick|speed|rapid"
+                        ],
+                        [
+                          "RAM",
+                          "slow"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Cache is much faster than RAM, so the CPU gets frequently used data quickly from cache, while RAM gives slower access to a larger amount of working memory."
+              }
+            ]
+          },
+          "scheme": "For each heading, very good explanation (clear understanding) 3 marks, fair explanation (limited understanding) 2 marks. Purpose: both are volatile memory that temporarily store data and instructions needed by the CPU, but cache stores frequently accessed data close to the CPU to reduce access times and improve performance, whereas RAM stores the larger set of programs and data currently being used by the operating system and applications. Speed: both give fast access, but cache is significantly faster than RAM, so the CPU gets frequently used data more quickly from cache, while RAM gives slower access to a larger amount of working memory.",
+          "model": "Purpose: both are volatile memory holding data and instructions for the CPU, but cache holds copies of the most frequently used data close to the CPU to cut access times, while RAM holds the larger set of programs and data currently in use. Speed: cache is much faster than RAM, so the CPU gets frequently used data quickly from cache, while RAM gives slower access to a larger amount of memory.",
+          "idea": {
+            "title": "Small and fast, big and slower",
+            "text": "The CPU works far faster than RAM can supply data, so a small amount of very fast cache memory sits on or beside the CPU, holding copies of the data and instructions it uses most often. RAM is much bigger but slower. Both lose their contents when the power goes off.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "What they share: cache and RAM are both volatile primary memory. They temporarily hold the data and instructions the CPU needs, and lose them when the power is off.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Purpose of cache: keep copies of the most frequently used data and instructions right beside the CPU, so it doesn't have to wait for RAM.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Purpose of RAM: hold the programs and data currently in use by the operating system and the open applications, a much larger working memory.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Speed: cache is significantly faster than RAM. If the CPU finds what it needs in cache it gets it at once; if not, it has to fetch it from slower RAM.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "That is the trade-off: cache is fast but small and expensive, RAM is larger and cheaper but slower.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Compare means write about both cache and RAM under each heading."
+        }
+      ]
+    },
+    {
+      "id": "2026-Q3",
+      "year": 2026,
+      "q": 3,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        4
+      ],
+      "topic": "Logic circuit for a login",
+      "sub": "electronics",
+      "stem": "A school computer system uses the three conditions below to decide whether a student login attempt should be granted or blocked. Access is granted when both username and password are correct, or an administrator override is active.\nA: Username entered: 1 = correct, 0 = incorrect\nB: Password entered: 1 = correct, 0 = incorrect\nC: Administrator override: 1 = activated, 0 = not activated",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "Sketch the logic circuit diagram for this system using the appropriate gate symbols.",
+          "ask": "Draw the gates that combine A, B and C into \"grant access\"",
+          "marks": 6,
+          "chapter": 6,
+          "answer": {
+            "type": "none"
+          },
+          "scheme": "1 mark each: correct AND gate; correct OR gate; A connected to AND; B connected to AND; output of AND connected to OR; C connected to OR (its output: grant access).",
+          "model": "A and B are the two inputs of an AND gate. The output of the AND gate and C are the two inputs of an OR gate, whose output is Grant access: (A AND B) OR C.",
+          "idea": {
+            "title": "Words to gates",
+            "text": "\"Both ... and ...\" means an AND gate: its output is 1 only when both inputs are 1. \"Or\" means an OR gate: its output is 1 when at least one input is 1. Turn the sentence into a logic expression first, then draw one gate for each operator.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Write the rule as logic: access is granted when (A AND B) is true, or C is.",
+              "math": [
+                "\\text{Grant access} = (A \\text{ AND } B) \\text{ OR } C"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Username and password must both be correct, so A and B are the two inputs of an AND gate (flat back, rounded front).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The override works on its own, so the AND gate's output and C are the two inputs of an OR gate (curved back, pointed front).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The OR gate's output is the result: 1 grants access, 0 blocks it. Label A, B, C and the output.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check a case: correct username, wrong password, override on. The AND gives 0, but the OR still gives 1, so access is granted.",
+              "math": [
+                "1 \\text{ AND } 0 = 0,\\quad 0 \\text{ OR } 1 = 1"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A mark goes on each gate and each connection, so draw clear gate shapes and label every input."
+        }
+      ]
+    },
+    {
+      "id": "2026-Q5",
+      "year": 2026,
+      "q": 5,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        5
+      ],
+      "topic": "Moving school records to the cloud",
+      "sub": "internet",
+      "stem": "A school is moving its student records from a local server to a cloud-based storage service.",
+      "fig": "A picture of a laptop with cloud icons and a rack of servers, with ‘VS’ between them.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Outline one advantage of this move to cloud storage for the school.",
+          "ask": "Give one advantage of cloud storage for the school",
+          "marks": 3,
+          "chapter": 6,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Data can be accessed from anywhere with an internet connection",
+                "marks": 3,
+                "alts": [
+                  [
+                    "anywhere|everywhere|any location|any device|any place|remote|from home|any time|anytime"
+                  ]
+                ]
+              },
+              {
+                "text": "The school does not need to maintain its own physical servers",
+                "marks": 3,
+                "alts": [
+                  [
+                    "maintain|maintenance|physical|hardware|equipment|space|room|buy|purchas|technician|it staff"
+                  ]
+                ]
+              },
+              {
+                "text": "The provider handles backups and updates automatically, reducing the risk of data loss and the maintenance effort",
+                "marks": 3,
+                "alts": [
+                  [
+                    "backup|back up|backed up|update|data loss|lose|lost|recover|disaster|fire|flood"
+                  ]
+                ]
+              },
+              {
+                "text": "Any reasonable response, e.g. security, scalability, elasticity, lower costs",
+                "marks": 3,
+                "alts": [
+                  [
+                    "scal|elastic|expand|grow|more storage|extra storage|unlimited|increase"
+                  ],
+                  [
+                    "secur|encrypt|protect"
+                  ],
+                  [
+                    "cheap|cost|money|sav|afford"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation (clear understanding) 3 marks, fair explanation (limited understanding) 2 marks. Data can be accessed from anywhere with an internet connection; the school does not need to maintain its own physical servers; cloud providers usually handle backups and updates automatically, reducing the risk of data loss and the maintenance effort; any reasonable response, e.g. security, scalability, elasticity.",
+          "model": "Staff can access the records from anywhere with an internet connection, for example a teacher working from home, and the school no longer has to maintain its own server because the provider handles backups and updates.",
+          "idea": {
+            "title": "Cloud storage",
+            "text": "Cloud storage keeps files on servers owned and run by a provider in large data centres, reached over the internet, instead of on a server in your own building.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "With a local server the school owns, runs and backs up the machine itself. With cloud storage a provider does that, and the school reaches its files over the internet.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Advantage: the records can be accessed from anywhere with an internet connection, e.g. by a teacher at home or on a school tour.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other advantages the scheme takes: no physical servers to maintain, automatic backups and updates (less risk of losing data), and storage that easily scales up.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "\"Outline\" wants the advantage plus a sentence on why it helps the school.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Explain one concern the school should consider when storing student records in the cloud.",
+          "ask": "Explain one concern about keeping student records in the cloud",
+          "marks": 3,
+          "chapter": 6,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Student data security and privacy could be at risk if the cloud is hacked",
+                "marks": 3,
+                "alts": [
+                  [
+                    "secur|privacy|private|hack|breach|leak|cyber|attack|unauthori|steal|stolen|sensitive|confidential"
+                  ]
+                ]
+              },
+              {
+                "text": "The school depends on a reliable internet connection to access records",
+                "marks": 3,
+                "alts": [
+                  [
+                    "internet|connection|offline|outage|wifi|wi-fi|broadband|network"
+                  ]
+                ]
+              },
+              {
+                "text": "There may be legal or data protection rules the provider must follow",
+                "marks": 3,
+                "alts": [
+                  [
+                    "legal|law|gdpr|data protection|regulat|comply|complian|jurisdiction|rules"
+                  ]
+                ]
+              },
+              {
+                "text": "Any reasonable response, e.g. cost, or losing control of the data to a third-party provider",
+                "marks": 3,
+                "alts": [
+                  [
+                    "cost|subscri|fee|expens|price|money"
+                  ],
+                  [
+                    "third party|third-party|control|vendor|ownership"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation (clear understanding) 3 marks, fair explanation (limited understanding) 2 marks. Student data security and privacy could be at risk if the cloud is hacked; the school depends on a reliable internet connection to access records; there may be legal or data protection rules the provider must follow; any reasonable response, e.g. cost.",
+          "model": "Security and privacy: the records hold sensitive personal data about students, so if the cloud provider is hacked the data could be stolen, and the school must make sure the provider follows data protection law (GDPR).",
+          "idea": {
+            "title": "Someone else holds your data",
+            "text": "In the cloud the records sit on another company's servers, reached over the internet. The school stays responsible for them, so it must think about who could get at them and whether it can always reach them.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Student records are sensitive personal data (names, addresses, results, medical notes), so think about who could get at them.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Concern: security and privacy. If the provider is hacked, students' data could be stolen or leaked.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other concerns the scheme takes: the school needs a reliable internet connection to reach the records; data protection law (GDPR) sets rules on how and where the data is kept; ongoing cost.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "\"Explain\" wants the concern and what could go wrong because of it.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Make (a) and (b) different points, e.g. access from anywhere in (a) and security in (b)."
+        }
+      ]
+    }
+  ]
+}

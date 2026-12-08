@@ -9,6 +9,11 @@
 //   flow     a flowchart; a token follows the path through it
 //   array    a list in boxes: comparisons, swaps, sorted parts, search pointers (lo, mid, hi)
 //   db       database tables with their keys, a foreign key's link to its primary key, a query and its result
+//   code     a program running a line at a time: the line running, its variables changing, what it prints
+//   cycle    the stages of a process round a loop (the software development lifecycle), or down a waterfall
+//   timeline dated events along a line (the history of computing)
+//   cards    ideas side by side, with an icon each (benefits and risks, kinds of test, emerging technologies)
+//   browser  a web page as the browser shows it (HTML: headings, paragraphs, form fields, buttons)
 (function () {
   'use strict';
   var R = window.MathsRender;
@@ -495,6 +500,217 @@
     return s;
   }
 
+
+  // ---------- words in lines ----------
+  function wrap(t, n) {
+    var out = [], line = '';
+    String(t == null ? '' : t).split(/\s+/).filter(Boolean).forEach(function (w) {
+      if (line && (line + ' ' + w).length > n) { out.push(line); line = w; } else line = line ? line + ' ' + w : w;
+    });
+    if (line) out.push(line);
+    return out;
+  }
+  function lines(g, x, y, t, n, lh, cls, anchor, max) {
+    var ls = wrap(t, n);
+    if (max && ls.length > max) { ls = ls.slice(0, max); ls[max - 1] = ls[max - 1].replace(/.{0,2}$/, '…'); }
+    ls.forEach(function (l, i) { txt(g, x, y + i * lh, l, cls, anchor); });
+    return ls.length;
+  }
+
+  // ---------- code: a program running a line at a time ----------
+  // lines (the code), at (the line running, from 1), hl (lines lit), bad (lines with the bug), fix ({line: new text}),
+  // vars ({name: value}: a value that changes pops), out (what it has printed so far: new lines type in).
+  function code(v, q) {
+    var L = (v.lines || []).map(String), W = 520, side = v.vars || v.out ? 190 : 0, LH = 19, top = 14;
+    var fix = v.fix || {}, hl = list(v.hl).map(Number), bad = list(v.bad).map(Number), at = +v.at || 0;
+    var maxLen = Math.max.apply(null, L.map(function (l, i) { return Math.max(l.length, fix[i + 1] != null ? String(fix[i + 1]).length : 0); }).concat([10]));
+    // Long lines take the whole width: the variables and the output go underneath.
+    var stack = side && (W - side - 22 - 40) / (maxLen * .61) < 11;
+    var codeW = stack || !side ? W - 8 : W - side - 22, fs = clamp((codeW - 40) / (maxLen * .61), 8.5, 13.5);
+    var shown = L.map(function (l, i) { return i; });
+    if (L.length > 16) { var from = clamp((at || 1) - 8, 0, L.length - 16); shown = shown.slice(from, from + 16); }
+    var nv = v.vars ? Object.keys(v.vars).length : 0, outs = list(v.out).map(String);
+    var sideH = (v.vars ? 26 + nv * 30 : 0) + (v.out ? 34 + Math.max(1, outs.length) * 19 : 0);
+    var codeH = top + shown.length * LH + 16, stackH = stack ? (v.vars ? 26 + 30 * Math.ceil(nv / 3) : 0) + (v.out ? 34 + Math.max(1, outs.length) * 19 : 0) + 12 : 0;
+    var H = stack ? codeH + stackH : Math.max(codeH, sideH + 18, 80);
+    var s = svgBox(W, H, 'mx-code'), KK = 'code' + L.length + ':';
+    el('rect', { x: 4, y: 4, width: codeW, height: (stack ? codeH : H) - 8, rx: 10, class: 'cs-codebg' }, s);
+    shown.forEach(function (i, row) {
+      var n = i + 1, y = top + row * LH, isAt = n === at, g = el('g', { class: 'cs-codeln' + (isAt ? ' is-at' : '') + (hl.indexOf(n) >= 0 ? ' is-hl' : '') + (bad.indexOf(n) >= 0 ? ' is-bad' : '') + (fix[n] != null ? ' is-fix' : '') }, s);
+      el('rect', { x: 8, y: y, width: codeW - 8, height: LH - 1, rx: 4, class: 'cs-codebar' }, g);
+      txt(g, 30, y + 13.5, n, 'cs-codeno', 'end');
+      var t = txt(g, 38, y + 13.5, fix[n] != null ? fix[n] : L[i], 'cs-codet', 'start');
+      t.style.fontSize = fs + 'px';
+      t.setAttribute('xml:space', 'preserve');
+      q.fade(g, KK + 'l' + n + (fix[n] != null ? 'fix' + fix[n] : L[i]), 25, 260);
+      if (fix[n] != null) q.pop(t, KK + 'fixed' + n + fix[n], 200);
+    });
+    if (at && shown.indexOf(at - 1) >= 0) {
+      var ay = top + shown.indexOf(at - 1) * LH + 9.5, arrow = el('path', { d: 'M8 ' + (ay - 5) + 'L15 ' + ay + 'L8 ' + (ay + 5) + 'Z', class: 'cs-codearrow' }, s);
+      q.pop(arrow, KK + 'at' + at + JSON.stringify(v.vars || {}) + outs.length, 120, 300);
+    }
+    if (side) {
+      var sx = stack ? 8 : W - side, y0 = stack ? codeH : 12;
+      if (stack) side = (W - 16 - 20) / 3 + 4;
+      if (v.vars) {
+        txt(s, sx, y0 + 10, 'Variables', 'cs-codehead', 'start');
+        Object.keys(v.vars).forEach(function (name, i) {
+          var val = v.vars[name], g = el('g', { class: 'cs-var' }, s), y = y0 + 22 + (stack ? Math.floor(i / 3) : i) * 30;
+          if (stack) g.setAttribute('transform', 'translate(' + (i % 3) * (side + 6) + ',0)');
+          var nameW = clamp(String(name).length * 8 + 14, 34, 96);
+          el('rect', { x: sx, y: y, width: nameW, height: 24, rx: 6, class: 'cs-varname' }, g);
+          txt(g, sx + nameW / 2, y + 16.5, name, 'cs-varnamet');
+          var vg = el('g', {}, g);
+          el('rect', { x: sx + nameW + 4, y: y, width: side - nameW - 8, height: 24, rx: 6, class: 'cs-varval' }, vg);
+          var vt = txt(vg, sx + nameW + 4 + (side - nameW - 8) / 2, y + 16.5, val == null ? '' : typeof val === 'string' && v.quote ? '"' + val + '"' : val, 'cs-varvalt');
+          var vlen = String(val).length;
+          if (vlen * 8 > side - nameW - 14) vt.style.fontSize = Math.max(8, (side - nameW - 14) / (vlen * .62)) + 'px';
+          q.fade(g, KK + 'var' + name, 40, 260);
+          q.pop(vg, KK + 'val' + name + '=' + JSON.stringify(val), 140, 420);
+        });
+        y0 += 26 + (stack ? Math.ceil(nv / 3) : nv) * 30 + 8;
+      }
+      if (v.out) {
+        if (stack) side = W - 12;
+        txt(s, sx, y0 + 10, 'Output', 'cs-codehead', 'start');
+        var oh = Math.max(1, outs.length) * 19 + 10;
+        el('rect', { x: sx, y: y0 + 18, width: side - 4, height: oh, rx: 8, class: 'cs-console' }, s);
+        outs.forEach(function (o, i) {
+          var t = txt(s, sx + 8, y0 + 18 + 18 + i * 19, o, 'cs-consolet', 'start');
+          t.setAttribute('xml:space', 'preserve');
+          if (o.length * 7.6 > side - 20) t.style.fontSize = Math.max(7.5, (side - 20) / (o.length * .6)) + 'px';
+          q.rise(t, KK + 'out' + i + o, 160);
+        });
+      }
+    }
+    return s;
+  }
+
+  // ---------- cycle: the stages of a process round a loop (or down a waterfall with linear: true) ----------
+  function cycle(v, q) {
+    var S = (v.stages || []).map(String), n = S.length, W = 520, at = v.at == null ? -1 : +v.at, done = list(v.done).map(Number);
+    var KK = 'cycle' + S.join('|') + (v.linear ? 'L' : '') + ':';
+    var bw = v.linear ? Math.min(150, (W - 30) / Math.max(1, n) + 40) : 128, bh = 40, H, pos = [];
+    if (v.linear) {
+      bw = Math.min(140, Math.max(96, (W - 20) / Math.max(1, n) + 30));
+      var stepX = (W - 20 - bw) / Math.max(1, n - 1), stepY = 58;
+      H = 20 + (n - 1) * stepY + bh + 20;
+      S.forEach(function (t, i) { pos.push([10 + i * stepX + bw / 2, 16 + i * stepY + bh / 2]); });
+    } else {
+      H = v.centre ? 290 : 270;
+      var cx = W / 2, cy = H / 2, rx = 182, ry = H / 2 - 36;
+      S.forEach(function (t, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; pos.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); });
+    }
+    var s = svgBox(W, H, 'mx-cycle'), under = el('g', {}, s);
+    if (!v.linear && v.centre) { var ct = el('g', {}, s); lines(ct, W / 2, H / 2 - 4, v.centre, 16, 17, 'cs-cyclecentre', 'middle', 2); q.fade(ct, KK + 'c' + v.centre, 200); }
+    S.forEach(function (t, i) {
+      if (v.linear && i === n - 1) return;
+      var a = pos[i], b = pos[(i + 1) % n], d;
+      if (v.linear) { var ax = Math.max(a[0] + 10, b[0] - bw / 2 + 18); d = 'M' + ax + ' ' + (a[1] + bh / 2 + 1) + 'V' + (b[1] - bh / 2 - 3); }
+      else {
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ox = (W / 2 - mx) * -.18, oy = (H / 2 - my) * -.18;
+        var sh = function (p, q2, k) { return [p[0] + (q2[0] - p[0]) * k, p[1] + (q2[1] - p[1]) * k]; };
+        var p1 = sh(a, b, .3), p2 = sh(b, a, .3);
+        d = 'M' + p1.join(' ') + 'Q' + (mx + ox) + ' ' + (my + oy) + ' ' + p2.join(' ');
+      }
+      var path = el('path', { d: d, class: 'cs-cyclearrow', 'marker-end': 'url(#' + arrowHead(s) + ')' }, under);
+      q.draw(path, KK + 'arr' + i, 300, 60);
+    });
+    S.forEach(function (t, i) {
+      var g = el('g', { class: 'cs-stage' + (i === at ? ' is-at' : '') + (done.indexOf(i) >= 0 ? ' is-done' : '') }, s);
+      var w = v.linear ? bw : Math.max(bw, Math.min(170, t.length * 7.4 + 20));
+      el('rect', { x: pos[i][0] - w / 2, y: pos[i][1] - bh / 2, width: w, height: bh, rx: 12, class: 'cs-stagebox' }, g);
+      var nl = wrap(t, 18).length;
+      lines(g, pos[i][0], pos[i][1] + 5 - (Math.min(nl, 2) - 1) * 7.5, t, 18, 15, 'cs-staget', 'middle', 2);
+      q.pop(g, KK + 's' + i, 110, 380);
+    });
+    if (at >= 0) {
+      var rw = v.linear ? bw : Math.max(bw, Math.min(170, S[at].length * 7.4 + 20));
+      var ring = el('rect', { x: pos[at][0] - rw / 2 - 5, y: pos[at][1] - bh / 2 - 5, width: rw + 10, height: bh + 10, rx: 15, class: 'cs-stagering' }, s);
+      q.pop(ring, KK + 'ring' + at, 120, 420);
+    }
+    return s;
+  }
+  var arrowId = 0;
+  function arrowHead(s) {
+    var id = 'cs-ah' + (++arrowId), d = el('defs', {}, s), m = el('marker', { id: id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, d);
+    el('path', { d: 'M0 0L10 5L0 10Z', class: 'cs-ahead' }, m);
+    return id;
+  }
+
+  // ---------- timeline: dated events along a line ----------
+  function timeline(v, q) {
+    var E = (v.events || []).slice(0, 9), n = E.length, W = 520, H = 230, mid = 118, hl = list(v.hl).map(Number);
+    var s = svgBox(W, H, 'mx-timeline'), KK = 'tl:', x0 = 30, x1 = W - 30;
+    var line = el('path', { d: 'M' + x0 + ' ' + mid + 'H' + x1, class: 'cs-tlline' }, s);
+    q.draw(line, KK + 'line', 500, 100);
+    E.forEach(function (e, i) {
+      var x = n === 1 ? W / 2 : x0 + 20 + i * (x1 - x0 - 40) / (n - 1), up = i % 2 === 0, g = el('g', { class: 'cs-tlev' + (hl.indexOf(i) >= 0 ? ' is-hl' : '') }, s);
+      el('circle', { cx: x, cy: mid, r: 7, class: 'cs-tldot' }, g);
+      el('path', { d: 'M' + x + ' ' + (mid + (up ? -9 : 9)) + 'V' + (mid + (up ? -26 : 26)), class: 'cs-tlstem' }, g);
+      txt(g, x, up ? mid - 34 : mid + 46, e[0], 'cs-tlyear');
+      var gapX = n > 1 ? (x1 - x0 - 40) / (n - 1) : 400, per = Math.max(9, Math.floor(Math.min(170, 2 * gapX - 14) / 6.6));
+      var nl = Math.min(3, wrap(e[1], per).length);
+      lines(g, x, up ? mid - 52 - (nl - 1) * 14 : mid + 64, e[1], per, 14, 'cs-tltext', 'middle', 3);
+      q.pop(g, KK + 'e' + e[0] + e[1], 160, 420);
+    });
+    return s;
+  }
+
+  // ---------- cards: ideas side by side (benefits and risks, the kinds of a thing, a before and after) ----------
+  // items [{icon, title, text, tone: hl | good | bad}], cols (1-4).
+  function cards(v, q) {
+    var I = (v.items || []).slice(0, 8), W = 520, cols = clamp(+v.cols || Math.min(I.length, I.length > 4 ? 3 : I.length) || 1, 1, 4), gap = 10;
+    var cw = (W - 16 - gap * (cols - 1)) / cols, per = Math.max(12, Math.floor((cw - 20) / 7.1)), rowsOf = [];
+    var tper = function (it) { return Math.floor((cw - (it.icon ? 42 : 12) - 8) / 7.6); };
+    var tl = function (it) { return Math.min(2, Math.max(1, wrap(it.title || '', tper(it)).length)); };
+    I.forEach(function (it, i) { var r = Math.floor(i / cols); rowsOf[r] = Math.max(rowsOf[r] || 0, Math.min(5, wrap(it.text, per).length) + (tl(it) - 1)); });
+    var rowH = rowsOf.map(function (k) { return 52 + k * 15 + 8; }), H = 8 + rowH.reduce(function (a, b) { return a + b + gap; }, 0);
+    var s = svgBox(W, H, 'mx-cards'), KK = 'cards:', y = 8;
+    I.forEach(function (it, i) {
+      var r = Math.floor(i / cols), c = i % cols, x = 8 + c * (cw + gap), yy = 8 + rowH.slice(0, r).reduce(function (a, b) { return a + b + gap; }, 0);
+      var g = el('g', { class: 'cs-card' + (it.tone ? ' is-' + it.tone : '') + (list(v.hl).map(Number).indexOf(i) >= 0 ? ' is-hl' : '') }, s);
+      el('rect', { x: x, y: yy, width: cw, height: rowH[r], rx: 12, class: 'cs-cardbox' }, g);
+      if (it.icon) txt(g, x + 22, yy + 30, it.icon, 'cs-cardicon');
+      var tx = it.icon ? x + 42 : x + 12;
+      var nt = lines(g, tx, yy + 27, it.title || '', tper(it), 15, 'cs-cardtitle', 'start', 2);
+      lines(g, x + 12, yy + 54 + (Math.max(1, nt) - 1) * 15, it.text || '', per, 15, 'cs-cardtext', 'start', 5);
+      q.rise(g, KK + i + (it.title || '') + (it.text || ''), 220);
+      y = Math.max(y, yy + rowH[r]);
+    });
+    return s;
+  }
+
+  // ---------- browser: a web page as the browser shows it ----------
+  // items [[tag, text]]: h1, h2, p, a, li, img, input, radio, check, select, button, table; hl (items lit).
+  function browser(v, q) {
+    var I = (v.items || []).slice(0, 12), W = 520, hl = list(v.hl).map(Number), bad = list(v.bad).map(Number);
+    var hOf = function (it) { return { h1: 34, h2: 28, img: 58, input: 34, select: 34, button: 36, table: 56 }[it[0]] || 24; };
+    var H = 62 + I.reduce(function (a, it) { return a + hOf(it) + 6; }, 0) + 14;
+    var s = svgBox(W, H, 'mx-browser'), KK = 'web' + (v.url || '') + ':';
+    el('rect', { x: 6, y: 6, width: W - 12, height: H - 12, rx: 12, class: 'cs-webwin' }, s);
+    el('path', { d: 'M6 44H' + (W - 6), class: 'cs-webbar' }, s);
+    [0, 1, 2].forEach(function (k) { el('circle', { cx: 24 + k * 16, cy: 25, r: 5, class: 'cs-webdot' }, s); });
+    el('rect', { x: 84, y: 14, width: W - 110, height: 22, rx: 11, class: 'cs-weburl' }, s);
+    txt(s, 98, 29.5, v.url || 'index.html', 'cs-weburlt', 'start');
+    var y = 58;
+    I.forEach(function (it, i) {
+      var tag = it[0], t = it[1] == null ? '' : String(it[1]), h = hOf(it), g = el('g', { class: 'cs-webitem' + (hl.indexOf(i) >= 0 ? ' is-hl' : '') + (bad.indexOf(i) >= 0 ? ' is-bad' : '') }, s);
+      el('rect', { x: 18, y: y - 3, width: W - 36, height: h + 6, rx: 6, class: 'cs-webhl' }, g);
+      if (tag === 'h1' || tag === 'h2') txt(g, 26, y + h - 9, t, tag === 'h1' ? 'cs-webh1' : 'cs-webh2', 'start');
+      else if (tag === 'img') { el('rect', { x: 26, y: y, width: 92, height: h, rx: 6, class: 'cs-webimg' }, g); el('path', { d: 'M32 ' + (y + h - 8) + 'L54 ' + (y + 20) + 'L72 ' + (y + h - 20) + 'L84 ' + (y + h - 30) + 'L112 ' + (y + h - 8) + 'Z', class: 'cs-webimgm' }, g); txt(g, 130, y + h / 2 + 5, t, 'cs-webp', 'start'); }
+      else if (tag === 'input' || tag === 'select') { var lw = Math.min(200, t.length * 7.6 + 10); txt(g, 26, y + 22, t, 'cs-webp', 'start'); el('rect', { x: 30 + lw, y: y + 4, width: 190, height: h - 8, rx: 5, class: 'cs-webfield' }, g); if (tag === 'select') txt(g, 30 + lw + 176, y + 22, '▾', 'cs-webp'); }
+      else if (tag === 'radio' || tag === 'check') { if (tag === 'radio') el('circle', { cx: 34, cy: y + 12, r: 7, class: 'cs-webfield' }, g); else el('rect', { x: 27, y: y + 5, width: 14, height: 14, rx: 3, class: 'cs-webfield' }, g); txt(g, 50, y + 17, t, 'cs-webp', 'start'); }
+      else if (tag === 'button') { var bw = Math.max(80, t.length * 8 + 30); el('rect', { x: 26, y: y + 2, width: bw, height: h - 4, rx: 8, class: 'cs-webbtn' }, g); txt(g, 26 + bw / 2, y + h / 2 + 5, t, 'cs-webbtnt'); }
+      else if (tag === 'li') { el('circle', { cx: 34, cy: y + 12, r: 3.5, class: 'cs-webbullet' }, g); txt(g, 46, y + 17, t, 'cs-webp', 'start'); }
+      else if (tag === 'table') { var cells = t.split('|'); cells.forEach(function (c, k) { var cw = (W - 60) / Math.max(1, cells.length); el('rect', { x: 26 + k * cw, y: y + 4, width: cw, height: h - 8, class: 'cs-webfield' }, g); txt(g, 26 + k * cw + cw / 2, y + h / 2 + 5, c, 'cs-webp'); }); }
+      else txt(g, 26, y + 17, t, tag === 'a' ? 'cs-weba' : 'cs-webp', 'start');
+      q.rise(g, KK + i + tag + t, 150);
+      y += h + 6;
+    });
+    return s;
+  }
+
   R.addKind('bits', bits, []);
   R.addKind('gates', gates, ['gates']);
   R.addKind('cpu', cpu, []);
@@ -502,4 +718,9 @@
   R.addKind('flow', flow, ['nodes']);
   R.addKind('array', array, ['vals']);
   R.addKind('db', db, ['tables']);
+  R.addKind('code', code, ['lines']);
+  R.addKind('cycle', cycle, ['stages']);
+  R.addKind('timeline', timeline, ['events']);
+  R.addKind('cards', cards, ['items']);
+  R.addKind('browser', browser, ['items']);
 })();

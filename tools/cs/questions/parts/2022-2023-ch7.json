@@ -1249,7 +1249,7 @@
           "q": "A list that is already reversed would be considered a good test case for the insertion sort algorithm. Describe two other test cases that could be used to test the insertion sort algorithm.",
           "ask": "Describe two other test lists for checking an insertion sort.",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -1607,7 +1607,7 @@
           "q": "Given a 9-digit number, the Python program below can be used to find the number’s check digit, that will be used as the 10th digit.\n```\n1    # A program to determine a check digit for a number\n2    isbn = \"102004110\"\n3    total = 0\n4    for i in range(10, 1, -1):\n5        total = total + int(isbn[10-i]) * i\n6\n7    check_digit = 11 - (total % 11)\n8    print(\"The check digit for\", isbn, \"is\", check_digit)\n```\n\nLine 1 of the above program contains a comment.\nState two reasons why programmers use comments.",
           "ask": "Give two reasons why programmers write comments.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -1735,7 +1735,7 @@
           "q": "The program makes use of a number of variables and data types.\nExplain the terms variable and data type using one example of each from the code.",
           "ask": "Explain 'variable' and 'data type', with an example of each from the code.",
           "marks": 4,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -1821,7 +1821,7 @@
           "q": "The program makes use of the Python int function.\nOutline the purpose of the int function as it is used in the code.",
           "ask": "Explain what int() does on line 5 and why it is needed.",
           "marks": 3,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -1877,7 +1877,7 @@
           "q": "The range function on line 4 of the program generates a sequence of every integer from 10 down to 1 (but not including 1). Describe one way these integers are used in the program.",
           "ask": "Describe one way the numbers from range(10, 1, -1) are used.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -2089,7 +2089,7 @@
           "q": "What is the purpose of the variable called isbn1 in the program?",
           "ask": "Explain why the program uses the variable isbn1.",
           "marks": 3,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -2138,7 +2138,7 @@
           "q": "The program makes use of a number of arithmetic operators. State the purpose of each of the operators listed below.",
           "ask": "State what the % and // operators do.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -2206,7 +2206,7 @@
           "q": "Identify two key differences between the algorithms used in parts (b) and (c).",
           "ask": "Identify two key differences between the two programs.",
           "marks": 4,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -2338,7 +2338,7 @@
           "q": "Provide an example of one type of data entry error a check digit could be used to prevent.",
           "ask": "Give one kind of data entry error a check digit can catch.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -3367,7 +3367,7 @@
           "q": "Referring to the relevant step(s) in the flowchart explain how the algorithm uses string slicing and string concatenation.",
           "ask": "Explain where and how the flowchart slices strings and joins them.",
           "marks": 4,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3484,7 +3484,7 @@
           "q": "Consider the impact that a digital working hub might have to a rural community’s culture and society. Provide one argument in support of this initiative and one argument against.",
           "ask": "Give one argument for and one against digital hubs in rural areas.",
           "marks": 8,
-          "chapter": null,
+          "chapter": 11,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3612,7 +3612,7 @@
           "q": "As the demand for desk space in digital hubs increases, the Government plan on using computer modelling to plan ahead and make sure they have enough resources in place and also that they are targeting the correct areas when it comes to opening new hubs. Suggest one data item that could be collected in order to model the situation. Justify your answer.",
           "ask": "Suggest one data item for the model and justify your choice.",
           "marks": 3,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3695,7 +3695,7 @@
           "q": "To ensure that the digital hubs are accessible for anyone who wishes to use them, adaptive and assistive technologies are in place for anyone who should need them. Name two types of such technologies and describe how each could support someone with additional needs when using a computer system.",
           "ask": "Name two assistive technologies and describe how each one helps.",
           "marks": 8,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -4154,7 +4154,7 @@
           "q": "In 2022, the Irish Government announced plans to introduce legislation to grant Gardaí new powers to use Facial Recognition Software (FRS). However, the Irish Council for Civil Liberties (ICCL) said it strongly opposes the use of such technology for law enforcement and in public spaces.\n\nOutline two arguments for and two arguments against the use of FRS for law enforcement.",
           "ask": "Give two arguments for and two against Gardaí using facial recognition.",
           "marks": 12,
-          "chapter": null,
+          "chapter": 11,
           "answer": {
             "type": "fields",
             "fields": [
@@ -4795,7 +4795,7 @@
           "q": "The function contains two examples of a return statement – line 14 and line 16.\nWhat is the purpose of a return statement?",
           "ask": "Explain what a return statement does.",
           "marks": 3,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -4844,7 +4844,7 @@
           "q": "Explain the reason for len(L) on line 16.",
           "ask": "Explain why the function returns len(L) on line 16.",
           "marks": 3,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -4893,7 +4893,7 @@
           "q": "An alternative implementation of the binary search can be achieved using recursion as shown.\n```\n 1  def binary_search2(v, L, lo, hi):\n 2\n 3      if lo > hi:\n 4          return len(L)\n 5\n 6      mid = (lo + hi)//2\n 7\n 8      if L[mid] > v:\n 9          return binary_search2(v, L, lo, mid-1)\n10      elif L[mid] < v:\n11          return binary_search2(v, L, mid+1, hi)\n12\n13      return mid\n```\n\nReferring to the code above, describe two properties of recursive functions.",
           "ask": "Describe two properties of recursive functions, using the code.",
           "marks": 6,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -5005,7 +5005,7 @@
           "q": "State one advantage and one disadvantage of using recursion.",
           "ask": "Give one advantage and one disadvantage of recursion.",
           "marks": 6,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -5100,7 +5100,7 @@
           "q": "Given a list of names, initialised as shown below, write a line of code to call the function binary_search2 to find the name Natalia. You should store the result of the function in a variable called result.\n```\nnames = [\"Amir\", \"Dean\", \"Eoin\", \"Helen\", \"Natalia\", \"Steve\", \"Terry\"]\n```",
           "ask": "Write one line that calls binary_search2 for Natalia and stores the result.",
           "marks": 3,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "text",
             "value": "result = binary_search2(\"Natalia\", names, 0, len(names)-1)",

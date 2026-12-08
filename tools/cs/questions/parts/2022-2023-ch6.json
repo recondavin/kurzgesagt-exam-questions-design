@@ -2484,7 +2484,7 @@
           "q": "As part of the school project Sarah has been assigned the role of Business Analyst. Describe two activities typically undertaken by a Business Analyst in a software development company.",
           "ask": "Describe two activities a Business Analyst carries out.",
           "marks": 6,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [

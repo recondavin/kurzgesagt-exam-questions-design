@@ -1,0 +1,665 @@
+{
+  "chapter": 11,
+  "title": "Computers and society",
+  "questions": [
+    {
+      "id": "2025-Q6",
+      "year": 2025,
+      "q": 6,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        5
+      ],
+      "topic": "AI in medical diagnosis",
+      "sub": "ai",
+      "stem": "",
+      "fig": "A grey box with Professor Miller's quote, headed ‘Will a computer take your job?’.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Referring to the quote below from Professor Timothy Miller, University of Melbourne, describe one benefit and one limitation of using artificial intelligence (AI) in the area of medical diagnosis.\n\nWill a computer take your job?\nIt’s predicted that computers could one day become smarter than humans, but we shouldn’t forget people power in the age of artificial intelligence.",
+          "ask": "Describe one benefit and one limitation of AI for medical diagnosis",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Benefit:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Improved accuracy: AI can detect patterns that may be missed by human doctors",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "accura|precis|pattern|miss|overlook|human error|mistake|reliab"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Faster diagnosis: AI quickly analyses medical images, test results and patient records",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "fast|quick|speed|rapid|instant|second|minute|less time|saves time|save time"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Early detection of diseases such as cancers, improving the chances of successful treatment",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "early|earlier|earli|sooner"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reduced workload for doctors, who can focus on more complex or urgent cases",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "workload|work load|routine|free up|frees|freeing|focus|burden|pressure|complex|urgent"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Availability 24/7, and in areas with limited access to specialists",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "24/7|24|always|any time|anytime|availab|round the clock|remote|rural|specialist|shortage"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Faster diagnosis: AI can analyse thousands of scans in seconds and spot patterns a doctor might miss, so diseases such as cancer can be detected at an earlier stage."
+              },
+              {
+                "label": "Limitation:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Lack of human judgement: AI cannot fully understand patient emotions, which matter in well-rounded clinical decisions",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "emotion|empath|feeling|human judg|judgement|judgment|intuition|compassion|bedside|human touch|people power|common sense|reassur|comfort"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Possible lack of accuracy: biased or incomplete training data, or new diseases it was not trained on, give wrong results",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "bias|incomplete|inaccura|misdiagnos|incorrect|wrong|new disease|trained|training|underrepresent"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Ethical concerns: patient privacy, data security, accountability, and decisions that are hard to explain",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "privacy|private|secur|accountab|responsib|blame|liab|explain|black box|trust|hack|sensitive|consent|ethic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "High costs of developing and maintaining AI systems, needing infrastructure and expertise",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "cost|expens|price|afford|infrastructure|expertise"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other valid limitation, e.g. doctors become over-reliant on AI and lose skills",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "overrel|over-rel|over rel|relian|rely|depend|deskill|lose skill|lose their skill"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Lack of human judgement: AI cannot understand a patient's emotions or wider circumstances, which matter in making well-rounded clinical decisions, so as the quote says we still need people power."
+              }
+            ]
+          },
+          "scheme": "For each part, very good description (clear understanding) 3 marks, fair description (limited understanding) 2 marks. Benefits: improved accuracy (patterns missed by doctors); faster diagnosis (quickly analyses images, test results, records); early detection (cancers, neurological conditions); reduced workload for doctors; availability 24/7 and in areas with few specialists; any other valid benefit. Limitations: lack of human judgement (patient emotions); possible lack of accuracy (biased or incomplete training data, new diseases); ethical concerns (privacy, data security, accountability, hard to see how it reached a diagnosis); high costs; any other valid limitation.",
+          "model": "Benefit: AI can analyse thousands of scans in seconds and spot patterns a doctor might miss, so diseases such as cancer can be detected faster and at an earlier stage. Limitation: AI lacks human judgement: it cannot understand a patient's emotions or circumstances, which matter in clinical decisions, so as the quote says we still need people power.",
+          "idea": {
+            "title": "AI learns from past cases",
+            "text": "A diagnostic AI is trained on large sets of past cases, such as labelled scans, and learns to spot the patterns in them. It is fast and never tires, but it only knows what was in its training data and does not understand the patient as a person.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The quote says computers may become very powerful, but people still matter. So give one real strength of AI and one real reason a doctor is still needed.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Benefit: AI can analyse medical images, test results and records in seconds, spotting patterns a doctor might miss, so the diagnosis is faster and can be more accurate.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other benefits the scheme takes: early detection of diseases such as cancer, less routine work for doctors, and being available 24/7, even where there are no specialists.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Limitation: AI lacks human judgement. It can't read a patient's emotions or weigh up their situation the way a doctor does: that is the \"people power\" in the quote.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other limitations: biased or incomplete training data gives wrong results for some groups, it may not know a new disease, patient data must be kept private, its reasoning is hard to explain, and it is costly.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Describe, don't just name: say what the benefit or limitation is and why it matters for patients."
+        }
+      ]
+    },
+    {
+      "id": "2025-Q10",
+      "year": 2025,
+      "q": 10,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        7
+      ],
+      "topic": "Automation: examples and a limitation",
+      "sub": "trends",
+      "stem": "",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "List two examples of how computing technology is used to automate processes. Outline one limitation of either example.",
+          "ask": "Give two examples of automation and one limitation of either",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Example 1:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Customer support chatbots",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "chatbot|chat bot|chat-bot|bot|customer support|customer service|virtual assistant"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Online shopping recommendations",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "recommend|suggest|online shop|shopping"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Self-driving cars",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "self-driving|self driving|selfdriving|driverless|autonomous|autopilot"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Medical diagnosis (or monitoring)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "medical|diagnos|monitor|patient|health|hospital|pacemaker"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Smart home systems",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "smart|thermostat|alexa|home automation|heating|lighting"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Banking transactions (e.g. payments)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "bank|payment|transaction|atm|contactless|card"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Payroll systems",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "payroll|wage|salar|payslip|pay slip"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "School/college administration systems",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "school|college|admin|attendance|timetabl|enrol|register"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other valid example, e.g. factory robots, self-service checkouts, traffic control",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "robot|assembly|factory|manufactur|production line|warehouse|checkout|check-out|self-service|self service|barcode|traffic|spam"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Customer-support chatbots that answer customers' questions automatically."
+              },
+              {
+                "label": "Example 2:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Customer support chatbots",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "chatbot|chat bot|chat-bot|bot|customer support|customer service|virtual assistant"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Online shopping recommendations",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "recommend|suggest|online shop|shopping"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Self-driving cars",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "self-driving|self driving|selfdriving|driverless|autonomous|autopilot"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Medical diagnosis (or monitoring)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "medical|diagnos|monitor|patient|health|hospital|pacemaker"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Smart home systems",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "smart|thermostat|alexa|home automation|heating|lighting"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Banking transactions (e.g. payments)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "bank|payment|transaction|atm|contactless|card"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Payroll systems",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "payroll|wage|salar|payslip|pay slip"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "School/college administration systems",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "school|college|admin|attendance|timetabl|enrol|register"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other valid example, e.g. factory robots, self-service checkouts, traffic control",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "robot|assembly|factory|manufactur|production line|warehouse|checkout|check-out|self-service|self service|barcode|traffic|spam"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Banks process card payments automatically."
+              },
+              {
+                "label": "Limitation:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "High development/maintenance cost",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "cost|expens|money|price|afford|maintenance|maintain"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Job displacement",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "job|unemploy|redundan|replac|displac|workers|employ|staff"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Errors in data can lead to mistakes in outcomes",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "error|mistake|wrong|incorrect|bug|glitch|fault|malfunction|crash|fail"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Security: vulnerable to cyberattacks",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "secur|hack|cyber|attack|breach|virus|malware"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Ethical concerns (e.g. privacy, fairness, accountability)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "ethic|privacy|private|fair|accountab|responsib|blame|bias"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Limited human understanding",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "understand|emotion|empath|judg|common sense|human touch|context|unusual|flexib"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Chatbots can replace human customer-service staff, so people lose their jobs."
+              }
+            ]
+          },
+          "scheme": "Examples, any two, 2 marks each: customer support chatbots; online shopping recommendations; self-driving cars; medical diagnosis (or monitoring); smart home systems; banking transactions (e.g. payments); payroll systems; school/college administration systems; any other valid example. Limitation, very good explanation (clear understanding) 2 marks: high development/maintenance cost; job displacement; errors in data can lead to mistakes in outcomes; security (vulnerable to cyberattacks); ethical concerns (privacy, fairness, accountability); limited human understanding; any other valid limitation.",
+          "model": "Example 1: customer-support chatbots answer customers' questions automatically. Example 2: payroll software works out and pays every employee's wages automatically. Limitation: chatbots replace human customer-service staff, so people lose their jobs, and they can't understand unusual or emotional queries the way a person can.",
+          "idea": {
+            "title": "Automation",
+            "text": "Automation means a computer system carries out a process that people used to do step by step, following rules or a trained model. It is often faster, cheaper and works around the clock; the trade-offs are cost, errors, security, fairness and jobs.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "To automate a process is to have a computer do the whole job without a person doing each step: answering, deciding, calculating or moving things.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pick two clearly different examples and say what is automated, e.g. a chatbot answering customer questions, and payroll software working out and paying wages.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other examples the scheme takes: shopping recommendations, self-driving cars, medical monitoring, smart homes, card payments, school administration systems.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For the limitation, take one of your examples and say what goes wrong, e.g. chatbots replace customer-service jobs and can't cope with unusual or emotional queries.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other limitations: high cost to build and maintain, errors in the data giving wrong outcomes, cyberattacks, and privacy or fairness concerns.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Name each example precisely (not just \"computers\"), and tie the limitation to one of your two examples."
+        }
+      ]
+    },
+    {
+      "id": "2025-Q11",
+      "year": 2025,
+      "q": 11,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        8
+      ],
+      "topic": "Personalised content and elections",
+      "sub": "ethics",
+      "stem": "",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "Social media platforms often use data from users to personalise content. Give one advantage and one potential risk of this approach in the context of political elections.",
+          "ask": "Give one advantage and one risk of personalised content in elections",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Advantage:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Voters receive content relevant to their interests",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "relevan|interest|care about|matter to|matters to|tailor|issues|suited"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Helps voters make informed decisions",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "inform|educat|learn|aware|knowledge|policies|policy|manifesto"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Encourages greater engagement, potentially leading to higher turnouts",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "engag|turnout|turn out|participat|involv|more people vote|more likely to vote"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Political parties can focus their resources on reaching the right audience, saving time and money",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "target|right audience|resource|saving|save|money|cost|cheap|efficien"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Voters see content about the issues they care about, such as housing, which helps them make informed decisions and can encourage more people to vote."
+              },
+              {
+                "label": "Potential risk:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Users may only see content that agrees with their views, limiting exposure to other perspectives (echo chambers/filter bubbles)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "echo|bubble|one side|one-sided|only see|agree|same view|other view|other perspective|opposing|polaris|polariz|divid"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Algorithms may spread false or misleading information tailored to a user's preferences",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "false|fake|misinform|disinform|mislead|lie|lies|propaganda|untrue|deepfake"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Privacy concerns",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "privacy|private|personal data|consent|cambridge analytica|without permission|harvest|sold|sell"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other valid risk, e.g. voters being manipulated by targeted messages",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "manipulat|exploit|sway|psycholog|influence"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "model": "Users may only be shown posts that agree with their existing views (an echo chamber or filter bubble), so they never see other perspectives and opinions become more divided."
+              }
+            ]
+          },
+          "scheme": "For each, very good explanation (clear understanding) 3 marks, fair explanation (limited understanding) 2 marks. Advantages: voters receive content relevant to their interests; helps voters make informed decisions; encourages greater engagement, potentially leading to higher turnouts; parties can focus resources on the right audience, saving time and money; any other valid advantage. Risks: users may only see content that agrees with their views (echo chambers/filter bubbles); algorithms may spread false or misleading information tailored to a user's preferences; privacy concerns; any other valid risk.",
+          "model": "Advantage: voters see content about the issues they care about, such as housing or climate, which helps them make informed decisions and can encourage more people to vote. Potential risk: users may only be shown posts that agree with their existing views (an echo chamber or filter bubble), so they never see other perspectives and opinions become more divided.",
+          "idea": {
+            "title": "Personalised feeds",
+            "text": "Platforms record what each user likes, shares, watches and searches for, and their algorithms use it to choose what to show next. In an election that targeting can inform voters, but it can also narrow or distort what they see.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Personalising means the platform uses your data (likes, shares, searches, location) to choose which posts and ads you see.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Advantage: voters get content relevant to their interests, so they learn the parties' positions on the issues they care about and make more informed decisions.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other advantages: more engagement can raise turnout, and parties can reach the right audience, saving time and money.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Risk: echo chambers (filter bubbles). Users may only see views they already agree with and never hear the other side, which can divide voters.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other risks: false or misleading posts tailored to a user's beliefs spread quickly, and collecting people's political data raises privacy concerns.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Explain each point fully: say what happens and why it matters in an election, not just a word like \"privacy\"."
+        }
+      ]
+    }
+  ]
+}

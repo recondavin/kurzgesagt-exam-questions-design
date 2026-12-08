@@ -97,6 +97,54 @@ type, an inconsistent value). `query`: a line of SQL over the tables; `result`: 
 Rows appear one at a time and only new rows animate, so add rows, light rows or show the result step by step. Keep
 cell values short (long tables shrink to fit).
 
+**code**: a program running a line at a time, its variables and what it prints.
+```json
+{"t": "code", "lines": ["x = 10", "y = 5", "", "while x >= y:", "    x = x - 1", "    y = y + 1", "print(x, y)"], "at": 5, "hl": [4], "vars": {"x": 9, "y": 5}, "out": []}
+{"t": "code", "lines": ["def is_leap_year(year):", "    if year % 4 == 0 and year % 100 != 0:", "        return True", "    return False"], "bad": [2], "fix": {"2": "    if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):"}}
+```
+`lines`: the code, one string per line, indents kept (up to 16 lines show; a longer program shows the 16 around
+`at`). `at`: the line running now (from 1), with an arrow. `hl`: lines lit. `bad`: lines with the bug (red). `fix`:
+`{line: new text}`, that line replaced (green, it pops in). `vars`: `{name: value}`, the variables now; a value that
+changed since the last step pops. `quote: true` shows string values in quotes. `out`: the lines printed so far (a
+new one types in). Lines longer than about 45 characters put the variables and output under the code. One step per
+line run (or per loop pass) shows a trace; use it for "what does this print", trace tables, fixing a bug, and the
+Section C programs (the lines around the change, the new lines in `fix` or `hl`).
+
+**cycle**: the stages of a process round a loop, or down a waterfall.
+```json
+{"t": "cycle", "stages": ["Requirements", "Design", "Implementation", "Testing", "Deployment", "Maintenance"], "at": 3, "done": [0, 1, 2], "centre": "Each loop improves it"}
+{"t": "cycle", "linear": true, "stages": ["Requirements", "Design", "Build", "Test", "Deploy"], "at": 1, "done": [0]}
+```
+`stages` (up to about 7, short names), `at` (the stage now, from 0: lit and ringed), `done` (stages finished),
+`centre` (a few words in the middle of a loop), `linear: true` for a waterfall (each stage once, down a staircase).
+For the software development lifecycle, iterative and agile development, the design process, feedback loops.
+
+**timeline**: dated events along a line.
+```json
+{"t": "timeline", "events": [["1936", "Turing machine"], ["1945", "ENIAC"], ["1971", "Microprocessor"], ["1989", "World Wide Web"]], "hl": [2]}
+```
+`events` [date, a few words] in order (up to 9), alternately above and below the line; `hl` lights some. For the
+history of computing: add one event per step.
+
+**cards**: ideas side by side, each with an icon.
+```json
+{"t": "cards", "cols": 2, "items": [{"icon": "👍", "title": "Benefit", "text": "Content you are likely to enjoy is shown first.", "tone": "good"},
+   {"icon": "⚠️", "title": "Risk", "text": "A filter bubble: you only see views like your own.", "tone": "bad"}]}
+```
+`items` (up to 8) with `icon` (one emoji), `title` (two or three words), `text` (one short sentence, under about
+90 characters), `tone` ("good", "bad" or "hl"); `cols` 1-4; `hl` (indices lit). For the questions that are
+explained in words (ethics, AI, society, testing, design, emerging technologies): a benefit and a risk, two
+stakeholders, the kinds of a thing, an argument for and against. Add one card per step, or light the one the step
+is about. Keep icons plain and relevant (🔒 security, 🤖 AI, 👥 people, 🧪 testing, ♿ accessibility, ⚖️ the law).
+
+**browser**: a web page as the browser shows it.
+```json
+{"t": "browser", "url": "survey.html", "items": [["h1", "Survey"], ["p", "Please answer below."], ["input", "Name:"], ["radio", "Male"], ["check", "Send me updates"], ["button", "Submit"]], "hl": [2]}
+```
+`items` [tag, text]: h1, h2, p, a (a link), li, img (a picture with its alt text), input, select, radio, check,
+button, table (cells split by `|`); `hl` and `bad` light items. For HTML questions: the page the code makes, the
+item a tag makes lit (pair it with `code` showing the HTML).
+
 ## Choosing scenes
 - Binary, hex, two's complement, units: `bits` (each step sets more bits, or changes `hl`), `table` for conversions
   tables, `slots` for counting combinations (2ⁿ values from n bits).
@@ -110,3 +158,14 @@ cell values short (long tables shrink to fit).
 - Databases (tables, records, fields, primary and foreign keys, data types, relational design, queries): `db`.
 - Computational thinking (decomposition, abstraction, pattern recognition): `list` (sub-problems as rows), `table`
   (what's kept and what's left out), `tree` for a problem broken into parts.
+- Code (what it prints, trace tables, bugs, writing code, Section C): `code`, a step per line or loop pass, `vars`
+  and `out` changing; `table` for a trace table filling in.
+- HTML and web pages: `browser` (with `code` for the HTML itself).
+- Software development, the design process, agile and waterfall: `cycle`; project roles and stakeholders: `cards`.
+- Testing (unit, system, integration, regression, acceptance; test cases and data): `cards` for the kinds,
+  `table` for test cases (input, expected, actual), `code` for the function being tested.
+- History of computing: `timeline`; Turing machines: `array` (the tape, `ptr` the head) with the state in `label`.
+- Society, ethics, AI, security, emerging technologies: `cards` (a benefit and a risk, two stakeholders' views),
+  `network` for an attack or the cloud, `flow` for how a model learns or decides.
+- Modelling and simulation: `flow` (inputs, the model, outputs), `cards` for its variables, `bars` or `graph` for
+  results.

@@ -1,0 +1,2014 @@
+{
+  "chapter": 11,
+  "title": "Computers and society",
+  "questions": [
+    {
+      "id": "2024-Q5",
+      "year": 2024,
+      "q": 5,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        5
+      ],
+      "topic": "Hardware milestones",
+      "sub": "history",
+      "stem": "The history of computer hardware is marked by significant milestones that have driven advancements in computing capabilities. Six key milestones between the 1930s and the 1980s are shown in Figure 3 below.",
+      "fig": "Figure 3: a timeline from the 1930s to the 1980s: Turing Machines (1930s), Transistors (1940s), Integrated Circuits (1950s), ARPANET (1960s), Microprocessors (1970s), Personal Computers (1980s).",
+      "parts": [
+        {
+          "l": "",
+          "q": "Choose one of the milestones from Figure 3 and explain its significance.",
+          "ask": "Pick one milestone and explain why it mattered",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Milestone:",
+                "marks": 0,
+                "model": "Transistors",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "One of the six milestones named (no marks on its own)",
+                      "marks": 0,
+                      "alts": [
+                        [
+                          "turing"
+                        ],
+                        [
+                          "transistor"
+                        ],
+                        [
+                          "integrated circuit|integrated|ic"
+                        ],
+                        [
+                          "arpanet"
+                        ],
+                        [
+                          "microprocessor"
+                        ],
+                        [
+                          "personal computer|pc"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Significance:",
+                "marks": 6,
+                "model": "The transistor replaced the vacuum tube, which was big, hot, power-hungry and often burnt out. Transistors are tiny, reliable and use little power, so computers became smaller, faster and cheaper, and they are the building block of the semiconductor chips in every modern device.",
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "Turing machines: the first abstract model of computability: anything computable can be computed by a Turing machine",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "computab"
+                        ],
+                        [
+                          "abstract|theoretic|mathematical",
+                          "model|machine|comput"
+                        ],
+                        [
+                          "any|every",
+                          "algorithm"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Turing machines: used to prove that not everything is computable (the limits of computation)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "limits of|limitations|halting|undecidab|uncomputab|not everything|not all problems|not every problem|cannot be computed|cant be computed|impossible to comput"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Transistors: replaced bulky, less reliable vacuum tubes",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "vacuum|valve"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Transistors: led to smaller, faster, more energy-efficient devices and laid the foundation of modern semiconductor technology",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "semiconductor"
+                        ],
+                        [
+                          "smaller|faster|reliab|energy|less power|less heat",
+                          "device|computer|electronic|smaller"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Integrated circuits: many transistors on one chip, so circuits became orders of magnitude smaller, faster and cheaper than ones built from discrete components",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "many|lots|thousands|millions|large number|large count|more",
+                          "transistor"
+                        ],
+                        [
+                          "discrete|separate|individual",
+                          "component"
+                        ],
+                        [
+                          "orders of magnitude"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "ARPANET: considered the forerunner of the internet",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "forerunner|first|origin|beginning|start|precursor|led to|basis|foundation|became|early|grew",
+                          "internet"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "ARPANET: many of the protocols used by modern computer networks were developed for it",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "protocol"
+                        ],
+                        [
+                          "packet"
+                        ],
+                        [
+                          "tcp|ip"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Microprocessors: put the computing power of a whole CPU on one small chip",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "cpu|central processing unit|processor|computing power|processing power",
+                          "chip|single|one"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Microprocessors: led to the rapid advance of personal computers and other electronic devices",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "personal computer|pc|home computer|laptop|phone|smartphone|calculator|electronic device|devices"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Personal computers: affordable, so ordinary people could own one and use it in daily life",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "afford|cheap|inexpensive|low cost|lower cost|price",
+                          "home|everyone|ordinary|public|individual|household|accessib|people|anyone|own"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Personal computers: changed the way individuals work, learn and connect with others",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "way|how",
+                          "people|individual|we|user|everyone",
+                          "work|learn|study|communicat|connect|live"
+                        ],
+                        [
+                          "daily li|everyday li|productivity|word process|spreadsheet|email"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Very good explanation (clear understanding) 6 marks, good (clear but not full understanding) 4, fair 2. Turing machines: first abstract model of computability, used to prove that not everything is computable. Transistors: replaced bulky, less reliable vacuum tubes, giving smaller, faster, more energy-efficient devices; the foundation of semiconductor technology. Integrated circuits: orders of magnitude smaller, faster and cheaper than discrete components, allowing a large transistor count. ARPANET: the forerunner of the internet; many protocols of modern networks were developed for it. Microprocessors: computing power on a small chip, leading to personal computers and other devices. Personal computers: affordable, so everyone could use them to work, learn and connect.",
+          "model": "Milestone: Transistors. Significance: the transistor replaced the vacuum tube, which was big, hot, power-hungry and often burnt out. Transistors are tiny, reliable and use little power, so computers became smaller, faster and cheaper, and they are the building block of the semiconductor chips in every modern device.",
+          "idea": {
+            "title": "Significance means what changed",
+            "text": "To explain why a milestone matters, say what it replaced or made possible, and what came after because of it.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Choose the milestone you can say most about. The name earns no marks on its own: all 6 are for the significance.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Say what it replaced or made possible: the transistor replaced bulky, unreliable vacuum tubes.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then say what that led to: smaller, faster, more energy-efficient devices, and the semiconductor chips all modern computers are built from.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The others in a line each: Turing machines, a model of what can be computed (and proof that not everything can); integrated circuits, many transistors on one chip; ARPANET, the forerunner of the internet; microprocessors, a whole CPU on one chip; personal computers, affordable computers for everyone.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Two linked points (what it replaced or made possible, and what that led to) lift a fair answer to a very good one."
+        }
+      ]
+    },
+    {
+      "id": "2024-Q7",
+      "year": 2024,
+      "q": 7,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        6
+      ],
+      "topic": "Emerging trends",
+      "sub": "trends",
+      "stem": "Computing technologies continue to evolve at a rapid pace.\nSome of the current emerging trends include:\n- Quantum Computing\n- Edge Computing\n- Internet of Things (IoT)\n- Biometric Authentication and\n- Blockchain Technology",
+      "fig": "A picture of a glowing globe linked to laptops and other devices.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Pick any one of the above and briefly describe one potential advantage and one potential disadvantage it might have on society in the future.",
+          "ask": "Pick one trend: give one advantage and one disadvantage for society",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Emerging trend:",
+                "marks": 0,
+                "model": "Biometric Authentication",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "One of the five trends named (no marks on its own)",
+                      "marks": 0,
+                      "alts": [
+                        [
+                          "quantum"
+                        ],
+                        [
+                          "edge"
+                        ],
+                        [
+                          "internet of things|iot"
+                        ],
+                        [
+                          "biometric"
+                        ],
+                        [
+                          "blockchain|block chain"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Potential advantage:",
+                "marks": 3,
+                "model": "It is more secure than a password because it uses features unique to each person, such as a fingerprint or the iris, which are very hard to copy or guess, and there is nothing to remember.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Quantum computing: solves certain problems much faster than classical computers, leading to breakthroughs in cryptography, medicine, climate modelling",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "faster|speed|quicker|seconds|minutes",
+                          "problem|calculat|simulat|breakthrough|drug|medic|climate|cryptograph|research"
+                        ],
+                        [
+                          "breakthrough"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Edge computing: faster response times (less latency) because data is processed close to where it is generated: vital for self-driving cars, industrial automation, remote healthcare",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "latency|response|real-time|real time|delay|faster|quicker",
+                          "local|close|closer|near|source|on the device|on site|on-site|where"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Edge computing: better privacy and security, because sensitive data is processed locally and less raw data is sent",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "privacy|private|secur|sensitive",
+                          "local|close|closer|near|source|less data|not sent|transmit|stays"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "IoT: convenience and efficiency: smart homes, cities and industries, with data gathered and processed in real time",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "convenien|efficien|easier|save|saving|automat|remotely|control",
+                          "home|cit|factor|industr|heating|light|fridge|energy|traffic|real time|real-time|phone|app"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Biometric authentication: more secure, because unique biological characteristics (fingerprint, face, iris) are difficult to replicate or forge",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "unique|forge|replicat|copied|fake|stolen|guess|harder|difficult|hard to",
+                          "fingerprint|face|facial|iris|eye|voice|biological|body|feature|characteristic|secur"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Biometric authentication: convenient and user-friendly: no complex passwords to remember, and quick",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "password|pin",
+                          "remember|forget|no need|dont need|nothing|quick|faster|convenien|easier|type"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Blockchain: a decentralised, transparent record of transactions with no single point of control or failure; once recorded it is extremely hard to alter",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "transparen|decentrali|tamper|single point|distributed|ledger",
+                          "secur|trust|record|transaction|control|fail|alter|change|hack|vote|fraud|cheat|everyone|anyone|see"
+                        ],
+                        [
+                          "alter|change|edit|modify|fake|forge|hack",
+                          "record|transaction|block|data|vote"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A benefit named without the reason for it (fair)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "faster|quicker|speed|secur|convenien|efficien|easier|safer"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Potential disadvantage:",
+                "marks": 3,
+                "model": "Biometric data is very sensitive: if a database of fingerprints or face scans is hacked, people cannot change them like a password, so their privacy could be compromised for life.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Quantum computing: very expensive to develop, build, run and maintain",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "expensive|cost|price|afford",
+                          "build|develop|run|maintain|buy|make|only|compan|government|million|billion|cool"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Quantum computing: could break current encryption, a risk to data security and privacy; new quantum-resistant cryptography needed",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "encrypt|cryptograph|code|password|secur",
+                          "break|broken|crack|obsolete|useless|decrypt|risk|threat|unsafe"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Edge computing: edge devices have limited processing power and storage compared with central servers",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "limited|less|smaller|weaker|low",
+                          "processing|power|storage|memory|capacity"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Edge computing: a distributed network of devices is complex to manage, maintain and scale",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "complex|complicat|hard|difficult",
+                          "manag|maintain|maintenance|scal|network|many devices|distributed"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "IoT: privacy: devices collect sensitive personal data that could be accessed without authorisation or misused",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "privacy|personal|sensitive|track|monitor|spy|listen",
+                          "data|information|collect|misuse|access|sold|share|record"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "IoT: security: devices are often vulnerable; each connected device is a possible entry point for cyber attacks",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "hack|cyber|breach|attack|vulnerab|entry point|insecure|virus|malware",
+                          "device|data|network|access|control|home|connected|camera|system"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Biometric authentication: privacy: people may not want to share such sensitive data, which could be misused or compromised (and cannot be changed like a password)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "privacy|sensitive|misuse|stolen|leak|compromis|share|database|hack",
+                          "data|fingerprint|face|iris|information|biometric|change|password"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Biometric authentication: spoofing (copied features), false positives and false negatives make it less reliable",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "spoof"
+                        ],
+                        [
+                          "false|fake|copy|copied|replicat|mask|photo|twin",
+                          "fingerprint|face|positive|negative|access|unlock|person|user|reject|accept"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Blockchain: privacy: every transaction is on a public ledger, so it can be traced back to individuals",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "trace|public|ledger|identif|anonym|everyone can see|anyone can see",
+                          "transaction|individual|person|people|user|identity|who"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Blockchain: huge energy use for mining and validating transactions, an environmental concern",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "energy|electric|power|carbon|mining",
+                          "environment|use|consum|lot|huge|large|climate|sustainab|waste"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A drawback named without the reason for it (fair)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "cost|expensive|privacy|hack|secur|risk|danger|misuse|complex|energy|limited|spoof|trace|encrypt"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "For each potential advantage and each potential disadvantage: very good description (clear understanding of the trend) 3 marks, fair 2. Quantum: much faster on certain problems (breakthroughs in cryptography, medicine, climate modelling) / very expensive; could break current encryption. Edge: faster response (low latency) by processing data near its source; better privacy as data stays local / limited processing power and storage; complex to manage and scale. IoT: convenience and efficiency (smart homes, cities, industries; real-time data) / privacy issues; security vulnerabilities. Biometrics: enhanced security (unique, hard to forge); convenient, no passwords / privacy concerns; spoofing, false positives and negatives. Blockchain: transparent, secure, decentralised records that are hard to alter / public ledger can be traced to individuals; high energy use.",
+          "model": "Emerging trend: Biometric Authentication. Potential advantage: it is more secure than a password because it uses features unique to each person, such as a fingerprint or the iris, which are very hard to copy or guess, and there is nothing to remember. Potential disadvantage: biometric data is very sensitive: if a database of fingerprints or face scans is hacked, people cannot change them like a password, so their privacy could be compromised for life.",
+          "idea": {
+            "title": "Impact on society",
+            "text": "An advantage or disadvantage on society is what the technology would change for people: what it lets them do better, or what risk it brings, and why.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Pick the trend you can explain best. Its name earns no marks on its own: the 3 + 3 marks are for the advantage and the disadvantage.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For the advantage, say what it does better and why: biometrics use features unique to you (fingerprint, face, iris), so they are hard to forge or guess.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For the disadvantage, give a real risk and why it matters: biometric data is sensitive, and unlike a password it cannot be changed if it is stolen.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The other trends in a line each: quantum, much faster on some problems but could break today's encryption; edge, low latency but limited power on the devices; IoT, convenience but privacy and security risks; blockchain, records that are hard to alter but huge energy use.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Give the reason with each point: a bare \"faster\" or \"expensive\" is a fair answer (2 marks), the why makes it very good (3)."
+        }
+      ]
+    },
+    {
+      "id": "2024-Q12",
+      "year": 2024,
+      "q": 12,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        9
+      ],
+      "topic": "You are the product",
+      "sub": "ethics",
+      "stem": "“If you’re not paying for the product, then you are the product.” (Figure 5)",
+      "fig": "Figure 5: the quote \"If you’re not paying for the product, then you are the product.\" beside a pile of social media app icons (YouTube, Instagram, Facebook, Twitter, WhatsApp, Telegram, TikTok).",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Explain the meaning of the quote, shown in Figure 5 above, in relation to online applications.",
+          "ask": "Explain what the quote means for free online apps",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Users' attention and data are the actual product that the free platform monetises",
+                "marks": 2,
+                "alts": [
+                  [
+                    "data|information|attention|time|details|activity|habit",
+                    "sell|sold|monetis|monetiz|money|profit|revenue|advertis|advert|ads|third part|commodit|product"
+                  ]
+                ]
+              },
+              {
+                "text": "The data is collected and analysed to create targeted advertising, or sold to third parties (market research, influencing behaviour)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "target|personalis|personaliz|third part|market research|influenc|profile"
+                  ]
+                ]
+              },
+              {
+                "text": "Users don't pay with money but pay indirectly with their personal information and attention",
+                "marks": 1,
+                "alts": [
+                  [
+                    "indirect|instead of money|instead of paying|with their data|with your data|with our data|pay with|paying with|pays with|not with money"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 3 marks, fair 2. When a service such as social media is free, the users become the commodity: their attention and data are the product that is monetised. The data users generate (preferences, behaviour) is collected, analysed and used for targeted advertising or sold to third parties (market research, influencing behaviour). Users pay indirectly with their personal information and attention instead of money.",
+          "model": "Free apps such as social media don't charge money, so they make money from their users: they collect data on what you like, post and click and how long you look at things, and use it to sell targeted advertising or sell it to third parties. You pay with your data and attention, so you are what is being sold.",
+          "idea": {
+            "title": "Free is paid for somehow",
+            "text": "A free app still has costs. Most free apps earn their money from advertisers, who pay to reach the app's users and for data about them.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Ask how a free app pays its bills: mostly by selling advertising.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Advertisers pay for users' attention and for data about them, so the app collects data on everything you do: likes, searches, posts, time spent.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "That data is analysed to target ads at you, or sold to third parties. Your data and attention are what is sold: you pay with them instead of money.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Provide one implication that the quote could have for your use of online applications.",
+          "ask": "Give one way the quote could change how you use online apps",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Privacy: the personal information users share becomes valuable for targeted advertising, so be careful what you share",
+                "marks": 3,
+                "alts": [
+                  [
+                    "privacy|personal information|personal data|personal details|share less|careful what|think before|overshar|what i post|what i share|what you post|what you share|location"
+                  ]
+                ]
+              },
+              {
+                "text": "Manipulation of attention: apps are designed to hold attention, which can lead to addictive use and a comparison culture that harms mental health",
+                "marks": 3,
+                "alts": [
+                  [
+                    "addict|scroll|time spent|screen time|mental health|comparison|compare|anxiety|self-esteem|self esteem|manipulat|hooked"
+                  ]
+                ]
+              },
+              {
+                "text": "Responsible use: make informed decisions, e.g. read the terms and conditions, change privacy settings",
+                "marks": 3,
+                "alts": [
+                  [
+                    "terms|conditions|privacy settings|settings|informed|opt out|cookies|permission|digital literacy|turn off|tracking|paid version|pay for|ad blocker|adblock"
+                  ]
+                ]
+              },
+              {
+                "text": "A consequence stated without explaining why (fair)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "careful|aware|caution|think twice|limit|less"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 3 marks, fair 2. Privacy: users share personal information that becomes valuable for targeted advertising. Manipulation of attention: excessive use can lead to addictive usage patterns and a comparison culture that harms mental health. Responsible use: the quote can promote digital literacy, so users make informed decisions, e.g. reading the terms and conditions.",
+          "model": "Privacy: I should be careful what personal information I share and check my privacy settings, because everything I post, like and search for is collected and used to target ads at me or sold on.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "An implication is a consequence for how you use the apps, so start from what the quote tells you: your data and attention are being sold.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Privacy: since what you share is collected and sold, think before posting personal details and check your privacy settings.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other good answers: the app is built to hold your attention, so watch out for addictive scrolling; read the terms and conditions before you sign up.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Explain why it matters, linking back to the quote: \"because my data is what they sell\"."
+        }
+      ]
+    },
+    {
+      "id": "2024-Q13",
+      "year": 2024,
+      "q": 13,
+      "section": "B",
+      "total": 38,
+      "pages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "topic": "Artificial intelligence and computer vision",
+      "sub": "ai",
+      "stem": "",
+      "fig": "A picture of a human head beside a robot head; Figure 5: a photo of two kittens in a bucket, a puppy and a toy duck, with labelled boxes \"cat: 94%\", \"cat: 85%\", \"dog: 97%\" and \"duck: 72%\".",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "The term artificial intelligence (AI) was first used in 1955 by among others, American computer scientist John McCarthy who had an Irish father from Co. Kerry. Since then, other related terms such as narrow AI, artificial general intelligence (AGI) and generative AI have emerged.\n\nWhat is meant by the term ‘artificial intelligence’?",
+          "ask": "Explain what artificial intelligence means",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Computer systems/programs that perform tasks that normally require human intelligence (or appear to mimic intelligent behaviour)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "human|people|person|humans",
+                    "intelligen|think|task|judgement|judgment|reason|decision|learn|brain|mind"
+                  ],
+                  [
+                    "mimic|imitat|simulat|copy|appear",
+                    "intelligen|human|behaviour|behavior|think"
+                  ]
+                ]
+              },
+              {
+                "text": "Examples: visual perception, speech recognition, decision making, translation; judgement, interpretation and generalisation",
+                "marks": 1,
+                "alts": [
+                  [
+                    "perception|vision|see|seeing|speech|recognis|recogniz|decision|translat|judgement|judgment|interpret|generalis|generaliz|learn|reason|problem solv|solve problem"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Any response that captures the essence of: the science and engineering of making intelligent computer programs that perform tasks requiring judgement, interpretation and generalisation that we associate with human intelligence; the design and study of systems that appear to mimic intelligent behaviour; computer systems able to perform tasks that normally require human intelligence, such as visual perception, speech recognition, decision making and translation. Very good 3 marks, fair 2.",
+          "model": "Artificial intelligence is the science of making computer systems that can do tasks that normally need human intelligence, such as recognising speech and images, making decisions and translating between languages.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Start from what makes it \"intelligent\": it does things we would normally need a human's thinking for.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then give examples of those tasks: seeing (visual perception), understanding speech, making decisions, translating.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A definition plus one or two examples of human-like tasks shows clear understanding."
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Distinguish between narrow AI and artificial general intelligence (AGI).",
+          "ask": "Say how narrow AI differs from AGI",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 3,
+            "points": [
+              {
+                "text": "Narrow AI is built to perform a single (specific) task",
+                "marks": 1,
+                "alts": [
+                  [
+                    "single task|one task|specific task|particular task|one thing|single thing|one job|specific job|specific purpose|single purpose|limited task|limited range|specialised|specialized|one specific|single specific|one area|one domain|single domain|specific domain|specific area"
+                  ]
+                ]
+              },
+              {
+                "text": "AGI can autonomously solve a variety of complex problems in many different domains",
+                "marks": 1,
+                "alts": [
+                  [
+                    "variety|range|many|any|multiple|different|wide|general|several|all kinds",
+                    "domain|task|problem|area|field|thing|job"
+                  ]
+                ]
+              },
+              {
+                "text": "Narrow AI's skills can't be transferred to other tasks; AGI learns and adapts autonomously, like a human",
+                "marks": 1,
+                "alts": [
+                  [
+                    "transfer"
+                  ],
+                  [
+                    "adapt"
+                  ],
+                  [
+                    "autonom|on its own|by itself"
+                  ],
+                  [
+                    "human"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Narrow AI: AI systems built to perform a single task, without skills that can be transferred to other tasks. AGI: AI systems that can autonomously solve a variety of complex problems in many different domains, and learn and adapt autonomously. Very good distinction 3 marks, fair 2.",
+          "model": "Narrow AI is built to do one specific task, like recognising faces or playing chess, and its skills can't be transferred to anything else. AGI would be able to solve many different kinds of complex problems in any area, learning and adapting by itself the way a human can.",
+          "idea": {
+            "title": "One task or any task",
+            "text": "Every AI in use today is narrow: very good at one job. AGI, an AI with general, human-like ability across any task, does not exist yet.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Narrow AI does a single task: a chess program, a spam filter or a face-unlock system. It can't use those skills for anything else.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "AGI would be general: one system that could solve many kinds of complex problems in different areas, learning and adapting by itself like a person.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Say both sides and the contrast: one task with no transfer, versus any task with learning and adapting.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "ChatGPT and Gemini are examples of generative AI applications. Explain the term ‘generative AI’.",
+          "ask": "Explain what generative AI is",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "AI that automatically generates new/original content",
+                "marks": 2,
+                "alts": [
+                  [
+                    "new|original|novel|its own|unique",
+                    "content|text|image|picture|video|music|audio|code|essay|output|story|stories|art|data"
+                  ],
+                  [
+                    "creat|produc|make|makes|write|writes|draw",
+                    "content|text|image|picture|video|music|audio|code|essay|output|story|stories|art"
+                  ]
+                ]
+              },
+              {
+                "text": "in response to prompts typed in by the user",
+                "marks": 1,
+                "alts": [
+                  [
+                    "prompt|request|instruction|question|input|ask|command|description"
+                  ]
+                ]
+              },
+              {
+                "text": "Should be used with caution as it is not always correct (hallucination)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "hallucinat|not always correct|not always accurate|not always right|incorrect|wrong|mistake|error|false|made up|make up|makes up|inaccura"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Generative AI is AI technology that automatically generates new/original content in response to prompts typed in by the user. It should be used with caution as it is not always correct (hallucination). Very good 3 marks, fair 2.",
+          "model": "Generative AI is AI that creates new, original content, such as text, images or code, in response to a prompt typed in by the user. It has to be used with care because what it produces is not always correct (it can hallucinate).",
+          "idea": null,
+          "steps": [
+            {
+              "say": "\"Generative\" means it generates: it creates new content (an essay, a picture, a program) that did not exist before.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "It does this in response to a prompt: the user types a request and it produces content to match.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For a very good answer add a caution: it is not always correct and can make things up, called hallucination.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Name two types of output that can be produced by generative AI.",
+          "ask": "Name two kinds of content generative AI can produce",
+          "marks": 2,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 1,
+                "model": "Text, such as an essay or an email.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Text (in any natural language)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "text|essay|writing|written|story|poem|answer|language|email|letter|summar|article|word"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Images (photographs, digital paintings, cartoons)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "image|picture|photo|painting|art|drawing|cartoon|graphic|illustrat"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Videos",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "video|film|animation|movie|clip"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Music",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "music|song|audio|sound|voice|speech"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Software code",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "code|program|software|script|app"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other reasonable format",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "3d|model|slide|presentation|spreadsheet|chart|diagram|design|game"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "2.",
+                "marks": 1,
+                "model": "Images, such as a digital painting or a cartoon.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Text (in any natural language)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "text|essay|writing|written|story|poem|answer|language|email|letter|summar|article|word"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Images (photographs, digital paintings, cartoons)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "image|picture|photo|painting|art|drawing|cartoon|graphic|illustrat"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Videos",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "video|film|animation|movie|clip"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Music",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "music|song|audio|sound|voice|speech"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Software code",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "code|program|software|script|app"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other reasonable format",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "3d|model|slide|presentation|spreadsheet|chart|diagram|design|game"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Any two: text (in any natural language); images (e.g. photographs, digital paintings, cartoons); videos; music; software code; any reasonable format. 1 mark each.",
+          "model": "1. Text, such as an essay or an email. 2. Images, such as a digital painting or a cartoon.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Think of what you can ask a generative AI to make: text, images, video, music or computer code.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Name two different types, one per line: e.g. text and images.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Give two different types: \"an essay\" and \"a poem\" are both text."
+        },
+        {
+          "l": "(b)(i)",
+          "q": "Computer vision is a field of AI that uses machine learning techniques to develop models capable of identifying objects in an image.\n\nStudy the image shown in Figure 5 and answer the questions that follow.\n\nIn relation to computer vision, what do the percentages shown in Figure 5 represent?",
+          "ask": "Say what the percentages beside each label mean",
+          "marks": 2,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "The model's level of confidence (probability)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "confiden|certain|sure|probab|likel|chance|accura"
+                  ]
+                ]
+              },
+              {
+                "text": "that the object in that part of the image has been correctly classified as the label (e.g. 94% confident it is a cat)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "correct|right|identif|classif|label|recognis|recogniz|detect|is a|is the|actually|really",
+                    "cat|dog|duck|object|animal|thing|label|it|box|image|picture"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "The percentages represent the level of confidence returned by the model that the image has been correctly classified as the associated label: cat: 94% means the algorithm is 94% confident it has identified a cat in this part of the image. Very good 2 marks, fair 1.",
+          "model": "Each percentage is the model's confidence: how sure it is that the object in that box really is what the label says. \"cat: 94%\" means it is 94% confident that the box contains a cat.",
+          "idea": {
+            "title": "Confidence, not certainty",
+            "text": "A classification model never just says \"cat\": it gives a score for how likely each label is, and shows the label with its score.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Each box is an object the model found, with the label it chose: cat, dog or duck.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The percentage is its confidence that the label is right: 97% sure the big box is a dog, but only 72% sure about the duck.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(ii)",
+          "q": "Suggest two applications for this type of technology and describe how each application could benefit society.",
+          "ask": "Give two uses of computer vision and how each helps society",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Application 1:",
+                "marks": 1,
+                "model": "Medical imaging, checking X-rays and scans for disease.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Medical imaging: early detection of disease",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "medical|disease|scan|x-ray|xray|mri|cancer|tumour|tumor|diagnos|health|hospital|doctor"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Self-driving cars (autonomous vehicles)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "self-driving|self driving|autonomous|driverless|car|vehicle|tesla"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Checkout-free supermarkets and shops",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "checkout|check-out|shop|supermarket|retail|store|till"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Agriculture: monitoring crop health from aerial images",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "crop|farm|agricultur|aerial|drone|field"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Facial recognition for security in public spaces and airports",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "facial|face|security|surveillance|cctv|airport|police|crime|unlock"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Robots in manufacturing that recognise and assemble products",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "robot|manufactur|factory|assembl|quality control|production line"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Monitoring and tracking endangered species",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "wildlife|animal|species|endangered|conservation|bird"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Augmented reality for interactive learning",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "augmented|ar|education|learning|classroom"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other reasonable application of computer vision",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "sort|recycl|read|scan|translat|traffic|number plate|license plate|licence plate|sport|referee"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Benefit:",
+                "marks": 2,
+                "model": "It can spot signs of disease such as tumours early, so patients start treatment sooner and more lives are saved.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Early detection of diseases, so treatment can start sooner",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "early|earlier|sooner|faster|quick",
+                          "detect|diagnos|treat|spot|find|catch"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Improves road safety: detects pedestrians, cyclists, vehicles and animals in real time, reducing accidents",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "accident|crash|collision|pedestrian|cyclist|danger|lives|safer|safety"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "No checkouts: a better shopping experience and less theft",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "queue|wait|theft|steal|shoplift|quicker shopping|faster shopping|convenien"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Farmers make informed decisions: higher crop yield, less pesticide and water",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "yield|pesticide|water|irrigat|crop health|disease"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Enhanced security by identifying and tracking individuals",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "identif|track|criminal|suspect|wanted|missing|terror|unauthoris|unauthoriz"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "More efficient and precise manufacturing",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "efficien|precis|accura|defect|productiv|faults|faulty"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Helps conservationists protect wildlife and their habitats",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "protect|conserv|endangered|poach|habitat|extinct"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "More engaging and accessible education",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "engag|interactive|accessib|fun"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A benefit stated without explaining it (fair)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "save|safer|improv|faster|easier|cheaper|help|better"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Application 2:",
+                "marks": 1,
+                "model": "Self-driving cars.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Medical imaging: early detection of disease",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "medical|disease|scan|x-ray|xray|mri|cancer|tumour|tumor|diagnos|health|hospital|doctor"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Self-driving cars (autonomous vehicles)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "self-driving|self driving|autonomous|driverless|car|vehicle|tesla"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Checkout-free supermarkets and shops",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "checkout|check-out|shop|supermarket|retail|store|till"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Agriculture: monitoring crop health from aerial images",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "crop|farm|agricultur|aerial|drone|field"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Facial recognition for security in public spaces and airports",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "facial|face|security|surveillance|cctv|airport|police|crime|unlock"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Robots in manufacturing that recognise and assemble products",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "robot|manufactur|factory|assembl|quality control|production line"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Monitoring and tracking endangered species",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "wildlife|animal|species|endangered|conservation|bird"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Augmented reality for interactive learning",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "augmented|ar|education|learning|classroom"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any other reasonable application of computer vision",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "sort|recycl|read|scan|translat|traffic|number plate|license plate|licence plate|sport|referee"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Benefit:",
+                "marks": 2,
+                "model": "The car detects pedestrians, cyclists and other vehicles in real time and reacts instantly, which could cut road accidents.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Early detection of diseases, so treatment can start sooner",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "early|earlier|sooner|faster|quick",
+                          "detect|diagnos|treat|spot|find|catch"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Improves road safety: detects pedestrians, cyclists, vehicles and animals in real time, reducing accidents",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "accident|crash|collision|pedestrian|cyclist|danger|lives|safer|safety"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "No checkouts: a better shopping experience and less theft",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "queue|wait|theft|steal|shoplift|quicker shopping|faster shopping|convenien"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Farmers make informed decisions: higher crop yield, less pesticide and water",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "yield|pesticide|water|irrigat|crop health|disease"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Enhanced security by identifying and tracking individuals",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "identif|track|criminal|suspect|wanted|missing|terror|unauthoris|unauthoriz"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "More efficient and precise manufacturing",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "efficien|precis|accura|defect|productiv|faults|faulty"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Helps conservationists protect wildlife and their habitats",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "protect|conserv|endangered|poach|habitat|extinct"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "More engaging and accessible education",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "engag|interactive|accessib|fun"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A benefit stated without explaining it (fair)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "save|safer|improv|faster|easier|cheaper|help|better"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Each correctly named application of computer vision 1 mark; each benefit: very good 2 marks, fair 1. Any two: medical imaging (early detection of disease); self-driving cars (detect pedestrians, cyclists, vehicles and animals in real time, fewer accidents); checkout-free shops (better shopping, less theft); agriculture (aerial images to monitor crop health, higher yield, less pesticide and water); facial recognition (security in public spaces and airports); robots in manufacturing (efficiency and precision); tracking endangered species (protect wildlife); augmented reality (engaging, accessible learning); any reasonable application and benefit.",
+          "model": "Application 1: medical imaging, checking X-rays and scans for disease. Benefit: it can spot signs of disease such as tumours early, so patients start treatment sooner and more lives are saved. Application 2: self-driving cars. Benefit: the car detects pedestrians, cyclists and other vehicles in real time and reacts instantly, which could cut road accidents.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "An application is a place where recognising objects in images is useful: hospitals, roads, shops, farms, factories.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Medical imaging: the model looks through X-rays and scans for signs of disease, so disease can be detected early.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Self-driving cars: cameras plus computer vision spot pedestrians, cyclists and other cars, so the car can react and avoid accidents.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For each benefit, say who it helps and how: patients treated sooner, fewer people hurt on the roads.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(iii)",
+          "q": "Read the two example scenarios below and for each one, state whether it could use machine learning AI. Justify each answer.\n\nScenario 1: An online streaming service that recommends films based on users’ viewing habits.\n\nScenario 2: An automated lawnmower that uses sensors to navigate an outdoor space and avoid obstacles while cutting the grass.",
+          "ask": "Say if each scenario could use machine learning, and justify it",
+          "marks": 4,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Scenario 1, State:",
+                "marks": 0,
+                "model": "Yes",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Yes or no stated (no marks on its own)",
+                      "marks": 0,
+                      "alts": [
+                        [
+                          "yes|could|can|does|would|uses"
+                        ],
+                        [
+                          "no|cannot|cant|couldnt|doesnt|wouldnt|could not|would not|does not"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Scenario 1, Justify:",
+                "marks": 2,
+                "model": "It would use machine learning to find patterns in each user's viewing history, compare them with millions of other users with similar tastes and predict what they will want to watch next; there are far too many users and films to write rules by hand.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Yes: machine learning analyses the user's behaviour, compares it with other users and predicts what they would like to watch next; there are too many users to write rules for each",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "learn|predict|pattern|train|model|algorithm",
+                          "habit|history|watch|view|data|behaviour|behavior|like|users|taste|preference"
+                        ],
+                        [
+                          "too many|millions|so many",
+                          "rule|users"
+                        ],
+                        [
+                          "compar|similar",
+                          "user|people|viewer"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "No: possible reasons include privacy concerns, limited data, resource constraints or a preference for simplicity",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "privacy|limited data|not enough data|lack of data|resource|simpl|rule|popular|most watched|genre|cost|expensive"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A reason given without explaining it (fair)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "data|learn|predict|personalis|personaliz|analys|pattern"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Scenario 2, State:",
+                "marks": 0,
+                "model": "No",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Yes or no stated (no marks on its own)",
+                      "marks": 0,
+                      "alts": [
+                        [
+                          "yes|could|can|does|would|uses"
+                        ],
+                        [
+                          "no|cannot|cant|couldnt|doesnt|wouldnt|could not|would not|does not"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Scenario 2, Justify:",
+                "marks": 2,
+                "model": "It can work from fixed, pre-programmed rules (if a sensor detects an obstacle, turn away) and does not need to learn or adapt from data, so it is robotics and automation rather than machine learning.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Yes (robotics): using sensors to navigate involves some AI for obstacle avoidance and path planning",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "path|route|map|plan|recognis|recogniz|identif|camera|vision|train|improv|pattern|learns|learn from|adapt to",
+                          "obstacle|garden|lawn|route|environment|object|space|yard|grass|data|sensor|move|navigat"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "No: it relies on predefined rules rather than machine learning; it doesn't learn or adapt, so it is robotics or automation rather than AI",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "rule|predefined|pre-defined|programmed|fixed|if statement|instructions|hard-coded|hard coded|hardcoded"
+                        ],
+                        [
+                          "doesnt learn|does not learn|not learn|never learn|no learning|cant learn|cannot learn|not adapt|doesnt adapt|does not adapt|automation|automated|robotic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A reason given without explaining it (fair)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "sensor|robot|rule|learn|program"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "For each justification: very good 2 marks, fair 1; no marks for stating yes/no. Scenario 1: AI: machine learning analyses user behaviour, compares it with other users and predicts what the user would like next; there are too many users to create rules for each. Not AI: privacy concerns, limited data, resource constraints or a preference for simplicity. Scenario 2: AI (robotics): navigating with sensors involves some AI for obstacle avoidance and path planning. Not AI: it typically relies on predefined rules rather than machine learning, and doesn't learn or adapt, so it is robotics or automation rather than AI.",
+          "model": "Scenario 1, State: Yes. Justify: it would use machine learning to find patterns in each user's viewing history, compare them with millions of other users with similar tastes and predict what they will want to watch next; there are far too many users and films to write rules by hand. Scenario 2, State: No. Justify: it can work from fixed, pre-programmed rules (if a sensor detects an obstacle, turn away) and does not need to learn or adapt from data, so it is robotics and automation rather than machine learning.",
+          "idea": {
+            "title": "Learning from data or following rules",
+            "text": "Machine learning finds patterns in lots of data and makes predictions from them. A system that only follows rules a programmer wrote in advance is automation, not machine learning.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The yes or no earns no marks: the 2 marks for each scenario are for the reason.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Scenario 1: recommendations come from patterns in huge amounts of viewing data, compared across millions of users. That is what machine learning does, so yes.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Scenario 2: a lawnmower can avoid obstacles with simple fixed rules (sensor triggered, turn), so it does not need to learn: no. (Yes is also accepted, if you justify it as AI path planning.)",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Whichever you state, justify it: does the system learn from data, or follow rules written in advance?",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(iv)",
+          "q": "In recent years many instances of bias have been identified in computer vision applications. Explain one method that could be used to reduce bias in these applications.",
+          "ask": "Explain one way to reduce bias in computer vision",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Diversity and equal representation of the training data: make sure the training images represent the whole target population",
+                "marks": 3,
+                "alts": [
+                  [
+                    "divers|represent|variety|range|balanced|wide|different|every|equal",
+                    "data|image|training|photo|picture|people|skin|race|gender|ethnic|face|group|population|age"
+                  ]
+                ]
+              },
+              {
+                "text": "Larger training datasets: models trained on more data are likely to be more accurate and less biased",
+                "marks": 3,
+                "alts": [
+                  [
+                    "large|larger|more|bigger|huge",
+                    "data|image|training|photo|example|picture"
+                  ]
+                ]
+              },
+              {
+                "text": "Human in the loop: e.g. a development team with a proper diversity of race, gender etc.",
+                "marks": 3,
+                "alts": [
+                  [
+                    "team|developer|engineer|programmer|people who build|people who make|staff|workers",
+                    "divers|different|range|variety|race|gender|background|mix"
+                  ],
+                  [
+                    "human in the loop|human check|human review|humans check|human oversight"
+                  ]
+                ]
+              },
+              {
+                "text": "Monitoring and bias auditing: keep monitoring the training data as society changes and audit the results for bias",
+                "marks": 3,
+                "alts": [
+                  [
+                    "audit"
+                  ],
+                  [
+                    "monitor|test|check|evaluat|review",
+                    "group|race|gender|skin|accura|result|output|regular|continu|often"
+                  ]
+                ]
+              },
+              {
+                "text": "A method named without explaining it (fair)",
+                "marks": 2,
+                "alts": [
+                  [
+                    "train|data|dataset|image"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Any one, very good explanation 3 marks, fair 2: diversity of the images in the training dataset (diverse enough to represent the target population); equal representation of the target population in the training data; larger training datasets (likely more accurate, less biased models); human in the loop, e.g. proper diversity of race, gender etc. in the development team; monitoring and bias auditing (monitor the training data as society changes, audit for bias); any other reasonable method.",
+          "model": "Train the model on a more diverse dataset: make sure the training images represent everyone the app will be used on (people of every skin tone, age and gender, in many settings) in fair proportions, so the model learns to recognise all groups equally well instead of mainly the group that dominated the original data.",
+          "idea": {
+            "title": "Bias comes from the training data",
+            "text": "A model only learns from the examples it is shown. If some groups are missing or rare in the training images, it will work worse for them.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Ask where the bias comes from: a model trained mostly on images of one group works less well on everyone else.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So fix the data: make the training images diverse and representative of the whole population the app is used on.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Explain the effect: the model then learns to recognise all groups equally well, so its errors are not concentrated on one group.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Name the method and explain why it reduces bias: that is the difference between 2 and 3 marks."
+        },
+        {
+          "l": "(c)",
+          "q": "In 2023 an open letter published by the Future of Life Institute requested all AI labs to immediately pause for at least six months the training of very powerful AI systems. Interestingly, while the letter was signed by many well-known academics and industry leaders, there were many notable individuals and companies who did not publicly declare their support.\n\nDiscuss the reasons for some people supporting the initiative to pause training and others not supporting the initiative.",
+          "ask": "Give reasons for and against pausing the training of powerful AI",
+          "marks": 12,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 4,
+            "points": [
+              {
+                "text": "For: ethical concerns: time to make sure AI aligns with human values and doesn't compromise privacy, accountability and fairness",
+                "marks": 3,
+                "alts": [
+                  [
+                    "ethic|values|moral|fairness|unfair|accountab|privacy|align|responsib|bias|discriminat"
+                  ]
+                ]
+              },
+              {
+                "text": "For: jobs: AI could put many jobs at risk; a pause gives time for reskilling and policies to limit economic disparities",
+                "marks": 3,
+                "alts": [
+                  [
+                    "job|employ|work|career|worker",
+                    "lose|lost|loss|risk|replac|out of|threat|displac|unemploy|take"
+                  ],
+                  [
+                    "unemploy"
+                  ],
+                  [
+                    "reskill|retrain"
+                  ]
+                ]
+              },
+              {
+                "text": "For: security risks: misuse of AI such as cyber threats, hacking and AI-driven weapons",
+                "marks": 3,
+                "alts": [
+                  [
+                    "secur|misuse|cyber|hack|weapon|military|bad actor|criminal|deepfake|scam|fraud|misinformation|disinformation|fake news|terror"
+                  ]
+                ]
+              },
+              {
+                "text": "For: unintended consequences: a pause allows a thorough evaluation of the risks so AI is deployed responsibly",
+                "marks": 3,
+                "alts": [
+                  [
+                    "unintend|unforeseen|unexpected|unpredict|consequen|out of control|lose control|losing control|control"
+                  ],
+                  [
+                    "safety|safe",
+                    "test|research|check|evaluat|time|understand"
+                  ]
+                ]
+              },
+              {
+                "text": "For: existential threat: superintelligent AI could threaten humanity; time for public awareness and discussion",
+                "marks": 3,
+                "alts": [
+                  [
+                    "existential|humanity|human race|extinct|superintellig|super intellig|take over|wipe out|destroy|end of"
+                  ],
+                  [
+                    "public",
+                    "aware|discuss|debate"
+                  ]
+                ]
+              },
+              {
+                "text": "For: time for governments to bring in laws and regulations (any other reasonable point)",
+                "marks": 3,
+                "alts": [
+                  [
+                    "regulat|law|legislat|government|rules|policy|policies"
+                  ]
+                ]
+              },
+              {
+                "text": "Against: innovation and progress: breakthroughs in healthcare, education and scientific research would be delayed",
+                "marks": 3,
+                "alts": [
+                  [
+                    "innovat|progress|breakthrough|advance|healthcare|medic|research|delay|slow|hold back|held back"
+                  ]
+                ]
+              },
+              {
+                "text": "Against: societal advancements: AI could help with climate change, healthcare disparities and resource management",
+                "marks": 3,
+                "alts": [
+                  [
+                    "climate|global issue|global problem|world problem|poverty|disease|cure|resource management|disparit|hunger"
+                  ]
+                ]
+              },
+              {
+                "text": "Against: competitive disadvantage: countries and companies are in a race; those that pause fall behind those that don't",
+                "marks": 3,
+                "alts": [
+                  [
+                    "compet|race|rival|fall behind|left behind|get ahead|other countr|other compan|countries|nations|china"
+                  ],
+                  [
+                    "wont stop|wouldnt stop|not stop|keep going|carry on|continue|ignore|secret|enforce"
+                  ]
+                ]
+              },
+              {
+                "text": "Against: job creation and economic growth: AI creates new jobs and makes industries more efficient",
+                "marks": 3,
+                "alts": [
+                  [
+                    "new|create|creation|growth|boost|grow",
+                    "job|employ|econom|industr|business"
+                  ],
+                  [
+                    "econom|efficien|productiv",
+                    "growth|grow|boost|benefit"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Up to two points for and two against, each: very good explanation 3 marks, fair 2. For: ethical concerns (align AI with human values, privacy, accountability, fairness); jobs (risk to employment; time for reskilling and policies); security risks (misuse, cyber threats, hacking, AI weapons); unintended consequences (time to evaluate risks); existential threat (superintelligent AI; time for public awareness); any other reasonable point. Against: innovation and progress (breakthroughs in healthcare, education, research would be delayed); societal advancements (climate change, healthcare disparities, resource management); competitive disadvantage (countries and companies in a race, those that pause fall behind); job creation and economic growth; any other reasonable point.",
+          "model": "Supporters wanted time to deal with ethics: powerful AI could be biased, invade privacy and make decisions no one is accountable for, so a pause gives time to make sure it is aligned with human values. They also worried about security: AI could be misused for cyber attacks, scams or deepfakes, or for weapons, and safeguards were needed first. Opponents argued that AI is bringing breakthroughs in medicine, education and science, and a pause would only delay those benefits. Others pointed to competition: countries and companies are in a race, so anyone who pauses just falls behind those who keep going, and a pause could not be enforced anyway.",
+          "idea": {
+            "title": "A discussion question",
+            "text": "Discuss means give reasons on both sides and explain each one. The scheme marks up to two points for the pause and two against it, 3 marks each.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Plan four points, two for the pause and two against: each is worth 3 marks when it is explained.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For: ethics. There needs to be time to make sure AI is aligned with human values and doesn't damage privacy, accountability or fairness.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For: safety and security. Powerful AI could be misused (cyber attacks, weapons, misinformation) or have unintended consequences, and safeguards take time.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Against: progress. AI is bringing breakthroughs in medicine, education and research, and could help with problems like climate change; a pause delays all of that.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Against: competition. Countries and companies are in a race, so those who pause fall behind those who don't, and a voluntary pause can't be enforced.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Explain each point: say why it leads people to support or oppose the pause, not just name it.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Keep the sides balanced: a third point on one side earns nothing, so make it two for and two against."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "chapter": 9,
+  "title": "Programming",
+  "questions": [
+    {
+      "id": "2024-Q2",
+      "year": 2024,
+      "q": 2,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        3
+      ],
+      "topic": "While loop output",
+      "sub": "output",
+      "stem": "",
+      "fig": "A four-line Python program: number starts at 27 and a while loop prints it and adds 3 while it is less than 39.",
+      "parts": [
+        {
+          "l": "",
+          "q": "What is the output displayed by the following Python code?",
+          "ask": "Write exactly what the program displays",
+          "marks": 6,
+          "chapter": 9,
+          "program": "number = 27\nwhile number < 39:\n    print(number, end=\" \")\n    number = number + 3",
+          "answer": {
+            "type": "text",
+            "value": "27 30 33 36",
+            "accept": []
+          },
+          "scheme": "Answer: 27 30 33 36. Each correct value in the right order 1 mark (x 4); a space between each value 2 marks.",
+          "model": "27 30 33 36",
+          "idea": {
+            "title": "print with end=\" \"",
+            "text": "print normally finishes with a new line. end=\" \" makes it finish with a space instead, so the next print carries on along the same line.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "number starts at 27. The test 27 < 39 is True, so the loop body runs: it prints 27 and then adds 3, making number 30.",
+              "math": [
+                "27 < 39 \\Rightarrow \\text{True}"
+              ],
+              "code": "number = 27\nwhile number < 39:\n    print(number, end=\" \")\n    number = number + 3",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Each time round, the loop prints number and adds 3: 30 and 33 are printed the same way.",
+              "math": [
+                "27 \\to 30 \\to 33 \\to 36 \\to 39"
+              ],
+              "code": "number = 27\nwhile number < 39:\n    print(number, end=\" \")\n    number = number + 3",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "When number is 36 the test 36 < 39 is still True, so 36 is printed and number becomes 39.",
+              "math": [
+                "36 < 39 \\Rightarrow \\text{True}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Now 39 < 39 is False (39 is not less than itself), so the loop stops: 39 is never printed.",
+              "math": [
+                "39 < 39 \\Rightarrow \\text{False}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "end=\" \" puts a space after each value instead of a new line, so all four values come out on one line: 27 30 33 36.",
+              "math": [],
+              "code": "    print(number, end=\" \")",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            }
+          ],
+          "tip": "Write the values on one line with a space between each: the spaces are worth 2 of the 6 marks, and 39 is not part of the output."
+        }
+      ]
+    },
+    {
+      "id": "2024-Q9",
+      "year": 2024,
+      "q": 9,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        7
+      ],
+      "topic": "Leap year rules from code",
+      "sub": "coding",
+      "stem": "A leap year is a year that contains an additional day making it 366 days long instead of the usual 365 days. The Python function is_leap_year, shown below can be used to determine whether a year (denoted by the parameter y) is a leap year or not.",
+      "fig": "A five-line Python function is_leap_year(y) that returns True if (y % 400 == 0) or ((y % 4 == 0) and (y % 100 != 0)), else False.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Use the code to describe the two rules for determining whether a year is a leap year.",
+          "ask": "Describe in words the two rules the code tests",
+          "marks": 6,
+          "chapter": 9,
+          "program": "def is_leap_year(y):\n   if (y % 400 == 0) or ((y % 4 == 0) and (y % 100 != 0)):\n      return True\n   else:\n      return False",
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Rule 1:",
+                "marks": 3,
+                "model": "If the year divides evenly by 400 (y % 400 == 0) it is a leap year, e.g. 2000.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "If the year is evenly divisible by 400 it is a leap year (e.g. 2000)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "400",
+                          "divis|divid|multiple|remainder|evenly|exactly|goes into|mod"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "If the year is evenly divisible by 4 and not by 100 it is a leap year (e.g. 2024 is, 2025 and 2100 are not)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "4",
+                          "100",
+                          "not|isnt|except|but|unless"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The 400 test named without saying what it means (fair)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "400"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The 4 and 100 tests named without saying what they mean (fair)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "4",
+                          "100"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Rule 2:",
+                "marks": 3,
+                "model": "If the year divides evenly by 4 but not by 100 it is a leap year, e.g. 2024 is a leap year but 2100 is not.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "If the year is evenly divisible by 4 and not by 100 it is a leap year (e.g. 2024 is, 2025 and 2100 are not)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "4",
+                          "100",
+                          "not|isnt|except|but|unless"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "If the year is evenly divisible by 400 it is a leap year (e.g. 2000)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "400",
+                          "divis|divid|multiple|remainder|evenly|exactly|goes into|mod"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The 4 and 100 tests named without saying what they mean (fair)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "4",
+                          "100"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The 400 test named without saying what it means (fair)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "400"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Rule: if the year is evenly divisible by 400 it is a leap year (e.g. 2000). Rule: if the year is evenly divisible by 4 and not by 100 it is a leap year (e.g. 2024 is, but 2025 and 2100 are not). For each rule: very good description 3 marks, fair 2.",
+          "model": "Rule 1: if the year divides evenly by 400 (y % 400 == 0) it is a leap year, e.g. 2000. Rule 2: if the year divides evenly by 4 but not by 100 it is a leap year, e.g. 2024 is a leap year but 2100 is not.",
+          "idea": {
+            "title": "% is the remainder",
+            "text": "a % b gives the remainder when a is divided by b, so a % b == 0 means b divides a exactly, and a % b != 0 means it does not.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Line 2 joins two tests with or: the function returns True (a leap year) if either one is true. Each test is one rule.",
+              "math": [],
+              "code": "def is_leap_year(y):\n   if (y % 400 == 0) or ((y % 4 == 0) and (y % 100 != 0)):\n      return True\n   else:\n      return False",
+              "vis": null,
+              "codeHl": [
+                2,
+                3
+              ]
+            },
+            {
+              "say": "Rule 1 is the test before or: y % 400 == 0. The remainder is 0, so 400 divides the year exactly: 2000 is a leap year.",
+              "math": [
+                "2000 \\,\\%\\, 400 = 0 \\Rightarrow \\text{leap year}"
+              ],
+              "code": "   if (y % 400 == 0) or ...",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Rule 2 is the test after or: (y % 4 == 0) and (y % 100 != 0). The year divides by 4 but does not divide by 100: 2024 is a leap year.",
+              "math": [
+                "2024 \\,\\%\\, 4 = 0,\\quad 2024 \\,\\%\\, 100 = 24 \\ne 0 \\Rightarrow \\text{leap year}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Both parts of rule 2 matter: 2100 divides by 4 but also by 100 (and not by 400), so it is not a leap year.",
+              "math": [
+                "2100 \\,\\%\\, 100 = 0,\\quad 2100 \\,\\%\\, 400 = 100 \\Rightarrow \\text{not a leap year}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "If neither rule holds, the else on line 4 returns False: 2025 does not divide by 4, so it is not a leap year.",
+              "math": [
+                "2025 \\,\\%\\, 4 = 1"
+              ],
+              "code": "def is_leap_year(y):\n   if (y % 400 == 0) or ((y % 4 == 0) and (y % 100 != 0)):\n      return True\n   else:\n      return False",
+              "vis": null,
+              "codeHl": [
+                4,
+                5
+              ]
+            }
+          ],
+          "tip": "Describe each rule in words (\"divisible by 4 but not by 100\"), not by copying the code, and an example year shows you understand it."
+        }
+      ]
+    }
+  ]
+}

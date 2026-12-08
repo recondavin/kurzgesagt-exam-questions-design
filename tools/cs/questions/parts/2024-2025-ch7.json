@@ -717,7 +717,7 @@
           "q": "The Python code below shows an implementation of the bubble sort algorithm.\n```python\nvalues = [50, 70, 30, 60, 20]\n\nfor i in range(len(values)):\n    for j in range(len(values)-1):\n        if values[j] > values[j+1]:\n            t = values[j+1]\n            values[j+1] = values[j]\n            values[j] = t\n\nprint(\"OUTPUT:\", values)\n```\nState the data type of the variable, values.",
           "ask": "State the data type of values",
           "marks": 1,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "text",
             "value": "list",
@@ -754,7 +754,7 @@
           "q": "What is the index of the element 70?",
           "ask": "Give the index of 70 in values",
           "marks": 1,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "number",
             "value": 1,
@@ -789,7 +789,7 @@
           "q": "What does the Python expression len(values) return?",
           "ask": "Give the value that len(values) returns",
           "marks": 1,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "number",
             "value": 5,
@@ -824,7 +824,7 @@
           "q": "What does the slice expression values[2:4] return?",
           "ask": "Give the list that values[2:4] returns",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "text",
             "value": "[30, 60]",
@@ -860,7 +860,7 @@
           "q": "Explain why the expression values[5] would generate a runtime error.",
           "ask": "Explain why values[5] causes a runtime error",
           "marks": 3,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -2032,7 +2032,7 @@
           "q": "The Greatest Common Divisor (GCD) of two integers a and b is the largest number that divides into both with no remainder. One of the oldest and most famous algorithms was first described by Greek mathematician, Euclid, in his book of Elements written around 300BC. The code snippet below is an implementation of Euclid’s algorithm using subtraction to find the GCD of 45 and 18.\n```python\n 1  def gcd(a, b):\n 2      while a != b:\n 3          if a > b:\n 4              a = a - b\n 5          elif b > a:\n 6              b = b - a\n 7\n 8      return a\n 9\n10  print(\"The GCD is\", gcd(45,18))\n```\nState the purpose of the def keyword on line 1 of the code.",
           "ask": "Say what the def keyword does on line 1",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -2181,7 +2181,7 @@
           "q": "This implementation uses a while loop. Explain why a for loop would not be suitable for this algorithm.",
           "ask": "Explain why a for loop doesn't suit this algorithm",
           "marks": 4,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -2246,7 +2246,7 @@
           "q": "The code below shows a recursive implementation to find the GCD of two integers.\n```python\n 1  def recursive_gcd(a, b):\n 2      if b == 0:\n 3          return a\n 4      return recursive_gcd(b, a%b)\n 5\n 6  print(\"The GCD is\", recursive_gcd(45, 18))\n```\nEvery recursive function, including the one shown here, has a base case and a recursive case. Outline the meaning of the terms ‘base case’ and ‘recursive case’.",
           "ask": "Explain the terms 'base case' and 'recursive case'",
           "marks": 4,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -2361,7 +2361,7 @@
           "q": "Explain the use of the variable b and the expression a%b on line 4 of the code.\n```python\n 4      return recursive_gcd(b, a%b)\n```",
           "ask": "Explain what b and a%b do in the call on line 4",
           "marks": 6,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -2483,7 +2483,7 @@
           "q": "Given a choice of using gcd shown in part (a), or recursive_gcd shown here in part (b), which version would you recommend to find the greatest common divisor of very large numbers on machines with limited RAM? Justify your answer, in terms of memory utilisation.",
           "ask": "Choose gcd or recursive_gcd for a machine with little RAM, and justify it",
           "marks": 5,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "fields",
             "fields": [
@@ -2949,7 +2949,7 @@
           "q": "Consider the dataset shown in Figure 5 below which is being used by a computer science student as part of her Applied Learning Task 3 (modelling and simulation) to model driving test outcomes.\n```\nID  Gender  Age  Transmission  Instructor experience (years)  Test outcome\n 1  Male     18  Manual         8                             FAIL\n 2  Female   22  Automatic      5                             PASS\n 3  Male     20  Automatic      8                             PASS\n 4  Male     19  Manual         3                             FAIL\n 5  Female   30  Automatic     12                             PASS\n 6  Female   25  Manual         2                             FAIL\n 7  Female   23  Automatic     10                             PASS\n 8  Male     17  Manual         6                             FAIL\n 9  Male     19  Manual         5                             FAIL\n10  Female   21  Manual        15                             PASS\n```\nState the name of the output variable in the model.",
           "ask": "Name the model's output variable",
           "marks": 1,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "text",
             "value": "Test outcome",
@@ -2986,7 +2986,7 @@
           "q": "State the names of two input variables.",
           "ask": "Name two of the model's input variables",
           "marks": 2,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3275,7 +3275,7 @@
           "q": "Identify two additional variables that could be used to enhance the driving test outcome model.",
           "ask": "Suggest two more variables that could improve the model",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3453,7 +3453,7 @@
           "q": "The quote below is attributed to statistician George Box and is often cited in the context of modelling and simulation. It highlights the limitations of models while emphasising their practical value.\n\n\"All models are wrong, but some are useful\"\n\nOutline one limitation and one benefit of modelling and simulation.",
           "ask": "Give one limitation and one benefit of modelling and simulation",
           "marks": 4,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3678,7 +3678,7 @@
           "q": "Modelling and simulation can be used in many situations to address a wide variety of problems. Some example areas where modelling and simulation can be used to improve outcomes include:\n- Education\n- Mental wellbeing\n- Environment\n- Traffic management\nPick any two of the above areas and briefly describe how modelling could be used to address a problem and improve outcomes.",
           "ask": "For two of the areas, describe how modelling could tackle a problem",
           "marks": 8,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [
@@ -3852,7 +3852,7 @@
           "q": "A health agency wants to predict how an infectious disease might spread in a school and evaluate different containment strategies.\n\nDescribe how agent-based modelling could be used to simulate disease spread in this scenario.",
           "ask": "Describe an agent-based model of a disease spreading in a school",
           "marks": 3,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 2,
@@ -3924,7 +3924,7 @@
           "q": "Outline one emergent behaviour that could be revealed by this simulation.",
           "ask": "Give one emergent behaviour the simulation might reveal",
           "marks": 2,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "keys",
             "need": 1,
@@ -4011,7 +4011,7 @@
           "q": "Suggest one strategy the health agency could test in the model to reduce infection rates and explain how you would measure its success.",
           "ask": "Suggest one strategy to test, and how you would measure its success",
           "marks": 6,
-          "chapter": null,
+          "chapter": 12,
           "answer": {
             "type": "fields",
             "fields": [

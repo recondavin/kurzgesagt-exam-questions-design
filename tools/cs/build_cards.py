@@ -3,6 +3,8 @@ Maths, tools/maths/GAMES.md) and writes cs/cs-cards.js: window.CsCards = {28: [c
 five topics (from each card's question's "sub"): 28 computer systems and architecture, 29 electronics and logic gates,
 30 operating systems and the Internet, 31 computational thinking and algorithms, 32 representing data; and
 window.CsWarm (warm-up cards, files with "warm": true; their "slot" says the topic). Read by cs/cs-deck.js.
+A part on one of the site's later chapters plays in its own topic: 33 programming (chapters 9 and 10, Section C), 34
+society, design and testing (chapters 11 and 12).
 
   python3 tools/cs/build_cards.py            check every file and write cs/cs-cards.js
   python3 tools/cs/build_cards.py --check    check only (also: --only <file> to check one file)
@@ -18,6 +20,8 @@ TEXISH = re.compile(r'\$|\\[a-zA-Z]+|\^\{|_\{')
 SLOT_OF = {'systems': 28, 'architecture': 28, 'electronics': 29, 'os': 30, 'internet': 30, 'thinking': 31, 'algorithms': 31, 'data': 32,
            'databases': 32, 'sql': 32, 'analytics': 32}  # chapter 8 (Databases) plays in the Data topic
 SUBS = {}
+SLOT_OF_CH = {9: 33, 10: 33, 11: 34, 12: 34}
+SLOT_OF_BOOK = {6: 28, 7: 31, 8: 32}   # a part on 6-8 in a question filed under a later chapter
 
 
 def parts_of():
@@ -112,10 +116,11 @@ def main():
             card = {k: c[k] for k in FIELDS + ['hook', 'keys'] if c.get(k)}
             bits = str(c.get('id', '')).split(':')
             part_ch = real.get((ch, c.get('from')), {}).get(bits[1]) if len(bits) == 3 else None
-            if part_ch not in (6, 7, 8):
-                problems.append('%s: its part is not on chapter 6, 7 or 8' % c.get('id'))
+            if part_ch not in (6, 7, 8, 9, 10, 11, 12):
+                problems.append('%s: its part has no chapter (6-12)' % c.get('id'))
                 continue
-            out.setdefault(SLOT_OF.get(SUBS.get(c.get('from')), 31), []).append(card)
+            slot = SLOT_OF_CH.get(part_ch) or SLOT_OF.get(SUBS.get(c.get('from'))) or SLOT_OF_BOOK[part_ch]
+            out.setdefault(slot, []).append(card)
     for p in problems:
         print(p)
     print('%d cards (%s), %d warm-up cards (%s), %d problems' % (sum(len(v) for v in out.values()), ', '.join('slot %d %d' % (k, len(out[k])) for k in sorted(out)),

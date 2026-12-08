@@ -105,3 +105,68 @@
 .mx-svg .cs-dbcellt { fill: #F1F7FB; font: 600 11.5px 'DejaVu Sans Mono', Menlo, monospace; }
 .cs-dblink { fill: none; stroke: #8FD8FB; stroke-width: 2; stroke-linejoin: round; }
 .mx-svg .cs-dblinkt { fill: #8FD8FB; font: 700 11px Nunito, sans-serif; }
+/* code: a program running */
+.cs-codebg { fill: #050A0C; stroke: #26353C; stroke-width: 1.5; }
+.cs-codebar { fill: transparent; }
+.cs-codeln.is-hl .cs-codebar { fill: rgba(255, 200, 0, .12); }
+.cs-codeln.is-at .cs-codebar { fill: rgba(255, 200, 0, .26); }
+.cs-codeln.is-bad .cs-codebar { fill: rgba(255, 75, 75, .22); }
+.cs-codeln.is-fix .cs-codebar { fill: rgba(43, 212, 189, .2); }
+.mx-svg .cs-codeno { fill: #5E727B; font: 500 11px 'DejaVu Sans Mono', Menlo, monospace; }
+.mx-svg .cs-codet { fill: #DCE7EC; font: 500 13px 'DejaVu Sans Mono', Menlo, monospace; white-space: pre; }
+.mx-svg .cs-codeln.is-at .cs-codet { fill: #FFFFFF; }
+.mx-svg .cs-codeln.is-bad .cs-codet { fill: #FFB3B3; }
+.mx-svg .cs-codeln.is-fix .cs-codet { fill: #9BF0E1; }
+.cs-codearrow { fill: #FFC800; }
+.mx-svg .cs-codehead { fill: #9EB0B9; font: 700 12px Nunito, sans-serif; letter-spacing: .03em; }
+.cs-varname { fill: #1A272D; stroke: #37464F; stroke-width: 1.5; }
+.cs-varval { fill: #3A2F05; stroke: #FFC800; stroke-width: 1.5; }
+.mx-svg .cs-varnamet { fill: #C9D6DD; font: 700 12px 'DejaVu Sans Mono', Menlo, monospace; }
+.mx-svg .cs-varvalt { fill: #FFC800; font: 700 13px 'DejaVu Sans Mono', Menlo, monospace; }
+.cs-console { fill: #000000; stroke: #26353C; stroke-width: 1.5; }
+.mx-svg .cs-consolet { fill: #9BF0E1; font: 500 12.5px 'DejaVu Sans Mono', Menlo, monospace; white-space: pre; }
+/* cycle: stages round a loop */
+.cs-cyclearrow { fill: none; stroke: #5E727B; stroke-width: 2.5; }
+.cs-ahead { fill: #5E727B; }
+.cs-stagebox { fill: #16232A; stroke: #37464F; stroke-width: 2; }
+.cs-stage.is-done .cs-stagebox { fill: #12302B; stroke: #2BD4BD; }
+.cs-stage.is-at .cs-stagebox { fill: #3A2F05; stroke: #FFC800; }
+.mx-svg .cs-staget { fill: #DCE7EC; font: 800 13px Nunito, sans-serif; }
+.mx-svg .cs-stage.is-at .cs-staget { fill: #FFFFFF; }
+.cs-stagering { fill: none; stroke: #FFC800; stroke-width: 2; stroke-dasharray: 5 4; }
+.mx-svg .cs-cyclecentre { fill: #9EB0B9; font: 700 14px Fredoka, Nunito, sans-serif; }
+/* timeline */
+.cs-tlline { fill: none; stroke: #5E727B; stroke-width: 3; stroke-linecap: round; }
+.cs-tldot { fill: #1CB0F6; stroke: #050A0C; stroke-width: 2; }
+.cs-tlstem { stroke: #37464F; stroke-width: 2; }
+.cs-tlev.is-hl .cs-tldot { fill: #FFC800; }
+.mx-svg .cs-tlyear { fill: #8FD8FB; font: 800 14px Fredoka, Nunito, sans-serif; }
+.mx-svg .cs-tlev.is-hl .cs-tlyear { fill: #FFC800; }
+.mx-svg .cs-tltext { fill: #DCE7EC; font: 700 11.5px Nunito, sans-serif; }
+/* cards */
+.cs-cardbox { fill: #16232A; stroke: #37464F; stroke-width: 1.5; }
+.cs-card.is-hl .cs-cardbox { fill: #3A2F05; stroke: #FFC800; }
+.cs-card.is-good .cs-cardbox { fill: #12302B; stroke: #2BD4BD; }
+.cs-card.is-bad .cs-cardbox { fill: rgba(255, 75, 75, .14); stroke: #FF4B4B; }
+.mx-svg .cs-cardicon { font: 400 22px 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; }
+.mx-svg .cs-cardtitle { fill: #FFFFFF; font: 800 13.5px Nunito, sans-serif; }
+.mx-svg .cs-cardtext { fill: #C9D6DD; font: 600 12px Nunito, sans-serif; }
+/* browser: a web page */
+.cs-webwin { fill: #F4F6F8; stroke: #37464F; stroke-width: 2; }
+.cs-webbar { stroke: #C9D1D6; stroke-width: 1.5; }
+.cs-webdot { fill: #C9D1D6; }
+.cs-weburl { fill: #FFFFFF; stroke: #C9D1D6; stroke-width: 1.2; }
+.mx-svg .cs-weburlt { fill: #47555C; font: 500 11px 'DejaVu Sans Mono', Menlo, monospace; }
+.cs-webhl { fill: transparent; }
+.cs-webitem.is-hl .cs-webhl { fill: rgba(255, 200, 0, .35); }
+.cs-webitem.is-bad .cs-webhl { fill: rgba(255, 75, 75, .25); }
+.mx-svg .cs-webh1 { fill: #131F24; font: 800 22px Georgia, 'Times New Roman', serif; }
+.mx-svg .cs-webh2 { fill: #131F24; font: 800 17px Georgia, 'Times New Roman', serif; }
+.mx-svg .cs-webp { fill: #26353C; font: 500 13px Georgia, 'Times New Roman', serif; }
+.mx-svg .cs-weba { fill: #1A5FD6; font: 500 13px Georgia, 'Times New Roman', serif; text-decoration: underline; }
+.cs-webfield { fill: #FFFFFF; stroke: #8A979E; stroke-width: 1.2; }
+.cs-webbtn { fill: #E4E8EB; stroke: #8A979E; stroke-width: 1.2; }
+.mx-svg .cs-webbtnt { fill: #131F24; font: 600 13px system-ui, sans-serif; }
+.cs-webbullet { fill: #26353C; }
+.cs-webimg { fill: #CFE8F6; stroke: #8A979E; }
+.cs-webimgm { fill: #7FB77E; }

@@ -1,11 +1,14 @@
-"""Builds Computer Science (Higher Level, chapters 6 and 7) from tools/cs/questions/ch<N>.json.
+"""Builds Computer Science (Higher Level: every question on the 2020-2026 papers and the sample paper) from
+tools/cs/questions/ch<N>.json.
 
   python3 tools/cs/build_cs.py --merge             first joins the extraction agents' files
                                                    (tools/cs/questions/parts/*-ch<N>.json) into ch<N>.json
   python3 tools/cs/build_cs.py <pdf dir> [--render] writes cs/q<N>.js (window.CsQuestions[N]), cs/papers.js
                                                    (window.CsPapers['<N>/<id>'] = {img, page, box, label, parts}) and
                                                    the pages, 2055 px wide, to assets/cs/papers/<year>-p<page>.webp
-The PDFs are not in the repository; their folder has <year>-hl-qp.pdf. Part boxes come from the PDF's text layer,
+The PDFs are not in the repository; their folder has <year>-hl-qp.pdf, sample-hl-qp.pdf and sample-hlc-qp.pdf (a
+question names its file with "pdf" when it isn't <year>-hl-qp.pdf; the sample paper's pages are sample-p<page>.webp,
+its Section C's samplec-p<page>.webp). Part boxes come from the PDF's text layer,
 the same way as Maths (tools/maths/build_maths.py): "Question 8" at the margin, "(a)", then "(i)".
 """
 import glob, io, json, os, subprocess, sys
@@ -18,7 +21,8 @@ import build_maths as B  # noqa: E402
 
 B.FOOT = 775  # CS pages' footer starts at about 779 pt
 OUT = os.path.join(ROOT, 'assets', 'cs', 'papers')
-TITLES = {6: 'Computer systems', 7: 'Computational thinking, algorithms and data representation', 8: 'Databases'}
+TITLES = {6: 'Computer systems', 7: 'Computational thinking, algorithms and data representation', 8: 'Databases',
+          9: 'Programming', 10: 'Section C: programming', 11: 'Computers and society', 12: 'Design, development and testing'}
 
 
 def keep_pictures(dest, qs):
@@ -53,7 +57,7 @@ def keep_pictures(dest, qs):
 
 
 def merge():
-    for ch in (6, 7, 8):
+    for ch in sorted(TITLES):
         qs, seen = [], set()
         for f in sorted(glob.glob(os.path.join(HERE, 'questions', 'parts', '*-ch%d.json' % ch))):
             for q in json.load(open(f, encoding='utf-8')).get('questions', []):
@@ -62,6 +66,8 @@ def merge():
                     continue
                 seen.add(q['id'])
                 qs.append(q)
+        if not qs:
+            continue
         qs.sort(key=lambda q: (q['year'], q['q']))
         dest = os.path.join(HERE, 'questions', 'ch%d.json' % ch)
         kept = keep_pictures(dest, qs)
@@ -73,8 +79,15 @@ def merge():
         print('ch%d: %d questions, %d parts' % (ch, len(qs), sum(len(q['parts']) for q in qs)))
 
 
-def render(pdf, year, pg, redo):
-    name = '%d-p%02d.webp' % (year, pg)
+def paper_of(q):
+    """The question's PDF and the name its pages go by."""
+    f = q.get('pdf') or '%d-hl-qp.pdf' % q['year']
+    tag = {'sample-hl-qp.pdf': 'sample', 'sample-hlc-qp.pdf': 'samplec'}.get(f, str(q['year']))
+    return f, tag
+
+
+def render(pdf, tag, pg, redo):
+    name = '%s-p%02d.webp' % (tag, pg)
     out = os.path.join(OUT, name)
     if redo or not os.path.exists(out):
         png = subprocess.run(['pdftoppm', '-f', str(pg), '-l', str(pg), '-scale-to-x', str(B.WIDTH), '-scale-to-y', '-1', '-png', pdf], capture_output=True).stdout
@@ -91,6 +104,13 @@ def main():
     pdf_dir = args[0] if args else None
     os.makedirs(OUT, exist_ok=True)
     papers, problems, cache = {}, [], {}
+    # The hub loads every chapter's file: one with no questions yet is written empty (the hub leaves it out).
+    for ch in TITLES:
+        if not os.path.exists(os.path.join(HERE, 'questions', 'ch%d.json' % ch)):
+            with open(os.path.join(ROOT, 'cs', 'q%d.js' % ch), 'w', encoding='utf-8') as f:
+                f.write('// Built by tools/cs/build_cs.py: chapter %d has no questions yet.\n' % ch)
+                f.write('window.CsQuestions = window.CsQuestions || {};\n')
+                f.write('window.CsQuestions[%d] = %s;\n' % (ch, json.dumps({'chapter': ch, 'title': TITLES[ch], 'questions': []}, ensure_ascii=False)))
     for path in sorted(glob.glob(os.path.join(HERE, 'questions', 'ch*.json'))):
         data = json.load(open(path, encoding='utf-8'))
         ch = data['chapter']
@@ -101,7 +121,8 @@ def main():
         if not pdf_dir:
             continue
         for q in data['questions']:
-            pdf = os.path.join(pdf_dir, '%d-hl-qp.pdf' % q['year'])
+            f, tag = paper_of(q)
+            pdf = os.path.join(pdf_dir, f)
             if pdf not in cache:
                 cache[pdf] = B.lines_of(pdf)
             pages, sizes = cache[pdf]
@@ -109,10 +130,11 @@ def main():
             for k, p in enumerate(parts):
                 if not p['found'] and q['parts'][k]['l']:
                     problems.append('%d/%s %s: label not found (uses the whole question)' % (ch, q['id'], q['parts'][k]['l']))
+            label = ('Sample paper, Computer Science Higher Level, Question %d' % q['q'] if q.get('sample') else
+                     'Leaving Certificate %d, Computer Science Higher Level, Question %d' % (q['year'], q['q']))
             papers['%d/%s' % (ch, q['id'])] = {
-                'img': render(pdf, q['year'], q['pages'][0], redo), 'page': q['pages'][0], 'box': qbox,
-                'label': 'Leaving Certificate %d, Computer Science Higher Level, Question %d' % (q['year'], q['q']),
-                'parts': [{'img': render(pdf, q['year'], p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]}
+                'img': render(pdf, tag, q['pages'][0], redo), 'page': q['pages'][0], 'box': qbox, 'label': label,
+                'parts': [{'img': render(pdf, tag, p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]}
     if pdf_dir:
         with open(os.path.join(ROOT, 'cs', 'papers.js'), 'w', encoding='utf-8') as f:
             f.write("// Built by tools/cs/build_cs.py: each question's real paper page and where it and its parts are.\n")

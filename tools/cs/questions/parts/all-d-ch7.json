@@ -1,0 +1,242 @@
+{
+  "chapter": 7,
+  "title": "Computational thinking, algorithms and data representation",
+  "questions": [
+    {
+      "id": "2026-Q4",
+      "year": 2026,
+      "q": 4,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        4
+      ],
+      "topic": "Hexadecimal and binary",
+      "sub": "data",
+      "stem": "Binary and hexadecimal numbers are both used in computer systems to represent digital data.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "State the highest hexadecimal number that can be represented using 16 bits.",
+          "ask": "Give the largest 16-bit number in hexadecimal",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "text",
+            "value": "FFFF",
+            "accept": [
+              "FFFF16",
+              "(FFFF)16",
+              "#FFFF"
+            ]
+          },
+          "scheme": "FFFF: correct answer 2 marks; response with some merit 1 mark.",
+          "model": "FFFF",
+          "idea": {
+            "title": "Four bits per hex digit",
+            "text": "Each hexadecimal digit stands for exactly 4 bits, from 0000 (0) to 1111 (F = 15). So 16 bits are 4 hex digits, and the highest value has every bit set to 1.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "One hex digit holds 4 bits, so 16 bits make 4 hex digits.",
+              "math": [
+                "16 \\div 4 = 4 \\text{ hex digits}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The highest value has all 16 bits set to 1.",
+              "math": [
+                "\\texttt{1111 1111 1111 1111}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Each group of four 1s is 8 + 4 + 2 + 1 = 15, which is the hex digit F.",
+              "math": [
+                "\\texttt{1111} = 8 + 4 + 2 + 1 = 15 = \\text{F}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So the answer is FFFF. (In denary that is 65 535, one less than 2 to the power 16.)",
+              "math": [
+                "\\text{FFFF}_{16} = 2^{16} - 1 = 65\\,535"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Give the answer in hexadecimal as asked: 65 535 is the same value in denary, but not what the question wants."
+        },
+        {
+          "l": "(b)",
+          "q": "Convert the hexadecimal number 3F into its 8-bit binary equivalent.",
+          "ask": "Convert 3F to 8-bit binary",
+          "marks": 4,
+          "chapter": 7,
+          "answer": {
+            "type": "text",
+            "value": "00111111"
+          },
+          "scheme": "0011 1111: correct response 4 marks; correct answer without leading zeros (111111) 3 marks; response with some merit 2 marks.",
+          "model": "0011 1111",
+          "idea": {
+            "title": "Each hex digit is a nibble",
+            "text": "Convert each hex digit on its own into 4 bits (a nibble) using the place values 8, 4, 2 and 1, then write the nibbles side by side.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Split 3F into its two hex digits, 3 and F. Each one becomes 4 bits.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "3 = 2 + 1, so it is 0011.",
+              "math": [
+                "3 = 0 \\times 8 + 0 \\times 4 + 1 \\times 2 + 1 \\times 1 = \\texttt{0011}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "F is 15 = 8 + 4 + 2 + 1, so it is 1111.",
+              "math": [
+                "\\text{F} = 15 = 8 + 4 + 2 + 1 = \\texttt{1111}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Put them side by side: 0011 1111. Check: 3F is 3 sixteens and 15 ones, 63, and so is the binary.",
+              "math": [
+                "3\\text{F} = 3 \\times 16 + 15 = 63",
+                "\\texttt{00111111} = 32 + 16 + 8 + 4 + 2 + 1 = 63"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Keep the two leading zeros: the question asks for 8 bits, and 111111 on its own loses a mark."
+        }
+      ]
+    },
+    {
+      "id": "2026-Q6",
+      "year": 2026,
+      "q": 6,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        5
+      ],
+      "topic": "A while loop counting in threes",
+      "sub": "algorithms",
+      "stem": "",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "Construct an algorithm that uses a while loop to display the values 0, 3, 6, 9 and 12.\nThe algorithm can be expressed in a flowchart or in pseudo code.",
+          "ask": "Write a while-loop algorithm that displays 0, 3, 6, 9 and 12",
+          "marks": 6,
+          "chapter": 7,
+          "answer": {
+            "type": "code",
+            "need": 3,
+            "points": [
+              {
+                "text": "Initialises a counter to 0 before the loop",
+                "marks": 2,
+                "alts": [
+                  [
+                    "=0|to0|←0|<-0|:=0"
+                  ]
+                ]
+              },
+              {
+                "text": "Loops while the counter is at most 12",
+                "marks": 2,
+                "alts": [
+                  [
+                    "while",
+                    "<=12|≤12|=<12|<13|<14|<15|!=15|<>15|lessthanorequalto12|lessthan13|lessthan15|notequalto15"
+                  ]
+                ]
+              },
+              {
+                "text": "Displays the counter, then adds 3 to it, inside the loop",
+                "marks": 2,
+                "alts": [
+                  [
+                    "print|display|output|show|write",
+                    "+3|+=3|add3|plus3|by3"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Full correct response 6 marks; response with some merit 4 marks; response with limited merit 2 marks. Pseudocode: initialise number to 0; loop while number ≤ 12: display number, add 3 to number. Flowchart: Start, NUMBER = 0, decision NUMBER <= 12 (True: OUTPUT number, NUMBER += 3, back to the decision; False: Stop).",
+          "model": "number = 0\nwhile number <= 12:\n    print(number)\n    number = number + 3",
+          "idea": {
+            "title": "A counting loop",
+            "text": "A while loop needs three things: a starting value set before the loop, a condition checked before every pass, and a change inside the loop that moves the value towards making the condition false, or it never stops.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start the counter at the first value to display.",
+              "math": [],
+              "code": "number = 0",
+              "vis": null,
+              "codeHl": [
+                1
+              ]
+            },
+            {
+              "say": "Loop while number <= 12. The test is checked before each pass, so 12 is still displayed, and the loop stops once number passes 12.",
+              "math": [],
+              "code": "number = 0\nwhile number <= 12:",
+              "vis": null,
+              "codeHl": [
+                2
+              ]
+            },
+            {
+              "say": "Inside the loop, display number first and then add 3 to it.",
+              "math": [],
+              "code": "number = 0\nwhile number <= 12:\n    print(number)\n    number = number + 3",
+              "vis": null,
+              "codeHl": [
+                3,
+                4
+              ]
+            },
+            {
+              "say": "Trace it: number goes 0, 3, 6, 9, 12, then 15. At 15 the test 15 <= 12 is false, so the loop ends after showing 12.",
+              "math": [
+                "0 \\to 3 \\to 6 \\to 9 \\to 12 \\to 15\\ (\\text{stop})"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "As a flowchart: Start, then number = 0, then a decision \"number <= 12?\". True: output number, add 3, and arrow back to the decision. False: Stop.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Display before you add. If you add 3 first, the loop shows 3, 6, 9, 12 and 15 instead."
+        }
+      ]
+    }
+  ]
+}

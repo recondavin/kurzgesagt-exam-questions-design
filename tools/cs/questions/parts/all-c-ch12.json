@@ -1,0 +1,518 @@
+{
+  "chapter": 12,
+  "title": "Design, development and testing",
+  "questions": [
+    {
+      "id": "2024-Q6",
+      "year": 2024,
+      "q": 6,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        5
+      ],
+      "topic": "Unit and system test cases",
+      "sub": "testing",
+      "stem": "Consider a social networking mobile application designed for teenagers.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "Provide one example of a unit test case and one example of a system test case that might be carried out during the development process.",
+          "ask": "Give one unit test case and one system test case for the app",
+          "marks": 6,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Unit test case:",
+                "marks": 3,
+                "model": "Test the upload-profile-picture function on its own: give it a valid JPEG and check the picture is saved and shown, then give it a text file and check it is rejected with an error message.",
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "One feature of the app tested: e.g. updating the profile picture, posting content, sending/receiving messages, sharing images, connecting with friends, displaying online status, privacy settings",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "profile|post|message|messaging|chat|send|share|sharing|upload|image|photo|picture|friend|follow|online status|status|privacy|setting|login|log in|password|sign up|signup|register|comment|like"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Tested on its own (one unit/function in isolation), or every execution path of it checked",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "own|isolat|individual|single|separately|one function|one feature|one module|one component|just the|only the|unit of"
+                        ],
+                        [
+                          "path|branch"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "System test case:",
+                "marks": 3,
+                "model": "Test the whole app end to end with thousands of simulated users logged in at once, posting and messaging, and check that it stays responsive and every message arrives.",
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "A whole-system check: e.g. a realistic number of simultaneous users, multiple chat sessions at once, a user-friendly experience, compliance with privacy and security regulations",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "many|thousands|millions|hundreds|simultaneous|at once|same time|concurrent|load|stress|realistic number"
+                        ],
+                        [
+                          "regulat|gdpr|law|complian|comply"
+                        ],
+                        [
+                          "user friendly|user-friendly|easy to use|usab|experience"
+                        ],
+                        [
+                          "end to end|end-to-end"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The entire application tested end to end, all parts working together",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "whole|entire|complete|end to end|end-to-end|together|full system|every part|every feature|all features|all parts|all components|integrated"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Unit test and system test example: very good example (clear understanding) 3 marks each, fair example 2. Unit: update the profile picture; posting content (messaging, image sharing); connecting with friends; displaying online status; privacy settings working correctly on their own; evaluate all execution paths. System: end-to-end testing of the entire application; handles a realistic number of simultaneous users or multiple chat sessions at once; gives a user-friendly experience; complies with privacy and security regulations. Any other valid test case.",
+          "model": "Unit test case: test the upload-profile-picture function on its own: give it a valid JPEG and check the picture is saved and shown, then give it a text file and check it is rejected with an error message. System test case: test the whole app end to end with thousands of simulated users logged in at once, posting and messaging, and check that it stays responsive and every message arrives.",
+          "idea": {
+            "title": "Unit versus system testing",
+            "text": "A unit test checks one small part (a function or feature) in isolation, usually early and by the developer. A system test checks the complete, integrated application, end to end, against its requirements.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A unit is the smallest piece you can test: one function or feature, tested on its own.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So pick one feature of the app, such as uploading a profile picture, and say what you would give it and what result you expect.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "A system test checks the whole app working together, the way its users will use it.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So test something only the complete app can show: thousands of users posting and chatting at once, or that it keeps to privacy and security rules.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Make each example concrete: say what is put in and what result is expected."
+        }
+      ]
+    },
+    {
+      "id": "2024-Q10",
+      "year": 2024,
+      "q": 10,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        7
+      ],
+      "topic": "Universal design for kiosks",
+      "sub": "hci",
+      "stem": "Many fast-food restaurants have begun using interactive kiosks that allow customers to order food without having to go to a cashier. These kiosks have menu-driven interfaces.",
+      "fig": "A photo of self-service ordering kiosks with touch screens.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Name two principles of universal design and explain how these principles could be met in the design of such systems.",
+          "ask": "Name two universal design principles and how a kiosk could meet each",
+          "marks": 6,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Universal design principle 1:",
+                "marks": 1,
+                "model": "Tolerance for error",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Equitable use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "equitable|equal use|equality"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Flexibility in use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "flexib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Simple and intuitive use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "simple|intuitive"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Perceptible information",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "perceptib|perceivab"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Tolerance for error",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "toleran",
+                          "error|mistake"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Low physical effort",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "physical effort|low effort|effort"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Size and space for approach and use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "size|space",
+                          "approach|use|space"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Explain:",
+                "marks": 2,
+                "model": "Before paying, the kiosk shows the whole order to review, with a clear Remove button and a confirm screen, so a wrong tap is easy to undo.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Equitable use: accessibility features such as adjustable font sizes, colour contrast and audio feedback so people of varying abilities can use it",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "font|text size|bigger text|larger text|zoom|contrast|audio|sound|read aloud|screen reader|braille|language|headphone"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Flexibility in use: users can interact in different ways, e.g. touch screen or voice commands",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "voice|speech|spoken|different ways|other ways|choice of|keypad|keyboard|button|left-hand|right-hand|alternative input|several ways"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Simple and intuitive use: a straightforward menu structure with easily understood icons and labels, no unnecessary complexity",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "icon|picture|image|photo|label|straightforward|easy to understand|easy to follow|few steps|fewer steps|uncluttered|clutter|clear menu|simple menu|categor"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Perceptible information: menu, instructions and payment information given in several ways: visual cues, text labels and audio instructions",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "audio|sound|spoken|visual cue|text label|multiple|braille|vibrat|colour|color|contrast"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Tolerance for error: confirmation dialogs, clear feedback messages, the chance to review the order before finalising",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "confirm|review|undo|cancel|back button|go back|remove|edit|change the order|feedback|warning|check the order|check your order|before paying|before payment|before finalis"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Low physical effort: a touch screen that responds to light pressure, and other input methods for people who find touch screens hard",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "pressure|light touch|responsive|gentle|minimal|little effort|tire|fatigue|alternative input|few taps|fewer taps|not have to press"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Size and space: kiosks at different heights for users of different statures or using mobility aids, with room for a wheelchair",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "height|lower|low down|wheelchair|reach|tall|short|child|adjustab|mobility|room"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A feature described without saying how it helps users (fair)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "easy|everyone|anyone|disab|abilit|blind|deaf"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Universal design principle 2:",
+                "marks": 1,
+                "model": "Size and space for approach and use",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Equitable use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "equitable|equal use|equality"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Flexibility in use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "flexib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Simple and intuitive use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "simple|intuitive"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Perceptible information",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "perceptib|perceivab"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Tolerance for error",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "toleran",
+                          "error|mistake"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Low physical effort",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "physical effort|low effort|effort"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Size and space for approach and use",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "size|space",
+                          "approach|use|space"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Explain:",
+                "marks": 2,
+                "model": "Some screens are set lower, with clear floor space in front, so wheelchair users and children can reach every button.",
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Equitable use: accessibility features such as adjustable font sizes, colour contrast and audio feedback so people of varying abilities can use it",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "font|text size|bigger text|larger text|zoom|contrast|audio|sound|read aloud|screen reader|braille|language|headphone"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Flexibility in use: users can interact in different ways, e.g. touch screen or voice commands",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "voice|speech|spoken|different ways|other ways|choice of|keypad|keyboard|button|left-hand|right-hand|alternative input|several ways"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Simple and intuitive use: a straightforward menu structure with easily understood icons and labels, no unnecessary complexity",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "icon|picture|image|photo|label|straightforward|easy to understand|easy to follow|few steps|fewer steps|uncluttered|clutter|clear menu|simple menu|categor"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Perceptible information: menu, instructions and payment information given in several ways: visual cues, text labels and audio instructions",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "audio|sound|spoken|visual cue|text label|multiple|braille|vibrat|colour|color|contrast"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Tolerance for error: confirmation dialogs, clear feedback messages, the chance to review the order before finalising",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "confirm|review|undo|cancel|back button|go back|remove|edit|change the order|feedback|warning|check the order|check your order|before paying|before payment|before finalis"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Low physical effort: a touch screen that responds to light pressure, and other input methods for people who find touch screens hard",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "pressure|light touch|responsive|gentle|minimal|little effort|tire|fatigue|alternative input|few taps|fewer taps|not have to press"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Size and space: kiosks at different heights for users of different statures or using mobility aids, with room for a wheelchair",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "height|lower|low down|wheelchair|reach|tall|short|child|adjustab|mobility|room"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A feature described without saying how it helps users (fair)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "easy|everyone|anyone|disab|abilit|blind|deaf"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Any two. Each correctly named principle 1 mark; each explanation: very good 2 marks, fair 1. Equitable use (adjustable font sizes, colour contrast, audio feedback); flexibility in use (touch screen or voice commands); simple and intuitive use (straightforward menu, clear icons and labels); perceptible information (visual cues, text labels and audio instructions); tolerance for error (confirmation dialogs, clear feedback, review the order before finalising); low physical effort (responsive to light pressure, other input methods); size and space for approach and use (varying heights, room for wheelchairs and mobility aids).",
+          "model": "Universal design principle 1: Tolerance for error. Explain: before paying, the kiosk shows the whole order to review, with a clear Remove button and a confirm screen, so a wrong tap is easy to undo. Universal design principle 2: Size and space for approach and use. Explain: some screens are set lower, with clear floor space in front, so wheelchair users and children can reach every button.",
+          "idea": {
+            "title": "Universal design",
+            "text": "Designing a product so it can be used by as many people as possible, whatever their age, size or ability, without needing a special version.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The seven principles: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, size and space for approach and use.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Name two of them exactly: that is 1 mark each.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For each, describe a kiosk feature that meets it. Tolerance for error: the customer can review the order, remove items and confirm before paying.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Size and space for approach and use: screens at a height a wheelchair user or a child can reach, with room to get close.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Tie each explanation to the kiosk itself (its screen, menu and payment), not just a definition of the principle."
+        }
+      ]
+    }
+  ]
+}

@@ -702,7 +702,7 @@
           "q": "What is the data type of the variable called found?",
           "ask": "Give the data type of the variable found.",
           "marks": 2,
-          "chapter": null,
+          "chapter": 9,
           "answer": {
             "type": "text",
             "value": "Boolean",
