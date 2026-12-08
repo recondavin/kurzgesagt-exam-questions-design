@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-6';
+  var V = 'cs-all-7';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -242,6 +242,11 @@
       var widest = Math.max.apply(null, String(s.code).split('\n').map(function (ln) { return ln.replace(/\s+$/, '').length + 3; }));
       if (widest > 38) pre.style.fontSize = 'calc(15px * var(--hf-s, 1) * ' + Math.max(.6, 38 / widest).toFixed(3) + ')';
       stage.board.host.appendChild(pre);
+      // On a narrow screen, measure: still too wide, the letters shrink to fit (not below 9px; past that it scrolls).
+      (window.requestAnimationFrame || setTimeout)(function () {
+        var cw = pre.clientWidth, sw = pre.scrollWidth;
+        if (cw > 0 && sw > cw + 2) { var fs = parseFloat(getComputedStyle(pre).fontSize) || 15; pre.style.fontSize = Math.max(9, fs * (cw - 4) / sw).toFixed(2) + 'px'; }
+      });
       if (pre.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) pre.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 380, fill: 'backwards' });
     }
     var vis = s.vis || null;
