@@ -1,0 +1,421 @@
+{
+ "chapter": 12,
+ "cards": [
+  {
+   "id": "2026-Q9:(a):1",
+   "from": "2026-Q9",
+   "q": "A company uses modular design for a restaurant ordering system. What is meant by modular design?",
+   "right": "Splitting it into parts, each with one task",
+   "wrong": [
+    "Writing it all as one big program",
+    "Building it in fixed stages, one at a time",
+    "Releasing a basic version, then improving it"
+   ],
+   "why": "Modular design splits a large program into smaller, self-contained modules, each responsible for one specific task, such as taking orders or handling payments.",
+   "hook": "Modules: small parts, one job each.",
+   "keys": [
+    "each responsible for one specific task"
+   ]
+  },
+  {
+   "id": "2026-Q9:(a):2",
+   "from": "2026-Q9",
+   "q": "A restaurant ordering system is built as separate modules. What is one benefit of this?",
+   "right": "Each module can be written and tested alone",
+   "wrong": [
+    "The system never needs testing as a whole",
+    "Each module is written by the same person",
+    "The finished program can't have bugs"
+   ],
+   "why": "Modules can be written and tested separately, often by different people at once, which makes the system easier to develop, test and maintain.",
+   "hook": "Fix one module without breaking the rest.",
+   "keys": [
+    "written and tested separately"
+   ]
+  },
+  {
+   "id": "2026-Q9:(b):1",
+   "from": "2026-Q9",
+   "q": "Which of these is a suitable module for a restaurant ordering system?",
+   "right": "Payment processing: bills and payments",
+   "wrong": [
+    "A tablet to show orders in the kitchen",
+    "Quick service for every customer",
+    "The manager who approves the menu"
+   ],
+   "why": "A module is a part of the program that does one task, like handling bills and payments. A tablet is hardware, quick service is a requirement and a manager is a person.",
+   "hook": "A module is software that does one job.",
+   "keys": [
+    "a part of the program that does one task"
+   ]
+  },
+  {
+   "id": "2026-Q9:(b):2",
+   "from": "2026-Q9",
+   "q": "A restaurant ordering system has a menu management module. Which task belongs in it?",
+   "right": "Updating food items and prices",
+   "wrong": [
+    "Taking card payments",
+    "Recording each table's order",
+    "Tracking which tables are free"
+   ],
+   "why": "The menu management module lets staff update the food items and prices. Payments, orders and tables each belong in their own module.",
+   "hook": "Name the module after the one job it does.",
+   "keys": [
+    "update the food items and prices"
+   ]
+  },
+  {
+   "id": "2026-Q10::1",
+   "from": "2026-Q10",
+   "q": "An educational app shows every instruction as text and also reads it aloud, and its videos have captions. Which principle of universal design does this follow?",
+   "right": "Perceptible information",
+   "wrong": [
+    "Low physical effort",
+    "Tolerance for error",
+    "Size and space for approach and use"
+   ],
+   "why": "Perceptible information means the information gets through whatever a user's senses: text and audio, and captions, help students with visual or hearing impairments.",
+   "hook": "Perceptible: everyone can perceive it, by sight or sound.",
+   "keys": [
+    "whatever a user's senses"
+   ]
+  },
+  {
+   "id": "2026-Q10::2",
+   "from": "2026-Q10",
+   "q": "An educational app uses large buttons with plenty of space between them, so students with motor impairments need fewer precise taps. Which principle of universal design is this?",
+   "right": "Low physical effort",
+   "wrong": [
+    "Simple and intuitive use",
+    "Perceptible information",
+    "Equitable use"
+   ],
+   "why": "Low physical effort means the app can be used comfortably with little strain: large, well-spaced buttons mean a student doesn't need fine, precise movements.",
+   "hook": "Low physical effort: less strain, fewer precise movements.",
+   "keys": [
+    "little strain"
+   ]
+  },
+  {
+   "id": "2026-Q10::3",
+   "from": "2026-Q10",
+   "q": "An educational app lets students undo an answer and asks \"Are you sure?\" before deleting their work. Which principle of universal design is this?",
+   "right": "Tolerance for error",
+   "wrong": [
+    "Flexibility in use",
+    "Low physical effort",
+    "Perceptible information"
+   ],
+   "why": "Tolerance for error means mistakes are prevented or easy to undo, so an accidental tap doesn't cost a student their work.",
+   "hook": "Tolerance for error: a mistake is never a disaster.",
+   "keys": [
+    "easy to undo"
+   ]
+  },
+  {
+   "id": "2026-Q10::4",
+   "from": "2026-Q10",
+   "q": "An educational app lets each student choose whether to type, tap or speak their answers. Which principle of universal design is this?",
+   "right": "Flexibility in use",
+   "wrong": [
+    "Equitable use",
+    "Tolerance for error",
+    "Simple and intuitive use"
+   ],
+   "why": "Flexibility in use means the design suits a wide range of abilities by giving a choice of ways to use it. Equitable use means the same means of use for everyone.",
+   "hook": "Flexibility: a choice of ways to do the same thing.",
+   "keys": [
+    "a choice of ways to use it"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(i):1",
+   "from": "2026-Q13",
+   "q": "The OPW plans an online lottery for places inside Newgrange at the winter solstice. What does an information system like this do?",
+   "right": "Takes in data and produces useful information",
+   "wrong": [
+    "Stores data but never processes it",
+    "Only shows a website to the public",
+    "Turns information back into raw data"
+   ],
+   "why": "An information system takes in data, stores and processes it, and produces useful information that helps an organisation run, here the list of lottery winners.",
+   "hook": "Data in, processing, information out.",
+   "keys": [
+    "produces useful information"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(i):2",
+   "from": "2026-Q13",
+   "q": "In an online lottery for the Newgrange winter solstice, which of these is information rather than raw data?",
+   "right": "The list of winners drawn from the entries",
+   "wrong": [
+    "One applicant's typed name",
+    "An email address in one entry",
+    "The tickets one person asked for"
+   ],
+   "why": "Raw data is the facts as entered, like a name or an email address. Information is data processed to be useful: the list of winners is drawn from all the entries.",
+   "hook": "Data is raw; information has been processed.",
+   "keys": [
+    "data processed to be useful"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(ii):1",
+   "from": "2026-Q13",
+   "q": "Which two of these are both components of every information system?",
+   "right": "Hardware and people",
+   "wrong": [
+    "Hardware and the Internet",
+    "Data and a website",
+    "Software and a password"
+   ],
+   "why": "Every information system is made of hardware, software, data, people and procedures. The Internet, a website or a password are not needed by every system.",
+   "hook": "Five parts: hardware, software, data, people, procedures.",
+   "keys": [
+    "hardware, software, data, people and procedures"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(iii):1",
+   "from": "2026-Q13",
+   "q": "Which is a functional requirement for the OPW's Winter Solstice Lottery system?",
+   "right": "It randomly selects the winners",
+   "wrong": [
+    "It responds quickly with many users",
+    "It keeps personal data secure",
+    "It is easy for everyone to use"
+   ],
+   "why": "A functional requirement is something the system does, like drawing the winners. Speed, security and ease of use describe how well it performs: non-functional.",
+   "hook": "Functional: what it does. Non-functional: how well.",
+   "keys": [
+    "something the system does"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(iii):2",
+   "from": "2026-Q13",
+   "q": "Which is a non-functional requirement for the OPW's Winter Solstice Lottery system?",
+   "right": "It stays fast when thousands apply at once",
+   "wrong": [
+    "It lets the public submit an entry",
+    "It emails each applicant the result",
+    "It randomly selects the winners"
+   ],
+   "why": "A non-functional requirement describes how the system performs: staying fast and available under heavy demand. Taking entries, emailing and drawing are things it does.",
+   "hook": "Non-functional words: fast, secure, reliable, easy.",
+   "keys": [
+    "how the system performs"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(iii):3",
+   "from": "2026-Q13",
+   "q": "What is the difference between a functional and a non-functional requirement?",
+   "right": "What it does vs how well it does it",
+   "wrong": [
+    "What it does vs which language it uses",
+    "Features for users vs for admins",
+    "Needed now vs nice to have later"
+   ],
+   "why": "A functional requirement says what the system does; a non-functional one says how well it performs, e.g. speed or security. The language used is a design decision.",
+   "hook": "Does vs how well.",
+   "keys": [
+    "how well it performs"
+   ]
+  },
+  {
+   "id": "2026-Q13:(a)(iii):4",
+   "from": "2026-Q13",
+   "q": "An online lottery must stop one person from entering more than once. What kind of requirement is this?",
+   "right": "Functional: it is something the system does",
+   "wrong": [
+    "Non-functional: it is about security",
+    "Non-functional: it is about reliability",
+    "Not a requirement: it is a design choice"
+   ],
+   "why": "Checking for and blocking duplicate entries is an action the system carries out, so it is a functional requirement, like taking entries or drawing the winners.",
+   "hook": "If it's an action the system takes, it's functional.",
+   "keys": [
+    "an action the system carries out"
+   ]
+  },
+  {
+   "id": "2026-Q13:(b)(i):1",
+   "from": "2026-Q13",
+   "q": "Which field in an online lottery entry is best stored as an integer?",
+   "right": "tickets_requested",
+   "wrong": [
+    "phone_number",
+    "full_name",
+    "agrees_to_terms"
+   ],
+   "why": "An integer is a whole number used for counting, like the number of tickets. A phone number is stored as a string, so its leading 0 and spaces are kept.",
+   "hook": "Integer if you'd count it or do sums with it.",
+   "keys": [
+    "a whole number used for counting"
+   ]
+  },
+  {
+   "id": "2026-Q13:(b)(i):2",
+   "from": "2026-Q13",
+   "q": "Why is the field agrees_to_terms in an online lottery entry stored as a Boolean?",
+   "right": "It only ever has two values: yes or no",
+   "wrong": [
+    "It is a short piece of text",
+    "It is a whole number that counts",
+    "It can hold any decimal value"
+   ],
+   "why": "A Boolean holds just two values, true or false: the applicant either agrees to the terms or doesn't, so nothing else is needed.",
+   "hook": "Two possible answers? Boolean.",
+   "keys": [
+    "just two values"
+   ]
+  },
+  {
+   "id": "2026-Q13:(b)(i):3",
+   "from": "2026-Q13",
+   "q": "Which field in an online lottery entry is best stored as a string?",
+   "right": "email_address",
+   "wrong": [
+    "tickets_requested",
+    "agrees_to_terms",
+    "age"
+   ],
+   "why": "A string holds text made of letters, digits, symbols and spaces, like jo@gmail.com. Tickets and age are whole numbers; agreeing is true or false.",
+   "hook": "Text, symbols, or numbers you never do sums with: string.",
+   "keys": [
+    "text made of letters, digits, symbols and spaces"
+   ]
+  },
+  {
+   "id": "2026-Q13:(b)(ii):1",
+   "from": "2026-Q13",
+   "q": "A wireframe for a lottery entry page needs applicants to agree to the terms and conditions. Which control suits this best?",
+   "right": "A checkbox",
+   "wrong": [
+    "A text box",
+    "A drop-down list",
+    "A slider"
+   ],
+   "why": "Agreeing is a yes or no choice, so a single checkbox ticked by the applicant suits it, and the form can refuse to submit until it is ticked.",
+   "hook": "Yes or no on a form? A checkbox.",
+   "keys": [
+    "a yes or no choice"
+   ]
+  },
+  {
+   "id": "2026-Q13:(b)(ii):2",
+   "from": "2026-Q13",
+   "q": "What is a wireframe of an application page?",
+   "right": "A simple sketch of the layout and elements",
+   "wrong": [
+    "The finished page with colours and images",
+    "The program code behind the page",
+    "A diagram of how data moves around"
+   ],
+   "why": "A wireframe is a simple outline of a page showing where each element goes, such as the heading, text boxes and buttons, with notes on their purpose, before it is styled.",
+   "hook": "A wireframe is a skeleton, not the finished look.",
+   "keys": [
+    "a simple outline of a page"
+   ]
+  },
+  {
+   "id": "2026-Q13:(c)(i):1",
+   "from": "2026-Q13",
+   "q": "For an online lottery, which is a user-experience advantage of a mobile app over a responsive website?",
+   "right": "It can send notifications, e.g. on draw day",
+   "wrong": [
+    "Nothing has to be installed first",
+    "It works on any device with a browser",
+    "Its layout adjusts to any screen size"
+   ],
+   "why": "A mobile app is built for the phone, so it can feel smoother and send notifications. Needing no install, any browser and adjusting layouts are website advantages.",
+   "hook": "App: smoother, notifications. Website: any device, no install.",
+   "keys": [
+    "send notifications"
+   ]
+  },
+  {
+   "id": "2026-Q13:(c)(i):2",
+   "from": "2026-Q13",
+   "q": "Why can a responsive website be more accessible than a mobile app for an online lottery?",
+   "right": "It opens in any browser on any device",
+   "wrong": [
+    "It can send push notifications",
+    "It is built for one type of phone",
+    "It needs no internet connection"
+   ],
+   "why": "A responsive website runs in any browser on phones, tablets and laptops, with nothing to install or store. An app needs a compatible device and storage space.",
+   "hook": "Website: one link, any device.",
+   "keys": [
+    "any browser on phones, tablets and laptops"
+   ]
+  },
+  {
+   "id": "2026-Q13:(c)(ii):1",
+   "from": "2026-Q13",
+   "q": "An online lottery form rejects an age of 200 because the age must be between 18 and 120. Which check is this?",
+   "right": "A range check",
+   "wrong": [
+    "A format check",
+    "A presence check",
+    "Double entry"
+   ],
+   "why": "A range check makes sure a value lies between a lower and an upper limit, here 18 to 120, so a typo like 200 is rejected. It is validation, not verification.",
+   "hook": "Range: between a lowest and a highest.",
+   "keys": [
+    "between a lower and an upper limit"
+   ]
+  },
+  {
+   "id": "2026-Q13:(c)(ii):2",
+   "from": "2026-Q13",
+   "q": "An online lottery form won't let an entry be submitted while the name box is left blank. Which check is this?",
+   "right": "A presence check",
+   "wrong": [
+    "A length check",
+    "A type check",
+    "A range check"
+   ],
+   "why": "A presence check makes sure a required field, such as the name or the terms box, isn't left empty before the form can be submitted.",
+   "hook": "Presence: is something there at all?",
+   "keys": [
+    "isn't left empty"
+   ]
+  },
+  {
+   "id": "2026-Q13:(c)(ii):3",
+   "from": "2026-Q13",
+   "q": "An online lottery form asks for the email address twice and checks that the two match. What is this?",
+   "right": "Verification by double entry",
+   "wrong": [
+    "Validation by a format check",
+    "Validation by a presence check",
+    "Verification by a visual check"
+   ],
+   "why": "Typing the email twice and comparing the two is double entry, a verification check: it confirms the data is what the person meant, not just that it looks valid.",
+   "hook": "Validation: is it sensible? Verification: is it what they meant?",
+   "keys": [
+    "double entry, a verification check"
+   ]
+  },
+  {
+   "id": "2026-Q13:(c)(ii):4",
+   "from": "2026-Q13",
+   "q": "An applicant types jo@gmial.com instead of jo@gmail.com. Why does a format check on the email not catch this?",
+   "right": "It is a valid format, just not correct",
+   "wrong": [
+    "Format checks only work on numbers",
+    "The address has no @ symbol",
+    "Emails are too long to be checked"
+   ],
+   "why": "A format check only checks the email looks right, with text, an @ and a domain. jo@gmial.com passes, so only verification, like double entry, catches it.",
+   "hook": "Valid isn't the same as correct.",
+   "keys": [
+    "only checks the email looks right"
+   ]
+  }
+ ]
+}

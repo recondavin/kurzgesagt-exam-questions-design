@@ -55,6 +55,7 @@
 .cs-node.is-hl .cs-dev { stroke: #FFC800; fill: #3A2F05; }
 .cs-link { stroke: #6B7F88; stroke-width: 3; }
 .cs-link.is-wifi { stroke-dasharray: 6 6; }
+.cs-link.is-hl { stroke: #FFC800; stroke-width: 4; }
 .mx-svg .cs-nodet { fill: #F1F7FB; font: 700 13px Nunito, sans-serif; }
 .mx-svg .cs-nodet.is-tag { fill: #FFC800; font-size: 11px; }
 .mx-svg .cs-nodet.is-in { fill: #FFFFFF; font-weight: 800; }
@@ -81,6 +82,9 @@
 .cs-cell.is-cmp rect { stroke: #FFC800; }
 .cs-cell.is-hl rect { fill: #3A2F05; stroke: #FFC800; }
 .cs-cell.is-done rect { fill: rgba(88, 204, 2, .16); stroke: #58CC02; }
+/* A sorted cell being compared or lit shows it: the yellow border over the green. */
+.cs-cell.is-done.is-cmp rect { stroke: #FFC800; }
+.cs-cell.is-done.is-hl rect { fill: #3A2F05; stroke: #FFC800; }
 .cs-cell.is-found rect { fill: #58CC02; stroke: #A5ED6E; }
 .cs-cell.is-bad rect { fill: rgba(255, 75, 75, .2); stroke: #FF4B4B; }
 .cs-cell.is-dim { opacity: .3; }

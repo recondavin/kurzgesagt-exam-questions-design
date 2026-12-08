@@ -102,6 +102,9 @@ def check_card(c, ch, real, seen, warm=False):
 def main():
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
     files = [only] if only else sorted(glob.glob(os.path.join(HERE, 'cards', '*.json')))
+    # --skip a,b leaves out the card files whose names start with a or b (files still being written).
+    skip = tuple(sys.argv[sys.argv.index('--skip') + 1].split(',')) if '--skip' in sys.argv else ()
+    if skip: files = [f for f in files if not os.path.basename(f).startswith(skip)]
     real, out, warm, problems, seen = parts_of(), {}, {}, [], set()
     for path in files:
         d = json.load(open(path, encoding='utf-8'))

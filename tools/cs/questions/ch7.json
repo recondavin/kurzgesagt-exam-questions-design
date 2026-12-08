@@ -29869,7 +29869,31 @@
           "idea": {
             "title": "One value inserted per pass",
             "text": "The left part of the list is already sorted. Each pass takes the first value of the unsorted right part and slides it left past every bigger value until it reaches its place. Only that one value moves: the rest of the unsorted part stays as it was.",
-            "vis": null
+            "vis": {
+              "t": "array",
+              "vals": [
+                4,
+                6,
+                9,
+                12,
+                5,
+                10,
+                3,
+                11
+              ],
+              "from": 1,
+              "sorted": [
+                0,
+                3
+              ],
+              "hl": [
+                4
+              ],
+              "ptr": {
+                "next": 4
+              },
+              "label": "Sorted after 4 passes: 4 6 9 12 · next to insert: 5"
+            }
           },
           "steps": [
             {
@@ -29878,7 +29902,30 @@
                 "\\mathbf{4\\;\\;5\\;\\;6\\;\\;9\\;\\;12}\\;\\mid\\;10\\;\\;3\\;\\;11"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  4,
+                  5,
+                  6,
+                  9,
+                  12,
+                  10,
+                  3,
+                  11
+                ],
+                "from": 1,
+                "done": [
+                  0,
+                  2,
+                  3,
+                  4
+                ],
+                "hl": [
+                  1
+                ],
+                "label": "Pass 5: 5 passes 12, 9, 6 and stops after 4"
+              }
             },
             {
               "say": "Pass 6 inserts 10. It only has to get past 12, so it lands between 9 and 12.",
@@ -29886,7 +29933,31 @@
                 "\\mathbf{4\\;\\;5\\;\\;6\\;\\;9\\;\\;10\\;\\;12}\\;\\mid\\;3\\;\\;11"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  12,
+                  3,
+                  11
+                ],
+                "from": 1,
+                "done": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5
+                ],
+                "hl": [
+                  4
+                ],
+                "label": "Pass 6: 10 passes 12 and stops after 9"
+              }
             },
             {
               "say": "Pass 7 inserts 3. It is smaller than every sorted value, so it slides all the way to the front.",
@@ -29894,7 +29965,32 @@
                 "\\mathbf{3\\;\\;4\\;\\;5\\;\\;6\\;\\;9\\;\\;10\\;\\;12}\\;\\mid\\;11"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  12,
+                  11
+                ],
+                "from": 1,
+                "done": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "hl": [
+                  0
+                ],
+                "label": "Pass 7: 3 passes all six, to the front"
+              }
             },
             {
               "say": "Pass 8 inserts the last value, 11, between 10 and 12. The whole list is now sorted.",
@@ -29902,7 +29998,33 @@
                 "\\mathbf{3\\;\\;4\\;\\;5\\;\\;6\\;\\;9\\;\\;10\\;\\;11\\;\\;12}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "from": 1,
+                "done": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  7
+                ],
+                "hl": [
+                  6
+                ],
+                "label": "Pass 8: 11 passes 12 · all sorted"
+              }
             }
           ],
           "tip": "Copy the unsorted values on the right exactly as they were: in each pass only the value being inserted moves."
@@ -29953,13 +30075,62 @@
               "say": "The values to the left of the new element are already in order, so it only needs to be compared with them.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  12,
+                  3,
+                  11
+                ],
+                "from": 1,
+                "sorted": [
+                  0,
+                  5
+                ],
+                "hl": [
+                  6
+                ],
+                "ptr": {
+                  "key": 6
+                },
+                "label": "Pass 7: 4 … 12 already in order; insert 3"
+              }
             },
             {
               "say": "Compare it with the value just before it. If that value is bigger, swap them and compare again.",
               "math": [],
               "code": "while j >= 0 and a[j] > key:\n    a[j + 1] = a[j]\n    j = j - 1\na[j + 1] = key",
-              "vis": null,
+              "vis": {
+                "t": "array",
+                "vals": [
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  3,
+                  12,
+                  11
+                ],
+                "from": 1,
+                "cmp": [
+                  5,
+                  6
+                ],
+                "swap": [
+                  5,
+                  6
+                ],
+                "ptr": {
+                  "key": 5
+                },
+                "label": "12 > 3: swap, then compare again"
+              },
               "codeHl": [
                 1,
                 2
@@ -29969,7 +30140,31 @@
               "say": "Stop when the value before it is smaller (or it reaches the front): that is its correct place. In pass 7, the 3 was compared with all six sorted values and ended up at the front.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  9,
+                  10,
+                  12,
+                  11
+                ],
+                "from": 1,
+                "sorted": [
+                  0,
+                  6
+                ],
+                "hl": [
+                  0
+                ],
+                "ptr": {
+                  "key": 0
+                },
+                "label": "3 is at the front: stop (6 comparisons)"
+              }
             }
           ],
           "tip": "Say both what it compares (the values before it) and when it stops (it has reached its correct place)."
@@ -30069,7 +30264,24 @@
           "idea": {
             "title": "Heuristics: rules of thumb",
             "text": "A heuristic is a rule of thumb that finds a good-enough answer quickly, instead of the perfect answer slowly. A self-driving car has to decide in a fraction of a second, so it can't work through every possibility.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "🐢",
+                  "title": "Check everything",
+                  "text": "Work through every possibility: the best answer, but far too slow for a car.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "⚡",
+                  "title": "Heuristic",
+                  "text": "A rule of thumb: a good-enough answer in a fraction of a second.",
+                  "tone": "good"
+                }
+              ]
+            }
           },
           "steps": [
             {
@@ -30082,19 +30294,127 @@
               "say": "Think of what a careful driver does out of habit: keeps a gap to the car in front, slows down in fog, leaves extra room around cyclists.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🚗",
+                    "title": "Keep a gap",
+                    "text": "Stay well back from the car in front."
+                  },
+                  {
+                    "icon": "🌫️",
+                    "title": "Slow in fog",
+                    "text": "The less you can see, the slower you go."
+                  },
+                  {
+                    "icon": "🚲",
+                    "title": "Room for cyclists",
+                    "text": "Leave extra space when passing."
+                  }
+                ]
+              }
             },
             {
               "say": "Write one as a rule: 'keep at least a 2-second gap to the vehicle ahead, and more when the road is wet'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "Car ahead"
+                  },
+                  {
+                    "id": "m",
+                    "type": "io",
+                    "text": "Measure the gap"
+                  },
+                  {
+                    "id": "d",
+                    "type": "decision",
+                    "text": "Gap under 2 s?"
+                  },
+                  {
+                    "id": "y",
+                    "type": "process",
+                    "text": "Slow down"
+                  },
+                  {
+                    "id": "n",
+                    "type": "process",
+                    "text": "Keep speed"
+                  },
+                  {
+                    "id": "e",
+                    "type": "end",
+                    "text": "Check again"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "m"
+                  ],
+                  [
+                    "m",
+                    "d"
+                  ],
+                  [
+                    "d",
+                    "y",
+                    "yes"
+                  ],
+                  [
+                    "d",
+                    "n",
+                    "no"
+                  ],
+                  [
+                    "y",
+                    "e"
+                  ],
+                  [
+                    "n",
+                    "e"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "m",
+                  "d",
+                  "y",
+                  "e"
+                ],
+                "hl": "d",
+                "cap": "Wet road: keep a bigger gap than 2 seconds"
+              }
             },
             {
               "say": "Add why it's a heuristic: it is quick to apply and usually safe, even though it isn't guaranteed to be the best choice.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⚡",
+                    "title": "Quick to apply",
+                    "text": "One simple check, done in a fraction of a second.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⚠️",
+                    "title": "Not guaranteed best",
+                    "text": "Usually safe, but not always the best choice.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -30175,19 +30495,88 @@
               "say": "A heuristic trades accuracy for speed: it gives a good answer fast, not the guaranteed best one.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Heuristic",
+                  "Check everything"
+                ],
+                "rows": [
+                  [
+                    "Speed",
+                    "fast",
+                    "slow"
+                  ],
+                  [
+                    "Answer",
+                    "good enough",
+                    "the best"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "So its limitation: it can give a poor or wrong decision, especially in an unusual situation the rule doesn't cover, like a child running out between parked cars.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🧒",
+                    "title": "Unusual situations",
+                    "text": "A child runs out between parked cars: the rule may not fit.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Other accepted limitations: heuristics oversimplify the real world, can be biased by the rules they are built on, and two heuristics can conflict.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🧒",
+                    "title": "Unusual situations",
+                    "text": "A child runs out between parked cars: the rule may not fit.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🧩",
+                    "title": "Oversimplifies",
+                    "text": "The real world is more complex than a simple rule.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Can be biased",
+                    "text": "Biased by the rules or data it was built on.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚔️",
+                    "title": "Rules can conflict",
+                    "text": "Two heuristics can tell the car to do different things.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -30258,32 +30647,160 @@
           "idea": {
             "title": "Tape, head and controller",
             "text": "A Turing machine has an infinite tape of cells (its memory), a read/write head that reads or writes one cell at a time, and a controller that holds the rules. At each step the controller looks at its state and the symbol under the head, then writes, moves and changes state.",
-            "vis": null
+            "vis": {
+              "t": "array",
+              "vals": [
+                "…",
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                "…"
+              ],
+              "dim": [
+                0,
+                12
+              ],
+              "ptr": {
+                "head": 7
+              },
+              "label": "Infinite tape · head over one cell · controller: state 1"
+            }
           },
           "steps": [
             {
               "say": "The tape stores the data, and the head can only read or write the one cell it is over. Something has to decide what the head does next: that's the controller.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  "…",
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  "…"
+                ],
+                "dim": [
+                  0,
+                  12
+                ],
+                "hl": [
+                  7
+                ],
+                "ptr": {
+                  "head": 7
+                },
+                "label": "The head can only read or write the cell it is over"
+              }
             },
             {
               "say": "The controller holds a set of rules, each like this one:",
               "math": [],
               "code": "state 1, reading 0  →  write 1, move right, go to state 2",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "State",
+                  "Reading",
+                  "Write",
+                  "Move",
+                  "Next state"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "0",
+                    "1",
+                    "right",
+                    "2"
+                  ]
+                ],
+                "cap": "One of the controller's rules"
+              }
             },
             {
               "say": "At each step it looks at two things, its current state and the symbol being read, and picks the matching rule.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  "…",
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  "…"
+                ],
+                "dim": [
+                  0,
+                  12
+                ],
+                "hl": [
+                  7
+                ],
+                "ptr": {
+                  "head": 7
+                },
+                "label": "Controller: state 1 · head reads 0 → matching rule"
+              }
             },
             {
               "say": "The rule tells it what to write, which way to move the head and which state comes next, until a rule says halt.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  "…",
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1,
+                  "…"
+                ],
+                "dim": [
+                  0,
+                  12
+                ],
+                "hl": [
+                  7
+                ],
+                "ptr": {
+                  "head": 8
+                },
+                "label": "Wrote 1, moved right · now in state 2"
+              }
             }
           ],
           "tip": null
@@ -30342,32 +30859,133 @@
           "idea": {
             "title": "The model behind every computer",
             "text": "Alan Turing described his machine in 1936. With only a tape, a head and a few rules, it can carry out any algorithm a real computer can, so it is used to define what 'computable' means.",
-            "vis": null
+            "vis": {
+              "t": "timeline",
+              "events": [
+                [
+                  "1936",
+                  "Turing's machine"
+                ],
+                [
+                  "1945",
+                  "ENIAC"
+                ],
+                [
+                  "1971",
+                  "Microprocessor"
+                ],
+                [
+                  "2007",
+                  "Smartphone"
+                ]
+              ],
+              "hl": [
+                0
+              ],
+              "cap": "Anything these computers can compute, the 1936 model can too"
+            }
           },
           "steps": [
             {
               "say": "It is simple, a tape, a head and some rules, yet it can carry out any algorithm a modern computer can. So it is a model of every computer.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Turing machine",
+                  "Modern computer"
+                ],
+                "rows": [
+                  [
+                    "tape",
+                    "memory"
+                  ],
+                  [
+                    "read/write head",
+                    "reading and writing memory"
+                  ],
+                  [
+                    "rules (controller)",
+                    "the program and CPU"
+                  ]
+                ]
+              }
             },
             {
               "say": "Because it is so simple, computer scientists can reason about it exactly: which problems can a computer solve, and which can it never solve?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "✅",
+                    "title": "Can be solved",
+                    "text": "e.g. sorting a list, adding two numbers.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "❌",
+                    "title": "Can never be solved",
+                    "text": "Some problems no computer can ever solve.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Turing used it to show that some problems can't be solved by any computer: for example, no program can always decide whether another program will halt (the halting problem).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "✅",
+                    "title": "Can be solved",
+                    "text": "e.g. sorting a list, adding two numbers.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "❌",
+                    "title": "Can never be solved",
+                    "text": "Some problems no computer can ever solve.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🛑",
+                    "title": "The halting problem",
+                    "text": "No program can always decide whether another program will halt.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             },
             {
               "say": "So: a simple model of how any computer works, used to find out what can and cannot be computed.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "💻",
+                    "title": "A model of every computer",
+                    "text": "Tape, head and rules: it runs any algorithm.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🧭",
+                    "title": "The limits of computing",
+                    "text": "Shows what can and cannot be computed.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -30435,7 +31053,148 @@
           "idea": {
             "title": "A path must be one continuous walk",
             "text": "Each bridge in a path has to start where the last one ended. Listing all seven bridges isn't enough: you must be able to walk them in that order.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "h": 300,
+              "nodes": [
+                {
+                  "id": "A",
+                  "kind": "node",
+                  "name": "A",
+                  "x": 50,
+                  "y": 0
+                },
+                {
+                  "id": "C",
+                  "kind": "node",
+                  "name": "C",
+                  "x": 22,
+                  "y": 50
+                },
+                {
+                  "id": "D",
+                  "kind": "node",
+                  "name": "D",
+                  "x": 80,
+                  "y": 50
+                },
+                {
+                  "id": "B",
+                  "kind": "node",
+                  "name": "B",
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "b1",
+                  "kind": "node",
+                  "name": "1",
+                  "x": 6,
+                  "y": 25
+                },
+                {
+                  "id": "b2",
+                  "kind": "node",
+                  "name": "2",
+                  "x": 36,
+                  "y": 25
+                },
+                {
+                  "id": "b3",
+                  "kind": "node",
+                  "name": "3",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "b7",
+                  "kind": "node",
+                  "name": "7",
+                  "x": 51,
+                  "y": 50
+                },
+                {
+                  "id": "b4",
+                  "kind": "node",
+                  "name": "4",
+                  "x": 6,
+                  "y": 75
+                },
+                {
+                  "id": "b5",
+                  "kind": "node",
+                  "name": "5",
+                  "x": 36,
+                  "y": 75
+                },
+                {
+                  "id": "b6",
+                  "kind": "node",
+                  "name": "6",
+                  "x": 80,
+                  "y": 75
+                }
+              ],
+              "links": [
+                [
+                  "A",
+                  "b1"
+                ],
+                [
+                  "b1",
+                  "C"
+                ],
+                [
+                  "A",
+                  "b2"
+                ],
+                [
+                  "b2",
+                  "C"
+                ],
+                [
+                  "A",
+                  "b3"
+                ],
+                [
+                  "b3",
+                  "D"
+                ],
+                [
+                  "C",
+                  "b7"
+                ],
+                [
+                  "b7",
+                  "D"
+                ],
+                [
+                  "C",
+                  "b4"
+                ],
+                [
+                  "b4",
+                  "B"
+                ],
+                [
+                  "C",
+                  "b5"
+                ],
+                [
+                  "b5",
+                  "B"
+                ],
+                [
+                  "D",
+                  "b6"
+                ],
+                [
+                  "b6",
+                  "B"
+                ]
+              ],
+              "cap": "Lettered circles: land · numbered circles: the 7 bridges"
+            }
           },
           "steps": [
             {
@@ -30444,19 +31203,616 @@
                 "A \\xrightarrow{1} C \\xrightarrow{4} B \\xrightarrow{5} C \\xrightarrow{2} A \\xrightarrow{3} D \\xrightarrow{6} B"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 300,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 22,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 80,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  },
+                  {
+                    "id": "b1",
+                    "kind": "node",
+                    "name": "1",
+                    "x": 6,
+                    "y": 25
+                  },
+                  {
+                    "id": "b2",
+                    "kind": "node",
+                    "name": "2",
+                    "x": 36,
+                    "y": 25
+                  },
+                  {
+                    "id": "b3",
+                    "kind": "node",
+                    "name": "3",
+                    "x": 80,
+                    "y": 25
+                  },
+                  {
+                    "id": "b7",
+                    "kind": "node",
+                    "name": "7",
+                    "x": 51,
+                    "y": 50
+                  },
+                  {
+                    "id": "b4",
+                    "kind": "node",
+                    "name": "4",
+                    "x": 6,
+                    "y": 75
+                  },
+                  {
+                    "id": "b5",
+                    "kind": "node",
+                    "name": "5",
+                    "x": 36,
+                    "y": 75
+                  },
+                  {
+                    "id": "b6",
+                    "kind": "node",
+                    "name": "6",
+                    "x": 80,
+                    "y": 75
+                  }
+                ],
+                "links": [
+                  [
+                    "A",
+                    "b1"
+                  ],
+                  [
+                    "b1",
+                    "C"
+                  ],
+                  [
+                    "A",
+                    "b2"
+                  ],
+                  [
+                    "b2",
+                    "C"
+                  ],
+                  [
+                    "A",
+                    "b3"
+                  ],
+                  [
+                    "b3",
+                    "D"
+                  ],
+                  [
+                    "C",
+                    "b7"
+                  ],
+                  [
+                    "b7",
+                    "D"
+                  ],
+                  [
+                    "C",
+                    "b4"
+                  ],
+                  [
+                    "b4",
+                    "B"
+                  ],
+                  [
+                    "C",
+                    "b5"
+                  ],
+                  [
+                    "b5",
+                    "B"
+                  ],
+                  [
+                    "D",
+                    "b6"
+                  ],
+                  [
+                    "b6",
+                    "B"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "A",
+                      "b1",
+                      "C"
+                    ],
+                    "label": "1"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "b4",
+                      "B"
+                    ],
+                    "label": "4"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "b5",
+                      "C"
+                    ],
+                    "label": "5"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "b2",
+                      "A"
+                    ],
+                    "label": "2"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "b3",
+                      "D"
+                    ],
+                    "label": "3"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "b6",
+                      "B"
+                    ],
+                    "label": "6",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "B"
+                ]
+              }
             },
             {
               "say": "The next bridge in the list is 7, but bridge 7 joins C and D: neither end is on B.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 300,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 22,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 80,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  },
+                  {
+                    "id": "b1",
+                    "kind": "node",
+                    "name": "1",
+                    "x": 6,
+                    "y": 25
+                  },
+                  {
+                    "id": "b2",
+                    "kind": "node",
+                    "name": "2",
+                    "x": 36,
+                    "y": 25
+                  },
+                  {
+                    "id": "b3",
+                    "kind": "node",
+                    "name": "3",
+                    "x": 80,
+                    "y": 25
+                  },
+                  {
+                    "id": "b7",
+                    "kind": "node",
+                    "name": "7",
+                    "x": 51,
+                    "y": 50
+                  },
+                  {
+                    "id": "b4",
+                    "kind": "node",
+                    "name": "4",
+                    "x": 6,
+                    "y": 75
+                  },
+                  {
+                    "id": "b5",
+                    "kind": "node",
+                    "name": "5",
+                    "x": 36,
+                    "y": 75
+                  },
+                  {
+                    "id": "b6",
+                    "kind": "node",
+                    "name": "6",
+                    "x": 80,
+                    "y": 75
+                  }
+                ],
+                "links": [
+                  [
+                    "A",
+                    "b1"
+                  ],
+                  [
+                    "b1",
+                    "C"
+                  ],
+                  [
+                    "A",
+                    "b2"
+                  ],
+                  [
+                    "b2",
+                    "C"
+                  ],
+                  [
+                    "A",
+                    "b3"
+                  ],
+                  [
+                    "b3",
+                    "D"
+                  ],
+                  [
+                    "C",
+                    "b7"
+                  ],
+                  [
+                    "b7",
+                    "D"
+                  ],
+                  [
+                    "C",
+                    "b4"
+                  ],
+                  [
+                    "b4",
+                    "B"
+                  ],
+                  [
+                    "C",
+                    "b5"
+                  ],
+                  [
+                    "b5",
+                    "B"
+                  ],
+                  [
+                    "D",
+                    "b6"
+                  ],
+                  [
+                    "b6",
+                    "B"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "A",
+                      "b1",
+                      "C"
+                    ],
+                    "label": "1"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "b4",
+                      "B"
+                    ],
+                    "label": "4"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "b5",
+                      "C"
+                    ],
+                    "label": "5"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "b2",
+                      "A"
+                    ],
+                    "label": "2"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "b3",
+                      "D"
+                    ],
+                    "label": "3"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "b6",
+                      "B"
+                    ],
+                    "label": "6",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "B",
+                  "b7",
+                  "C",
+                  "D"
+                ],
+                "cap": "Bridge 7 joins C and D: neither end is on B"
+              }
             },
             {
               "say": "To cross 7 you would have to jump from B to C or D without a bridge, so the walk is not continuous and it is not an Euler path.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 300,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 22,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 80,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  },
+                  {
+                    "id": "b1",
+                    "kind": "node",
+                    "name": "1",
+                    "x": 6,
+                    "y": 25
+                  },
+                  {
+                    "id": "b2",
+                    "kind": "node",
+                    "name": "2",
+                    "x": 36,
+                    "y": 25
+                  },
+                  {
+                    "id": "b3",
+                    "kind": "node",
+                    "name": "3",
+                    "x": 80,
+                    "y": 25
+                  },
+                  {
+                    "id": "b7",
+                    "kind": "node",
+                    "name": "7",
+                    "x": 51,
+                    "y": 50
+                  },
+                  {
+                    "id": "b4",
+                    "kind": "node",
+                    "name": "4",
+                    "x": 6,
+                    "y": 75
+                  },
+                  {
+                    "id": "b5",
+                    "kind": "node",
+                    "name": "5",
+                    "x": 36,
+                    "y": 75
+                  },
+                  {
+                    "id": "b6",
+                    "kind": "node",
+                    "name": "6",
+                    "x": 80,
+                    "y": 75
+                  }
+                ],
+                "links": [
+                  [
+                    "A",
+                    "b1"
+                  ],
+                  [
+                    "b1",
+                    "C"
+                  ],
+                  [
+                    "A",
+                    "b2"
+                  ],
+                  [
+                    "b2",
+                    "C"
+                  ],
+                  [
+                    "A",
+                    "b3"
+                  ],
+                  [
+                    "b3",
+                    "D"
+                  ],
+                  [
+                    "C",
+                    "b7"
+                  ],
+                  [
+                    "b7",
+                    "D"
+                  ],
+                  [
+                    "C",
+                    "b4"
+                  ],
+                  [
+                    "b4",
+                    "B"
+                  ],
+                  [
+                    "C",
+                    "b5"
+                  ],
+                  [
+                    "b5",
+                    "B"
+                  ],
+                  [
+                    "D",
+                    "b6"
+                  ],
+                  [
+                    "b6",
+                    "B"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "A",
+                      "b1",
+                      "C"
+                    ],
+                    "label": "1"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "b4",
+                      "B"
+                    ],
+                    "label": "4"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "b5",
+                      "C"
+                    ],
+                    "label": "5"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "b2",
+                      "A"
+                    ],
+                    "label": "2"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "b3",
+                      "D"
+                    ],
+                    "label": "3"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "b6",
+                      "B"
+                    ],
+                    "label": "6",
+                    "stay": true
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "b7"
+                    ],
+                    "label": "jump?",
+                    "c": "pink",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "B",
+                  "b7"
+                ],
+                "cap": "No bridge from B to 7: the walk is not continuous"
+              }
             }
           ],
           "tip": null
@@ -30626,7 +31982,63 @@
               "say": "Write down what each bridge joins. Figure 4: 1 joins C–A, 3 joins A–D, 4 joins D–B, 2 joins B–C.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 280,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 10,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 90,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  }
+                ],
+                "links": [
+                  [
+                    "C",
+                    "A",
+                    "1"
+                  ],
+                  [
+                    "A",
+                    "D",
+                    "3"
+                  ],
+                  [
+                    "D",
+                    "B",
+                    "4"
+                  ],
+                  [
+                    "B",
+                    "C",
+                    "2"
+                  ]
+                ],
+                "cap": "Figure 4: 1 C–A · 3 A–D · 4 D–B · 2 B–C"
+              }
             },
             {
               "say": "Figure 4 from C: cross 1 to A, 3 to D, 4 to B, then 2 back to C. All four bridges once.",
@@ -30634,7 +32046,96 @@
                 "C \\xrightarrow{1} A \\xrightarrow{3} D \\xrightarrow{4} B \\xrightarrow{2} C"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 280,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 10,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 90,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  }
+                ],
+                "links": [
+                  [
+                    "C",
+                    "A",
+                    "1"
+                  ],
+                  [
+                    "A",
+                    "D",
+                    "3"
+                  ],
+                  [
+                    "D",
+                    "B",
+                    "4"
+                  ],
+                  [
+                    "B",
+                    "C",
+                    "2"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "C",
+                      "A"
+                    ],
+                    "label": "1"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "D"
+                    ],
+                    "label": "3"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "B"
+                    ],
+                    "label": "4"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "C"
+                    ],
+                    "label": "2",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "C"
+                ]
+              }
             },
             {
               "say": "Figure 5 adds bridge 5, joining C and D. The same loop 1 → 3 → 4 → 2 brings you back to C, and then bridge 5 takes you to D.",
@@ -30642,13 +32143,222 @@
                 "C \\xrightarrow{1} A \\xrightarrow{3} D \\xrightarrow{4} B \\xrightarrow{2} C \\xrightarrow{5} D"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 280,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 10,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 90,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  }
+                ],
+                "links": [
+                  [
+                    "C",
+                    "A",
+                    "1"
+                  ],
+                  [
+                    "A",
+                    "D",
+                    "3"
+                  ],
+                  [
+                    "D",
+                    "B",
+                    "4"
+                  ],
+                  [
+                    "B",
+                    "C",
+                    "2"
+                  ],
+                  [
+                    "C",
+                    "D",
+                    "5"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "C",
+                      "A"
+                    ],
+                    "label": "1"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "D"
+                    ],
+                    "label": "3"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "B"
+                    ],
+                    "label": "4"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "C"
+                    ],
+                    "label": "2"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "D"
+                    ],
+                    "label": "5",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "D"
+                ],
+                "cap": "Figure 5: bridge 5 joins C and D"
+              }
             },
             {
               "say": "Other orders work too: 2 → 4 → 3 → 1 in Figure 4, and five more in Figure 5, such as 5 → 3 → 1 → 2 → 4. Every Euler path in Figure 5 that starts at C ends at D.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 280,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 10,
+                    "y": 50
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 90,
+                    "y": 50
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100
+                  }
+                ],
+                "links": [
+                  [
+                    "C",
+                    "A",
+                    "1"
+                  ],
+                  [
+                    "A",
+                    "D",
+                    "3"
+                  ],
+                  [
+                    "D",
+                    "B",
+                    "4"
+                  ],
+                  [
+                    "B",
+                    "C",
+                    "2"
+                  ],
+                  [
+                    "C",
+                    "D",
+                    "5"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "C",
+                      "D"
+                    ],
+                    "label": "5",
+                    "c": "blue"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "A"
+                    ],
+                    "label": "3",
+                    "c": "blue"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "C"
+                    ],
+                    "label": "1",
+                    "c": "blue"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "B"
+                    ],
+                    "label": "2",
+                    "c": "blue"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "D"
+                    ],
+                    "label": "4",
+                    "c": "blue",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "D"
+                ],
+                "cap": "Another: 5 → 3 → 1 → 2 → 4, and it also ends at D"
+              }
             }
           ],
           "tip": "Tick off each bridge on the figure as you use it, so you can see at a glance that none is used twice or missed."
@@ -30733,7 +32443,156 @@
           "idea": {
             "title": "The degree of a land area",
             "text": "The number of bridges touching a land area is called its degree. Counting degrees is the key to the whole Königsberg problem.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "h": 300,
+              "nodes": [
+                {
+                  "id": "A",
+                  "kind": "node",
+                  "name": "A",
+                  "x": 50,
+                  "y": 0
+                },
+                {
+                  "id": "C",
+                  "kind": "node",
+                  "name": "C",
+                  "x": 22,
+                  "y": 50
+                },
+                {
+                  "id": "D",
+                  "kind": "node",
+                  "name": "D",
+                  "x": 80,
+                  "y": 50
+                },
+                {
+                  "id": "B",
+                  "kind": "node",
+                  "name": "B",
+                  "x": 50,
+                  "y": 100
+                },
+                {
+                  "id": "b1",
+                  "kind": "node",
+                  "name": "1",
+                  "x": 6,
+                  "y": 25
+                },
+                {
+                  "id": "b2",
+                  "kind": "node",
+                  "name": "2",
+                  "x": 36,
+                  "y": 25
+                },
+                {
+                  "id": "b3",
+                  "kind": "node",
+                  "name": "3",
+                  "x": 80,
+                  "y": 25
+                },
+                {
+                  "id": "b7",
+                  "kind": "node",
+                  "name": "7",
+                  "x": 51,
+                  "y": 50
+                },
+                {
+                  "id": "b4",
+                  "kind": "node",
+                  "name": "4",
+                  "x": 6,
+                  "y": 75
+                },
+                {
+                  "id": "b5",
+                  "kind": "node",
+                  "name": "5",
+                  "x": 36,
+                  "y": 75
+                },
+                {
+                  "id": "b6",
+                  "kind": "node",
+                  "name": "6",
+                  "x": 80,
+                  "y": 75
+                }
+              ],
+              "links": [
+                [
+                  "A",
+                  "b1"
+                ],
+                [
+                  "b1",
+                  "C"
+                ],
+                [
+                  "A",
+                  "b2"
+                ],
+                [
+                  "b2",
+                  "C"
+                ],
+                [
+                  "A",
+                  "b3"
+                ],
+                [
+                  "b3",
+                  "D"
+                ],
+                [
+                  "C",
+                  "b7"
+                ],
+                [
+                  "b7",
+                  "D"
+                ],
+                [
+                  "C",
+                  "b4"
+                ],
+                [
+                  "b4",
+                  "B"
+                ],
+                [
+                  "C",
+                  "b5"
+                ],
+                [
+                  "b5",
+                  "B"
+                ],
+                [
+                  "D",
+                  "b6"
+                ],
+                [
+                  "b6",
+                  "B"
+                ]
+              ],
+              "hl": [
+                "C",
+                "b1",
+                "b2",
+                "b4",
+                "b5",
+                "b7"
+              ],
+              "cap": "C touches 5 bridges: its degree is 5"
+            }
           },
           "steps": [
             {
@@ -30742,7 +32601,59 @@
                 "A = 2,\\; B = 2,\\; C = 2,\\; D = 2"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Area",
+                  "Figure 3",
+                  "Figure 4",
+                  "Figure 5"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "Odd",
+                    "Even (2)",
+                    ""
+                  ],
+                  [
+                    "B",
+                    "Odd",
+                    "Even (2)",
+                    ""
+                  ],
+                  [
+                    "C",
+                    "Odd",
+                    "Even (2)",
+                    ""
+                  ],
+                  [
+                    "D",
+                    "Odd",
+                    "Even (2)",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "Figure 5 adds bridge 5 between C and D, so C and D each gain one: 3 each, odd. A and B are still 2, even.",
@@ -30750,13 +32661,109 @@
                 "A = 2,\\; B = 2,\\; C = 3,\\; D = 3"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Area",
+                  "Figure 3",
+                  "Figure 4",
+                  "Figure 5"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "Odd",
+                    "Even (2)",
+                    "Even (2)"
+                  ],
+                  [
+                    "B",
+                    "Odd",
+                    "Even (2)",
+                    "Even (2)"
+                  ],
+                  [
+                    "C",
+                    "Odd",
+                    "Even (2)",
+                    "Odd (3)"
+                  ],
+                  [
+                    "D",
+                    "Odd",
+                    "Even (2)",
+                    "Odd (3)"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              }
             },
             {
               "say": "Check Column B the same way: Figure 3 gives A = 3, B = 3, C = 5, D = 3, all odd, as printed.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Area",
+                  "Figure 3",
+                  "Figure 4",
+                  "Figure 5"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "Odd (3)",
+                    "Even (2)",
+                    "Even (2)"
+                  ],
+                  [
+                    "B",
+                    "Odd (3)",
+                    "Even (2)",
+                    "Even (2)"
+                  ],
+                  [
+                    "C",
+                    "Odd (5)",
+                    "Even (2)",
+                    "Odd (3)"
+                  ],
+                  [
+                    "D",
+                    "Odd (3)",
+                    "Even (2)",
+                    "Odd (3)"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ]
+              }
             }
           ],
           "tip": null
@@ -30801,25 +32808,227 @@
               "say": "Compare the table with what you found: Figure 3 has no Euler path, and all four of its areas are odd.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Figure 3",
+                  "Figure 4",
+                  "Figure 5"
+                ],
+                "rows": [
+                  [
+                    "Odd areas",
+                    "4",
+                    "0",
+                    "2"
+                  ],
+                  [
+                    "Euler path?",
+                    "no",
+                    "",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "Figure 4 has an Euler path, and all four of its areas are even. Figure 5 has one too, and exactly two areas, C and D, are odd.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Figure 3",
+                  "Figure 4",
+                  "Figure 5"
+                ],
+                "rows": [
+                  [
+                    "Odd areas",
+                    "4",
+                    "0",
+                    "2"
+                  ],
+                  [
+                    "Euler path?",
+                    "no",
+                    "yes",
+                    "yes"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ]
+              }
             },
             {
               "say": "Why: each time the walk passes through an area it uses two bridges, one in and one out, so in-between areas need an even number. Only the start and the end can be odd.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 280,
+                "nodes": [
+                  {
+                    "id": "A",
+                    "kind": "node",
+                    "name": "A",
+                    "x": 50,
+                    "y": 0,
+                    "label": "in + out: 2"
+                  },
+                  {
+                    "id": "C",
+                    "kind": "node",
+                    "name": "C",
+                    "x": 10,
+                    "y": 50,
+                    "label": "start: 3"
+                  },
+                  {
+                    "id": "D",
+                    "kind": "node",
+                    "name": "D",
+                    "x": 90,
+                    "y": 50,
+                    "label": "end: 3"
+                  },
+                  {
+                    "id": "B",
+                    "kind": "node",
+                    "name": "B",
+                    "x": 50,
+                    "y": 100,
+                    "label": "in + out: 2"
+                  }
+                ],
+                "links": [
+                  [
+                    "C",
+                    "A",
+                    "1"
+                  ],
+                  [
+                    "A",
+                    "D",
+                    "3"
+                  ],
+                  [
+                    "D",
+                    "B",
+                    "4"
+                  ],
+                  [
+                    "B",
+                    "C",
+                    "2"
+                  ],
+                  [
+                    "C",
+                    "D",
+                    "5"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "C",
+                      "A"
+                    ],
+                    "label": "1"
+                  },
+                  {
+                    "path": [
+                      "A",
+                      "D"
+                    ],
+                    "label": "3"
+                  },
+                  {
+                    "path": [
+                      "D",
+                      "B"
+                    ],
+                    "label": "4"
+                  },
+                  {
+                    "path": [
+                      "B",
+                      "C"
+                    ],
+                    "label": "2"
+                  },
+                  {
+                    "path": [
+                      "C",
+                      "D"
+                    ],
+                    "label": "5",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "C",
+                  "D"
+                ],
+                "cap": "Figure 5: only the start and the end are odd"
+              }
             },
             {
               "say": "So: all areas even, or exactly two odd (the start and the end). Königsberg has four odd areas, so the walk is impossible.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "✅",
+                    "title": "All even",
+                    "text": "Every area has an even number of bridges (Figure 4).",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "✅",
+                    "title": "Exactly two odd",
+                    "text": "Start at one odd area, end at the other (Figure 5).",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "❌",
+                    "title": "Four odd",
+                    "text": "Königsberg (Figure 3): no Euler path is possible.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -30913,7 +33122,24 @@
           "idea": {
             "title": "Abstraction: keep only what matters",
             "text": "Abstraction means removing the details that don't affect a problem, so you can see its structure. Euler showed that for the bridges, only which land areas each bridge joins matters.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "✅",
+                  "title": "Keep",
+                  "text": "Only what changes the answer: which areas each bridge joins.",
+                  "tone": "good"
+                },
+                {
+                  "icon": "🗑️",
+                  "title": "Leave out",
+                  "text": "Everything else: the river, the shapes, the distances.",
+                  "tone": "bad"
+                }
+              ]
+            }
           },
           "steps": [
             {
@@ -30926,19 +33152,100 @@
               "say": "In Figure 6 each land area (A, B, C, D) has become a point and each of the 7 bridges a line. C has 5 lines and A, B and D have 3 each, just as in Figure 3.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Point",
+                  "Lines (bridges)",
+                  "Count"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "1, 2, 3",
+                    "3"
+                  ],
+                  [
+                    "B",
+                    "4, 5, 6",
+                    "3"
+                  ],
+                  [
+                    "C",
+                    "1, 2, 4, 5, 7",
+                    "5"
+                  ],
+                  [
+                    "D",
+                    "3, 6, 7",
+                    "3"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "cap": "Figure 6: 4 points, 7 lines"
+              }
             },
             {
               "say": "Gone are the river, the shapes and sizes of the land and the lengths of the bridges: they don't change whether you can cross every bridge once.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Kept",
+                  "Left out"
+                ],
+                "rows": [
+                  [
+                    "land areas → points",
+                    "the river"
+                  ],
+                  [
+                    "bridges → lines",
+                    "shapes and sizes of the land"
+                  ],
+                  [
+                    "which areas each bridge joins",
+                    "lengths of the bridges"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "Limitation: because those details are gone, the graph can't answer practical questions, like how far the walk is, how long it takes or whether a bridge is safe to cross.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 1,
+                "items": [
+                  {
+                    "icon": "⚠️",
+                    "title": "Limitation",
+                    "text": "No distances or conditions: it can't say how far, how long or how safe the walk is.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -30997,14 +33304,65 @@
           "idea": {
             "title": "Look for the bottleneck",
             "text": "A pair is only as fast as its slower person. So the two slowest people should cross together, and the torch should always come back with someone fast.",
-            "vis": null
+            "vis": {
+              "t": "bars",
+              "vals": [
+                1,
+                3,
+                6,
+                10
+              ],
+              "labels": [
+                "Alex",
+                "Beth",
+                "Carol",
+                "David"
+              ],
+              "hl": [
+                2,
+                3
+              ],
+              "ylab": "minutes",
+              "cap": "Carol and David together: David's 10 also covers Carol's 6"
+            }
           },
           "steps": [
             {
               "say": "Every trip over needs someone to bring the torch back, so there are 5 crossings: 3 over and 2 back.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Crossing",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                "rows": [
+                  [
+                    "Direction",
+                    "over →",
+                    "← back",
+                    "over →",
+                    "← back",
+                    "over →"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "cap": "3 trips over, 2 back with the torch"
+              }
             },
             {
               "say": "The obvious plan, Alex (the fastest) walking each person over and coming back each time, costs 21 minutes.",
@@ -31012,13 +33370,76 @@
                 "10 + 1 + 6 + 1 + 3 = 21"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "#",
+                  "Who crosses",
+                  "Time",
+                  "Total"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "Alex + David →",
+                    "10",
+                    "10"
+                  ],
+                  [
+                    "2",
+                    "← Alex",
+                    "1",
+                    "11"
+                  ],
+                  [
+                    "3",
+                    "Alex + Carol →",
+                    "6",
+                    "17"
+                  ],
+                  [
+                    "4",
+                    "← Alex",
+                    "1",
+                    "18"
+                  ],
+                  [
+                    "5",
+                    "Alex + Beth →",
+                    "3",
+                    "21"
+                  ]
+                ],
+                "hl": [
+                  [
+                    4,
+                    3
+                  ]
+                ]
+              }
             },
             {
               "say": "The trick: send the two slowest, Carol and David, over together, so David's 10 minutes also covers Carol's 6. But someone fast must already be on the far side to bring the torch back after them.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🐢",
+                    "title": "Slowest together",
+                    "text": "Carol and David cross as a pair: 10 minutes covers both.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔦",
+                    "title": "Torch back fast",
+                    "text": "Someone fast must wait on the far side to bring it back.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             },
             {
               "say": "So first Alex and Beth cross (3) and Alex returns (1). Then Carol and David cross (10), and Beth, who is waiting there, returns (3). Finally Alex and Beth cross (3).",
@@ -31026,13 +33447,78 @@
                 "3 + 1 + 10 + 3 + 3 = 20 \\text{ minutes}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "#",
+                  "Who crosses",
+                  "Time",
+                  "Total"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "Alex + Beth →",
+                    "3",
+                    "3"
+                  ],
+                  [
+                    "2",
+                    "← Alex",
+                    "1",
+                    "4"
+                  ],
+                  [
+                    "3",
+                    "Carol + David →",
+                    "10",
+                    "14"
+                  ],
+                  [
+                    "4",
+                    "← Beth",
+                    "3",
+                    "17"
+                  ],
+                  [
+                    "5",
+                    "Alex + Beth →",
+                    "3",
+                    "20"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ]
+              }
             },
             {
               "say": "20 beats 21, and checking every possible sequence of crossings shows that 20 minutes is the fastest.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  21,
+                  20
+                ],
+                "labels": [
+                  "Alex takes each over",
+                  "Slowest two together"
+                ],
+                "hl": [
+                  1
+                ],
+                "ylab": "minutes",
+                "cap": "20 minutes is the fastest"
+              }
             }
           ],
           "tip": "Write each crossing on its own line with who crosses, its time and the running total: that shows full understanding."
@@ -31187,7 +33673,28 @@
           "idea": {
             "title": "Appraise: judge, don't just list",
             "text": "To appraise an impact, say what it is, explain why the system causes it, and judge how much it matters and to whom.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🏷️",
+                  "title": "Name it",
+                  "text": "Say what the impact is."
+                },
+                {
+                  "icon": "🔍",
+                  "title": "Explain it",
+                  "text": "Say why the route system causes it."
+                },
+                {
+                  "icon": "⚖️",
+                  "title": "Judge it",
+                  "text": "How much does it matter, and to whom?",
+                  "tone": "hl"
+                }
+              ]
+            }
           },
           "steps": [
             {
@@ -31200,25 +33707,129 @@
               "say": "Positive: shorter routes mean less time in traffic, less fuel and fewer emissions, and emergency services arrive sooner.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⏱️",
+                    "title": "Shorter journeys",
+                    "text": "Less time stuck in traffic for commuters.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🌱",
+                    "title": "Less fuel",
+                    "text": "Fewer emissions from cars sitting in traffic.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🚑",
+                    "title": "Faster emergencies",
+                    "text": "Ambulances and fire engines arrive sooner.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Judge it: the gain is biggest in busy cities, and it depends on accurate, up-to-date traffic data.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⏱️",
+                    "title": "Shorter journeys",
+                    "text": "Less time stuck in traffic for commuters.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🌱",
+                    "title": "Less fuel",
+                    "text": "Fewer emissions from cars sitting in traffic.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🚑",
+                    "title": "Faster emergencies",
+                    "text": "Ambulances and fire engines arrive sooner.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Judge it",
+                    "text": "Biggest gain in busy cities; needs accurate, up-to-date traffic data.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             },
             {
               "say": "Negative: the system tracks people's locations (a privacy risk), can push traffic into quiet residential or historic areas, and leaves out people without smartphones or digital skills.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📍",
+                    "title": "Privacy",
+                    "text": "It tracks where people go: how is that data stored and shared?",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🏘️",
+                    "title": "Busier side streets",
+                    "text": "Traffic sent through quiet residential or historic areas.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📵",
+                    "title": "Left out",
+                    "text": "People without smartphones or digital skills miss out.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Judge it: say who loses out, and how the council could reduce the harm (e.g. anonymising the location data).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📍",
+                    "title": "Privacy",
+                    "text": "It tracks where people go: how is that data stored and shared?",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🏘️",
+                    "title": "Busier side streets",
+                    "text": "Traffic sent through quiet residential or historic areas.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📵",
+                    "title": "Left out",
+                    "text": "People without smartphones or digital skills miss out.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Judge it",
+                    "text": "Residents and non-phone users lose out; anonymising the data cuts the harm.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Each box earns its marks for one well-developed impact: one impact explained and judged beats a list of five."

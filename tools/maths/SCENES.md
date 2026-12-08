@@ -134,7 +134,7 @@ cone opens into a sector (`l` radius, `arc`, `angle`) with its base circle (`r`)
 ```json
 {"t": "list", "head": ["1st", "2nd"], "rows": [["H", "H"], ["H", "T"], ["T", "H"], ["T", "T"]], "hl": [1, 2], "count": true, "colors": {"H": "blue", "T": "pink"}}
 ```
-Up to 40 rows of short tokens. `hl`: row indices that count. `count`: true shows "2 of 4" (or your own text).
+Up to 40 rows of short tokens. `hl`: row indices that count. `count`: true shows "2 of 4"; a string goes after the number, so start it with a space (`" choices in all"` shows "6 choices in all").
 `colors`: token → colour for its tiles.
 
 ### Probability

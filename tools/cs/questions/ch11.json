@@ -7308,32 +7308,132 @@
           "idea": {
             "title": "Prediction, not understanding",
             "text": "A chatbot such as ChatGPT is trained on huge amounts of text and learns which words tend to follow which. It answers by predicting likely text, not by checking facts, so its answers are only as good as its patterns and its data.",
-            "vis": null
+            "vis": {
+              "t": "bars",
+              "vals": [
+                46,
+                41,
+                13
+              ],
+              "labels": [
+                "Sydney",
+                "Canberra",
+                "Melbourne"
+              ],
+              "hl": [
+                0
+              ],
+              "ylab": "% chance as the next word",
+              "cap": "An example, “The capital of Australia is …”: the likeliest word is wrong"
+            }
           },
           "steps": [
             {
               "say": "Reason 1 is about how AI works: it predicts an answer from patterns; it doesn't understand the topic or check facts. So it can write a fluent answer that is simply wrong (a 'hallucination').",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Predicts, doesn't understand",
+                    "text": "It writes the likeliest words from patterns, without checking facts.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🎭",
+                    "title": "Hallucination",
+                    "text": "A fluent, confident answer that is simply wrong.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Reason 2 is about the training data: the AI learned from huge amounts of human-written text, and the errors and out-of-date facts in that text can be repeated in its answers.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📚",
+                    "title": "Errors in the data",
+                    "text": "Mistakes in the text it learned from are repeated in its answers.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📅",
+                    "title": "Out of date",
+                    "text": "Facts that changed after it was trained come out wrong.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Bias is another training-data reason: if the data holds unfair or one-sided views, the AI's answers can be one-sided too.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📚",
+                    "title": "Errors in the data",
+                    "text": "Mistakes in the text it learned from are repeated in its answers.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📅",
+                    "title": "Out of date",
+                    "text": "Facts that changed after it was trained come out wrong.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Bias",
+                    "text": "One-sided views in the data give one-sided answers.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "For each reason, explain why it leads to a wrong or misleading answer: naming it alone is only a fair answer.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Reason",
+                  "Why it gives a wrong answer"
+                ],
+                "rows": [
+                  [
+                    "It predicts from patterns",
+                    "sounds right, but facts are never checked"
+                  ],
+                  [
+                    "Errors in its training data",
+                    "it learned the mistakes and repeats them"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             }
           ],
           "tip": "Make your two reasons clearly different: one about how AI works (it predicts from patterns) and one about its training data (errors, out-of-date facts or bias) is a safe pair."

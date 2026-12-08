@@ -53,7 +53,8 @@ heading beside "CPU" ("Fetch", "Decode", "Execute").
 Kinds: pc, laptop, phone, router, switch, server, dns, cloud, and `node` (a plain circle, e.g. a city on a map, with
 `name` written inside it). `x`, `y` from 0 to 100 (left/top); left out, the nodes go across in order. Labels and IPs
 near an edge stay inside the picture. `links`: `["a", "b"]`; a third item `"wifi"` draws it dashed, any other third
-(or fourth) item is a label on the link (a distance: `["1", "2", 12]`). `send`: packets along `path` one after
+(or fourth) item is a label on the link (a distance: `["1", "2", 12]`). Two or more links between the same two
+nodes bend apart (the bridges of a multigraph); `hlLinks`: link indices to light. `send`: packets along `path` one after
 another (`c`: blue, pink, green); a packet fades on arrival unless `stay: true`, when it rides above the line and
 stays over the device it reaches (an ACK, a reply). `hl`: nodes to light. `h`: the height (default 250).
 

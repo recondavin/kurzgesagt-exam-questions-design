@@ -1,0 +1,453 @@
+{
+ "chapter": 7,
+ "cards": [
+  {
+   "id": "2026-Q7:(a):1",
+   "from": "2026-Q7",
+   "q": "Insertion sort on 4, 6, 9, 12, 5, 10, 3, 11: the first four values are already sorted and 5 is inserted next. What is the list after this pass?",
+   "right": "4, 5, 6, 9, 12, 10, 3, 11",
+   "wrong": [
+    "5, 4, 6, 9, 12, 10, 3, 11",
+    "4, 6, 9, 5, 12, 10, 3, 11",
+    "4, 5, 6, 9, 10, 12, 3, 11"
+   ],
+   "why": "5 is compared with 12, 9, 6 (all bigger, so it moves left past each) and then 4, which is smaller, so it stops after 4. The rest of the list is not touched in this pass.",
+   "hook": "Slide it left until the value before it is smaller.",
+   "keys": [
+    "it stops after 4"
+   ]
+  },
+  {
+   "id": "2026-Q7:(a):2",
+   "from": "2026-Q7",
+   "q": "Insertion sort: after six passes the list is 4, 5, 6, 9, 10, 12, 3, 11. What is the list after the next pass?",
+   "right": "3, 4, 5, 6, 9, 10, 12, 11",
+   "wrong": [
+    "3, 4, 5, 6, 9, 10, 11, 12",
+    "3, 5, 6, 9, 10, 12, 4, 11",
+    "4, 5, 6, 9, 10, 3, 12, 11"
+   ],
+   "why": "One pass inserts one value: 3 is smaller than every sorted value, so it moves all the way to the front. 11 waits for the final pass; swapping 3 with 4 is selection sort.",
+   "hook": "One pass, one value inserted.",
+   "keys": [
+    "One pass inserts one value"
+   ]
+  },
+  {
+   "id": "2026-Q7:(b):1",
+   "from": "2026-Q7",
+   "q": "How does insertion sort decide where to place each new element?",
+   "right": "It moves it left past each bigger value",
+   "wrong": [
+    "It swaps it with the smallest value left",
+    "It compares it with the middle value",
+    "It swaps each pair of neighbours in turn"
+   ],
+   "why": "The new value is compared with the values before it in the sorted part. While the one before is bigger it swaps left; it stops at a smaller value or the front.",
+   "hook": "Insertion sort: like slotting a card into a sorted hand.",
+   "keys": [
+    "compared with the values before it"
+   ]
+  },
+  {
+   "id": "2026-Q7:(b):2",
+   "from": "2026-Q7",
+   "q": "Insertion sort inserts 3 into the sorted part 4, 5, 6, 9, 10, 12. How many comparisons does it make?",
+   "right": "6",
+   "wrong": [
+    "5",
+    "7",
+    "1"
+   ],
+   "why": "3 is smaller than 12, 10, 9, 6, 5 and 4, so it is compared with all six, moving left each time, and stops when it reaches the front: nothing is left to compare.",
+   "hook": "A value that goes to the front is compared with every sorted value.",
+   "keys": [
+    "compared with all six"
+   ]
+  },
+  {
+   "id": "2026-Q11:(a):1",
+   "from": "2026-Q11",
+   "q": "Which of these is a heuristic that a self-driving car could use?",
+   "right": "Keep at least a 2-second gap behind",
+   "wrong": [
+    "Check every possible move of every car",
+    "Train a neural network on driving data",
+    "Fit a camera that spots the car ahead"
+   ],
+   "why": "A heuristic is a simple rule of thumb that gives a good-enough decision fast. Checking everything is brute force, training is machine learning and a camera is hardware.",
+   "hook": "Heuristic: a rule of thumb, quick and good enough.",
+   "keys": [
+    "a simple rule of thumb"
+   ]
+  },
+  {
+   "id": "2026-Q11:(a):2",
+   "from": "2026-Q11",
+   "q": "Why is \"slow down when visibility drops\" called a heuristic for a self-driving car?",
+   "right": "It's a quick rule of thumb, not a full check",
+   "wrong": [
+    "It always gives the best decision",
+    "It checks every possible outcome first",
+    "It is a law the car must obey"
+   ],
+   "why": "The car applies the rule straight away instead of working out every way the situation could develop. That makes it fast, but it is not guaranteed to be the best choice.",
+   "hook": "Heuristics trade a perfect answer for a fast one.",
+   "keys": [
+    "applies the rule straight away"
+   ]
+  },
+  {
+   "id": "2026-Q11:(b):1",
+   "from": "2026-Q11",
+   "q": "State one limitation of heuristics, such as those used by self-driving cars.",
+   "right": "They don't always give the best decision",
+   "wrong": [
+    "They are too slow to use in real time",
+    "They must check every outcome first",
+    "They can only be followed by humans"
+   ],
+   "why": "A heuristic doesn't guarantee the best, or even a correct, decision: in an unusual situation the rule of thumb may not fit, and the car could make the wrong choice.",
+   "hook": "Fast and usually right, but not always right.",
+   "keys": [
+    "doesn't guarantee the best"
+   ]
+  },
+  {
+   "id": "2026-Q12:(a):1",
+   "from": "2026-Q12",
+   "q": "A Turing machine has a tape, a read/write head and a controller. What is the purpose of the controller?",
+   "right": "Decides what to write, the move and next state",
+   "wrong": [
+    "Stores the symbols in cells on the tape",
+    "Reads and writes the symbol under it",
+    "Counts how many steps have been run"
+   ],
+   "why": "The controller follows the rules: from its current state and the symbol read, it decides what to write, whether to move left or right, and the next state, or to halt.",
+   "hook": "Tape stores, head reads and writes, controller decides.",
+   "keys": [
+    "follows the rules"
+   ]
+  },
+  {
+   "id": "2026-Q12:(a):2",
+   "from": "2026-Q12",
+   "q": "A Turing machine in state 1 reads 0. Its rule says: state 1, read 0 → write 1, move right, go to state 2. What happens?",
+   "right": "Writes 1, moves right, enters state 2",
+   "wrong": [
+    "Leaves the 0, moves right, enters state 2",
+    "Writes 1, moves left, enters state 2",
+    "Writes 1, stays put, stays in state 1"
+   ],
+   "why": "The controller carries out all three parts of the rule: it writes 1 in the cell under the head, moves the head one cell right, and changes to state 2.",
+   "hook": "Every rule: write, move, change state.",
+   "keys": [
+    "all three parts of the rule"
+   ]
+  },
+  {
+   "id": "2026-Q12:(b):1",
+   "from": "2026-Q12",
+   "q": "Why are Turing machines considered important in computer science?",
+   "right": "Simple, yet can run any algorithm a PC can",
+   "wrong": [
+    "They were the first electronic computers",
+    "They are faster than modern computers",
+    "They can solve every possible problem"
+   ],
+   "why": "A Turing machine is a very simple model, yet it can carry out any algorithm a modern computer can, so it is used to work out what computers can and can never solve.",
+   "hook": "If a Turing machine can't do it, no computer can.",
+   "keys": [
+    "any algorithm a modern computer can"
+   ]
+  },
+  {
+   "id": "2026-Q12:(b):2",
+   "from": "2026-Q12",
+   "q": "Turing machines are used to show that some problems can never be solved by any computer. Which is the famous example?",
+   "right": "The halting problem",
+   "wrong": [
+    "Sorting a very long list",
+    "Finding the shortest route in a city",
+    "Factorising a huge number"
+   ],
+   "why": "The halting problem asks whether any program will ever stop: no algorithm can answer it for every program. The others are slow or hard, but they can be solved.",
+   "hook": "Hard is not the same as impossible.",
+   "keys": [
+    "no algorithm can answer it"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(i):1",
+   "from": "2026-Q14",
+   "q": "Bridges 1 and 2 join A–C, 3 joins A–D, 4 and 5 join C–B, 6 joins D–B, 7 joins C–D. Starting at A, why is 1→4→5→2→3→6→7 not an Euler path?",
+   "right": "After 6 you're on B, but 7 doesn't touch B",
+   "wrong": [
+    "It doesn't finish back at A",
+    "It leaves out one of the seven bridges",
+    "Bridge 7 can only be crossed from D"
+   ],
+   "why": "The walk goes A→C→B→C→A→D→B. Bridge 7 joins C and D, so from B it can't be crossed next: the walk would have to jump, so it isn't one continuous path.",
+   "hook": "Each next bridge must start where you are standing.",
+   "keys": [
+    "it isn't one continuous path"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(ii):1",
+   "from": "2026-Q14",
+   "q": "Bridges: 1 joins C–A, 3 joins A–D, 4 joins D–B and 2 joins B–C. Starting from land area C, which of these is an Euler path?",
+   "right": "1 → 3 → 4 → 2",
+   "wrong": [
+    "1 → 2 → 3 → 4",
+    "1 → 3 → 2 → 4",
+    "3 → 4 → 2 → 1"
+   ],
+   "why": "1 takes you C→A, 3 A→D, 4 D→B and 2 B→C: every bridge once. Bridge 2 (B–C) can't follow 1 or 3, and bridge 3 doesn't touch C.",
+   "hook": "Follow the land: each bridge must leave from where you are.",
+   "keys": [
+    "every bridge once"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(ii):2",
+   "from": "2026-Q14",
+   "q": "Bridges: 1 C–A, 3 A–D, 4 D–B, 2 B–C and a new bridge 5 C–D. Starting from land area C, which of these is an Euler path?",
+   "right": "1 → 3 → 4 → 2 → 5",
+   "wrong": [
+    "1 → 3 → 4 → 2",
+    "1 → 2 → 3 → 4 → 5",
+    "1 → 3 → 4 → 5 → 2"
+   ],
+   "why": "1, 3, 4, 2 is a loop back to C, and then 5 takes you to D: all five bridges once. Stopping after 2 misses bridge 5; from B, bridge 5 can't be reached.",
+   "hook": "An Euler path uses every bridge, including the new one.",
+   "keys": [
+    "all five bridges once"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(iii):1",
+   "from": "2026-Q14",
+   "q": "Bridges 1 and 2 join A–C, 3 joins A–D, 4 and 5 join C–B, 6 joins D–B and 7 joins C–D. How many bridges are connected to C?",
+   "right": "5, which is odd",
+   "wrong": [
+    "4, which is even",
+    "2, which is even",
+    "3, which is odd"
+   ],
+   "why": "Count every bridge with C at one end: 1 and 2 (to A), 4 and 5 (to B) and 7 (to D). That's 5 bridges, an odd number.",
+   "hook": "Count bridges, not neighbours: two bridges to A count twice.",
+   "keys": [
+    "That's 5 bridges"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(iii):2",
+   "from": "2026-Q14",
+   "q": "Bridges: 1 joins C–A, 3 joins A–D, 4 joins D–B, 2 joins B–C and 5 joins C–D. Which land areas have an odd number of bridges?",
+   "right": "C and D",
+   "wrong": [
+    "A and B",
+    "None of them",
+    "All four"
+   ],
+   "why": "A has bridges 1 and 3, and B has 4 and 2: even. C has 1, 2 and 5, and D has 3, 4 and 5: three each, odd. Bridge 5 makes C and D odd.",
+   "hook": "Adding one bridge changes both of its ends from even to odd.",
+   "keys": [
+    "three each, odd"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(iv):1",
+   "from": "2026-Q14",
+   "q": "Which pattern is necessary for an Euler path to exist in a network of land areas and bridges?",
+   "right": "0 or exactly 2 areas have an odd count",
+   "wrong": [
+    "Every area has an odd number of bridges",
+    "The total number of bridges is even",
+    "Exactly one area has an odd count"
+   ],
+   "why": "Every area must have an even number of bridges, or exactly two have an odd number. With two odd areas, the path starts at one of them and ends at the other.",
+   "hook": "Odd areas: 0 or 2, never more. With 2, start at one and end at the other.",
+   "keys": [
+    "exactly two have an odd number"
+   ]
+  },
+  {
+   "id": "2026-Q14:(a)(iv):2",
+   "from": "2026-Q14",
+   "q": "In Königsberg, the four land areas have 3, 3, 5 and 3 bridges. Why can no walk cross every bridge exactly once?",
+   "right": "More than two areas have an odd count",
+   "wrong": [
+    "There is an odd number of bridges (7)",
+    "Area C has more bridges than the rest",
+    "The walk must start and end at one place"
+   ],
+   "why": "A path passes through an area in and out, using bridges in pairs, so only a start and an end can be odd. Here all four areas are odd: no Euler path exists.",
+   "hook": "In and out uses bridges in pairs.",
+   "keys": [
+    "only a start and an end can be odd"
+   ]
+  },
+  {
+   "id": "2026-Q14:(b)(i):1",
+   "from": "2026-Q14",
+   "q": "How is abstraction applied to the Königsberg bridge problem?",
+   "right": "Land becomes points, bridges become lines",
+   "wrong": [
+    "The problem is split into smaller parts",
+    "Each bridge is drawn to scale on a map",
+    "Step-by-step rules are written for a walk"
+   ],
+   "why": "Abstraction turns the city map into a simple graph: each land area becomes a point and each bridge a line. Splitting into parts is decomposition; rules are algorithms.",
+   "hook": "Abstraction hides; decomposition splits.",
+   "keys": [
+    "a simple graph"
+   ]
+  },
+  {
+   "id": "2026-Q14:(b)(i):2",
+   "from": "2026-Q14",
+   "q": "When the Königsberg city map is turned into a graph, which detail is kept?",
+   "right": "Which two land areas each bridge joins",
+   "wrong": [
+    "How long each bridge is",
+    "The shape of the river",
+    "How wide each bridge is"
+   ],
+   "why": "Only which areas each bridge connects affects whether the walk exists, so it is kept. The river's shape, the land's size and the bridges' lengths are left out.",
+   "hook": "Keep only what changes the answer.",
+   "keys": [
+    "which areas each bridge connects"
+   ]
+  },
+  {
+   "id": "2026-Q14:(b)(i):3",
+   "from": "2026-Q14",
+   "q": "What is abstraction in computational thinking?",
+   "right": "Leaving out detail that doesn't matter",
+   "wrong": [
+    "Breaking a problem into smaller parts",
+    "Spotting what problems have in common",
+    "Writing the steps that solve a problem"
+   ],
+   "why": "Abstraction removes the details that aren't needed to solve the problem. The others are decomposition, pattern recognition and algorithmic thinking.",
+   "hook": "Abstraction: a train map, not an aerial photo.",
+   "keys": [
+    "removes the details"
+   ]
+  },
+  {
+   "id": "2026-Q14:(b)(i):4",
+   "from": "2026-Q14",
+   "q": "State one limitation of using a simple graph of points and lines for the Königsberg bridge problem.",
+   "right": "It can't show how long or safe a walk is",
+   "wrong": [
+    "It can't show which areas a bridge joins",
+    "It can't tell if an Euler path exists",
+    "It needs every distance measured first"
+   ],
+   "why": "Distances and real conditions are left out, so the graph can tell you whether such a walk exists, but not how long it would take or whether it is safe.",
+   "hook": "What abstraction leaves out, it can't tell you.",
+   "keys": [
+    "Distances and real conditions are left out"
+   ]
+  },
+  {
+   "id": "2026-Q14:(b)(ii):1",
+   "from": "2026-Q14",
+   "q": "Alex (1 min), Beth (3), Carol (6) and David (10) must cross a bridge with one torch, at most two at a time, at the slower one's pace. The torch must come back. Fastest total?",
+   "right": "20 minutes",
+   "wrong": [
+    "21 minutes",
+    "17 minutes",
+    "13 minutes"
+   ],
+   "why": "Alex and Beth cross (3), Alex returns (1), Carol and David cross (10), Beth returns (3), Alex and Beth cross (3): 20. Alex escorting everyone takes 21.",
+   "hook": "Send the two slowest together.",
+   "keys": [
+    "Carol and David cross (10)"
+   ]
+  },
+  {
+   "id": "2026-Q14:(b)(ii):2",
+   "from": "2026-Q14",
+   "q": "Alex (1 min), Beth (3), Carol (6) and David (10) cross a bridge with one torch, two at a time, at the slower one's pace. What is the key to the fastest plan?",
+   "right": "Carol and David cross together",
+   "wrong": [
+    "Alex walks each person over in turn",
+    "David crosses with Alex first",
+    "Carol crosses alone first"
+   ],
+   "why": "Sending the two slowest together means 6 and 10 cost only 10 minutes. The fast pair (Alex and Beth) do the torch returns, giving 20 instead of 21.",
+   "hook": "Pair the slow with the slow, so their times overlap.",
+   "keys": [
+    "the two slowest together"
+   ]
+  },
+  {
+   "id": "2026-Q14:(c):1",
+   "from": "2026-Q14",
+   "q": "A city council adopts a system that uses algorithms to recommend the most efficient routes. Which is a positive impact on society?",
+   "right": "Faster emergency response times",
+   "wrong": [
+    "People's locations are tracked and stored",
+    "Traffic is sent down quiet streets",
+    "Drivers rely less on their own skills"
+   ],
+   "why": "Efficient routes cut journey times and congestion, helping ambulances and fire engines reach emergencies faster. The others are negative impacts.",
+   "hook": "Name the impact, say who it helps, judge it.",
+   "keys": [
+    "reach emergencies faster"
+   ]
+  },
+  {
+   "id": "2026-Q14:(c):2",
+   "from": "2026-Q14",
+   "q": "A city council's route-recommending system uses people's phone locations. Which is a negative impact on society?",
+   "right": "Privacy risk from tracking locations",
+   "wrong": [
+    "Less congestion on busy routes",
+    "Lower fuel use and emissions",
+    "Shorter journey times for commuters"
+   ],
+   "why": "The system relies on tracking people's locations, which raises privacy concerns about how their movements are stored and shared. The others are benefits.",
+   "hook": "Location data: useful for routes, risky for privacy.",
+   "keys": [
+    "tracking people's locations"
+   ]
+  },
+  {
+   "id": "2026-Q14:(c):3",
+   "from": "2026-Q14",
+   "q": "A council's route system sends traffic away from busy main roads. Which negative impact could this have on culture and communities?",
+   "right": "More traffic through historic or quiet areas",
+   "wrong": [
+    "Fewer cars on the busy main roads",
+    "Less fuel burnt in traffic jams",
+    "Lower costs for delivery firms"
+   ],
+   "why": "Drivers may be sent through quiet residential streets or historic areas, bringing noise, danger and wear to places that weren't built for traffic.",
+   "hook": "Traffic doesn't vanish: it moves somewhere else.",
+   "keys": [
+    "quiet residential streets or historic areas"
+   ]
+  },
+  {
+   "id": "2026-Q14:(c):4",
+   "from": "2026-Q14",
+   "q": "Why might the benefits of a council's smartphone route-planning system not be shared equally?",
+   "right": "People without smartphones miss out",
+   "wrong": [
+    "The routes are the same for everyone",
+    "The data is anonymised before use",
+    "Faster routes help ambulances too"
+   ],
+   "why": "People without smartphones or data can't use the system, so the benefits go to those who can: the digital divide. Anonymising data protects privacy, not access.",
+   "hook": "Ask who can't use it: the digital divide.",
+   "keys": [
+    "the digital divide"
+   ]
+  }
+ ]
+}

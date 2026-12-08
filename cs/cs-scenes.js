@@ -267,17 +267,27 @@
       at[n.id] = [x, y];
     });
     var lg = el('g', {}, s);
+    // Two or more links between the same two nodes (a multigraph) bend apart; hlLinks lights links by index.
+    var pairN = {}, pairK = {}, hlL = list(v.hlLinks).map(Number), pk = function (l) { return [l[0], l[1]].sort().join('\u0001'); };
+    (v.links || []).forEach(function (l) { pairN[pk(l)] = (pairN[pk(l)] || 0) + 1; });
     (v.links || []).forEach(function (l, i) {
       var a = at[l[0]], b = at[l[1]];
       if (!a || !b) return;
-      var ln = el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'cs-link' + (l[2] === 'wifi' ? ' is-wifi' : '') }, lg);
-      q.draw(ln, KK + 'l' + l.join('-'), 400, 70);
+      var key = pk(l), m = pairN[key], k = pairK[key] = (pairK[key] == null ? 0 : pairK[key] + 1), off = (k - (m - 1) / 2) * 30;
+      var cls = 'cs-link' + (l[2] === 'wifi' ? ' is-wifi' : '') + (hlL.indexOf(i) >= 0 ? ' is-hl' : ''), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ln;
+      if (off) {
+        // The same bend whichever way round the link is written.
+        var sg = l[0] < l[1] ? 1 : -1, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / len * sg, ny = dx / len * sg;
+        ln = el('path', { d: 'M' + a[0] + ' ' + a[1] + 'Q' + (mx + 2 * off * nx) + ' ' + (my + 2 * off * ny) + ' ' + b[0] + ' ' + b[1], class: cls, fill: 'none' }, lg);
+        mx += off * nx; my += off * ny;
+      } else ln = el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: cls }, lg);
+      q.draw(ln, KK + 'l' + (m > 1 ? k + ':' : '') + l.join('-'), 400, 70);
       var lab = l[3] != null ? l[3] : l[2] != null && l[2] !== 'wifi' ? l[2] : null;
       if (lab != null && lab !== '') {
-        var lgp = el('g', { class: 'cs-linklab' }, lg), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, lw = String(lab).length * 7.5 + 12;
+        var lgp = el('g', { class: 'cs-linklab' }, lg), lw = String(lab).length * 7.5 + 12;
         el('rect', { x: mx - lw / 2, y: my - 11, width: lw, height: 21, rx: 10 }, lgp);
         txt(lgp, mx, my + 4.5, lab, 'cs-linkt');
-        q.fade(lgp, KK + 'll' + l.join('-'), 240, 300);
+        q.fade(lgp, KK + 'll' + (m > 1 ? k + ':' : '') + l.join('-'), 240, 300);
       }
     });
     nodes.forEach(function (n) {

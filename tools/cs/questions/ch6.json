@@ -18756,32 +18756,228 @@
           "idea": {
             "title": "Two states or a range",
             "text": "A digital sensor reports one of two states (door open or closed, motion or none). An analogue sensor measures a quantity that can take any value in a range (21.4 °C, 63% humidity).",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "🚪",
+                  "title": "Digital",
+                  "text": "One of two states: door open or closed, motion or none."
+                },
+                {
+                  "icon": "🌡️",
+                  "title": "Analogue",
+                  "text": "Any value in a range: 21.4 °C, 63% humidity."
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Go through Figure 7's sensors and ask: does it only say yes or no, or does it give a measurement on a scale?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Sensor",
+                  "Gives",
+                  "Type"
+                ],
+                "rows": [
+                  [
+                    "Temperature",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Humidity",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Door",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Natural light",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Motion",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "cap": "Figure 7's sensors"
+              }
             },
             {
               "say": "Door sensor (open or closed) and motion sensor (movement detected or not): only two states, so digital.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Sensor",
+                  "Gives",
+                  "Type"
+                ],
+                "rows": [
+                  [
+                    "Temperature",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Humidity",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Door",
+                    "open / closed",
+                    "digital"
+                  ],
+                  [
+                    "Natural light",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "Motion",
+                    "yes / no",
+                    "digital"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "Temperature, humidity and natural light: values that change smoothly across a range, so analogue.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Sensor",
+                  "Gives",
+                  "Type"
+                ],
+                "rows": [
+                  [
+                    "Temperature",
+                    "18.2 °C, 18.3 °C…",
+                    "analogue"
+                  ],
+                  [
+                    "Humidity",
+                    "63%, 64%…",
+                    "analogue"
+                  ],
+                  [
+                    "Door",
+                    "open / closed",
+                    "digital"
+                  ],
+                  [
+                    "Natural light",
+                    "any brightness",
+                    "analogue"
+                  ],
+                  [
+                    "Motion",
+                    "yes / no",
+                    "digital"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "Sensors not in the figure count too, e.g. a soil moisture sensor (analogue) or a push-button switch (digital).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Sensor",
+                  "Gives",
+                  "Type"
+                ],
+                "rows": [
+                  [
+                    "Temperature",
+                    "18.2 °C, 18.3 °C…",
+                    "analogue"
+                  ],
+                  [
+                    "Humidity",
+                    "63%, 64%…",
+                    "analogue"
+                  ],
+                  [
+                    "Door",
+                    "open / closed",
+                    "digital"
+                  ],
+                  [
+                    "Natural light",
+                    "any brightness",
+                    "analogue"
+                  ],
+                  [
+                    "Motion",
+                    "yes / no",
+                    "digital"
+                  ],
+                  [
+                    "Soil moisture (extra)",
+                    "any level",
+                    "analogue"
+                  ],
+                  [
+                    "Push button (extra)",
+                    "pressed / not",
+                    "digital"
+                  ]
+                ],
+                "hl": [
+                  [
+                    5,
+                    2
+                  ],
+                  [
+                    6,
+                    2
+                  ]
+                ]
+              }
             }
           ],
           "tip": null
@@ -18915,19 +19111,124 @@
               "say": "An output (actuator) is something the controller switches on, off or moves, to change the greenhouse or to warn someone.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🌡️",
+                    "title": "Sensor (input)",
+                    "text": "Measures: it is 35 °C."
+                  },
+                  {
+                    "icon": "🧠",
+                    "title": "Controller",
+                    "text": "Follows a rule: too hot, so fan ON."
+                  },
+                  {
+                    "icon": "🌀",
+                    "title": "Output (actuator)",
+                    "text": "Acts: the fan switches ON.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             },
             {
               "say": "Figure 7 already has the fan, heater, water pump, grow lights and ventilation, so these don't count.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Output",
+                  "Switch"
+                ],
+                "rows": [
+                  [
+                    "Fan",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Heater",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Water pump",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Grow lights",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Ventilation",
+                    "OPEN / CLOSE"
+                  ]
+                ],
+                "cap": "Already in Figure 7: these don't count"
+              }
             },
             {
               "say": "Think about what else a grower would want done automatically: shade blinds to cut light and heat, a misting system for humidity, an alarm or buzzer when it gets too hot.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Output",
+                  "Switch"
+                ],
+                "rows": [
+                  [
+                    "Fan",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Heater",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Water pump",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Grow lights",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Ventilation",
+                    "OPEN / CLOSE"
+                  ],
+                  [
+                    "Shade blinds",
+                    "OPEN / CLOSE"
+                  ],
+                  [
+                    "Misting system",
+                    "ON / OFF"
+                  ],
+                  [
+                    "Alarm or buzzer",
+                    "ON / OFF"
+                  ]
+                ],
+                "hl": [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    0
+                  ]
+                ],
+                "cap": "3 new outputs: any two of them answer the question"
+              }
             }
           ],
           "tip": null
@@ -18972,25 +19273,136 @@
               "say": "Digital: fixed, separate values, usually just two (on/off, 1/0). Example: the door sensor, open or closed.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Digital",
+                  "Analogue"
+                ],
+                "rows": [
+                  [
+                    "Values",
+                    "fixed: on/off, 1/0",
+                    ""
+                  ],
+                  [
+                    "Example",
+                    "door: open or closed",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "Analogue: any value in a range, changing smoothly. Example: the temperature sensor, 18.2 °C, 18.3 °C, 18.4 °C...",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Digital",
+                  "Analogue"
+                ],
+                "rows": [
+                  [
+                    "Values",
+                    "fixed: on/off, 1/0",
+                    "any value in a range"
+                  ],
+                  [
+                    "Example",
+                    "door: open or closed",
+                    "18.2, 18.3, 18.4 °C…"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "Drawn against time, a digital signal is a square wave jumping between two levels, while an analogue signal is a smooth curve.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "graph",
+                "x": [
+                  0,
+                  8
+                ],
+                "y": [
+                  0,
+                  5
+                ],
+                "xlab": "time",
+                "ylab": "signal",
+                "fns": [
+                  {
+                    "f": "0.5+1.5/(1+exp(-30(x-1.5)))-1.5/(1+exp(-30(x-4)))+1.5/(1+exp(-30(x-5.5)))",
+                    "label": "digital (door)"
+                  },
+                  {
+                    "f": "3.6+0.8sin(0.8x)",
+                    "label": "analogue (temperature)"
+                  }
+                ],
+                "cap": "Digital jumps between two levels; analogue changes smoothly"
+              }
             },
             {
               "say": "End with the consequence: an analogue sensor gives more detailed information than a digital one.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Digital",
+                  "Analogue"
+                ],
+                "rows": [
+                  [
+                    "Values",
+                    "fixed: on/off, 1/0",
+                    "any value in a range"
+                  ],
+                  [
+                    "Example",
+                    "door: open or closed",
+                    "18.2, 18.3, 18.4 °C…"
+                  ],
+                  [
+                    "Detail",
+                    "less",
+                    "more detailed"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              }
             }
           ],
           "tip": "Give an example of each from Figure 7: it shows clear understanding."
@@ -19077,14 +19489,110 @@
           "idea": {
             "title": "Separate ifs both run",
             "text": "Two separate if statements are checked one after the other, and both can run. When two rules set the same output, the second one overwrites the first. if-elif-else picks exactly one branch.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "d1",
+                  "type": "decision",
+                  "text": "temperature > 30?"
+                },
+                {
+                  "id": "p1",
+                  "type": "process",
+                  "text": "fan = \"ON\""
+                },
+                {
+                  "id": "d2",
+                  "type": "decision",
+                  "text": "door_open?"
+                },
+                {
+                  "id": "p2",
+                  "type": "process",
+                  "text": "fan = \"OFF\""
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "End"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "d1"
+                ],
+                [
+                  "d1",
+                  "p1",
+                  "yes"
+                ],
+                [
+                  "d1",
+                  "d2",
+                  "no"
+                ],
+                [
+                  "p1",
+                  "d2"
+                ],
+                [
+                  "d2",
+                  "p2",
+                  "yes"
+                ],
+                [
+                  "d2",
+                  "e",
+                  "no"
+                ],
+                [
+                  "p2",
+                  "e"
+                ]
+              ],
+              "path": [
+                "s",
+                "d1",
+                "p1",
+                "d2",
+                "p2",
+                "e"
+              ],
+              "cap": "Both ifs run: the second overwrites the first"
+            }
           },
           "steps": [
             {
               "say": "Trace the code when both conditions are true, e.g. temperature = 35 and door_open = True. Line 2 sets the fan ON, then line 4 sets it OFF.",
               "math": [],
               "code": "if temperature > 30:\n    fan = \"ON\"\nif door_open:\n    fan = \"OFF\"",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if temperature > 30:",
+                  "    fan = \"ON\"",
+                  "if door_open:",
+                  "    fan = \"OFF\""
+                ],
+                "at": 4,
+                "hl": [
+                  2,
+                  4
+                ],
+                "vars": {
+                  "temperature": 35,
+                  "door_open": "True",
+                  "fan": "\"OFF\""
+                },
+                "cap": "Line 2 set the fan \"ON\", then line 4 set it \"OFF\""
+              },
               "codeHl": [
                 2,
                 4
@@ -19094,13 +19602,71 @@
               "say": "The two ifs are separate, so both run: on every check the controller switches the fan ON and then immediately OFF. A real fan would flicker or behave unpredictably.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Check",
+                  "line 2 sets",
+                  "line 4 sets"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "ON",
+                    "OFF"
+                  ],
+                  [
+                    "2",
+                    "ON",
+                    "OFF"
+                  ],
+                  [
+                    "3",
+                    "ON",
+                    "OFF"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "cap": "ON, then straight away OFF, on every check: it flickers"
+              }
             },
             {
               "say": "Fix: decide which rule matters more. An open door should win, so check it first, and use elif so the temperature rule only runs when the door is closed.",
               "math": [],
               "code": "if door_open:\n    fan = \"OFF\"\nelif temperature > 30:\n    fan = \"ON\"",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if door_open:",
+                  "    fan = \"OFF\"",
+                  "elif temperature > 30:",
+                  "    fan = \"ON\""
+                ],
+                "at": 2,
+                "hl": [
+                  1,
+                  2
+                ],
+                "vars": {
+                  "temperature": 35,
+                  "door_open": "True",
+                  "fan": "\"OFF\""
+                },
+                "cap": "Door open: line 2 runs, the elif is skipped"
+              },
               "codeHl": [
                 1,
                 2,
@@ -19111,7 +19677,28 @@
               "say": "Adding else also switches the fan OFF once the greenhouse cools down, which the original code never did. Now exactly one line sets the fan on every check.",
               "math": [],
               "code": "if door_open:\n    fan = \"OFF\"\nelif temperature > 30:\n    fan = \"ON\"\nelse:\n    fan = \"OFF\"",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if door_open:",
+                  "    fan = \"OFF\"",
+                  "elif temperature > 30:",
+                  "    fan = \"ON\"",
+                  "else:",
+                  "    fan = \"OFF\""
+                ],
+                "at": 6,
+                "hl": [
+                  5,
+                  6
+                ],
+                "vars": {
+                  "temperature": 25,
+                  "door_open": "False",
+                  "fan": "\"OFF\""
+                },
+                "cap": "Cooled down, door shut: else turns the fan OFF"
+              },
               "codeHl": [
                 5,
                 6
@@ -19121,7 +19708,25 @@
               "say": "The other accepted fix joins both conditions with and, in a single if:",
               "math": [],
               "code": "if temperature > 30 and not door_open:\n    fan = \"ON\"\nelse:\n    fan = \"OFF\"",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "if temperature > 30 and not door_open:",
+                  "    fan = \"ON\"",
+                  "else:",
+                  "    fan = \"OFF\""
+                ],
+                "at": 2,
+                "hl": [
+                  1
+                ],
+                "vars": {
+                  "temperature": 35,
+                  "door_open": "False",
+                  "fan": "\"ON\""
+                },
+                "cap": "Hot and door shut: the only case that turns the fan ON"
+              },
               "codeHl": [
                 1
               ]
@@ -19193,19 +19798,115 @@
               "say": "A rule has two halves: a condition on a sensor reading, and an action on an output. IF <sensor reading> THEN <output>.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🌡️",
+                    "title": "IF: a sensor reading",
+                    "text": "A condition on what a sensor measures."
+                  },
+                  {
+                    "icon": "⚙️",
+                    "title": "THEN: an output",
+                    "text": "What the controller switches on, off or moves.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             },
             {
               "say": "Pair a sensor with an output that fixes what it detects: low light → grow lights ON; low humidity → misting ON; too cold → heater ON.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "IF the sensor reads",
+                  "THEN the output"
+                ],
+                "rows": [
+                  [
+                    "light too low",
+                    "grow lights ON"
+                  ],
+                  [
+                    "humidity too low",
+                    "misting ON"
+                  ],
+                  [
+                    "too cold",
+                    "heater ON"
+                  ]
+                ]
+              }
             },
             {
               "say": "Make it specific, e.g. with a threshold. Written as code, a light rule could be:",
               "math": [],
               "code": "if light_level < 200:\n    grow_lights = \"ON\"\nelse:\n    grow_lights = \"OFF\"",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "r",
+                    "type": "io",
+                    "text": "Read light_level"
+                  },
+                  {
+                    "id": "d",
+                    "type": "decision",
+                    "text": "light_level < 200?"
+                  },
+                  {
+                    "id": "y",
+                    "type": "process",
+                    "text": "grow_lights ON"
+                  },
+                  {
+                    "id": "n",
+                    "type": "process",
+                    "text": "grow_lights OFF"
+                  },
+                  {
+                    "id": "e",
+                    "type": "end",
+                    "text": "Check again"
+                  }
+                ],
+                "edges": [
+                  [
+                    "r",
+                    "d"
+                  ],
+                  [
+                    "d",
+                    "y",
+                    "yes"
+                  ],
+                  [
+                    "d",
+                    "n",
+                    "no"
+                  ],
+                  [
+                    "y",
+                    "e"
+                  ],
+                  [
+                    "n",
+                    "e"
+                  ]
+                ],
+                "path": [
+                  "r",
+                  "d",
+                  "y",
+                  "e"
+                ],
+                "hl": "d"
+              }
             }
           ],
           "tip": null
@@ -19282,32 +19983,223 @@
           "idea": {
             "title": "Logged data shows patterns",
             "text": "One reading tells you what is happening now. A log of readings over days and weeks shows patterns: when it gets hot, how long the fan runs, and whether the fan actually cools the greenhouse.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "📍",
+                  "title": "One reading",
+                  "text": "What is happening now: 31 °C, fan ON."
+                },
+                {
+                  "icon": "📈",
+                  "title": "A log over weeks",
+                  "text": "Patterns: when it gets hot, how long the fan runs, if it cools.",
+                  "tone": "hl"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Each hour the system saves a row of data: the time, the sensor readings and whether the fan is ON or OFF. Over weeks, that builds up a large dataset.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "HOURLY_LOG",
+                    "cols": [
+                      "time",
+                      "temp_C",
+                      "humidity",
+                      "fan"
+                    ],
+                    "pk": "time",
+                    "rows": [
+                      [
+                        "10:00",
+                        "24.1",
+                        "68%",
+                        "OFF"
+                      ],
+                      [
+                        "11:00",
+                        "28.6",
+                        "64%",
+                        "OFF"
+                      ],
+                      [
+                        "12:00",
+                        "30.8",
+                        "60%",
+                        "ON"
+                      ],
+                      [
+                        "13:00",
+                        "32.4",
+                        "57%",
+                        "ON"
+                      ],
+                      [
+                        "14:00",
+                        "31.2",
+                        "58%",
+                        "ON"
+                      ],
+                      [
+                        "15:00",
+                        "25.4",
+                        "66%",
+                        "OFF"
+                      ]
+                    ]
+                  }
+                ],
+                "cap": "A new row every hour, for weeks"
+              }
             },
             {
               "say": "Benefit: analyse it to find patterns and trends, e.g. the temperature peaks in the early afternoon on sunny days.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  24.1,
+                  28.6,
+                  30.8,
+                  32.4,
+                  31.2,
+                  25.4
+                ],
+                "labels": [
+                  "10:00",
+                  "11:00",
+                  "12:00",
+                  "13:00",
+                  "14:00",
+                  "15:00"
+                ],
+                "hl": [
+                  3
+                ],
+                "values": false,
+                "ylab": "°C",
+                "line": {
+                  "v": 30,
+                  "label": "30 °C"
+                },
+                "cap": "Fan ON above 30 °C: the temperature peaks at 13:00"
+              }
             },
             {
               "say": "Use it to improve the system: change the rules, e.g. turn the fan on earlier or at 28 °C, so it never gets too hot.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  24.1,
+                  28.6,
+                  30.8,
+                  32.4,
+                  31.2,
+                  25.4
+                ],
+                "labels": [
+                  "10:00",
+                  "11:00",
+                  "12:00",
+                  "13:00",
+                  "14:00",
+                  "15:00"
+                ],
+                "hl": [
+                  1
+                ],
+                "values": false,
+                "ylab": "°C",
+                "line": {
+                  "v": 28,
+                  "label": "28 °C"
+                },
+                "cap": "New rule, fan ON at 28 °C: it starts an hour earlier"
+              }
             },
             {
               "say": "It also exposes faults: if the fan is ON for hours but the temperature doesn't fall, the fan or a setting needs fixing.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "HOURLY_LOG",
+                    "cols": [
+                      "time",
+                      "temp_C",
+                      "humidity",
+                      "fan"
+                    ],
+                    "pk": "time",
+                    "rows": [
+                      [
+                        "12:00",
+                        "30.8",
+                        "60%",
+                        "ON"
+                      ],
+                      [
+                        "13:00",
+                        "32.4",
+                        "57%",
+                        "ON"
+                      ],
+                      [
+                        "14:00",
+                        "33.1",
+                        "56%",
+                        "ON"
+                      ],
+                      [
+                        "15:00",
+                        "33.5",
+                        "55%",
+                        "ON"
+                      ]
+                    ]
+                  }
+                ],
+                "hl": {
+                  "HOURLY_LOG": {
+                    "cols": [
+                      "fan"
+                    ]
+                  }
+                },
+                "bad": {
+                  "HOURLY_LOG": {
+                    "cells": [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        3,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "cap": "Another day: the fan is ON for hours, but it keeps getting hotter"
+              }
             }
           ],
           "tip": null
@@ -19610,32 +20502,175 @@
           "idea": {
             "title": "What makes a system embedded",
             "text": "An embedded system is a small computer built into a larger device to do one dedicated job, often in real time, with limited memory and processing power, low power use and low cost.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "r",
+                  "type": "io",
+                  "text": "Read the sensors"
+                },
+                {
+                  "id": "p",
+                  "type": "process",
+                  "text": "Apply the rules"
+                },
+                {
+                  "id": "o",
+                  "type": "io",
+                  "text": "Switch the outputs"
+                }
+              ],
+              "edges": [
+                [
+                  "r",
+                  "p"
+                ],
+                [
+                  "p",
+                  "o"
+                ],
+                [
+                  "o",
+                  "r",
+                  "repeat"
+                ]
+              ],
+              "path": [
+                "r",
+                "p",
+                "o",
+                "r"
+              ],
+              "cap": "One job, round and round, day and night"
+            }
           },
           "steps": [
             {
               "say": "List what embedded systems have in common: one specific task, built into a larger system, limited resources, real-time operation, low power and running all the time, low cost.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🎯",
+                    "title": "One specific task",
+                    "text": "Built to do one job."
+                  },
+                  {
+                    "icon": "🧩",
+                    "title": "Built in",
+                    "text": "Part of a larger system or device."
+                  },
+                  {
+                    "icon": "💾",
+                    "title": "Limited resources",
+                    "text": "Little memory and processing power."
+                  },
+                  {
+                    "icon": "⏱️",
+                    "title": "Real time",
+                    "text": "Reacts to inputs straight away."
+                  },
+                  {
+                    "icon": "🔋",
+                    "title": "Low power",
+                    "text": "Runs all the time on little energy."
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Low cost",
+                    "text": "Cheap to make in large numbers."
+                  }
+                ]
+              }
             },
             {
               "say": "Pick two, and for each answer: why does a greenhouse controller need this?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🎯",
+                    "title": "One specific task",
+                    "text": "Built to do one job."
+                  },
+                  {
+                    "icon": "🧩",
+                    "title": "Built in",
+                    "text": "Part of a larger system or device."
+                  },
+                  {
+                    "icon": "💾",
+                    "title": "Limited resources",
+                    "text": "Little memory and processing power."
+                  },
+                  {
+                    "icon": "⏱️",
+                    "title": "Real time",
+                    "text": "Reacts to inputs straight away."
+                  },
+                  {
+                    "icon": "🔋",
+                    "title": "Low power",
+                    "text": "Runs all the time on little energy."
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Low cost",
+                    "text": "Cheap to make in large numbers."
+                  }
+                ],
+                "hl": [
+                  3,
+                  4
+                ]
+              }
             },
             {
               "say": "Real time: plants can be damaged quickly, so the controller must react straight away when a sensor reading changes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⏱️",
+                    "title": "Real time",
+                    "text": "Plants are damaged quickly: react the moment a reading changes.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Low power: it runs day and night all year, so low power use keeps the running costs down.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⏱️",
+                    "title": "Real time",
+                    "text": "Plants are damaged quickly: react the moment a reading changes.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔋",
+                    "title": "Low power",
+                    "text": "It runs day and night all year: low power keeps costs down.",
+                    "tone": "good"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Tie each justification to the greenhouse (the plants, the sensors, the fan): the justification mark is for why it matters to this controller."
@@ -19836,38 +20871,202 @@
           "idea": {
             "title": "Testing in stages",
             "text": "Software is tested at several levels: unit testing checks each small part alone, integration testing checks the parts work together, system testing checks the whole system, and acceptance testing checks it meets the customer's requirements. Regression testing re-checks old features after every change.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "linear": true,
+              "stages": [
+                "Unit",
+                "Integration",
+                "System",
+                "Acceptance"
+              ],
+              "cap": "Regression: run the old tests again after every change"
+            }
           },
           "steps": [
             {
               "say": "For each stage: name it, say what it tests, then give a greenhouse example.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🏷️",
+                    "title": "1. Name it",
+                    "text": "Unit, integration, system, acceptance, regression."
+                  },
+                  {
+                    "icon": "🔍",
+                    "title": "2. What it tests",
+                    "text": "One piece, pieces together, the whole system…"
+                  },
+                  {
+                    "icon": "🌱",
+                    "title": "3. Greenhouse example",
+                    "text": "The fan rule, the sensor, the real greenhouse.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             },
             {
               "say": "Unit testing: test one piece on its own, like the fan rule with temperatures 29, 30 and 31 and the door open and shut. 30 is the boundary: the fan should stay OFF at exactly 30 and turn ON at 31.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "temperature",
+                  "door",
+                  "fan should be"
+                ],
+                "rows": [
+                  [
+                    "29",
+                    "shut",
+                    "OFF"
+                  ],
+                  [
+                    "30",
+                    "shut",
+                    "OFF"
+                  ],
+                  [
+                    "31",
+                    "shut",
+                    "ON"
+                  ],
+                  [
+                    "31",
+                    "open",
+                    "OFF"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "cap": "Unit test of the fan rule: 30 is the boundary"
+              }
             },
             {
               "say": "Integration testing: join the pieces and check they work together, e.g. a real temperature reading from the sensor actually switches the fan.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 170,
+                "nodes": [
+                  {
+                    "id": "t",
+                    "kind": "node",
+                    "name": "🌡️",
+                    "label": "Temperature sensor",
+                    "x": 0,
+                    "y": 50
+                  },
+                  {
+                    "id": "c",
+                    "kind": "switch",
+                    "label": "Controller",
+                    "x": 50,
+                    "y": 50
+                  },
+                  {
+                    "id": "f",
+                    "kind": "node",
+                    "name": "🌀",
+                    "label": "Fan",
+                    "x": 100,
+                    "y": 50
+                  }
+                ],
+                "links": [
+                  [
+                    "t",
+                    "c"
+                  ],
+                  [
+                    "c",
+                    "f"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "t",
+                      "c"
+                    ],
+                    "label": "31 °C"
+                  },
+                  {
+                    "path": [
+                      "c",
+                      "f"
+                    ],
+                    "label": "ON",
+                    "c": "green",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "f"
+                ],
+                "cap": "Integration test: a real reading really switches the fan"
+              }
             },
             {
               "say": "System testing: the whole controller in a real greenhouse. Acceptance testing: the horticulture company checks it does what they asked for.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🏡",
+                    "title": "System testing",
+                    "text": "The whole controller in a real greenhouse.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🤝",
+                    "title": "Acceptance testing",
+                    "text": "The company checks it does what they asked for.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Regression testing: after a change, e.g. a new heater rule, run the old tests again to make sure the fan still works.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🔥",
+                    "title": "A change",
+                    "text": "A new heater rule is added."
+                  },
+                  {
+                    "icon": "🔁",
+                    "title": "Regression testing",
+                    "text": "Run the old fan tests again: the fan still works.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Your better answer can earn 4 marks and the other 2, so make at least one of them detailed, with a greenhouse example."

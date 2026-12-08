@@ -1,0 +1,69 @@
+{
+ "chapter": 11,
+ "cards": [
+  {
+   "id": "2026-Q8::1",
+   "from": "2026-Q8",
+   "q": "Students use AI tools such as ChatGPT for schoolwork. Why can these tools give an answer that sounds confident but is wrong, even with a good prompt?",
+   "right": "It predicts likely words, not checked facts",
+   "wrong": [
+    "It copies the top result from a web search",
+    "The student's prompt was not clear enough",
+    "It runs out of memory on long questions"
+   ],
+   "why": "AI doesn't truly understand the topic: it predicts the most likely next words from patterns it learned, without checking facts, so a fluent answer can still be wrong.",
+   "hook": "AI predicts what sounds right, not what is right.",
+   "keys": [
+    "predicts the most likely next words"
+   ]
+  },
+  {
+   "id": "2026-Q8::2",
+   "from": "2026-Q8",
+   "q": "AI tools such as ChatGPT are trained on huge amounts of text from the internet. How can this make them give wrong answers?",
+   "right": "That text contains errors and old information",
+   "wrong": [
+    "The AI fact-checks only the newest sources",
+    "Too much text stops it learning anything",
+    "It learns fresh facts in every chat"
+   ],
+   "why": "The training data includes mistakes and out-of-date information, and the AI learns from it as if it were true, so it can repeat those errors in its answers.",
+   "hook": "Errors in, errors out.",
+   "keys": [
+    "learns from it as if it were true"
+   ]
+  },
+  {
+   "id": "2026-Q8::3",
+   "from": "2026-Q8",
+   "q": "Why might an AI tool used for schoolwork give a biased answer?",
+   "right": "It learned from human data that holds bias",
+   "wrong": [
+    "Its programmers typed their opinions in",
+    "It forms its own political views",
+    "Users vote on what it should say"
+   ],
+   "why": "AI learns from data created by people, which can contain stereotypes and one-sided views, so its answers can repeat that bias without anyone meaning it to.",
+   "hook": "AI bias comes from the training data.",
+   "keys": [
+    "data created by people"
+   ]
+  },
+  {
+   "id": "2026-Q8::4",
+   "from": "2026-Q8",
+   "q": "An AI tool gives a student a quote and a source that do not exist. What is this kind of mistake called?",
+   "right": "A hallucination",
+   "wrong": [
+    "A virus in the AI",
+    "A bug in the student's prompt",
+    "Plagiarism by the AI"
+   ],
+   "why": "A hallucination is when the AI makes something up, a fact, quote or source, and states it confidently, because it is predicting text rather than looking it up.",
+   "hook": "Always check AI facts against a real source.",
+   "keys": [
+    "makes something up"
+   ]
+  }
+ ]
+}

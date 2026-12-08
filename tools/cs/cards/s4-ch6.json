@@ -1,0 +1,312 @@
+{
+ "chapter": 6,
+ "cards": [
+  {
+   "id": "2026-Q15:(a)(i):1",
+   "from": "2026-Q15",
+   "q": "A greenhouse controller has temperature, humidity, door, natural light and motion sensors. Which two of them are digital sensors?",
+   "right": "Door and motion",
+   "wrong": [
+    "Temperature and humidity",
+    "Natural light and temperature",
+    "Door and humidity"
+   ],
+   "why": "A digital sensor gives one of two states: the door is open or closed, motion is detected or not. Temperature, humidity and light change smoothly over a range: analogue.",
+   "hook": "Only two states? Digital. A reading on a scale? Analogue.",
+   "keys": [
+    "one of two states",
+    "change smoothly over a range"
+   ]
+  },
+  {
+   "id": "2026-Q15:(a)(i):2",
+   "from": "2026-Q15",
+   "q": "Which of these sensors in a greenhouse is an analogue sensor?",
+   "right": "A soil moisture sensor",
+   "wrong": [
+    "A door sensor",
+    "A motion sensor",
+    "A push-button switch"
+   ],
+   "why": "Soil moisture can be any level in a range, like 34% or 35.2%, so it is analogue. A door, a motion sensor and a push button each report just two states: digital.",
+   "hook": "Could the reading be 21.4? Then it is analogue.",
+   "keys": [
+    "any level in a range"
+   ]
+  },
+  {
+   "id": "2026-Q15:(a)(i):3",
+   "from": "2026-Q15",
+   "q": "A natural light sensor in a greenhouse measures how bright the daylight is. What type of sensor is it?",
+   "right": "Analogue: any brightness level",
+   "wrong": [
+    "Digital: it is either light or dark",
+    "Digital: the computer reads it as 1s and 0s",
+    "Analogue: it has two states, day and night"
+   ],
+   "why": "Brightness can take any value in a range, so the sensor is analogue. That the computer later stores the reading in binary doesn't make the sensor digital.",
+   "hook": "Judge the sensor by what it measures, not by how the computer stores it.",
+   "keys": [
+    "any value in a range"
+   ]
+  },
+  {
+   "id": "2026-Q15:(a)(ii):1",
+   "from": "2026-Q15",
+   "q": "A greenhouse controller already switches a fan, heater, water pump, grow lights and ventilation. Which is an additional output (actuator) it could use?",
+   "right": "Shade blinds that close in strong sun",
+   "wrong": [
+    "A humidity sensor",
+    "The heater, switched ON or OFF",
+    "A natural light sensor"
+   ],
+   "why": "An output (actuator) is something the controller switches or moves. Blinds are new; the heater is already used; humidity and light sensors are inputs.",
+   "hook": "Sensors sense (inputs); actuators act (outputs).",
+   "keys": [
+    "something the controller switches or moves"
+   ]
+  },
+  {
+   "id": "2026-Q15:(a)(ii):2",
+   "from": "2026-Q15",
+   "q": "In an embedded control system such as a greenhouse controller, what is an actuator?",
+   "right": "An output the controller switches or moves",
+   "wrong": [
+    "An input that measures the environment",
+    "The processor that applies the rules",
+    "The memory that stores the readings"
+   ],
+   "why": "An actuator acts on the world: a fan, a heater, an alarm, a motor that closes the blinds. Sensors are the inputs that measure; the processor decides.",
+   "hook": "Actuator: it acts. Sensor: it senses.",
+   "keys": [
+    "acts on the world"
+   ]
+  },
+  {
+   "id": "2026-Q15:(a)(iii):1",
+   "from": "2026-Q15",
+   "q": "Describe the difference between a digital sensor and an analogue sensor.",
+   "right": "Digital: fixed states; analogue: a range",
+   "wrong": [
+    "Digital: a range; analogue: on or off",
+    "Digital sensors give more detail",
+    "Analogue sensors don't need power"
+   ],
+   "why": "A digital sensor gives one of a fixed set of values, usually two (door open or closed). An analogue sensor gives any value in a continuous range (23.7 °C).",
+   "hook": "Digital is a staircase; analogue is a smooth slope.",
+   "keys": [
+    "one of a fixed set of values",
+    "any value in a continuous range"
+   ]
+  },
+  {
+   "id": "2026-Q15:(a)(iii):2",
+   "from": "2026-Q15",
+   "q": "Which type of sensor gives the more detailed information, and why?",
+   "right": "Analogue: it can give any value",
+   "wrong": [
+    "Digital: computers only use 1s and 0s",
+    "Digital: on/off readings are exact",
+    "Analogue: it only has two states"
+   ],
+   "why": "An analogue sensor can report 18.2, 18.3, 18.4 °C and every value between; a digital sensor reports only a few fixed states, such as on or off.",
+   "hook": "More possible values means more detail.",
+   "keys": [
+    "every value between"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(i):1",
+   "from": "2026-Q15",
+   "q": "A greenhouse controller runs: if temperature > 30: fan = \"ON\"; if door_open: fan = \"OFF\". What happens when it is 35 °C and the door is open?",
+   "right": "The fan is set ON, then straight away OFF",
+   "wrong": [
+    "The fan is set ON and stays ON",
+    "Only the door rule runs, so it stays OFF",
+    "Neither runs: the two rules cancel out"
+   ],
+   "why": "The two ifs are separate, so both run in turn: the first sets the fan ON, then the second sets it OFF. On every check the fan flicks ON then OFF.",
+   "hook": "Separate ifs all run; if-elif runs only one branch.",
+   "keys": [
+    "both run in turn"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(i):2",
+   "from": "2026-Q15",
+   "q": "A fan must stay OFF whenever the greenhouse door is open, and turn ON only when it is over 30 °C with the door shut. Which code does this?",
+   "right": "if door_open: OFF, elif temp > 30: ON, else: OFF",
+   "wrong": [
+    "Swap the two separate ifs round",
+    "if temp > 30 or door_open: fan = \"ON\"",
+    "if temp > 30: ON, elif door_open: OFF"
+   ],
+   "why": "Checking the door first with elif means only one branch runs: an open door always gives OFF, and the temperature rule only runs when the door is shut.",
+   "hook": "Put the rule that must win first; chain the rest with elif.",
+   "keys": [
+    "only one branch runs"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(i):3",
+   "from": "2026-Q15",
+   "q": "A greenhouse fan must turn ON only when it is over 30 °C and the door is shut. Which single if condition does this?",
+   "right": "temperature > 30 and not door_open",
+   "wrong": [
+    "temperature > 30 or not door_open",
+    "temperature > 30 and door_open",
+    "temperature >= 30 and not door_open"
+   ],
+   "why": "Both must be true, so join them with and: hot (temperature > 30) and shut (not door_open). or would let one alone do it; >= would also turn it on at exactly 30.",
+   "hook": "and: both must be true. or: either one will do.",
+   "keys": [
+    "join them with and"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(ii):1",
+   "from": "2026-Q15",
+   "q": "Which of these is a complete sensor rule for a greenhouse controller?",
+   "right": "If light is too low, turn the grow lights ON",
+   "wrong": [
+    "Turn the grow lights ON every evening",
+    "If the grow lights are ON, it is dark",
+    "Measure the light level every hour"
+   ],
+   "why": "A rule needs a condition on a sensor reading (light too low) and an action on an output (grow lights ON). The others miss the sensor, the action, or swap them round.",
+   "hook": "IF a sensor reading, THEN an output.",
+   "keys": [
+    "a condition on a sensor reading",
+    "an action on an output"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(iii):1",
+   "from": "2026-Q15",
+   "q": "A greenhouse controller saves its sensor readings and the fan's state every hour. What is the main benefit of keeping this data for weeks?",
+   "right": "Patterns and trends can be found",
+   "wrong": [
+    "The fan reacts faster to heat",
+    "The sensors become more accurate",
+    "The controller needs less memory"
+   ],
+   "why": "A history of readings shows trends, e.g. it always gets too hot by early afternoon on sunny days, which one reading on its own can't show.",
+   "hook": "One reading shows now; a log shows a pattern.",
+   "keys": [
+    "shows trends"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(iii):2",
+   "from": "2026-Q15",
+   "q": "A greenhouse log shows the temperature often passes 30 °C before the fan has cooled it down. How could the data be used to improve the system?",
+   "right": "Turn the fan on earlier, e.g. at 28 °C",
+   "wrong": [
+    "Turn the fan on later, at 32 °C",
+    "Save the readings less often",
+    "Remove the temperature sensor"
+   ],
+   "why": "Adjusting the rule from the evidence, e.g. switching the fan on at a lower temperature, stops the greenhouse reaching harmful temperatures.",
+   "hook": "Data in, better rules out.",
+   "keys": [
+    "Adjusting the rule from the evidence"
+   ]
+  },
+  {
+   "id": "2026-Q15:(b)(iii):3",
+   "from": "2026-Q15",
+   "q": "A greenhouse log shows the fan has been ON for four hours, but the temperature kept rising. What does this suggest?",
+   "right": "The fan or a setting may be faulty",
+   "wrong": [
+    "The temperature sensor is working well",
+    "The heater should be switched on",
+    "The fan should stay ON for longer"
+   ],
+   "why": "If the fan is running but the temperature doesn't fall, something isn't working: the fan may be broken or a setting wrong, so it can be checked and repaired.",
+   "hook": "Output ON but no effect? Suspect a fault.",
+   "keys": [
+    "something isn't working"
+   ]
+  },
+  {
+   "id": "2026-Q15:(c)(i):1",
+   "from": "2026-Q15",
+   "q": "Which of these is a characteristic of an embedded system, such as a greenhouse controller?",
+   "right": "It does one specific task",
+   "wrong": [
+    "It runs many different apps",
+    "It needs a keyboard and monitor",
+    "It has a large amount of memory"
+   ],
+   "why": "An embedded system is a small computer built into a larger device to do one dedicated job, often in real time, with limited memory, low power and low cost.",
+   "hook": "Embedded: one job, built in, small, cheap, always on.",
+   "keys": [
+    "one dedicated job"
+   ]
+  },
+  {
+   "id": "2026-Q15:(c)(i):2",
+   "from": "2026-Q15",
+   "q": "Why is it important that a greenhouse controller works in real time?",
+   "right": "Plants can be harmed if it reacts late",
+   "wrong": [
+    "So it can display the time of day",
+    "So it can run other programs too",
+    "So it saves readings every hour"
+   ],
+   "why": "Conditions can change quickly, so the controller must react straight away, e.g. switch the fan on the moment it passes 30 °C, before the plants are harmed.",
+   "hook": "Real time: it reacts now, not later.",
+   "keys": [
+    "react straight away"
+   ]
+  },
+  {
+   "id": "2026-Q15:(c)(ii):1",
+   "from": "2026-Q15",
+   "q": "A greenhouse fan rule is tested on its own with 29, 30 and 31 °C before it is joined to the rest of the program. Which stage of testing is this?",
+   "right": "Unit testing",
+   "wrong": [
+    "System testing",
+    "Acceptance testing",
+    "Integration testing"
+   ],
+   "why": "Unit testing checks one small part on its own. Integration joins parts, system testing tests the whole controller and acceptance checks the company's requirements.",
+   "hook": "Unit: one piece. Integration: pieces together. System: everything.",
+   "keys": [
+    "one small part on its own"
+   ]
+  },
+  {
+   "id": "2026-Q15:(c)(ii):2",
+   "from": "2026-Q15",
+   "q": "The whole greenhouse controller, with its sensors, rules and outputs working together, is tested in a real greenhouse. Which stage of testing is this?",
+   "right": "System testing",
+   "wrong": [
+    "Unit testing",
+    "Regression testing",
+    "Integration testing"
+   ],
+   "why": "System testing tests the complete system working together in real conditions. Integration testing only checks that some parts work together once joined.",
+   "hook": "System testing: the whole thing, for real.",
+   "keys": [
+    "the complete system working together"
+   ]
+  },
+  {
+   "id": "2026-Q15:(c)(ii):3",
+   "from": "2026-Q15",
+   "q": "After a new heater rule is added to a greenhouse controller, the old fan tests are run again to check the fan still works. What testing is this?",
+   "right": "Regression testing",
+   "wrong": [
+    "Acceptance testing",
+    "Unit testing",
+    "Integration testing"
+   ],
+   "why": "Regression testing re-runs earlier tests after a change, to make sure the change hasn't broken features that already worked.",
+   "hook": "Regression: did the new change break the old features?",
+   "keys": [
+    "re-runs earlier tests after a change"
+   ]
+  }
+ ]
+}
