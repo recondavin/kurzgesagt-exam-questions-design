@@ -1,0 +1,198 @@
+{
+  "chapter": 11,
+  "title": "Computers and society",
+  "questions": [
+    {
+      "id": "2026-Q8",
+      "year": 2026,
+      "q": 8,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        6
+      ],
+      "topic": "Why AI makes mistakes",
+      "sub": "ai",
+      "stem": "Some students use Artificial Intelligence (AI) tools, such as Copilot and ChatGPT, to help with their schoolwork. One of the main arguments against this is that sometimes, despite good prompts, AI can give incorrect or misleading information, which may confuse students or lead them to learn inaccurate material.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "",
+          "q": "Explain two reasons why AI can make mistakes.",
+          "ask": "Explain two different reasons why an AI tool can give wrong answers",
+          "marks": 6,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "AI does not truly understand topics: it predicts answers based on patterns, which can lead to incorrect or misleading responses (a problem in the way AI works)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "predict"
+                        ],
+                        [
+                          "pattern"
+                        ],
+                        [
+                          "hallucinat"
+                        ],
+                        [
+                          "guess"
+                        ],
+                        [
+                          "probab|likely",
+                          "word|answer|response|text"
+                        ],
+                        [
+                          "understand|think|reason|fact-check|fact check|check fact",
+                          "not|doesnt|dont|cannot|cant|no|without|never|isnt"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "AI is trained on large amounts of data, which can include errors or outdated information, so it may repeat them (a problem with the training data)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "train|data|internet|source|learn",
+                          "error|wrong|outdated|out of date|old|false|inaccura|unreliable|fake|misinform|not up to date"
+                        ],
+                        [
+                          "cutoff|cut-off|cut off"
+                        ],
+                        [
+                          "recent|latest|current",
+                          "event|information|news|data"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "AI can be biased because it learns from data created by humans, which may contain unfair or one-sided views (a problem with the training data)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "bias"
+                        ],
+                        [
+                          "one-sided|one sided|unfair|prejudic|stereotyp|unbalanced"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "2.",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "AI does not truly understand topics: it predicts answers based on patterns, which can lead to incorrect or misleading responses (a problem in the way AI works)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "predict"
+                        ],
+                        [
+                          "pattern"
+                        ],
+                        [
+                          "hallucinat"
+                        ],
+                        [
+                          "guess"
+                        ],
+                        [
+                          "probab|likely",
+                          "word|answer|response|text"
+                        ],
+                        [
+                          "understand|think|reason|fact-check|fact check|check fact",
+                          "not|doesnt|dont|cannot|cant|no|without|never|isnt"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "AI is trained on large amounts of data, which can include errors or outdated information, so it may repeat them (a problem with the training data)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "train|data|internet|source|learn",
+                          "error|wrong|outdated|out of date|old|false|inaccura|unreliable|fake|misinform|not up to date"
+                        ],
+                        [
+                          "cutoff|cut-off|cut off"
+                        ],
+                        [
+                          "recent|latest|current",
+                          "event|information|news|data"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "AI can be biased because it learns from data created by humans, which may contain unfair or one-sided views (a problem with the training data)",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "bias"
+                        ],
+                        [
+                          "one-sided|one sided|unfair|prejudic|stereotyp|unbalanced"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "3 marks for each explanation (very good 3, fair 2). AI does not truly understand topics: it predicts answers based on patterns, which can sometimes lead to incorrect or misleading responses (the problem is in the way AI works). AI is trained on large amounts of data, which can include errors or outdated information, so it may repeat these mistakes (training data). AI can be biased because it learns from data created by humans, which may contain unfair or one-sided views, giving unbalanced or misleading information (training data).",
+          "model": "1. AI doesn't actually understand the topic: it predicts the most likely next words from patterns it learned, without checking facts, so it can give an answer that sounds confident but is wrong. 2. It is trained on huge amounts of data from the internet, which contains errors and out-of-date information, so it can repeat those errors in its answers.",
+          "idea": {
+            "title": "Prediction, not understanding",
+            "text": "A chatbot such as ChatGPT is trained on huge amounts of text and learns which words tend to follow which. It answers by predicting likely text, not by checking facts, so its answers are only as good as its patterns and its data.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Reason 1 is about how AI works: it predicts an answer from patterns; it doesn't understand the topic or check facts. So it can write a fluent answer that is simply wrong (a 'hallucination').",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Reason 2 is about the training data: the AI learned from huge amounts of human-written text, and the errors and out-of-date facts in that text can be repeated in its answers.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Bias is another training-data reason: if the data holds unfair or one-sided views, the AI's answers can be one-sided too.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For each reason, explain why it leads to a wrong or misleading answer: naming it alone is only a fair answer.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Make your two reasons clearly different: one about how AI works (it predicts from patterns) and one about its training data (errors, out-of-date facts or bias) is a safe pair."
+        }
+      ]
+    }
+  ]
+}

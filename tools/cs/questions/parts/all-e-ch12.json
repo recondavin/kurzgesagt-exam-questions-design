@@ -1,0 +1,1772 @@
+{
+  "chapter": 12,
+  "title": "Design, development and testing",
+  "questions": [
+    {
+      "id": "2026-Q9",
+      "year": 2026,
+      "q": 9,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        7
+      ],
+      "topic": "Modular design",
+      "sub": "sdlc",
+      "stem": "A company is developing a software program to fully manage a restaurant ordering system for customers. They will use modular design for this system.",
+      "fig": null,
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Explain what is meant by modular design in software development.",
+          "ask": "Explain what modular design means",
+          "marks": 3,
+          "chapter": 12,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "A large program is divided into smaller, manageable sections called modules",
+                "marks": 2,
+                "alts": [
+                  [
+                    "divid|split|break|broken|separat|decompos|smaller",
+                    "module|part|section|component|piece|unit|chunk|program"
+                  ]
+                ]
+              },
+              {
+                "text": "Each module is responsible for a specific task, which makes the system easier to develop, test and maintain",
+                "marks": 1,
+                "alts": [
+                  [
+                    "specific|own|single|one|particular|separate|certain",
+                    "task|job|function|purpose|feature"
+                  ],
+                  [
+                    "easier|easy|simpler",
+                    "test|maintain|develop|debug|fix|updat|reus|manag"
+                  ],
+                  [
+                    "independen"
+                  ],
+                  [
+                    "reus"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 3 marks, fair 2. Modular design means dividing a large program into smaller, manageable sections called modules. Each module is responsible for a specific task, such as handling orders or payments. This makes the system easier to develop, test and maintain.",
+          "model": "Modular design means splitting a large program into smaller, self-contained parts called modules, each responsible for one specific task, such as taking orders or handling payments. The modules can be written and tested separately, which makes the system easier to develop, test and maintain.",
+          "idea": {
+            "title": "Divide and conquer",
+            "text": "Instead of one huge program, the system is split into modules: self-contained pieces that each do one job and can be written and tested on their own, then joined together.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start with what it means: the large program is split into smaller, manageable parts called modules.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Each module is responsible for one specific task, such as taking orders or handling payments.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then say why that helps: the modules can be developed, tested and fixed separately (even by different people), so the system is easier to build and maintain.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Use the restaurant: naming a module such as 'payments' as your example shows clear understanding."
+        },
+        {
+          "l": "(b)",
+          "q": "Suggest three modules that could be created for this restaurant ordering system.",
+          "ask": "Suggest three modules for the restaurant system and what each does",
+          "marks": 3,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "1.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Order taking module to record customer orders",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "order",
+                          "take|taking|record|place|placing|enter|track|manag|process|send"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Payment processing module to handle bills and payments",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "pay|bill|checkout|check out|card|cash|till|receipt"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Menu management module to update food items and prices",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "menu|food item|price|dish"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "User account module to manage staff logins and roles",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "account|login|log in|sign in|staff|user|role|password|profile"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reporting module to track sales and generate reports",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "report|sales|analytic|statistic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Table management module to track table availability",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "table|seat|booking|reservation"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Inventory module to monitor ingredient stock levels",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "inventory|stock|ingredient|supplies"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any reasonable module (kitchen display, delivery, notifications...)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "kitchen|chef|cook"
+                        ],
+                        [
+                          "deliver"
+                        ],
+                        [
+                          "notif|alert|feedback|review|loyalty|discount|voucher"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "2.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Order taking module to record customer orders",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "order",
+                          "take|taking|record|place|placing|enter|track|manag|process|send"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Payment processing module to handle bills and payments",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "pay|bill|checkout|check out|card|cash|till|receipt"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Menu management module to update food items and prices",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "menu|food item|price|dish"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "User account module to manage staff logins and roles",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "account|login|log in|sign in|staff|user|role|password|profile"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reporting module to track sales and generate reports",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "report|sales|analytic|statistic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Table management module to track table availability",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "table|seat|booking|reservation"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Inventory module to monitor ingredient stock levels",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "inventory|stock|ingredient|supplies"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any reasonable module (kitchen display, delivery, notifications...)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "kitchen|chef|cook"
+                        ],
+                        [
+                          "deliver"
+                        ],
+                        [
+                          "notif|alert|feedback|review|loyalty|discount|voucher"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "3.",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Order taking module to record customer orders",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "order",
+                          "take|taking|record|place|placing|enter|track|manag|process|send"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Payment processing module to handle bills and payments",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "pay|bill|checkout|check out|card|cash|till|receipt"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Menu management module to update food items and prices",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "menu|food item|price|dish"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "User account module to manage staff logins and roles",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "account|login|log in|sign in|staff|user|role|password|profile"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reporting module to track sales and generate reports",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "report|sales|analytic|statistic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Table management module to track table availability",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "table|seat|booking|reservation"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Inventory module to monitor ingredient stock levels",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "inventory|stock|ingredient|supplies"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any reasonable module (kitchen display, delivery, notifications...)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "kitchen|chef|cook"
+                        ],
+                        [
+                          "deliver"
+                        ],
+                        [
+                          "notif|alert|feedback|review|loyalty|discount|voucher"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "1 mark for each module correctly identified, e.g. order taking (record customer orders), payment processing (bills and payments), menu management (update food items and prices), user accounts (staff logins and roles), reporting (track sales, generate reports), table management (table availability), inventory (ingredient stock levels), or any reasonable module.",
+          "model": "1. Order taking module: records each customer's order and sends it to the kitchen. 2. Payment processing module: works out the bill and takes card or cash payments. 3. Menu management module: lets staff update the food items and prices.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Walk through a visit to the restaurant: the customer reads the menu, orders, the kitchen cooks, and the customer pays.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Each of those jobs can be a module: menu management, order taking, kitchen display, payment processing.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Behind the scenes there are more jobs: staff logins, ingredient stock levels, table bookings and sales reports.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pick three different ones and add a few words on what each does.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "2026-Q10",
+      "year": 2026,
+      "q": 10,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        7
+      ],
+      "topic": "Principles of universal design",
+      "sub": "hci",
+      "stem": "A company is designing a new educational app for secondary school students. The app will be used by students with a wide range of abilities, including those with visual, auditory, and motor impairments.",
+      "fig": "A photo of a student using an educational app on a tablet.",
+      "parts": [
+        {
+          "l": "",
+          "q": "Describe two examples of how the educational app could be designed to follow Principles of Universal Design by referring to a specific principle in each example.",
+          "ask": "Name a universal design principle and an app feature that follows it, twice",
+          "marks": 6,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Example 1:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "A correctly named principle of universal design: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, or size and space for approach and use",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "equitab"
+                        ],
+                        [
+                          "flexib"
+                        ],
+                        [
+                          "intuitiv"
+                        ],
+                        [
+                          "simple",
+                          "use"
+                        ],
+                        [
+                          "perceptib"
+                        ],
+                        [
+                          "toleran"
+                        ],
+                        [
+                          "physical",
+                          "effort"
+                        ],
+                        [
+                          "low",
+                          "effort"
+                        ],
+                        [
+                          "size",
+                          "space"
+                        ],
+                        [
+                          "approach"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A description of how the app follows that principle (e.g. screen reader, text and audio, captions, large buttons, zoom, undo, clear consistent menus)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "screen reader|text-to-speech|text to speech|read aloud|read out|audio|caption|subtitle|transcript|sign language"
+                        ],
+                        [
+                          "large|bigger|big",
+                          "button|text|font|icon|target"
+                        ],
+                        [
+                          "zoom|magnif|contrast|font size|text size"
+                        ],
+                        [
+                          "undo|confirm|warning|cancel"
+                        ],
+                        [
+                          "voice|speech",
+                          "control|command|input"
+                        ],
+                        [
+                          "keyboard|switch access|shortcut"
+                        ],
+                        [
+                          "consistent|clear",
+                          "menu|navigat|layout|icon"
+                        ],
+                        [
+                          "text|visual",
+                          "audio|sound"
+                        ],
+                        [
+                          "choose|choice|option|setting|customi"
+                        ],
+                        [
+                          "spacing|space between|spaced"
+                        ],
+                        [
+                          "vibrat|flash"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Example 2:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "A correctly named principle of universal design: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, or size and space for approach and use",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "equitab"
+                        ],
+                        [
+                          "flexib"
+                        ],
+                        [
+                          "intuitiv"
+                        ],
+                        [
+                          "simple",
+                          "use"
+                        ],
+                        [
+                          "perceptib"
+                        ],
+                        [
+                          "toleran"
+                        ],
+                        [
+                          "physical",
+                          "effort"
+                        ],
+                        [
+                          "low",
+                          "effort"
+                        ],
+                        [
+                          "size",
+                          "space"
+                        ],
+                        [
+                          "approach"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A description of how the app follows that principle (e.g. screen reader, text and audio, captions, large buttons, zoom, undo, clear consistent menus)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "screen reader|text-to-speech|text to speech|read aloud|read out|audio|caption|subtitle|transcript|sign language"
+                        ],
+                        [
+                          "large|bigger|big",
+                          "button|text|font|icon|target"
+                        ],
+                        [
+                          "zoom|magnif|contrast|font size|text size"
+                        ],
+                        [
+                          "undo|confirm|warning|cancel"
+                        ],
+                        [
+                          "voice|speech",
+                          "control|command|input"
+                        ],
+                        [
+                          "keyboard|switch access|shortcut"
+                        ],
+                        [
+                          "consistent|clear",
+                          "menu|navigat|layout|icon"
+                        ],
+                        [
+                          "text|visual",
+                          "audio|sound"
+                        ],
+                        [
+                          "choose|choice|option|setting|customi"
+                        ],
+                        [
+                          "spacing|space between|spaced"
+                        ],
+                        [
+                          "vibrat|flash"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "For each example: correctly named principle 2 marks; good description 1 mark. Equitable Use: all students get the same content, e.g. a visually impaired student uses a screen reader and receives the same information. Flexibility in Use: students choose text, audio or video instructions. Simple and Intuitive Use: clear, consistent menus, so no training is needed. Perceptible Information: alerts and instructions given both visually (text) and as audio. Tolerance for Error: undo an action, or confirm before deleting work. Low Physical Effort: large buttons, so precise mouse or touch movements aren't needed. Size and Space for Approach and Use: zooming and enough spacing between controls to select them easily.",
+          "model": "Example 1: Perceptible Information: every instruction is shown as text and also read aloud, and videos have captions, so students with visual or hearing impairments still get all the information. Example 2: Low Physical Effort: the app uses large buttons with plenty of space between them, so a student with a motor impairment doesn't need precise taps or mouse movements.",
+          "idea": {
+            "title": "The seven principles",
+            "text": "Universal design means designing one product that as many people as possible can use without special adaptation. Its seven principles: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, and size and space for approach and use.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Each example needs two things: the name of a principle (2 marks) and a feature of the app that follows it (1 mark).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Match a principle to an impairment in the question. Visual or hearing impairment: Perceptible Information, e.g. every instruction given as both text and audio.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Motor impairment: Low Physical Effort, e.g. large buttons, so precise taps aren't needed.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write the principle's name as it is officially called, then one sentence on what the app does.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "The name carries most of the marks: learn the seven principles word for word."
+        }
+      ]
+    },
+    {
+      "id": "2026-Q13",
+      "year": 2026,
+      "q": 13,
+      "section": "B",
+      "total": 38,
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "topic": "Winter Solstice Lottery: an information system",
+      "sub": "sdlc",
+      "stem": "",
+      "fig": "A photo of sunlight lighting up the passage inside Newgrange; answer boxes with printed prompts, and a large blank box for the wireframe sketch in (b)(ii).",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "Newgrange is a prehistoric passage tomb in Meath. It was built over 5,000 years ago and is world-famous for the beam of sunlight that lights up its inner chamber at sunrise on the winter solstice. The Office of Public Works (OPW) plans to launch an information system for the 2026 Winter Solstice Lottery, allowing members of the public to apply for a place inside the chamber during this event.\n\nExplain the term ‘information system’.",
+          "ask": "Explain what an information system is",
+          "marks": 3,
+          "chapter": 6,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "It takes in data and processes (organises, analyses) it",
+                "marks": 2,
+                "alts": [
+                  [
+                    "data",
+                    "process|organis|organiz|analys|analyz|stor|manag|collect"
+                  ]
+                ]
+              },
+              {
+                "text": "It produces useful information, helping an organisation run its day-to-day operations",
+                "marks": 1,
+                "alts": [
+                  [
+                    "information",
+                    "produc|output|useful|turn|turns|creat|generat|meaningful"
+                  ],
+                  [
+                    "business|organisation|organization|company|operation|decision"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 3 marks, fair 2. An information system (IS) is the software used to help organise and analyse business data and streamline the day-to-day (transactional) operation of a business. Or: an information system is a system that takes in data, processes it, and produces useful information.",
+          "model": "An information system takes in data, stores and processes it, and produces useful information. It is made up of hardware, software, data, people and procedures, and helps an organisation like the OPW organise its data and run its day-to-day operations, here collecting the entries and drawing the winners.",
+          "idea": {
+            "title": "Data in, information out",
+            "text": "Data is raw facts (names, dates of birth). An information system collects that data, stores and processes it, and turns it into useful information, such as the list of lottery winners.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Start with what it does: it takes in data (like each applicant's details), processes it and outputs useful information.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Then who it is for: it helps an organisation, like the OPW, organise its data and run its day-to-day work.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Link it to the lottery: applicants' details go in; a fair random draw and a list of winners come out.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "State the names of two components of every information system.",
+          "ask": "Name two parts that every information system has",
+          "marks": 2,
+          "chapter": 6,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Component 1:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Hardware: physical devices like computers and servers",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "hardware|computer|server|device|machine"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Software: programs and applications used by the system",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "software|program|application|app"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Data: raw facts that are stored, processed and output as information",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "data"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "People: users who interact with the system",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "people|user|staff|person|human"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Processes (procedures): rules and steps for using the system",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "process|procedure|rule|step"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Component 2:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Hardware: physical devices like computers and servers",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "hardware|computer|server|device|machine"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Software: programs and applications used by the system",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "software|program|application|app"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Data: raw facts that are stored, processed and output as information",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "data"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "People: users who interact with the system",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "people|user|staff|person|human"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Processes (procedures): rules and steps for using the system",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "process|procedure|rule|step"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "1 mark each for any two of: hardware (physical devices like computers and servers); software (programs and applications used by the system); data (raw facts that are stored, processed and output as information); people (users who interact with the system); processes or procedures (rules and steps for using the system).",
+          "model": "Component 1: Hardware, such as the OPW's servers. Component 2: Software, such as the lottery application.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Every information system is built from the same five parts: hardware, software, data, people and procedures.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "In the lottery: hardware is the OPW's servers and the applicants' phones; software is the lottery application; data is the applicants' details; people are applicants and staff; procedures are the rules for entering and drawing.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Name any two different ones.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Suggest two functional requirements (what the system does) and two non-functional requirements (how the system performs) for the Winter Solstice Lottery system.",
+          "ask": "Give two things the system must do and two about how well it works",
+          "marks": 8,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Functional requirement 1:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Allow users to submit an online application for the lottery",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "submit|apply|enter|application|entry|register|sign up"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Send confirmation or rejection notifications to applicants",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "confirm|notif|reject|email|text|sms|inform|tell|contact|message"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Store and manage applicant details securely",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "store|save|record|keep|database",
+                          "detail|data|applicant|application|entr|information"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Randomly select winners and generate a list of successful applicants",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "random|draw|select|choose|pick|winner"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Allow administrators to view and manage applicants and results",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "admin|staff|opw|manag",
+                          "view|manag|see|edit|result|list"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Data validation, e.g. prevent duplicate applications from the same person",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "duplicat|twice|more than once|one entry|one application|valid"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Functional requirement 2:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Allow users to submit an online application for the lottery",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "submit|apply|enter|application|entry|register|sign up"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Send confirmation or rejection notifications to applicants",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "confirm|notif|reject|email|text|sms|inform|tell|contact|message"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Store and manage applicant details securely",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "store|save|record|keep|database",
+                          "detail|data|applicant|application|entr|information"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Randomly select winners and generate a list of successful applicants",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "random|draw|select|choose|pick|winner"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Allow administrators to view and manage applicants and results",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "admin|staff|opw|manag",
+                          "view|manag|see|edit|result|list"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Data validation, e.g. prevent duplicate applications from the same person",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "duplicat|twice|more than once|one entry|one application|valid"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Non-functional requirement 1:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "The system should be easy to use and accessible to all users",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "easy|easily|simple|user-friendly|user friendly|intuitive|usab"
+                        ],
+                        [
+                          "accessib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should respond quickly, even with many users",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "quick|fast|speed|second|response|respond|load|perform"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should be secure to protect personal data",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "secur|encrypt|protect|hack|safe"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should be reliable and available during high demand",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "reliab|availab|uptime|crash|down|24/7|24 hours|always|demand"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should comply with data protection laws",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "gdpr|law|legal|comply|complian|regulation|data protection"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should be scalable to handle increased traffic",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "scal|traffic|many user|lots of user|thousand|large number|high number|many people"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Non-functional requirement 2:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "The system should be easy to use and accessible to all users",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "easy|easily|simple|user-friendly|user friendly|intuitive|usab"
+                        ],
+                        [
+                          "accessib"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should respond quickly, even with many users",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "quick|fast|speed|second|response|respond|load|perform"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should be secure to protect personal data",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "secur|encrypt|protect|hack|safe"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should be reliable and available during high demand",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "reliab|availab|uptime|crash|down|24/7|24 hours|always|demand"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should comply with data protection laws",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "gdpr|law|legal|comply|complian|regulation|data protection"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The system should be scalable to handle increased traffic",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "scal|traffic|many user|lots of user|thousand|large number|high number|many people"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Best functional and best non-functional requirement 3 marks each; second functional and second non-functional requirement 1 mark each. Functional: submit an online application; send confirmation or rejection notifications; store and manage applicant details securely; randomly select winners and generate a list of successful applicants; let administrators view and manage applicants and results; data validation, e.g. prevent duplicate applications; any reasonable requirement. Non-functional: easy to use and accessible to all; respond quickly even with many users; secure to protect personal data; reliable and available during high demand; comply with data protection laws; scalable to handle increased traffic; any reasonable requirement.",
+          "model": "Functional requirement 1: members of the public can submit an online entry with their details. Functional requirement 2: the system randomly selects the winners and emails every applicant to say whether they were successful. Non-functional requirement 1: the system must stay fast and available when thousands of people apply at the same time, e.g. each page loads within 2 seconds. Non-functional requirement 2: applicants' personal data must be kept secure and handled in line with GDPR.",
+          "idea": {
+            "title": "What it does vs how well",
+            "text": "A functional requirement is something the system must do (accept an entry, draw the winners). A non-functional requirement is about how well it does it: speed, security, reliability, ease of use.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Functional: go through the lottery from start to finish: submit an entry, store it, draw the winners at random, notify the applicants.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Non-functional: think of qualities: how fast, how secure, how reliable, how easy to use.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The lottery has its own pressure: everyone applies as soon as it opens, so 'stays fast and available under heavy demand' is a strong non-functional requirement.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write each as one specific sentence, e.g. 'The system must...'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Make the requirements specific to the lottery (a random draw, one entry per person): a vague 'it should work well' earns little."
+        },
+        {
+          "l": "(b)(i)",
+          "q": "Applicants must provide certain details before submitting their lottery entry.\n\nFor each of the three datatypes named below, provide one suitable example of a field name that the system might use and explain why the example is appropriate for the datatype.",
+          "ask": "Give a lottery field for each datatype and say why it fits",
+          "marks": 6,
+          "chapter": 8,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "String example:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A suitable string field, e.g. name, email address, home address",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "name|email|address|phone|eircode|town|county|surname|first name|pps|nationality|gender"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Explain:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Explained: it is text made of letters, symbols, spaces (and numbers)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "letter|text|character|word|symbol|space|alphanumer|leading zero|mix"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Integer example:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A suitable integer field, e.g. age, number of tickets requested, year of birth",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "age|ticket|year|guest|quantity|count|how many|number of"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Explain:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Explained: it is a whole number (it counts items)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "whole"
+                        ],
+                        [
+                          "count"
+                        ],
+                        [
+                          "decimal|fraction"
+                        ],
+                        [
+                          "calculat|arithmetic|maths|math"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Boolean example:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "A suitable Boolean field, e.g. agree to terms and conditions, resident of Ireland, over 18",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "agree|terms|consent|resident|18|adult|citizen|newsletter|subscri|previous|before|winner|wheelchair|access|accept|confirm|tick"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Explain:",
+                "marks": 1,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Explained: there are only two possible values (true/false, yes/no)",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "true|false"
+                        ],
+                        [
+                          "yes",
+                          "no"
+                        ],
+                        [
+                          "two|2",
+                          "value|option|answer|possib|state|choice"
+                        ],
+                        [
+                          "either",
+                          "or"
+                        ],
+                        [
+                          "tick|checkbox|check box"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "For each datatype: correct example 1 mark, good explanation 1 mark. String: name (contains letters and may include spaces), email address (letters, symbols and numbers), home address (text made of words and spaces). Integer: age (a whole number), number of tickets requested (it counts items), year of birth (whole numbers only). Boolean: agree to terms and conditions (true or false), resident of Ireland (yes or no), over 18 years old (only two possible values). Any reasonable example.",
+          "model": "String example: full_name. Explain: a name is text made of letters and can include spaces, so it is stored as a string. Integer example: tickets_requested. Explain: it counts tickets, so it is always a whole number. Boolean example: agrees_to_terms. Explain: the applicant either agrees or doesn't, so it only ever needs two values, True or False.",
+          "idea": {
+            "title": "Matching data to a type",
+            "text": "A string holds text (letters, digits and symbols together). An integer holds a whole number you might count or calculate with. A Boolean holds only one of two values, True or False.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "For each type, think of a lottery field whose values always look like that type.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "String: text, like the applicant's name or email address (letters, an @ symbol, spaces).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Integer: a whole number, like the applicant's age or the number of tickets requested.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Boolean: a yes/no fact, like 'agrees to the terms and conditions' or 'is over 18'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "In each Explain, say what the values look like and why that suits the type: 'only True or False', 'always a whole number'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "A phone number is best stored as a string, not an integer: it can start with 0, and you never do arithmetic with it."
+        },
+        {
+          "l": "(b)(ii)",
+          "q": "Sketch a simple wireframe (user interface) for the application page where users submit their entry details for the lottery. Your diagram should include notes outlining the purpose of the main elements.",
+          "ask": "Sketch the entry page's layout and label what each element is for",
+          "marks": 6,
+          "chapter": 12,
+          "answer": {
+            "type": "none"
+          },
+          "scheme": "Clear heading/image 1 mark; controls/widgets: very good examples 2 marks, fair 1; annotations/notes: very good 2 marks, fair 1; submit pushbutton 1 mark. The scheme's sample wireframe: a title bar; a heading/image; a drop-down list for title (Mr, Ms, Dr); Name (cannot be empty or contain numbers); Email and Confirm Email (must contain an @ and at least one dot after the @; the confirm email must match the first email); Male/Female radio buttons; Date of Birth; a Terms and Conditions checkbox (must be checked); and a Submit pushbutton to submit the details, each with a note joined to it by an arrow.",
+          "model": "A page outline with a title bar, and a heading 'Winter Solstice Lottery 2026' with an image box below it. Then labelled controls: a drop-down for title (Mr/Ms/Dr); text boxes for Name (note: required, letters only), Email and Confirm email (note: must contain @; the two must match); Date of birth; a checkbox 'I agree to the terms and conditions' (note: must be ticked to submit); and a Submit button at the bottom (note: sends the entry and shows a confirmation). An arrow joins each note to its element.",
+          "idea": {
+            "title": "A wireframe is a layout sketch",
+            "text": "A wireframe is a plain black-and-white sketch of a screen: boxes for each element (heading, text boxes, drop-downs, checkboxes, buttons) where they would go, with no colours or real images. Notes beside it say what each element is for.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Draw the outline of the page and put a clear heading at the top, with an image box (a rectangle with a cross through it).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Add the controls the applicant fills in, each labelled: text boxes for name and email, a date of birth, a drop-down list (e.g. title), radio buttons or checkboxes.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Finish with a 'terms and conditions' checkbox and a Submit button at the bottom: the submit button earns its own mark.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write a short note beside each main element, with an arrow, giving its purpose or its rule (e.g. 'email must contain @', 'box must be ticked').",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "The marks come from four things: heading, controls, notes and the submit button. Check all four are on your sketch."
+        },
+        {
+          "l": "(c)(i)",
+          "q": "The development team is deciding between creating a mobile application or a responsive website.\n\nCompare a mobile application and a responsive website under the headings: user experience and accessibility.",
+          "ask": "Compare an app and a responsive website for user experience and accessibility",
+          "marks": 4,
+          "chapter": 12,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "User experience:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "A mobile application can give a smoother, faster experience: it is designed for mobile devices and can use notifications and touch controls",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "app",
+                          "smooth|fast|quick|responsive|notif|touch|offline|camera|gps|feature|interactive|design"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A responsive website works in a web browser and adjusts to different screen sizes: it may feel less interactive, but needs nothing installed",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "website|site|browser|web",
+                          "install|download|instant|adjust|adapt|any device|screen size|resiz|fit|less interactive|not as"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Accessibility:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "A responsive website is more accessible: it can be used on phones, tablets, laptops and desktops using any web browser",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "website|site|web|browser",
+                          "any|all|every|phone|tablet|laptop|desktop|device|computer"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "A mobile application may need a compatible device and storage space, but can include accessibility features such as voice input, larger text and screen readers",
+                      "marks": 1,
+                      "alts": [
+                        [
+                          "app",
+                          "compatib|storage|space|install|download|android|ios|iphone|operating system|specific"
+                        ],
+                        [
+                          "app",
+                          "voice|screen reader|larger text|large text|text size|accessibility feature|accessibility setting"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "For each heading: very good explanation 2 marks, fair 1. User experience: a mobile application can provide a smoother and faster experience because it is designed specifically for mobile devices and can use features such as notifications and touch controls; a responsive website works through a web browser and adjusts to different screen sizes, and may not feel as interactive as an app, but users can access it instantly without installing software. Accessibility: a responsive website is more accessible because it can be used on phones, tablets, laptops and desktop computers using any web browser; a mobile application may require a compatible device and storage space, but it can include accessibility features such as voice input, larger text and screen reader support. Any valid response.",
+          "model": "User experience: a mobile app is built for the phone, so it can feel faster and smoother and can send notifications and use touch gestures, e.g. a reminder on the day of the draw. A responsive website can't do all of that, but it opens straight away in any browser with nothing to install, and its layout adjusts to the screen. Accessibility: a responsive website reaches more people, since it works on any phone, tablet, laptop or desktop with a browser, whereas an app only works on compatible devices and needs storage space, although it can use the phone's built-in accessibility features such as voice input and screen readers.",
+          "idea": {
+            "title": "Installed app or adaptable site",
+            "text": "A mobile app is installed from an app store and runs on the device itself, so it can use the phone's own features. A responsive website runs in a browser and rearranges its layout to fit any screen, from a phone to a desktop.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "'Compare' means saying something about both, the app and the website, under each heading.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "User experience, the app: designed for the phone, so smoother; it can send notifications and use touch controls.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "User experience, the website: nothing to install, it opens straight away in a browser and fits any screen, though it may feel less interactive.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Accessibility: the website works on almost any device with a browser; the app needs a compatible device and storage space, but can use built-in features like screen readers and voice input.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Use comparison words (more, less, whereas) so the examiner reads a comparison, not two separate descriptions."
+        },
+        {
+          "l": "(c)(ii)",
+          "q": "Applicants often make mistakes when entering data. Explain two checks the system could make to ensure that user-entered data is valid (validation) and one check the system could make to confirm that the data entered is correct (verification).",
+          "ask": "Explain two validation checks and one verification check for the form",
+          "marks": 9,
+          "chapter": 8,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Validation check 1:",
+                "marks": 5,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Range check: e.g. the age entered is within a valid range such as 18-120",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "range"
+                        ],
+                        [
+                          "between|minimum|maximum|at least|over|under|limit|greater|less",
+                          "age|year|number|value"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Format check: e.g. the email address includes an @ symbol",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "format|pattern"
+                        ],
+                        [
+                          "at sign|at symbol"
+                        ],
+                        [
+                          "email",
+                          "symbol|dot|full stop"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Presence check: required fields, such as name or agreement to terms, are not left blank",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "presence|present|blank|empty|required|left out|filled|missing|mandatory"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Length check: e.g. a phone number has the correct number of digits",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "length|digits|characters"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Type check: numeric fields, such as year of birth, only contain numbers",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "type|only number|only digit|numeric|only letter|data type"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any reasonable validation check (lookup / drop-down list, valid date, check digit)",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "lookup|look up|drop-down|drop down|check digit|valid date|real date"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Validation check 2:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Range check: e.g. the age entered is within a valid range such as 18-120",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "range"
+                        ],
+                        [
+                          "between|minimum|maximum|at least|over|under|limit|greater|less",
+                          "age|year|number|value"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Format check: e.g. the email address includes an @ symbol",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "format|pattern"
+                        ],
+                        [
+                          "at sign|at symbol"
+                        ],
+                        [
+                          "email",
+                          "symbol|dot|full stop"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Presence check: required fields, such as name or agreement to terms, are not left blank",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "presence|present|blank|empty|required|left out|filled|missing|mandatory"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Length check: e.g. a phone number has the correct number of digits",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "length|digits|characters"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Type check: numeric fields, such as year of birth, only contain numbers",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "type|only number|only digit|numeric|only letter|data type"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Any reasonable validation check (lookup / drop-down list, valid date, check digit)",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "lookup|look up|drop-down|drop down|check digit|valid date|real date"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Verification check:",
+                "marks": 2,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Double entry: applicants enter their email address twice and the two entries must match",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "twice|double|two times|again|re-enter|reenter|retype|re-type|match"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Visual check: applicants review their details on a confirmation screen before submitting",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "visual|review|proofread|read over|look over|check over|confirmation screen|confirmation page|summary"
+                        ],
+                        [
+                          "check",
+                          "details|before submit"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Email confirmation: a confirmation email is sent so applicants can check their details are correct",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "email|text|sms|message",
+                          "confirm|send|sent|link|code"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Best check (validation or verification), good explanation 5 marks; each of the other two checks, good explanation 2 marks. Validation: range check (age within a valid range, e.g. 18-120); format check (the email address includes an @ symbol); presence check (required fields, such as name or agreement to terms, not left blank); length check (a phone number has the correct number of digits); type check (numeric fields, such as year of birth, only contain numbers); any reasonable example. Verification: double entry (enter the email address twice and both must match); visual check (review the details on a confirmation screen before submitting); email confirmation (a confirmation email lets applicants check their details are correct); any reasonable example.",
+          "model": "Validation check 1: a presence check: the entry can't be submitted while a required field, such as the name or the terms and conditions box, is left blank. Validation check 2: a range check on age: it must be a whole number between 18 and 120, so a typo like 200 is rejected. Verification check: double entry: the applicant types their email address twice and the system checks that the two match, so a typing mistake is caught.",
+          "idea": {
+            "title": "Valid is not the same as correct",
+            "text": "Validation checks that data is sensible and follows the rules (not blank, in range, the right format), but it can't tell whether it is true. Verification checks that the data is what the user meant to enter, by entering it twice or checking it over.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Validation: the computer checks the data against rules. 'jo@gmail.com' passes a format check even if the real address is 'joe@gmail.com'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pick two validation checks and give each a lottery example: presence (name not blank), range (age 18 to 120), format (email has an @), length (phone has 10 digits), type (year of birth is only digits).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Verification: confirm the data is what the person meant: double entry (type the email twice and compare), or a confirmation screen to review before submitting.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "For each check: name it, give the field it checks and what mistake it catches.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Validation: is the data sensible? Verification: is it what the user meant? Keep them in the right boxes."
+        }
+      ]
+    }
+  ]
+}

@@ -56,10 +56,12 @@ def keep_pictures(dest, qs):
     return kept
 
 
-def merge():
+def merge(skip=()):
     for ch in sorted(TITLES):
         qs, seen = [], set()
         for f in sorted(glob.glob(os.path.join(HERE, 'questions', 'parts', '*-ch%d.json' % ch))):
+            if any(os.path.basename(f).startswith(x) for x in skip):
+                continue
             for q in json.load(open(f, encoding='utf-8')).get('questions', []):
                 if q['id'] in seen:
                     print('twice:', q['id'])
@@ -97,7 +99,8 @@ def render(pdf, tag, pg, redo):
 
 def main():
     if '--merge' in sys.argv:
-        merge()
+        # --skip a,b leaves out the parts files whose names start with a or b (one still being written)
+        merge(sys.argv[sys.argv.index('--skip') + 1].split(',') if '--skip' in sys.argv else ())
         return
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     redo = '--render' in sys.argv

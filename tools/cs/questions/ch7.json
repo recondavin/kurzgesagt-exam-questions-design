@@ -28384,6 +28384,1588 @@
           "tip": "Display before you add. If you add 3 first, the loop shows 3, 6, 9, 12 and 15 instead."
         }
       ]
+    },
+    {
+      "id": "2026-Q7",
+      "year": 2026,
+      "q": 7,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        6
+      ],
+      "topic": "Insertion sort passes",
+      "sub": "algorithms",
+      "stem": "A student is applying the insertion sort algorithm to a list of numbers. After four passes, the numbers 4, 6, 9 and 12 have been sorted as shown in Figure 1 below. Four more passes are required to complete the sort, and the next value to be inserted is 5.",
+      "fig": "Figure 1: the list in eight boxes, 4 6 9 12 (in bold: sorted so far) then 5 10 3 11; below it, a row of eight empty boxes for each of Passes 5 to 8.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Complete the state of the list after each of the remaining four passes.",
+          "ask": "Write the list after each of passes 5, 6, 7 and 8",
+          "marks": 4,
+          "chapter": 7,
+          "answer": {
+            "type": "table",
+            "head": [
+              "Pass",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "rows": [
+              [
+                "After pass 4 (Figure 1)",
+                "4",
+                "6",
+                "9",
+                "12",
+                "5",
+                "10",
+                "3",
+                "11"
+              ],
+              [
+                "Pass 5",
+                "4",
+                "5",
+                "6",
+                "9",
+                "12",
+                "10",
+                "3",
+                "11"
+              ],
+              [
+                "Pass 6",
+                "4",
+                "5",
+                "6",
+                "9",
+                "10",
+                "12",
+                "3",
+                "11"
+              ],
+              [
+                "Pass 7",
+                "3",
+                "4",
+                "5",
+                "6",
+                "9",
+                "10",
+                "12",
+                "11"
+              ],
+              [
+                "Pass 8",
+                "3",
+                "4",
+                "5",
+                "6",
+                "9",
+                "10",
+                "11",
+                "12"
+              ]
+            ],
+            "blank": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                8
+              ]
+            ]
+          },
+          "scheme": "Each correct pass 1 mark. Pass 5: 4 5 6 9 12 10 3 11. Pass 6: 4 5 6 9 10 12 3 11. Pass 7: 3 4 5 6 9 10 12 11. Pass 8: 3 4 5 6 9 10 11 12.",
+          "model": "Pass 5: 4 5 6 9 12 10 3 11. Pass 6: 4 5 6 9 10 12 3 11. Pass 7: 3 4 5 6 9 10 12 11. Pass 8: 3 4 5 6 9 10 11 12.",
+          "idea": {
+            "title": "One value inserted per pass",
+            "text": "The left part of the list is already sorted. Each pass takes the first value of the unsorted right part and slides it left past every bigger value until it reaches its place. Only that one value moves: the rest of the unsorted part stays as it was.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Pass 5 inserts 5. It is smaller than 12, 9 and 6 but bigger than 4, so it slides in just after 4. The unsorted 10, 3, 11 don't move.",
+              "math": [
+                "\\mathbf{4\\;\\;5\\;\\;6\\;\\;9\\;\\;12}\\;\\mid\\;10\\;\\;3\\;\\;11"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pass 6 inserts 10. It only has to get past 12, so it lands between 9 and 12.",
+              "math": [
+                "\\mathbf{4\\;\\;5\\;\\;6\\;\\;9\\;\\;10\\;\\;12}\\;\\mid\\;3\\;\\;11"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pass 7 inserts 3. It is smaller than every sorted value, so it slides all the way to the front.",
+              "math": [
+                "\\mathbf{3\\;\\;4\\;\\;5\\;\\;6\\;\\;9\\;\\;10\\;\\;12}\\;\\mid\\;11"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Pass 8 inserts the last value, 11, between 10 and 12. The whole list is now sorted.",
+              "math": [
+                "\\mathbf{3\\;\\;4\\;\\;5\\;\\;6\\;\\;9\\;\\;10\\;\\;11\\;\\;12}"
+              ],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Copy the unsorted values on the right exactly as they were: in each pass only the value being inserted moves."
+        },
+        {
+          "l": "(b)",
+          "q": "Outline how the insertion sort algorithm decides where to place each new element during the sorting process.",
+          "ask": "Explain how insertion sort finds the right spot for each new value",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "The new item is compared with the values before it (in the sorted part)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "compar"
+                  ],
+                  [
+                    "check",
+                    "left|before|previous|sorted"
+                  ],
+                  [
+                    "bigger|larger|greater|smaller|less|lower"
+                  ]
+                ]
+              },
+              {
+                "text": "It is moved (swapped) left until it is in the correct position",
+                "marks": 1,
+                "alts": [
+                  [
+                    "move|moved|moving|shift|swap|slid|insert",
+                    "until|correct|right position|right spot|its position|proper|where it belongs"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good response 2 marks, fair 1 mark. Insertion sort takes one item at a time and inserts it into the correct position in the part of the list that is already sorted: the item is compared with the values before it and moved (swapped) left until it is in the correct place. This continues until all the items are in order.",
+          "model": "Each new element is compared with the values before it in the already-sorted part of the list. While the value before it is bigger, it is swapped left (the bigger value shifts one place right). It stops when the value before it is smaller, or it reaches the front: that is its correct position.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "The values to the left of the new element are already in order, so it only needs to be compared with them.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Compare it with the value just before it. If that value is bigger, swap them and compare again.",
+              "math": [],
+              "code": "while j >= 0 and a[j] > key:\n    a[j + 1] = a[j]\n    j = j - 1\na[j + 1] = key",
+              "vis": null,
+              "codeHl": [
+                1,
+                2
+              ]
+            },
+            {
+              "say": "Stop when the value before it is smaller (or it reaches the front): that is its correct place. In pass 7, the 3 was compared with all six sorted values and ended up at the front.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Say both what it compares (the values before it) and when it stops (it has reached its correct place)."
+        }
+      ]
+    },
+    {
+      "id": "2026-Q11",
+      "year": 2026,
+      "q": 11,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        8
+      ],
+      "topic": "Heuristics in self-driving cars",
+      "sub": "algorithms",
+      "stem": "The algorithms that control self-driving vehicles often rely on heuristics to help them make decisions.",
+      "fig": "An icon of a car with an AI chip above it sending out signals.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Outline one heuristic that could be used in the context of self-driving cars.",
+          "ask": "Give one rule of thumb a self-driving car could follow",
+          "marks": 4,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Maintain a minimum following distance based on current speed",
+                "marks": 4,
+                "alts": [
+                  [
+                    "distance|gap|space",
+                    "car|vehicle|ahead|front|follow|speed"
+                  ]
+                ]
+              },
+              {
+                "text": "Reduce speed when visibility decreases",
+                "marks": 4,
+                "alts": [
+                  [
+                    "slow|reduc|lower|decreas",
+                    "visib|fog|dark|night|see"
+                  ]
+                ]
+              },
+              {
+                "text": "Increase stopping distance in wet or icy conditions",
+                "marks": 4,
+                "alts": [
+                  [
+                    "wet|ice|icy|rain|snow|slippery"
+                  ]
+                ]
+              },
+              {
+                "text": "Choose the route with the least predicted congestion",
+                "marks": 4,
+                "alts": [
+                  [
+                    "route|road",
+                    "congest|traffic|busy|quick|fast"
+                  ]
+                ]
+              },
+              {
+                "text": "Leave extra space when driving near cyclists or pedestrians",
+                "marks": 4,
+                "alts": [
+                  [
+                    "cyclist|pedestrian|bike|walker|people"
+                  ]
+                ]
+              },
+              {
+                "text": "Any reasonable rule of thumb: a good decision found in a short time",
+                "marks": 4,
+                "alts": [
+                  [
+                    "brake|stop",
+                    "object|obstacle|detect|ahead|front|person|red light"
+                  ],
+                  [
+                    "slow|reduc",
+                    "junction|school|corner|bend|roundabout|crossing"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good response 4 marks, fair 2. Any reasonable heuristic (a good solution found in a short amount of time), e.g. maintain a minimum following distance based on current speed; reduce speed when visibility decreases; increase stopping distance in wet or icy conditions; choose the route with the least predicted congestion; leave extra space near cyclists or pedestrians.",
+          "model": "Keep a minimum following distance behind the vehicle in front that grows with speed (e.g. at least a 2-second gap). It is a simple rule of thumb the car can apply instantly, instead of working out every possible way the car ahead might brake.",
+          "idea": {
+            "title": "Heuristics: rules of thumb",
+            "text": "A heuristic is a rule of thumb that finds a good-enough answer quickly, instead of the perfect answer slowly. A self-driving car has to decide in a fraction of a second, so it can't work through every possibility.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "A heuristic is a simple rule that gives a good decision fast, without checking every option.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Think of what a careful driver does out of habit: keeps a gap to the car in front, slows down in fog, leaves extra room around cyclists.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Write one as a rule: 'keep at least a 2-second gap to the vehicle ahead, and more when the road is wet'.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Add why it's a heuristic: it is quick to apply and usually safe, even though it isn't guaranteed to be the best choice.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "State one limitation of heuristics.",
+          "ask": "Give one weakness of using heuristics",
+          "marks": 2,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Heuristics do not always give the best or correct decision",
+                "marks": 2,
+                "alts": [
+                  [
+                    "best|optimal|perfect"
+                  ],
+                  [
+                    "not|dont|doesnt|arent|isnt|may|might|can",
+                    "correct|right|accurate"
+                  ],
+                  [
+                    "suboptimal|sub-optimal|wrong|incorrect|mistake|error"
+                  ]
+                ]
+              },
+              {
+                "text": "Decisions are based on simple rules, not full understanding",
+                "marks": 2,
+                "alts": [
+                  [
+                    "understand"
+                  ],
+                  [
+                    "simple",
+                    "rule"
+                  ]
+                ]
+              },
+              {
+                "text": "Heuristics can be biased by the data or rules they are based on",
+                "marks": 2,
+                "alts": [
+                  [
+                    "bias"
+                  ]
+                ]
+              },
+              {
+                "text": "They may oversimplify complex real-world situations",
+                "marks": 2,
+                "alts": [
+                  [
+                    "oversimpl|over-simpl|simplif|complex|unexpected|unusual|new situation|every situation|all situation|edge case|rare|unpredictab"
+                  ]
+                ]
+              },
+              {
+                "text": "Different heuristics can sometimes conflict with each other",
+                "marks": 2,
+                "alts": [
+                  [
+                    "conflict|contradict|clash"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Correct response 2 marks, e.g. heuristics do not always give the best or correct decision; decisions are based on simple rules, not full understanding; heuristics can be biased by the data or rules they are based on; they may oversimplify complex real-world situations; different heuristics can conflict; any reasonable response.",
+          "model": "A heuristic doesn't guarantee the best, or even a correct, decision: in an unusual situation the rule of thumb may not fit, and the car could make the wrong choice.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "A heuristic trades accuracy for speed: it gives a good answer fast, not the guaranteed best one.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So its limitation: it can give a poor or wrong decision, especially in an unusual situation the rule doesn't cover, like a child running out between parked cars.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other accepted limitations: heuristics oversimplify the real world, can be biased by the rules they are built on, and two heuristics can conflict.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "2026-Q12",
+      "year": 2026,
+      "q": 12,
+      "section": "A",
+      "total": 6,
+      "pages": [
+        8
+      ],
+      "topic": "The Turing machine",
+      "sub": "algorithms",
+      "stem": "Figure 2 below shows a simplified model of a Turing machine.",
+      "fig": "Figure 2: an infinite tape of cells (… 1 1 0 1 0 0 0 1 0 1 1 …), a read/write head (a double arrow) under one cell, and a controller box with gears joined to the head.",
+      "parts": [
+        {
+          "l": "(a)",
+          "q": "Outline the purpose of the controller.",
+          "ask": "Say what the controller of a Turing machine does",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "Based on the current state and the symbol being read, it decides what symbol to write and whether to move the read/write head left or right",
+                "marks": 2,
+                "alts": [
+                  [
+                    "read|symbol|current",
+                    "write|writ"
+                  ],
+                  [
+                    "read|symbol|current",
+                    "move|left|right"
+                  ],
+                  [
+                    "decid|determin|control|direct|tell",
+                    "head"
+                  ]
+                ]
+              },
+              {
+                "text": "It follows the machine's rules and decides the next state, including when to halt",
+                "marks": 1,
+                "alts": [
+                  [
+                    "state"
+                  ],
+                  [
+                    "rule|instruction|program|table"
+                  ],
+                  [
+                    "halt|stop"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good response 3 marks, fair 2. The controller follows the Turing machine's rules. Based on the current state and the symbol being read, it decides what symbol to write, whether to move the read/write head left or right, and what the next state should be, including when to halt.",
+          "model": "The controller is the 'brain' of the machine: it follows the machine's rules. Looking at its current state and the symbol the head is reading, it decides what symbol to write in that cell, whether to move the head left or right, and which state to go into next, including when to halt.",
+          "idea": {
+            "title": "Tape, head and controller",
+            "text": "A Turing machine has an infinite tape of cells (its memory), a read/write head that reads or writes one cell at a time, and a controller that holds the rules. At each step the controller looks at its state and the symbol under the head, then writes, moves and changes state.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "The tape stores the data, and the head can only read or write the one cell it is over. Something has to decide what the head does next: that's the controller.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The controller holds a set of rules, each like this one:",
+              "math": [],
+              "code": "state 1, reading 0  →  write 1, move right, go to state 2",
+              "vis": null
+            },
+            {
+              "say": "At each step it looks at two things, its current state and the symbol being read, and picks the matching rule.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The rule tells it what to write, which way to move the head and which state comes next, until a rule says halt.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)",
+          "q": "Explain why Turing machines are considered important in computer science.",
+          "ask": "Explain why the Turing machine matters to computer science",
+          "marks": 3,
+          "chapter": 11,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "They give a simple way to describe how any computer works: they are powerful enough to represent any modern computer",
+                "marks": 2,
+                "alts": [
+                  [
+                    "any|all|every|modern|real",
+                    "computer|algorithm|machine|program"
+                  ],
+                  [
+                    "model|blueprint|basis|foundation|theoret|theory",
+                    "computer|comput"
+                  ],
+                  [
+                    "universal"
+                  ],
+                  [
+                    "turing complete"
+                  ]
+                ]
+              },
+              {
+                "text": "They help computer scientists understand which problems can be solved by computers and which cannot be solved at all",
+                "marks": 1,
+                "alts": [
+                  [
+                    "solv",
+                    "cannot|cant|not|impossible|unsolvable|limit|never"
+                  ],
+                  [
+                    "what",
+                    "can and cannot|can and cant|can and can not|can or cannot"
+                  ],
+                  [
+                    "computab|decidab|halting|unsolvable|impossible"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good response 3 marks, fair 2. Turing machines give us a simple way to describe how any computer can work. They help computer scientists understand what kinds of problems can be solved by computers and what problems cannot be solved at all. Even though they are very simple, they are powerful enough to represent any modern computer, which is why they are so central to Computer Science.",
+          "model": "A Turing machine is a very simple model, yet it can carry out any algorithm a modern computer can, so it describes how every computer works. Because it is so simple, computer scientists use it to work out which problems computers can solve and which can never be solved at all.",
+          "idea": {
+            "title": "The model behind every computer",
+            "text": "Alan Turing described his machine in 1936. With only a tape, a head and a few rules, it can carry out any algorithm a real computer can, so it is used to define what 'computable' means.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "It is simple, a tape, a head and some rules, yet it can carry out any algorithm a modern computer can. So it is a model of every computer.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Because it is so simple, computer scientists can reason about it exactly: which problems can a computer solve, and which can it never solve?",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Turing used it to show that some problems can't be solved by any computer: for example, no program can always decide whether another program will halt (the halting problem).",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So: a simple model of how any computer works, used to find out what can and cannot be computed.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        }
+      ]
+    },
+    {
+      "id": "2026-Q14",
+      "year": 2026,
+      "q": 14,
+      "section": "B",
+      "total": 38,
+      "pages": [
+        12,
+        13,
+        14
+      ],
+      "topic": "The Königsberg bridges: Euler paths and abstraction",
+      "sub": "thinking",
+      "stem": "Königsberg was a city built around a river with two islands in the middle. Seven bridges, numbered 1 to 7, connected the four areas of land, A, B, C and D, as shown in Figure 3.\n\nThe Königsberg bridge problem asks: Is it possible to go on a walk that crosses each bridge exactly once, without ever crossing the same bridge twice?",
+      "fig": "Figure 3: a river with banks A (top) and B (bottom) and islands C (left) and D (right); bridges 1 and 2 join C to A, 3 joins D to A, 4 and 5 join C to B, 6 joins D to B, 7 joins C to D. Figure 4: banks A and B, islands C and D, with bridges 1 (C–A), 2 (C–B), 3 (D–A), 4 (D–B). Figure 5: Figure 4 plus bridge 5 joining C and D. Figure 6: Figure 3 drawn as a graph: points A, B, C, D, two lines C–A, two lines C–B, and one line each for C–D, A–D and B–D. A photo of a rope bridge at night for (b)(ii).",
+      "parts": [
+        {
+          "l": "(a)(i)",
+          "q": "An Euler path is a path that crosses all bridges exactly once without ever crossing the same bridge twice.\n\nStarting from side A, 1 → 4 → 5 → 2 → 3 → 6 → 7 includes all seven bridges but is not an Euler path. Outline why this path is not an Euler path.",
+          "ask": "Follow the path on Figure 3 and find where it breaks down",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 2,
+            "points": [
+              {
+                "text": "The path is not continuous: the next crossing (bridge 7) is not possible from where you are",
+                "marks": 2,
+                "alts": [
+                  [
+                    "continu|jump|teleport|broken|break|gap|disconnect"
+                  ],
+                  [
+                    "7",
+                    "not connect|doesnt connect|does not connect|isnt connected|is not connected|cannot|cant|not reach|no way|not possible|impossible|not linked|not joined|doesnt join|does not join|doesnt touch|not attached|doesnt go|does not go|not lead|doesnt lead"
+                  ]
+                ]
+              },
+              {
+                "text": "After crossing bridge 6 you are on land area B, but bridge 7 does not connect to B (it joins C and D)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "b",
+                    "6",
+                    "7"
+                  ],
+                  [
+                    "7",
+                    "c and d|d and c|between c|c to d|joins c|connects c"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 3 marks, fair 2. The path is not continuous: after crossing bridge 6 you are on land area B, but bridge 7 does not connect to B, so the next crossing is not possible.",
+          "model": "After crossing bridge 6 you are on land area B, but bridge 7 joins C and D, not B. So you can't step onto bridge 7 next: the walk would have to jump without a bridge, so it is not one continuous path.",
+          "idea": {
+            "title": "A path must be one continuous walk",
+            "text": "Each bridge in a path has to start where the last one ended. Listing all seven bridges isn't enough: you must be able to walk them in that order.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Follow the walk on Figure 3 one bridge at a time, writing down where each bridge takes you.",
+              "math": [
+                "A \\xrightarrow{1} C \\xrightarrow{4} B \\xrightarrow{5} C \\xrightarrow{2} A \\xrightarrow{3} D \\xrightarrow{6} B"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The next bridge in the list is 7, but bridge 7 joins C and D: neither end is on B.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "To cross 7 you would have to jump from B to C or D without a bridge, so the walk is not continuous and it is not an Euler path.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(ii)",
+          "q": "Figures 4 and 5 both show alternative bridge networks to Figure 3. Both figures contain Euler paths. Starting from land area C, identify an Euler path from each of the two figures.",
+          "ask": "Find a route from C over every bridge once, in Figure 4 and Figure 5",
+          "marks": 6,
+          "chapter": 7,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Euler path from Figure 4:",
+                "marks": 3,
+                "answer": {
+                  "type": "text",
+                  "value": "1 → 3 → 4 → 2",
+                  "accept": [
+                    "1342",
+                    "1,3,4,2",
+                    "1-3-4-2",
+                    "1->3->4->2",
+                    "1>3>4>2",
+                    "1–3–4–2",
+                    "1=>3=>4=>2",
+                    "CADBC",
+                    "C,A,D,B,C",
+                    "C-A-D-B-C",
+                    "C→A→D→B→C",
+                    "C->A->D->B->C",
+                    "C>A>D>B>C",
+                    "C–A–D–B–C",
+                    "C=>A=>D=>B=>C",
+                    "2431",
+                    "2,4,3,1",
+                    "2-4-3-1",
+                    "2→4→3→1",
+                    "2->4->3->1",
+                    "2>4>3>1",
+                    "2–4–3–1",
+                    "2=>4=>3=>1",
+                    "CBDAC",
+                    "C,B,D,A,C",
+                    "C-B-D-A-C",
+                    "C→B→D→A→C",
+                    "C->B->D->A->C",
+                    "C>B>D>A>C",
+                    "C–B–D–A–C",
+                    "C=>B=>D=>A=>C"
+                  ]
+                }
+              },
+              {
+                "label": "Euler path from Figure 5:",
+                "marks": 3,
+                "answer": {
+                  "type": "text",
+                  "value": "1 → 3 → 4 → 2 → 5",
+                  "accept": [
+                    "13425",
+                    "1,3,4,2,5",
+                    "1-3-4-2-5",
+                    "1->3->4->2->5",
+                    "1>3>4>2>5",
+                    "1–3–4–2–5",
+                    "1=>3=>4=>2=>5",
+                    "CADBCD",
+                    "C,A,D,B,C,D",
+                    "C-A-D-B-C-D",
+                    "C→A→D→B→C→D",
+                    "C->A->D->B->C->D",
+                    "C>A>D>B>C>D",
+                    "C–A–D–B–C–D",
+                    "C=>A=>D=>B=>C=>D",
+                    "13524",
+                    "1,3,5,2,4",
+                    "1-3-5-2-4",
+                    "1→3→5→2→4",
+                    "1->3->5->2->4",
+                    "1>3>5>2>4",
+                    "1–3–5–2–4",
+                    "1=>3=>5=>2=>4",
+                    "CADCBD",
+                    "C,A,D,C,B,D",
+                    "C-A-D-C-B-D",
+                    "C→A→D→C→B→D",
+                    "C->A->D->C->B->D",
+                    "C>A>D>C>B>D",
+                    "C–A–D–C–B–D",
+                    "C=>A=>D=>C=>B=>D",
+                    "24315",
+                    "2,4,3,1,5",
+                    "2-4-3-1-5",
+                    "2→4→3→1→5",
+                    "2->4->3->1->5",
+                    "2>4>3>1>5",
+                    "2–4–3–1–5",
+                    "2=>4=>3=>1=>5",
+                    "CBDACD",
+                    "C,B,D,A,C,D",
+                    "C-B-D-A-C-D",
+                    "C→B→D→A→C→D",
+                    "C->B->D->A->C->D",
+                    "C>B>D>A>C>D",
+                    "C–B–D–A–C–D",
+                    "C=>B=>D=>A=>C=>D",
+                    "24513",
+                    "2,4,5,1,3",
+                    "2-4-5-1-3",
+                    "2→4→5→1→3",
+                    "2->4->5->1->3",
+                    "2>4>5>1>3",
+                    "2–4–5–1–3",
+                    "2=>4=>5=>1=>3",
+                    "CBDCAD",
+                    "C,B,D,C,A,D",
+                    "C-B-D-C-A-D",
+                    "C→B→D→C→A→D",
+                    "C->B->D->C->A->D",
+                    "C>B>D>C>A>D",
+                    "C–B–D–C–A–D",
+                    "C=>B=>D=>C=>A=>D",
+                    "53124",
+                    "5,3,1,2,4",
+                    "5-3-1-2-4",
+                    "5→3→1→2→4",
+                    "5->3->1->2->4",
+                    "5>3>1>2>4",
+                    "5–3–1–2–4",
+                    "5=>3=>1=>2=>4",
+                    "CDACBD",
+                    "C,D,A,C,B,D",
+                    "C-D-A-C-B-D",
+                    "C→D→A→C→B→D",
+                    "C->D->A->C->B->D",
+                    "C>D>A>C>B>D",
+                    "C–D–A–C–B–D",
+                    "C=>D=>A=>C=>B=>D",
+                    "54213",
+                    "5,4,2,1,3",
+                    "5-4-2-1-3",
+                    "5→4→2→1→3",
+                    "5->4->2->1->3",
+                    "5>4>2>1>3",
+                    "5–4–2–1–3",
+                    "5=>4=>2=>1=>3",
+                    "CDBCAD",
+                    "C,D,B,C,A,D",
+                    "C-D-B-C-A-D",
+                    "C→D→B→C→A→D",
+                    "C->D->B->C->A->D",
+                    "C>D>B>C>A>D",
+                    "C–D–B–C–A–D",
+                    "C=>D=>B=>C=>A=>D"
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "3 marks for each figure. Figure 4 (start at land area C): 1 → 3 → 4 → 2 or 2 → 4 → 3 → 1. Figure 5 (start at land area C): 1 → 3 → 4 → 2 → 5, 1 → 3 → 5 → 2 → 4, 2 → 4 → 5 → 1 → 3, 2 → 4 → 3 → 1 → 5, 5 → 3 → 1 → 2 → 4 or 5 → 4 → 2 → 1 → 3.",
+          "model": "Euler path from Figure 4: 1 → 3 → 4 → 2. Euler path from Figure 5: 1 → 3 → 4 → 2 → 5.",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Write down what each bridge joins. Figure 4: 1 joins C–A, 3 joins A–D, 4 joins D–B, 2 joins B–C.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Figure 4 from C: cross 1 to A, 3 to D, 4 to B, then 2 back to C. All four bridges once.",
+              "math": [
+                "C \\xrightarrow{1} A \\xrightarrow{3} D \\xrightarrow{4} B \\xrightarrow{2} C"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Figure 5 adds bridge 5, joining C and D. The same loop 1 → 3 → 4 → 2 brings you back to C, and then bridge 5 takes you to D.",
+              "math": [
+                "C \\xrightarrow{1} A \\xrightarrow{3} D \\xrightarrow{4} B \\xrightarrow{2} C \\xrightarrow{5} D"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Other orders work too: 2 → 4 → 3 → 1 in Figure 4, and five more in Figure 5, such as 5 → 3 → 1 → 2 → 4. Every Euler path in Figure 5 that starts at C ends at D.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Tick off each bridge on the figure as you use it, so you can see at a glance that none is used twice or missed."
+        },
+        {
+          "l": "(a)(iii)",
+          "q": "Examine the three figures above. For each land area listed in Column A of the table below, state whether the number of bridges connected to it is odd or even. Record your answers in Columns C and D. Column B has already been completed for Figure 3.",
+          "ask": "Count the bridges at each land area in Figures 4 and 5: odd or even?",
+          "marks": 4,
+          "chapter": 7,
+          "answer": {
+            "type": "table",
+            "head": [
+              "Area of land (Column A)",
+              "Column B (Figure 3)",
+              "Column C (Figure 4)",
+              "Column D (Figure 5)"
+            ],
+            "rows": [
+              [
+                "A",
+                "Odd",
+                "Even",
+                "Even"
+              ],
+              [
+                "B",
+                "Odd",
+                "Even",
+                "Even"
+              ],
+              [
+                "C",
+                "Odd",
+                "Even",
+                "Odd"
+              ],
+              [
+                "D",
+                "Odd",
+                "Even",
+                "Odd"
+              ]
+            ],
+            "blank": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          },
+          "scheme": "Each correct column 2 marks, or each correct row 1 mark (whichever is greater). Figure 3: A odd (3), B odd (3), C odd (5), D odd (3). Figure 4: A even (2), B even (2), C even (2), D even (2). Figure 5: A even (2), B even (2), C odd (3), D odd (3).",
+          "model": "Column C (Figure 4): A Even, B Even, C Even, D Even. Column D (Figure 5): A Even, B Even, C Odd, D Odd.",
+          "idea": {
+            "title": "The degree of a land area",
+            "text": "The number of bridges touching a land area is called its degree. Counting degrees is the key to the whole Königsberg problem.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Figure 4: each land area touches exactly two bridges (A: 1 and 3; B: 2 and 4; C: 1 and 2; D: 3 and 4). All even.",
+              "math": [
+                "A = 2,\\; B = 2,\\; C = 2,\\; D = 2"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Figure 5 adds bridge 5 between C and D, so C and D each gain one: 3 each, odd. A and B are still 2, even.",
+              "math": [
+                "A = 2,\\; B = 2,\\; C = 3,\\; D = 3"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Check Column B the same way: Figure 3 gives A = 3, B = 3, C = 5, D = 3, all odd, as printed.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(a)(iv)",
+          "q": "Deduce one pattern that is necessary for an Euler path to exist.",
+          "ask": "Use the table to say what an Euler path needs",
+          "marks": 3,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 1,
+            "points": [
+              {
+                "text": "Every vertex (land mass) has an even number of edges (bridges) connected to it",
+                "marks": 3,
+                "alts": [
+                  [
+                    "all|every|each",
+                    "even"
+                  ]
+                ]
+              },
+              {
+                "text": "Exactly two vertices (land masses) have an odd number of edges (bridges) connected to them",
+                "marks": 3,
+                "alts": [
+                  [
+                    "two|2",
+                    "odd"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 3 marks, fair 2. For an Euler path to exist, either every vertex (land mass) has an even number of edges (bridges) connected to it, or exactly two vertices (land masses) have an odd number of edges (bridges) connected to them.",
+          "model": "For an Euler path to exist, either every land area must have an even number of bridges, or exactly two land areas have an odd number of bridges (then the path starts at one of those two and ends at the other).",
+          "idea": null,
+          "steps": [
+            {
+              "say": "Compare the table with what you found: Figure 3 has no Euler path, and all four of its areas are odd.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Figure 4 has an Euler path, and all four of its areas are even. Figure 5 has one too, and exactly two areas, C and D, are odd.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Why: each time the walk passes through an area it uses two bridges, one in and one out, so in-between areas need an even number. Only the start and the end can be odd.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So: all areas even, or exactly two odd (the start and the end). Königsberg has four odd areas, so the walk is impossible.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(i)",
+          "q": "Abstraction and algorithmic thinking are two important aspects of computational thinking.\n\nUsing Figure 6 explain how abstraction is applied to the Königsberg bridge problem. State one limitation of using abstraction in this context.",
+          "ask": "Explain how Figure 6 abstracts the bridges problem, and one limitation",
+          "marks": 8,
+          "chapter": 7,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Explain:",
+                "marks": 5,
+                "answer": {
+                  "type": "keys",
+                  "need": 2,
+                  "points": [
+                    {
+                      "text": "The real city map is simplified into a graph: land areas become points and bridges become lines",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "point|dot|node|vertex|vertic|circle",
+                          "line|edge|arc|connect|link"
+                        ],
+                        [
+                          "graph|network"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Details like the shape of the river or distances are ignored because they are not important to the problem",
+                      "marks": 2,
+                      "alts": [
+                        [
+                          "ignor|remov|left out|leave out|leaves out|hid|discard|unnecessary|irrelevant|not important|not needed|dont matter|doesnt matter|unimportant|not relevant|only"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Limitation:",
+                "marks": 3,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Important real-world details, such as distances or bridge widths, are ignored",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "distance|length|width|wide|far|long|size"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "The abstract graph cannot show practical issues like time, safety or walking difficulty",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "time|safety|safe|difficult|terrain|hill|weather|traffic|crowd|condition|practical"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Some real-world constraints may be missed because the model is oversimplified",
+                      "marks": 3,
+                      "alts": [
+                        [
+                          "oversimpl|over-simpl|too simple|simplif",
+                          "miss|lost|lose|ignor|real"
+                        ],
+                        [
+                          "constraint|restriction|real world|real-world|reality"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "Explain: very good explanation 5 marks, fair 3. Abstraction simplifies the real city map into a graph of points (land areas) and lines (bridges); details like the shape of the river or distances are ignored because they are not important to the problem. Limitation: very good 3 marks, fair 2: important real-world details, such as distances or bridge widths, are ignored; the abstract graph cannot show practical issues like time, safety or walking difficulty; some real-world constraints may be missed because the model is oversimplified; any reasonable limitation.",
+          "model": "Explain: Figure 6 replaces the map of the city with a simple graph: each land area A to D becomes a point (vertex) and each bridge becomes a line (edge) joining two points. Everything that doesn't affect the problem, like the shape of the river, the size of the land and the lengths of the bridges, is left out: only which areas each bridge connects is kept. Limitation: because distances and real conditions are left out, the graph can tell you whether such a walk exists, but not how long it would take or whether it is safe.",
+          "idea": {
+            "title": "Abstraction: keep only what matters",
+            "text": "Abstraction means removing the details that don't affect a problem, so you can see its structure. Euler showed that for the bridges, only which land areas each bridge joins matters.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Abstraction means keeping only the details that matter to the problem and hiding the rest.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "In Figure 6 each land area (A, B, C, D) has become a point and each of the 7 bridges a line. C has 5 lines and A, B and D have 3 each, just as in Figure 3.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Gone are the river, the shapes and sizes of the land and the lengths of the bridges: they don't change whether you can cross every bridge once.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Limitation: because those details are gone, the graph can't answer practical questions, like how far the walk is, how long it takes or whether a bridge is safe to cross.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": null
+        },
+        {
+          "l": "(b)(ii)",
+          "q": "Four friends must cross a dangerous bridge at night. Only two people can cross at a time, and a torch is required for any crossing. The group only has one torch.\n\nCrossing times are: Alex (1 min), Beth (3 min), Carol (6 min), David (10 min).\n\nA pair crosses at the speed of the slower person, and the torch must be returned if anyone remains. Calculate the fastest sequence of crossings so that everyone gets across.",
+          "ask": "Plan the crossings that get all four across in the least time",
+          "marks": 4,
+          "chapter": 7,
+          "answer": {
+            "type": "keys",
+            "need": 4,
+            "points": [
+              {
+                "text": "Alex and Beth cross first (3 minutes) and Alex returns with the torch (1 minute, total 4)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "alex and beth|beth and alex|a and b|b and a|a+b|b+a|alex beth|beth alex|alex + beth|alex & beth",
+                    "alex return|alex back|alex goes back|alex comes back|alex bring|alex walks back|alex cross back|a return|a back|a goes back|a comes back"
+                  ]
+                ]
+              },
+              {
+                "text": "Carol and David cross together (10 minutes, total 14)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "carol and david|david and carol|carol david|david carol|c and d|d and c|c+d|d+c|carol + david|carol & david|carol with david|david with carol"
+                  ]
+                ]
+              },
+              {
+                "text": "Beth returns with the torch (3 minutes, total 17) and Alex and Beth cross again (3 minutes)",
+                "marks": 1,
+                "alts": [
+                  [
+                    "beth return|beth back|beth goes back|beth comes back|beth bring|beth walks back|beth cross back|b return|b back|b goes back|b comes back"
+                  ]
+                ]
+              },
+              {
+                "text": "Total optimal time: 20 minutes",
+                "marks": 1,
+                "alts": [
+                  [
+                    "20"
+                  ]
+                ]
+              }
+            ]
+          },
+          "scheme": "Very good explanation 4 marks; good explanation (clear information, lacking demonstration of full understanding) 3 marks; fair 2 marks. Sequence: A and B cross, 3 minutes; A returns, 1 minute (total 4); C and D cross, 10 minutes (total 14); B returns, 3 minutes (total 17); A and B cross, 3 minutes (total optimal time 20 minutes).",
+          "model": "Alex and Beth cross (3 min). Alex brings the torch back (1 min, total 4). Carol and David cross together (10 min, total 14). Beth brings the torch back (3 min, total 17). Alex and Beth cross again (3 min). Fastest total: 20 minutes.",
+          "idea": {
+            "title": "Look for the bottleneck",
+            "text": "A pair is only as fast as its slower person. So the two slowest people should cross together, and the torch should always come back with someone fast.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "Every trip over needs someone to bring the torch back, so there are 5 crossings: 3 over and 2 back.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The obvious plan, Alex (the fastest) walking each person over and coming back each time, costs 21 minutes.",
+              "math": [
+                "10 + 1 + 6 + 1 + 3 = 21"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "The trick: send the two slowest, Carol and David, over together, so David's 10 minutes also covers Carol's 6. But someone fast must already be on the far side to bring the torch back after them.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "So first Alex and Beth cross (3) and Alex returns (1). Then Carol and David cross (10), and Beth, who is waiting there, returns (3). Finally Alex and Beth cross (3).",
+              "math": [
+                "3 + 1 + 10 + 3 + 3 = 20 \\text{ minutes}"
+              ],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "20 beats 21, and checking every possible sequence of crossings shows that 20 minutes is the fastest.",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Write each crossing on its own line with who crosses, its time and the running total: that shows full understanding."
+        },
+        {
+          "l": "(c)",
+          "q": "A city council is considering adopting a system to find and recommend the most efficient routes based on algorithms like those used to analyse the Königsberg bridge problem. Appraise the potential positive and negative impacts these types of systems could have on culture and society.",
+          "ask": "Weigh up one good and one bad effect of a route system on society",
+          "marks": 10,
+          "chapter": 11,
+          "answer": {
+            "type": "fields",
+            "fields": [
+              {
+                "label": "Appraise positive impacts:",
+                "marks": 5,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Enhanced access to navigation and route planning, particularly in unfamiliar areas",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "unfamiliar|tourist|visitor|new area|navigat|find their way|lost"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reduced travel time and commuter stress",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "save|saves|saving|reduc|less|shorter|cut",
+                          "time|stress|journey"
+                        ],
+                        [
+                          "quicker|faster"
+                        ],
+                        [
+                          "commut"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Reduced traffic congestion: vehicles redirected away from busy routes",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "congest|bottleneck|traffic flow|less traffic|reduce traffic|reduced traffic|reduces traffic|reducing traffic"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Faster emergency service response times",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "emergenc|ambulance|fire brigade|fire engine|garda|police"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Lower fuel consumption and emissions",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "fuel|emission|pollut|environment|co2|carbon|petrol|diesel|greener|climate"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Improved transport, logistics and urban planning",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "public transport|buses|bus route|bus service|bus lane|logistic|deliver|urban planning|planning|infrastructure"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "label": "Appraise negative impacts:",
+                "marks": 5,
+                "answer": {
+                  "type": "keys",
+                  "need": 1,
+                  "points": [
+                    {
+                      "text": "Privacy concerns from location tracking",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "privacy|track|surveil|location data|personal data|gdpr"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Increased traffic through residential or culturally significant areas",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "residential|neighbourhood|neighborhood|quiet|village|estate|historic|heritage|cultural|noise"
+                        ],
+                        [
+                          "divert|redirect|rerout|re-rout",
+                          "traffic|car|vehicle"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Over-reliance on algorithms and loss of navigation skills",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "relian|rely|relies|dependen|depend"
+                        ],
+                        [
+                          "skill",
+                          "navigat|map|lose|loss|lost"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Unequal access and the digital divide",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "digital divide|smartphone|unequal|inequal|elderly|older|afford|internet access|access to the internet|digital skill|left out|exclu"
+                        ]
+                      ]
+                    },
+                    {
+                      "text": "Implementation costs and the risk of system failures",
+                      "marks": 5,
+                      "alts": [
+                        [
+                          "cost|expensive|money|fail|bug|crash|error|inaccura|wrong route|outage"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "scheme": "For each impact (positive and negative): very good appraisal 5 marks, fair 4. Positive: enhanced access to navigation and route planning, especially in unfamiliar areas; reduced travel time and commuter stress; reduced traffic congestion; faster emergency service response times, potentially saving lives and property; lower fuel consumption and emissions; improved transport, logistics and urban planning; any other positive impact. Negative: privacy concerns from location tracking (how personal data is used, stored or shared); increased traffic, noise and disruption through residential or culturally significant areas; over-reliance on algorithms and loss of navigation skills; unequal access and digital divide issues for people without smartphones, internet access or digital skills; implementation costs and the risk of system failures or poor recommendations; any other negative impact.",
+          "model": "Positive: recommending the most efficient routes cuts journey times and congestion, which lowers fuel use and emissions and helps ambulances and fire engines reach emergencies faster. This benefits the whole city, though only if enough people use the system and its traffic data is accurate. Negative: the system relies on tracking people's locations, which raises privacy concerns about how their movements are stored and shared. It can also send traffic through quiet residential streets or historic areas, and people without smartphones may be left out, so the benefits are not shared equally.",
+          "idea": {
+            "title": "Appraise: judge, don't just list",
+            "text": "To appraise an impact, say what it is, explain why the system causes it, and judge how much it matters and to whom.",
+            "vis": null
+          },
+          "steps": [
+            {
+              "say": "'Appraise' means more than listing: name an impact, explain why it happens and judge how important it is or who it affects.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Positive: shorter routes mean less time in traffic, less fuel and fewer emissions, and emergency services arrive sooner.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Judge it: the gain is biggest in busy cities, and it depends on accurate, up-to-date traffic data.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Negative: the system tracks people's locations (a privacy risk), can push traffic into quiet residential or historic areas, and leaves out people without smartphones or digital skills.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Judge it: say who loses out, and how the council could reduce the harm (e.g. anonymising the location data).",
+              "math": [],
+              "code": "",
+              "vis": null
+            }
+          ],
+          "tip": "Each box earns its marks for one well-developed impact: one impact explained and judged beats a list of five."
+        }
+      ]
     }
   ]
 }
