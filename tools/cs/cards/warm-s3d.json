@@ -1,0 +1,24 @@
+{
+ "chapter": 8,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:8:s3-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 32,
+   "q": "A data set has the record Ogene, M, 16, 12.14 typed in twice. What is this problem called?",
+   "right": "A duplicate record",
+   "wrong": [
+    "A missing value",
+    "An inconsistent format",
+    "An impossible value"
+   ],
+   "why": "The same record entered twice is a duplicate. It must be removed before analysing, or that result is counted twice.",
+   "hook": "Clean data: no duplicates, no blanks, no impossible values, one format.",
+   "keys": [
+    "The same record entered twice is a duplicate"
+   ]
+  }
+ ]
+}

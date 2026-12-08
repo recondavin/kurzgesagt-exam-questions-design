@@ -77,7 +77,7 @@
           },
           "steps": [
             {
-              "say": "Python skips the function definition and starts at line 8: a is 5 and b is 10. Line 10 prints a, so the first line is 5.",
+              "say": "Python stores the function but skips its body until it is called, so the work starts at line 8: a is 5 and b is 10. Line 10 prints a, so the first line is 5.",
               "math": [],
               "code": "a = 5\nb = 10\nprint(a)",
               "vis": null,

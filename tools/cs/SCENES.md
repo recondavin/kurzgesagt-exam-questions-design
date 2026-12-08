@@ -16,7 +16,7 @@ plain Unicode labels, `cap` for a caption), and the general kinds that also help
 ```
 `value` (a number; negative with `signed` uses two's complement) or `bits` (a string of 0s and 1s). `n` bits
 (default 8). `signed`: the leftmost place is negative (−128). `hex`: nibbles grouped, each one's value and hex digit
-under it (over 8 bits each nibble's places read 8 4 2 1 and the line under it is short, e.g. `15→F`; use
+under it (over 8 bits, or with `nibbles: true` on 8 or fewer, each nibble's places read 8 4 2 1 and the line under it is short, e.g. `15→F`; use
 `show: false` there). `show: false` hides the sum line; `sum` replaces it. `hl`: bit positions (from the left, 0
 first) to ring.
 
@@ -132,7 +132,9 @@ history of computing: add one event per step.
    {"icon": "⚠️", "title": "Risk", "text": "A filter bubble: you only see views like your own.", "tone": "bad"}]}
 ```
 `items` (up to 8) with `icon` (one emoji), `title` (two or three words), `text` (one short sentence, under about
-90 characters), `tone` ("good", "bad" or "hl"); `cols` 1-4; `hl` (indices lit). For the questions that are
+90 characters at 3 across, about 110 at 4), `tone` ("good", "bad" or "hl"); `cols` 1-4; `hl` (indices lit, over
+a tone too). A title word too long to sit beside the icon (at 4 across, over about 9 letters) goes under it in
+smaller letters. For the questions that are
 explained in words (ethics, AI, society, testing, design, emerging technologies): a benefit and a risk, two
 stakeholders, the kinds of a thing, an argument for and against. Add one card per step, or light the one the step
 is about. Keep icons plain and relevant (🔒 security, 🤖 AI, 👥 people, 🧪 testing, ♿ accessibility, ⚖️ the law).

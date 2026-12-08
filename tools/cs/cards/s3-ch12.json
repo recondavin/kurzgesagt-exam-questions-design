@@ -1,0 +1,229 @@
+{
+ "chapter": 12,
+ "cards": [
+  {
+   "id": "2020-Q15:(a):1",
+   "from": "2020-Q15",
+   "q": "You are developing a Rock Paper Scissors game and choose an iterative process. Which is a good reason for that choice?",
+   "right": "Players test each version and shape the next",
+   "wrong": [
+    "Each stage is done once, in a fixed order",
+    "All requirements are fixed at the very start",
+    "No testing is needed until the end"
+   ],
+   "why": "Iterative development goes round design, build and test many times, so players can try each prototype and their feedback, and new ideas, go into the next version.",
+   "hook": "Iterative = loop and improve; staged = each stage once, in order.",
+   "keys": [
+    "players can try each prototype"
+   ]
+  },
+  {
+   "id": "2020-Q15:(a):2",
+   "from": "2020-Q15",
+   "q": "Which is a good reason to use a staged (waterfall) process for a simple Rock Paper Scissors game?",
+   "right": "The requirements are clear and fixed",
+   "wrong": [
+    "Players can reshape it every iteration",
+    "A prototype is built after each loop",
+    "Features can be added each time round"
+   ],
+   "why": "A staged process suits a project whose requirements are clear and fixed from the start: the game's rules never change, so each stage can be planned and finished in order.",
+   "hook": "Clear, fixed requirements suit staged; changing ideas suit iterative.",
+   "keys": [
+    "clear and fixed from the start"
+   ]
+  },
+  {
+   "id": "2020-Q15:(b):1",
+   "from": "2020-Q15",
+   "q": "In a team building a Rock Paper Scissors game, which role writes the code, such as the function that decides who wins a round?",
+   "right": "Programmer",
+   "wrong": [
+    "Analyst",
+    "Tester",
+    "Project manager"
+   ],
+   "why": "The programmer implements the design: writes the code, then unit tests and debugs it. The analyst finds what is needed; the tester checks it works.",
+   "hook": "Analyst asks what, designer plans how, programmer builds, tester checks.",
+   "keys": [
+    "implements the design"
+   ]
+  },
+  {
+   "id": "2020-Q15:(b):2",
+   "from": "2020-Q15",
+   "q": "A tester plans one test case for every possible pair of moves by the two players in Rock Paper Scissors. How many test cases is that?",
+   "right": "9",
+   "wrong": [
+    "6",
+    "3",
+    "8"
+   ],
+   "why": "Each player has 3 moves, so there are 3 × 3 = 9 pairs, including the 3 draws (rock-rock, paper-paper, scissors-scissors). Leaving out the draws gives only 6.",
+   "hook": "Pairs of choices multiply: 3 × 3, and don't forget the draws.",
+   "keys": [
+    "3 × 3 = 9"
+   ]
+  },
+  {
+   "id": "2020-Q15:(b):3",
+   "from": "2020-Q15",
+   "q": "Which is a responsibility of the tester in a software project team?",
+   "right": "Report bugs back to the programmers",
+   "wrong": [
+    "Write the code that decides the winner",
+    "Agree the requirements with the customer",
+    "Set the project's budget and deadlines"
+   ],
+   "why": "The tester checks the system works as intended: plans test cases, runs them, reports bugs to the programmers and checks that the fixes work.",
+   "hook": "Tester: plan the tests, run them, report bugs, re-check the fixes.",
+   "keys": [
+    "reports bugs to the programmers"
+   ]
+  },
+  {
+   "id": "2020-Q15:(b):4",
+   "from": "2020-Q15",
+   "q": "Which project role finds out what players want and defines the scope of a Rock Paper Scissors game?",
+   "right": "Analyst",
+   "wrong": [
+    "Designer",
+    "Programmer",
+    "Tester"
+   ],
+   "why": "The analyst works out what is needed: they find out what the users want and define the scope. The designer then plans the screens and the algorithms.",
+   "hook": "Analyst = the what; designer = the how.",
+   "keys": [
+    "works out what is needed"
+   ]
+  },
+  {
+   "id": "2020-Q15:(c)(i):1",
+   "from": "2020-Q15",
+   "q": "A Rock Paper Scissors screen sits in a window with a Windows title bar (minimise, maximise and close), radio buttons for your move and a Play button. What type of application does it look like?",
+   "right": "A traditional desktop application",
+   "wrong": [
+    "A web application in a browser",
+    "A mobile app on a phone",
+    "A command-line program"
+   ],
+   "why": "The Windows title bar with minimise, maximise and close buttons shows a traditional desktop application. A web app runs in a browser, with a web-page layout.",
+   "hook": "Look at the frame: a title bar means desktop; a browser page means web.",
+   "keys": [
+    "traditional desktop application"
+   ]
+  },
+  {
+   "id": "2020-Q15:(c)(i):2",
+   "from": "2020-Q15",
+   "q": "UI1 lists every round played; UI2 shows only the latest result. Which sentence is a comparison of their functionality?",
+   "right": "UI1 keeps a history, while UI2 shows the last",
+   "wrong": [
+    "UI1 keeps a history of every round",
+    "UI2 shows only the latest result",
+    "UI1 looks better than UI2"
+   ],
+   "why": "A comparison says what each one does on the same point: 'UI1 …, while UI2 …'. Describing one interface on its own is not a comparison.",
+   "hook": "Compare = both sides, one point: '…, while …'.",
+   "keys": [
+    "what each one does on the same point"
+   ]
+  },
+  {
+   "id": "2020-Q15:(c)(i):3",
+   "from": "2020-Q15",
+   "q": "UI1 has Rock, Paper and Scissors buttons, Wins/Ties counts, a round history, Restart Game and Share on Twitter. UI2 has Your Score, Computer's Score, move radio buttons and Play. What does only UI1 offer?",
+   "right": "Sharing results on social media",
+   "wrong": [
+    "Playing against the computer",
+    "Showing the scores",
+    "Choosing rock, paper or scissors"
+   ],
+   "why": "Both let one player play the computer, pick a move and see the scores. Only UI1 adds a round history, a ties count, Restart Game and sharing on Twitter and Facebook.",
+   "hook": "List what both share first, then the extras.",
+   "keys": [
+    "Only UI1 adds"
+   ]
+  },
+  {
+   "id": "2020-Q15:(c)(ii):1",
+   "from": "2020-Q15",
+   "q": "Which is an example of adaptive technology that could be built into a Rock Paper Scissors game?",
+   "right": "Speech recognition to say the move",
+   "wrong": [
+    "A faster mouse and a bigger monitor",
+    "A high score table",
+    "Better graphics and sound effects"
+   ],
+   "why": "Adaptive technology gives another way to use the game besides mouse, keyboard and screen: saying the move, hand gestures to a camera, touch or eye tracking.",
+   "hook": "Adaptive = a different way in: voice, gesture, touch, eyes.",
+   "keys": [
+    "another way to use the game"
+   ]
+  },
+  {
+   "id": "2021-Q11:(a):1",
+   "from": "2021-Q11",
+   "q": "Which is a benefit of computer modelling?",
+   "right": "Ideas can be tested before committing to them",
+   "wrong": [
+    "It shows exactly what will happen for real",
+    "It needs no data about the real system",
+    "It removes the need to make decisions"
+   ],
+   "why": "A change can be tried in the model first, faster, more safely and more cheaply than for real. Its results are predictions, not certainties, and it needs real data.",
+   "hook": "A model is a safe place to try it first and see what is likely.",
+   "keys": [
+    "tried in the model first"
+   ]
+  },
+  {
+   "id": "2021-Q11:(a):2",
+   "from": "2021-Q11",
+   "q": "A health service runs a computer model of a virus spreading. What benefit does this give it?",
+   "right": "A prediction of how fast it may spread",
+   "wrong": [
+    "A cure for the virus",
+    "Certain knowledge of every infection",
+    "Only a record of past infections"
+   ],
+   "why": "Running the model predicts what is likely to happen, such as how fast a virus spreads, so decisions are better informed.",
+   "hook": "Run the model forward to see a likely future.",
+   "keys": [
+    "predicts what is likely to happen"
+   ]
+  },
+  {
+   "id": "2021-Q11:(b):1",
+   "from": "2021-Q11",
+   "q": "In an agent-based model of COVID-19, what is each agent?",
+   "right": "One person with a profile and rules",
+   "wrong": [
+    "One country's total case count",
+    "One equation for the whole population",
+    "One hospital's daily report"
+   ],
+   "why": "Each agent is one person with a profile (age, health, household, job) and rules for who they meet and how the virus passes. The epidemic emerges from them.",
+   "hook": "Agent-based: model each person; the population's pattern emerges.",
+   "keys": [
+    "Each agent is one person"
+   ]
+  },
+  {
+   "id": "2021-Q11:(b):2",
+   "from": "2021-Q11",
+   "q": "How could an agent-based model have guided COVID-19 policy, such as choosing lockdown levels?",
+   "right": "Compare predicted cases under each scenario",
+   "wrong": [
+    "Record each person's real infection",
+    "Prove which policy is certain to work",
+    "Replace the need for testing people"
+   ],
+   "why": "Change the agents' rules (fewer contacts, masks, closed schools), run the model, and it predicts infections and hospital cases for each scenario to choose from.",
+   "hook": "Change a rule, run it again, compare the outcomes.",
+   "keys": [
+    "predicts infections and hospital cases for each scenario"
+   ]
+  }
+ ]
+}

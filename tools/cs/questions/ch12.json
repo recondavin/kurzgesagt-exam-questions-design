@@ -566,38 +566,132 @@
           "idea": {
             "title": "Staged or iterative",
             "text": "A staged (waterfall) process does each stage once, in order: requirements, design, build, test, deliver. An iterative process goes round a cycle of design, build and test many times, improving a working version each time.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "⬇️",
+                  "title": "Staged (waterfall)",
+                  "text": "Each stage once, in order: requirements, design, build, test, deliver."
+                },
+                {
+                  "icon": "🔁",
+                  "title": "Iterative",
+                  "text": "Design, build and test again and again, improving a working version."
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Either choice can earn full marks: the 4 marks are for the two reasons, so pick the one you can justify best.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "slots",
+                "boxes": [
+                  {
+                    "n": "0",
+                    "label": "Choice"
+                  },
+                  {
+                    "n": "2",
+                    "label": "Reason 1"
+                  },
+                  {
+                    "n": "2",
+                    "label": "Reason 2"
+                  }
+                ],
+                "op": "+",
+                "hl": [
+                  1,
+                  2
+                ],
+                "result": "4 marks"
+              }
             },
             {
               "say": "Iterative suits a game: build a simple playable version first, then go round again adding features such as scores, levels and sound.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "stages": [
+                  "Plan",
+                  "Design",
+                  "Build",
+                  "Test",
+                  "Review"
+                ],
+                "at": 2,
+                "done": [
+                  0,
+                  1
+                ],
+                "centre": "v1: a simple playable game"
+              }
             },
             {
               "say": "Reason: flexibility. Ideas that come up while building (a round history, difficulty levels) can be added in the next iteration instead of having to be fixed at the start.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "stages": [
+                  "Plan",
+                  "Design",
+                  "Build",
+                  "Test",
+                  "Review"
+                ],
+                "at": 1,
+                "done": [
+                  0
+                ],
+                "centre": "v2 adds history and levels"
+              }
             },
             {
               "say": "Reason: focus on the end user. Players test each prototype, and their feedback (too slow, confusing buttons) shapes the next version.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "stages": [
+                  "Plan",
+                  "Design",
+                  "Build",
+                  "Test",
+                  "Review"
+                ],
+                "at": 3,
+                "done": [
+                  0,
+                  1,
+                  2
+                ],
+                "centre": "Feedback shapes the next version"
+              }
             },
             {
               "say": "Staged can be argued too: the rules are simple and fixed, so the requirements are clear from the start and each stage can be planned and finished in order.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "linear": true,
+                "stages": [
+                  "Requirements",
+                  "Design",
+                  "Build",
+                  "Test",
+                  "Deliver"
+                ],
+                "at": 0,
+                "cap": "Staged: the rules are simple and fixed, so the requirements are clear at the start"
+              }
             }
           ],
           "tip": "Tie each reason to this game: \"players can test a prototype and suggest changes\" is stronger than just \"it is flexible\"."
@@ -972,32 +1066,151 @@
           "idea": {
             "title": "A software team",
             "text": "Each member of a project team has a role: the project manager plans and runs the project, the analyst works out what is needed, the designer plans how it will work, programmers build it and testers check that it works.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🧭",
+                  "title": "Project manager",
+                  "text": "Plans and runs the project."
+                },
+                {
+                  "icon": "🔍",
+                  "title": "Analyst",
+                  "text": "Works out what is needed."
+                },
+                {
+                  "icon": "✏️",
+                  "title": "Designer",
+                  "text": "Plans how it will work."
+                },
+                {
+                  "icon": "⌨️",
+                  "title": "Programmer",
+                  "text": "Builds it."
+                },
+                {
+                  "icon": "🧪",
+                  "title": "Tester",
+                  "text": "Checks that it works."
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Pick roles a small game project really needs: project manager, analyst, designer, programmer or tester. Give the role's name: a description instead of the name earns only 1 of its 2 marks.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "slots",
+                "boxes": [
+                  {
+                    "n": "2",
+                    "label": "Role 1"
+                  },
+                  {
+                    "n": "1",
+                    "label": "duty"
+                  },
+                  {
+                    "n": "1",
+                    "label": "duty"
+                  },
+                  {
+                    "n": "2",
+                    "label": "Role 2"
+                  },
+                  {
+                    "n": "1",
+                    "label": "duty"
+                  },
+                  {
+                    "n": "1",
+                    "label": "duty"
+                  }
+                ],
+                "op": "+",
+                "hl": [
+                  0,
+                  3
+                ],
+                "result": "8 marks"
+              }
             },
             {
               "say": "Programmer: implements the design. Responsibilities: writes the code (e.g. the function that decides who wins), and unit tests and debugs it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⌨️",
+                    "title": "Programmer",
+                    "text": "Writes the code (who wins a round); unit tests and debugs it.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Tester: checks the system works as intended. Responsibilities: plans test cases for all nine pairs of moves, and reports bugs back to the programmers.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⌨️",
+                    "title": "Programmer",
+                    "text": "Writes the code (who wins a round); unit tests and debugs it.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧪",
+                    "title": "Tester",
+                    "text": "Plans tests for all 9 pairs of moves; reports bugs to programmers.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Other good choices: the designer plans the screens and the algorithms; the analyst finds out what players want and defines the scope.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⌨️",
+                    "title": "Programmer",
+                    "text": "Writes the code (who wins a round); unit tests and debugs it.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧪",
+                    "title": "Tester",
+                    "text": "Plans tests for all 9 pairs of moves; reports bugs to programmers.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "✏️",
+                    "title": "Designer",
+                    "text": "Plans the screens and the algorithms."
+                  },
+                  {
+                    "icon": "🔍",
+                    "title": "Analyst",
+                    "text": "Finds out what players want and defines the scope."
+                  }
+                ]
+              }
             }
           ],
           "tip": "Make each responsibility belong to its role: a responsibility any team member could have is weaker."
@@ -1102,38 +1315,294 @@
           "idea": {
             "title": "Comparing interfaces",
             "text": "To compare, say what each one does on the same point: \"UI1 does this, while UI2 does that\". Describing one interface on its own is not a comparison.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "✅",
+                  "title": "A comparison",
+                  "text": "UI1 shows every round, while UI2 shows only the latest.",
+                  "tone": "good"
+                },
+                {
+                  "icon": "❌",
+                  "title": "Not a comparison",
+                  "text": "UI1 shows every round.",
+                  "tone": "bad"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Type of application: UI1 has a wide web-page layout with share buttons, so it looks like a web app in a browser (or on a tablet). UI2 has a Windows title bar with minimise, maximise and close buttons: a traditional desktop application.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "UI1",
+                  "UI2"
+                ],
+                "rows": [
+                  [
+                    "Type",
+                    "web app (browser, tablet)",
+                    "Windows desktop app"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "cap": "Type of application"
+              }
             },
             {
               "say": "Functionality they share: in both, one player picks rock, paper or scissors and plays against the computer, and the scores are shown.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "UI1",
+                  "UI2"
+                ],
+                "rows": [
+                  [
+                    "Type",
+                    "web app (browser, tablet)",
+                    "Windows desktop app"
+                  ],
+                  [
+                    "Play",
+                    "you v the computer, scores",
+                    "you v the computer, scores"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "cap": "What they share"
+              }
             },
             {
               "say": "Extra in UI1: a history of every round (UI2 shows only the latest result), a count of ties, and a \"veteran\" level for the computer.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "UI1",
+                  "UI2"
+                ],
+                "rows": [
+                  [
+                    "Type",
+                    "web app (browser, tablet)",
+                    "Windows desktop app"
+                  ],
+                  [
+                    "Play",
+                    "you v the computer, scores",
+                    "you v the computer, scores"
+                  ],
+                  [
+                    "History",
+                    "every round",
+                    "latest result only"
+                  ],
+                  [
+                    "Ties",
+                    "counted",
+                    "not counted"
+                  ],
+                  [
+                    "Level",
+                    "Veteran Computer",
+                    "none"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "cap": "Extra in UI1"
+              }
             },
             {
               "say": "UI1 also has Share on Twitter and Post on Facebook buttons and Restart Game; UI2 has none of these.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "UI1",
+                  "UI2"
+                ],
+                "rows": [
+                  [
+                    "Type",
+                    "web app (browser, tablet)",
+                    "Windows desktop app"
+                  ],
+                  [
+                    "Play",
+                    "you v the computer, scores",
+                    "you v the computer, scores"
+                  ],
+                  [
+                    "History",
+                    "every round",
+                    "latest result only"
+                  ],
+                  [
+                    "Ties",
+                    "counted",
+                    "not counted"
+                  ],
+                  [
+                    "Level",
+                    "Veteran Computer",
+                    "none"
+                  ],
+                  [
+                    "Share",
+                    "Twitter, Facebook",
+                    "none"
+                  ],
+                  [
+                    "Restart",
+                    "Restart Game",
+                    "none"
+                  ]
+                ],
+                "hl": [
+                  [
+                    5,
+                    1
+                  ],
+                  [
+                    5,
+                    2
+                  ],
+                  [
+                    6,
+                    1
+                  ],
+                  [
+                    6,
+                    2
+                  ]
+                ],
+                "cap": "More extras in UI1"
+              }
             },
             {
               "say": "Ease of use: in UI1 one click on Rock, Paper or Scissors plays a round; in UI2 you choose a radio button and then click Play, twice the clicks.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "UI1",
+                  "UI2"
+                ],
+                "rows": [
+                  [
+                    "Type",
+                    "web app (browser, tablet)",
+                    "Windows desktop app"
+                  ],
+                  [
+                    "Play",
+                    "you v the computer, scores",
+                    "you v the computer, scores"
+                  ],
+                  [
+                    "History",
+                    "every round",
+                    "latest result only"
+                  ],
+                  [
+                    "Ties",
+                    "counted",
+                    "not counted"
+                  ],
+                  [
+                    "Level",
+                    "Veteran Computer",
+                    "none"
+                  ],
+                  [
+                    "Share",
+                    "Twitter, Facebook",
+                    "none"
+                  ],
+                  [
+                    "Restart",
+                    "Restart Game",
+                    "none"
+                  ],
+                  [
+                    "Clicks a round",
+                    "1",
+                    "2 (choose, then Play)"
+                  ]
+                ],
+                "hl": [
+                  [
+                    7,
+                    1
+                  ],
+                  [
+                    7,
+                    2
+                  ]
+                ],
+                "cap": "Ease of use: half the clicks in UI1"
+              }
             }
           ],
           "tip": "Write each point as a comparison (\"UI1 ..., while UI2 ...\"): 2 marks for the type of application and 2 for each of two functionality points."
@@ -1320,32 +1789,130 @@
           "idea": {
             "title": "Adaptive technology",
             "text": "Adaptive (assistive) technology lets people use a computer in ways other than the usual mouse, keyboard and screen, e.g. by voice, gesture, touch or eye movement, so that people of all abilities can use it.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "🖱️",
+                  "title": "The usual way",
+                  "text": "Mouse, keyboard and screen."
+                },
+                {
+                  "icon": "♿",
+                  "title": "Adaptive technology",
+                  "text": "Voice, gesture, touch or eye movement instead.",
+                  "tone": "good"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Think about who might find clicking a mouse hard (e.g. a player with limited hand movement or poor sight) and what else they could use.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🖐️",
+                    "title": "Limited movement",
+                    "text": "Clicking a small button with a mouse is hard.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "👓",
+                    "title": "Poor sight",
+                    "text": "Small buttons and text are hard to see.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Voice: speech recognition lets the player just say \"rock\", \"paper\" or \"scissors\".",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🎤",
+                    "title": "Voice",
+                    "text": "Say \"rock\", \"paper\" or \"scissors\" out loud.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Gesture: a camera recognises the real hand shape, which suits this game perfectly.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🎤",
+                    "title": "Voice",
+                    "text": "Say \"rock\", \"paper\" or \"scissors\" out loud.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "✋",
+                    "title": "Gesture",
+                    "text": "A camera recognises the real hand shape.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Others: a touch screen, VR or AR, eye tracking, or a screen reader that announces the moves and the result.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🎤",
+                    "title": "Voice",
+                    "text": "Say \"rock\", \"paper\" or \"scissors\" out loud.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "✋",
+                    "title": "Gesture",
+                    "text": "A camera recognises the real hand shape.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "👆",
+                    "title": "Touch screen",
+                    "text": "Tap a big picture of the move."
+                  },
+                  {
+                    "icon": "🥽",
+                    "title": "VR or AR",
+                    "text": "Play with your hands in a virtual world."
+                  },
+                  {
+                    "icon": "👁️",
+                    "title": "Eye tracking",
+                    "text": "Look at a move to choose it."
+                  },
+                  {
+                    "icon": "🔊",
+                    "title": "Screen reader",
+                    "text": "Reads out the moves and the result."
+                  }
+                ]
+              }
             }
           ],
           "tip": "Give two different technologies: voice and speech recognition count as one."
@@ -1502,32 +2069,151 @@
           "idea": {
             "title": "Computer models",
             "text": "A computer model is a program that imitates a real system, such as traffic, the weather or a disease spreading. Running it (a simulation) shows what could happen without doing it for real.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "A real system"
+                },
+                {
+                  "id": "m",
+                  "type": "process",
+                  "text": "Program imitates it"
+                },
+                {
+                  "id": "r",
+                  "type": "process",
+                  "text": "Run a simulation"
+                },
+                {
+                  "id": "o",
+                  "type": "end",
+                  "text": "See what happens"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "m"
+                ],
+                [
+                  "m",
+                  "r"
+                ],
+                [
+                  "r",
+                  "o"
+                ]
+              ],
+              "path": [
+                "s",
+                "m",
+                "r",
+                "o"
+              ],
+              "cap": "No need to try it for real"
+            }
           },
           "steps": [
             {
               "say": "Think of what a model lets you do that the real world does not: try things out first, and see what is likely to happen.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🌍",
+                    "title": "Real world",
+                    "text": "Trying a change is slow, costly and can be risky.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "💻",
+                    "title": "Model",
+                    "text": "Try it first and see what is likely to happen.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Test ideas first: a change can be tried in the model before committing to it, and that is faster, safer and cheaper than a real trial.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🧪",
+                    "title": "Test ideas first",
+                    "text": "Try a change in the model: faster, safer and cheaper than for real.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Predict: running the model shows what is likely to happen (a population growing, a virus spreading), so decisions are better informed.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🧪",
+                    "title": "Test ideas first",
+                    "text": "Try a change in the model: faster, safer and cheaper than for real.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔮",
+                    "title": "Predict",
+                    "text": "See what is likely to happen, e.g. how fast a virus spreads.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Other benefits: it helps people understand and discuss a complex system, and it can solve problems too big or complex to work out by hand.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🧪",
+                    "title": "Test ideas first",
+                    "text": "Try a change in the model: faster, safer and cheaper than for real.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔮",
+                    "title": "Predict",
+                    "text": "See what is likely to happen, e.g. how fast a virus spreads.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧠",
+                    "title": "Understand",
+                    "text": "Helps people see and discuss a complex system.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧮",
+                    "title": "Big problems",
+                    "text": "Solves problems too big or complex to work out by hand.",
+                    "tone": "good"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -1569,32 +2255,463 @@
           "idea": {
             "title": "Agent-based models",
             "text": "An agent-based model simulates many individual agents (here, people), each with its own characteristics and simple rules for how it behaves and interacts. The pattern for the whole population, such as the curve of an epidemic, emerges from those interactions.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "h": 200,
+              "nodes": [
+                {
+                  "id": "p1",
+                  "kind": "node",
+                  "name": "🧑",
+                  "label": "agent",
+                  "x": 5,
+                  "y": 50
+                },
+                {
+                  "id": "p2",
+                  "kind": "node",
+                  "name": "🧑",
+                  "label": "agent",
+                  "x": 30,
+                  "y": 10
+                },
+                {
+                  "id": "p3",
+                  "kind": "node",
+                  "name": "🧑",
+                  "label": "agent",
+                  "x": 55,
+                  "y": 50
+                },
+                {
+                  "id": "p4",
+                  "kind": "node",
+                  "name": "🧑",
+                  "label": "agent",
+                  "x": 80,
+                  "y": 10
+                },
+                {
+                  "id": "p5",
+                  "kind": "node",
+                  "name": "🧑",
+                  "label": "agent",
+                  "x": 98,
+                  "y": 50
+                }
+              ],
+              "links": [
+                [
+                  "p1",
+                  "p2"
+                ],
+                [
+                  "p2",
+                  "p3"
+                ],
+                [
+                  "p3",
+                  "p4"
+                ],
+                [
+                  "p4",
+                  "p5"
+                ]
+              ],
+              "send": [
+                {
+                  "path": [
+                    "p1",
+                    "p2"
+                  ],
+                  "label": "virus",
+                  "c": "pink"
+                },
+                {
+                  "path": [
+                    "p2",
+                    "p3"
+                  ],
+                  "label": "virus",
+                  "c": "pink"
+                }
+              ],
+              "hl": [
+                "p1",
+                "p2",
+                "p3"
+              ],
+              "cap": "Each agent follows simple rules; the pattern for everyone emerges"
+            }
           },
           "steps": [
             {
               "say": "Model the people: each agent is one person, with a profile (age, health conditions, household, job) and rules for who they meet and how the virus passes between them.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 220,
+                "nodes": [
+                  {
+                    "id": "a1",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Nurse, 34",
+                    "x": 4,
+                    "y": 5
+                  },
+                  {
+                    "id": "a2",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "72, asthma",
+                    "x": 35,
+                    "y": 5
+                  },
+                  {
+                    "id": "a3",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Student, 16",
+                    "x": 66,
+                    "y": 5
+                  },
+                  {
+                    "id": "a4",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Teacher, 45",
+                    "x": 96,
+                    "y": 5
+                  },
+                  {
+                    "id": "a5",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Child, 8",
+                    "x": 4,
+                    "y": 80
+                  },
+                  {
+                    "id": "a6",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Shop worker",
+                    "x": 50,
+                    "y": 80
+                  },
+                  {
+                    "id": "a7",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Retired, 80",
+                    "x": 96,
+                    "y": 80
+                  }
+                ],
+                "links": [
+                  [
+                    "a1",
+                    "a2"
+                  ],
+                  [
+                    "a2",
+                    "a3"
+                  ],
+                  [
+                    "a3",
+                    "a4"
+                  ],
+                  [
+                    "a5",
+                    "a6"
+                  ],
+                  [
+                    "a6",
+                    "a7"
+                  ],
+                  [
+                    "a1",
+                    "a6"
+                  ],
+                  [
+                    "a4",
+                    "a6"
+                  ]
+                ],
+                "cap": "Each agent: one person with a profile and rules for who they meet"
+              }
             },
             {
               "say": "Run the model and the spread of the virus through the whole population emerges: infections, hospital cases and deaths over time.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 220,
+                "nodes": [
+                  {
+                    "id": "a1",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Nurse, 34",
+                    "x": 4,
+                    "y": 5
+                  },
+                  {
+                    "id": "a2",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "72, asthma",
+                    "x": 35,
+                    "y": 5
+                  },
+                  {
+                    "id": "a3",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Student, 16",
+                    "x": 66,
+                    "y": 5
+                  },
+                  {
+                    "id": "a4",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Teacher, 45",
+                    "x": 96,
+                    "y": 5
+                  },
+                  {
+                    "id": "a5",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Child, 8",
+                    "x": 4,
+                    "y": 80
+                  },
+                  {
+                    "id": "a6",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Shop worker",
+                    "x": 50,
+                    "y": 80
+                  },
+                  {
+                    "id": "a7",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Retired, 80",
+                    "x": 96,
+                    "y": 80
+                  }
+                ],
+                "links": [
+                  [
+                    "a1",
+                    "a2"
+                  ],
+                  [
+                    "a2",
+                    "a3"
+                  ],
+                  [
+                    "a3",
+                    "a4"
+                  ],
+                  [
+                    "a5",
+                    "a6"
+                  ],
+                  [
+                    "a6",
+                    "a7"
+                  ],
+                  [
+                    "a1",
+                    "a6"
+                  ],
+                  [
+                    "a4",
+                    "a6"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "a3",
+                      "a4"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "a3",
+                      "a2"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "a4",
+                      "a6"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "a6",
+                      "a5"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  },
+                  {
+                    "path": [
+                      "a6",
+                      "a7"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  }
+                ],
+                "hl": [
+                  "a3",
+                  "a4",
+                  "a2",
+                  "a6",
+                  "a5",
+                  "a7"
+                ],
+                "cap": "Run it: the spread through the population emerges"
+              }
             },
             {
               "say": "Change the rules to test a policy: fewer contacts for a lockdown, a lower chance of infection for masks and social distancing, closing schools, stopping foreign travel.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 220,
+                "nodes": [
+                  {
+                    "id": "a1",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Nurse, 34",
+                    "x": 4,
+                    "y": 5
+                  },
+                  {
+                    "id": "a2",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "72, asthma",
+                    "x": 35,
+                    "y": 5
+                  },
+                  {
+                    "id": "a3",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Student, 16",
+                    "x": 66,
+                    "y": 5
+                  },
+                  {
+                    "id": "a4",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Teacher, 45",
+                    "x": 96,
+                    "y": 5
+                  },
+                  {
+                    "id": "a5",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Child, 8",
+                    "x": 4,
+                    "y": 80
+                  },
+                  {
+                    "id": "a6",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Shop worker",
+                    "x": 50,
+                    "y": 80
+                  },
+                  {
+                    "id": "a7",
+                    "kind": "node",
+                    "name": "🧑",
+                    "label": "Retired, 80",
+                    "x": 96,
+                    "y": 80
+                  }
+                ],
+                "links": [
+                  [
+                    "a2",
+                    "a3"
+                  ],
+                  [
+                    "a6",
+                    "a7"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "a3",
+                      "a2"
+                    ],
+                    "label": "virus",
+                    "c": "pink"
+                  }
+                ],
+                "hl": [
+                  "a3",
+                  "a2"
+                ],
+                "cap": "Lockdown rule: fewer contacts, so fewer infections"
+              }
             },
             {
               "say": "Compare the predicted outcomes of each scenario, so the government can choose restrictions (such as the levels 1-5) that keep hospitals from being overwhelmed, before trying them for real.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🏥",
+                    "title": "No restrictions",
+                    "text": "Predicted: fast spread, hospitals overwhelmed.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "😷",
+                    "title": "Masks, distancing",
+                    "text": "Predicted: slower spread.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🏠",
+                    "title": "Lockdown",
+                    "text": "Predicted: fewest infections.",
+                    "tone": "good"
+                  }
+                ],
+                "cap": "Compare the predictions, then choose the restrictions (levels 1–5)"
+              }
             }
           ],
           "tip": "Cover both halves: what the agents and their rules are, and how the predictions for different scenarios guide decisions such as lockdowns."
@@ -1658,26 +2775,170 @@
           "idea": {
             "title": "Data that runs a business",
             "text": "Every business keeps records: customers, bookings, payments, stock. An information system is the software that holds those records and turns them into useful information, so everyday jobs happen faster and with fewer mistakes.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "👥",
+                  "title": "Customers",
+                  "text": "Who they are."
+                },
+                {
+                  "icon": "📅",
+                  "title": "Bookings",
+                  "text": "Who, what, when."
+                },
+                {
+                  "icon": "💶",
+                  "title": "Payments",
+                  "text": "What was paid."
+                },
+                {
+                  "icon": "📦",
+                  "title": "Stock",
+                  "text": "What is in."
+                }
+              ],
+              "cols": 4,
+              "cap": "Records an information system turns into useful information"
+            }
           },
           "steps": [
             {
               "say": "Say what it is: software that collects, stores, organises and analyses a business's data.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "type": "io",
+                    "text": "Collect the data"
+                  },
+                  {
+                    "id": "n1",
+                    "type": "process",
+                    "text": "Store and organise"
+                  },
+                  {
+                    "id": "n2",
+                    "type": "process",
+                    "text": "Analyse it"
+                  }
+                ],
+                "edges": [
+                  [
+                    "n0",
+                    "n1"
+                  ],
+                  [
+                    "n1",
+                    "n2"
+                  ]
+                ],
+                "hl": "n2",
+                "path": [
+                  "n0",
+                  "n1",
+                  "n2"
+                ],
+                "cap": "Software for a business's data"
+              }
             },
             {
               "say": "Say what it is for: it streamlines the day-to-day running of the business and helps the owners make decisions.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "type": "io",
+                    "text": "Collect the data"
+                  },
+                  {
+                    "id": "n1",
+                    "type": "process",
+                    "text": "Store and organise"
+                  },
+                  {
+                    "id": "n2",
+                    "type": "process",
+                    "text": "Analyse it"
+                  },
+                  {
+                    "id": "n3",
+                    "type": "io",
+                    "text": "Smoother running"
+                  }
+                ],
+                "edges": [
+                  [
+                    "n0",
+                    "n1"
+                  ],
+                  [
+                    "n1",
+                    "n2"
+                  ],
+                  [
+                    "n2",
+                    "n3"
+                  ]
+                ],
+                "hl": "n3",
+                "path": [
+                  "n0",
+                  "n1",
+                  "n2",
+                  "n3"
+                ],
+                "cap": "Day-to-day jobs run faster, and better decisions"
+              }
             },
             {
               "say": "For K-9 Kennels it could be a booking system with a database of the dogs, their owners and the staff.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "OWNERS",
+                    "cols": [
+                      "owner_id",
+                      "name"
+                    ],
+                    "pk": "owner_id",
+                    "rows": []
+                  },
+                  {
+                    "name": "DOGS",
+                    "cols": [
+                      "dog_id",
+                      "name",
+                      "owner_id"
+                    ],
+                    "pk": "dog_id",
+                    "fk": {
+                      "owner_id": "OWNERS"
+                    },
+                    "rows": []
+                  },
+                  {
+                    "name": "STAFF",
+                    "cols": [
+                      "staff_id",
+                      "name"
+                    ],
+                    "pk": "staff_id",
+                    "rows": []
+                  }
+                ],
+                "cap": "K-9 Kennels: a booking system with a database"
+              }
             }
           ],
           "tip": "Give both halves, what it does (organises and analyses data) and why (runs the business more smoothly), for 2 marks."
@@ -1756,19 +3017,102 @@
               "say": "Think of the kennels' daily jobs: taking bookings and payments, keeping records of each dog and owner, planning staff.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📅",
+                    "title": "Bookings",
+                    "text": "Boarding, grooming, training."
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payments",
+                    "text": "Taken for each booking."
+                  },
+                  {
+                    "icon": "🐕",
+                    "title": "Records",
+                    "text": "Each dog and its owner."
+                  },
+                  {
+                    "icon": "👥",
+                    "title": "Staff",
+                    "text": "Who works when."
+                  }
+                ],
+                "cols": 4,
+                "cap": "K-9 Kennels' daily jobs"
+              }
             },
             {
               "say": "Example 1: bookings and payments handled automatically and online, at any hour, saving staff time.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📅",
+                    "title": "Bookings",
+                    "text": "Online, at any hour: handled automatically.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payments",
+                    "text": "Paid online with the booking: saves staff time.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🐕",
+                    "title": "Records",
+                    "text": "Each dog and its owner."
+                  },
+                  {
+                    "icon": "👥",
+                    "title": "Staff",
+                    "text": "Who works when."
+                  }
+                ],
+                "cols": 4,
+                "cap": "Example 1: automatic online bookings and payments"
+              }
             },
             {
               "say": "Example 2: the records produce reports (busiest months, most popular services) that help John and Mary plan.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📅",
+                    "title": "Bookings",
+                    "text": "Online, at any hour: handled automatically.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payments",
+                    "text": "Paid online with the booking: saves staff time.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📊",
+                    "title": "Reports",
+                    "text": "Busiest months, top services: to plan.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "👥",
+                    "title": "Staff",
+                    "text": "Who works when."
+                  }
+                ],
+                "cols": 4,
+                "cap": "Example 2: reports for planning"
+              }
             }
           ],
           "tip": "Make each example specific to K-9 Kennels and different from the other."
@@ -1967,32 +3311,140 @@
           "idea": {
             "title": "Stakeholders",
             "text": "A stakeholder is anyone who affects or is affected by a system: the client who pays for it, the people who will use it and the team who build it. Each has a different role, and the developers must keep all of them in mind.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "💼",
+                  "title": "Client",
+                  "text": "Pays for the system and says what it must do."
+                },
+                {
+                  "icon": "👥",
+                  "title": "Users",
+                  "text": "Will use it every day."
+                },
+                {
+                  "icon": "🛠️",
+                  "title": "Developers",
+                  "text": "Design, build and test it."
+                }
+              ],
+              "cols": 3
+            }
           },
           "steps": [
             {
               "say": "Stakeholder 1: John and Mary (K-9 Kennels). Role: the client and project sponsor, who pay for the system, set what it must do and approve it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💼",
+                    "title": "John and Mary",
+                    "text": "Client and project sponsor: pay for it, say what it must do, approve it.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Stakeholder 2: the dog owners (customers). Role: end-users, who will book and pay through the system.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💼",
+                    "title": "John and Mary",
+                    "text": "Client and project sponsor: pay for it, say what it must do, approve it.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🐕",
+                    "title": "Dog owners",
+                    "text": "End-users: book and pay for boarding, grooming and training.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Other answers: the kennel staff (users who manage bookings and records), or someone in the software company such as the project manager, analyst, programmer or tester.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💼",
+                    "title": "John and Mary",
+                    "text": "Client and project sponsor: pay for it, say what it must do, approve it.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🐕",
+                    "title": "Dog owners",
+                    "text": "End-users: book and pay for boarding, grooming and training.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🧑‍💼",
+                    "title": "Kennel staff",
+                    "text": "Users who manage the bookings and records."
+                  },
+                  {
+                    "icon": "🛠️",
+                    "title": "Software company",
+                    "text": "Project manager, analyst, programmer, tester: build it."
+                  }
+                ],
+                "cols": 2,
+                "cap": "Other stakeholders"
+              }
             },
             {
               "say": "Describe each role fully: what that person does in the project or with the system.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💼",
+                    "title": "John and Mary",
+                    "text": "Client and project sponsor: pay for it, say what it must do, approve it.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🐕",
+                    "title": "Dog owners",
+                    "text": "End-users: book and pay for boarding, grooming and training.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🧑‍💼",
+                    "title": "Kennel staff",
+                    "text": "Users who manage the bookings and records."
+                  },
+                  {
+                    "icon": "🛠️",
+                    "title": "Software company",
+                    "text": "Project manager, analyst, programmer, tester: build it."
+                  }
+                ],
+                "cols": 2,
+                "hl": [
+                  0,
+                  1
+                ],
+                "cap": "Say what each one does, not just the title"
+              }
             }
           ],
           "tip": "A clear description of each role earns 2 marks, a vague one 1: say what they do, not just their title."
@@ -2077,26 +3529,88 @@
           "idea": {
             "title": "The first meeting",
             "text": "At the start of a project the developers mostly listen: how the business works now, what it needs, what it can spend and when it needs the system. This is the analysis stage of the software development lifecycle.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "stages": [
+                "Analysis",
+                "Planning",
+                "Design",
+                "Development",
+                "Testing",
+                "Maintenance"
+              ],
+              "at": 0,
+              "centre": "The first meeting"
+            }
           },
           "steps": [
             {
               "say": "The first meeting is about understanding the job before any design starts.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📋",
+                    "title": "First meeting",
+                    "text": "Understand the job before any design starts."
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Topic 1: the requirements: what the system must do for John, Mary and their customers (bookings, payments, dog records).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📋",
+                    "title": "First meeting",
+                    "text": "Understand the job before any design starts."
+                  },
+                  {
+                    "icon": "✅",
+                    "title": "Requirements",
+                    "text": "What it must do: online bookings, payments, a record of each dog.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Topic 1"
+              }
             },
             {
               "say": "Topic 2: the plan: the budget and whether the project is feasible, the schedule and milestones, and the contract.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📋",
+                    "title": "First meeting",
+                    "text": "Understand the job before any design starts."
+                  },
+                  {
+                    "icon": "✅",
+                    "title": "Requirements",
+                    "text": "What it must do: online bookings, payments, a record of each dog.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "The plan",
+                    "text": "Budget and feasibility, schedule and milestones, the contract.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Topic 2"
+              }
             }
           ],
           "tip": "Outline each topic in a sentence, what will be discussed and why, not just one word."
@@ -2347,32 +3861,126 @@
           "idea": {
             "title": "Web app or mobile app",
             "text": "A web application runs in a browser, so one version works on every device and nothing needs installing. A mobile app is installed on the phone, so it can run faster, work offline and send notifications, but it has to be built for each platform.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "",
+                "Web app",
+                "Mobile app"
+              ],
+              "rows": [
+                [
+                  "Runs",
+                  "in a browser",
+                  "installed on the phone"
+                ],
+                [
+                  "Versions",
+                  "one for every device",
+                  "one per platform"
+                ],
+                [
+                  "Extras",
+                  "nothing to install",
+                  "faster, offline, notifications"
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "Either choice is fine: the marks are for the reasons, so pick the one you can justify best.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🌐",
+                    "title": "Web app",
+                    "text": "Runs in a browser."
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "Mobile app",
+                    "text": "Installed on the phone."
+                  }
+                ],
+                "cols": 2,
+                "cap": "Either choice: the 4 marks are for the reasons"
+              }
             },
             {
               "say": "For a web app: it works on any device with a browser, needs no download, is cheaper to build and update, and is found by search engines.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🌐",
+                    "title": "Web app",
+                    "text": "Any device with a browser, no download, cheaper to build and update, found by search engines.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "Mobile app",
+                    "text": "Installed on the phone."
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "For a mobile app: it runs faster and more smoothly, can send push notifications ('Your dog's grooming is booked') and works offline.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🌐",
+                    "title": "Web app",
+                    "text": "Any device with a browser, no download, cheaper to build and update, found by search engines.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "Mobile app",
+                    "text": "Faster and smoother, push notifications ('Your dog's grooming is booked'), works offline.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Explain each reason, saying how it helps K-9 Kennels or its customers, for the full 2 marks.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🌐",
+                    "title": "Choice: web app",
+                    "text": "Two reasons, each explained.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "1️⃣",
+                    "title": "Any device",
+                    "text": "Phone, tablet or laptop with a browser, no download: more customers can book."
+                  },
+                  {
+                    "icon": "2️⃣",
+                    "title": "Cheaper",
+                    "text": "One version works everywhere, not separate iPhone and Android apps."
+                  }
+                ],
+                "cols": 3
+              }
             }
           ],
           "tip": "Two reasons that support your choice, each explained: 'it's cheaper' on its own is a fair answer, 1 mark."
@@ -2452,32 +4060,120 @@
           "idea": {
             "title": "Waterfall or agile",
             "text": "Waterfall finishes each stage (analysis, design, build, test) before starting the next, and suits projects whose requirements are fixed. Agile builds the system in short cycles, showing the client a working piece each time, and suits projects whose requirements will change.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "",
+                "Waterfall",
+                "Agile"
+              ],
+              "rows": [
+                [
+                  "Stages",
+                  "each finished before the next",
+                  "short cycles, repeated"
+                ],
+                [
+                  "Client sees",
+                  "the finished system",
+                  "a working piece each cycle"
+                ],
+                [
+                  "Suits",
+                  "fixed requirements",
+                  "changing requirements"
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "A software development process, such as waterfall, agile or iterative, sets the order of the work and when the client sees it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "linear": true,
+                "stages": [
+                  "Analysis",
+                  "Design",
+                  "Build",
+                  "Test",
+                  "Deliver"
+                ],
+                "at": 0,
+                "cap": "Waterfall: the order of the work, and the client sees it at the end"
+              }
             },
             {
               "say": "The right one gives a clear plan of the task ahead, so time and cost can be estimated better.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📐",
+                    "title": "Clear plan",
+                    "text": "A clear task ahead: better estimates of time and cost.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "It keeps the client informed and lets problems be found early, while there is still time to adjust.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📐",
+                    "title": "Clear plan",
+                    "text": "A clear task ahead: better estimates of time and cost.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "💬",
+                    "title": "Client informed",
+                    "text": "Problems found early, while there is time to adjust.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "The result is a stable system that does what the client needs. Explain a few of these points, linked together, for 3 marks.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📐",
+                    "title": "Clear plan",
+                    "text": "A clear task ahead: better estimates of time and cost.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "💬",
+                    "title": "Client informed",
+                    "text": "Problems found early, while there is time to adjust.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "✅",
+                    "title": "Stable system",
+                    "text": "It does what the client needs.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3,
+                "cap": "Several linked reasons for 3 marks"
+              }
             }
           ],
           "tip": "One reason alone is a 'fair' answer, 1 mark: give several linked reasons (estimates, quality, client kept informed, problems found early)."
@@ -2496,32 +4192,160 @@
           "idea": {
             "title": "Wireframes",
             "text": "A wireframe is a low-fidelity sketch of a page: boxes and labels showing where each element goes and what it does, drawn before any real design or code. It lets the client agree the layout quickly and cheaply.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "⬜",
+                  "title": "Plain boxes",
+                  "text": "Each element is a labelled box: no colours or real photos."
+                },
+                {
+                  "icon": "➡️",
+                  "title": "Notes",
+                  "text": "An arrow from each element to a note on what it does."
+                },
+                {
+                  "icon": "💬",
+                  "title": "Agree early",
+                  "text": "The client agrees the layout quickly and cheaply."
+                }
+              ],
+              "cols": 3
+            }
           },
           "steps": [
             {
               "say": "A wireframe is a plain box sketch of the page's layout: no colours or real photos, just labelled boxes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "shop.html",
+                "items": [
+                  [
+                    "h2",
+                    "[ header ]"
+                  ],
+                  [
+                    "img",
+                    "[ item ]"
+                  ],
+                  [
+                    "p",
+                    "[ footer ]"
+                  ]
+                ],
+                "cap": "Just labelled boxes for the layout"
+              }
             },
             {
               "say": "Draw a header with the business name or logo, a navigation bar and a cart icon that links to the checkout page.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "shop.html",
+                "items": [
+                  [
+                    "h1",
+                    "K-9 Kennels"
+                  ],
+                  [
+                    "a",
+                    "Home · Services · Shop      🛒 Cart (2) → checkout page"
+                  ]
+                ],
+                "hl": [
+                  1
+                ],
+                "cap": "Header, navigation and a cart icon"
+              }
             },
             {
               "say": "Draw a grid of items: each has an image box (a box with an X), a name, a short description, a price and an 'Add to Cart' button.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "shop.html",
+                "items": [
+                  [
+                    "h1",
+                    "K-9 Kennels"
+                  ],
+                  [
+                    "a",
+                    "Home · Services · Shop      🛒 Cart (2) → checkout page"
+                  ],
+                  [
+                    "img",
+                    "Dog bed · short description · €40"
+                  ],
+                  [
+                    "button",
+                    "Add to Cart"
+                  ],
+                  [
+                    "img",
+                    "Lead · short description · €12"
+                  ],
+                  [
+                    "button",
+                    "Add to Cart"
+                  ]
+                ],
+                "hl": [
+                  2,
+                  3
+                ],
+                "cap": "Each item: image, name, description, price, Add to Cart"
+              }
             },
             {
               "say": "Annotate: draw an arrow to each element with a note on its purpose, and keep the layout neat and lined up.",
               "math": [],
               "code": "+-----------------------------------------------+\n| LOGO    Home  Services  Shop      [Cart (2)]  |  <- cart: link to checkout\n+-----------------------------------------------+\n|  [   X   ]      [   X   ]      [   X   ]      |  <- image of each item\n|  Dog bed        Lead           Shampoo        |  <- name and description\n|  €40            €12            €8             |  <- price\n|  [Add to Cart]  [Add to Cart]  [Add to Cart]  |  <- adds the item to the cart\n+-----------------------------------------------+\n|  Contact us  |  Opening hours  |  Find us     |  <- footer\n+-----------------------------------------------+",
-              "vis": null,
+              "vis": {
+                "t": "browser",
+                "url": "shop.html",
+                "items": [
+                  [
+                    "h1",
+                    "K-9 Kennels"
+                  ],
+                  [
+                    "a",
+                    "Home · Services · Shop      🛒 Cart (2) → checkout page"
+                  ],
+                  [
+                    "img",
+                    "Dog bed · short description · €40"
+                  ],
+                  [
+                    "button",
+                    "Add to Cart"
+                  ],
+                  [
+                    "img",
+                    "Lead · short description · €12"
+                  ],
+                  [
+                    "button",
+                    "Add to Cart"
+                  ],
+                  [
+                    "p",
+                    "Contact us · Opening hours · Find us"
+                  ]
+                ],
+                "hl": [
+                  1,
+                  2,
+                  3
+                ],
+                "cap": "Marked: item and description, Add to Cart, link to checkout"
+              },
               "codeHl": [
                 2,
                 4,
@@ -2630,26 +4454,120 @@
           "idea": {
             "title": "User-centred design",
             "text": "In user-centred design the users are involved at every stage: their needs shape the design, and they try it out and give feedback. The aim is a system they find easy, quick and pleasant to use.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "stages": [
+                "Understand users",
+                "Design",
+                "Users try it",
+                "Feedback"
+              ],
+              "at": 2,
+              "centre": "Users involved at every stage"
+            }
           },
           "steps": [
             {
               "say": "User-centred design means designing around the people who will use the system, and involving them throughout.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "👥",
+                    "title": "User-centred",
+                    "text": "Designed around the people who will use it, involving them throughout."
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "Choose features that make the site easy to use: a consistent layout and navigation, good contrast, clear fonts, white space, responsive design.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "👥",
+                    "title": "User-centred",
+                    "text": "Designed around the people who will use it, involving them throughout."
+                  },
+                  {
+                    "icon": "🧭",
+                    "title": "Consistent layout",
+                    "text": "Menu at the top of every page."
+                  },
+                  {
+                    "icon": "🌗",
+                    "title": "Good contrast",
+                    "text": "Dark text on a light background."
+                  },
+                  {
+                    "icon": "🔤",
+                    "title": "Clear fonts",
+                    "text": "Large, plain fonts."
+                  },
+                  {
+                    "icon": "⬜",
+                    "title": "White space",
+                    "text": "Room around each item, no clutter."
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "Responsive",
+                    "text": "Fits any screen size."
+                  }
+                ],
+                "cols": 3,
+                "cap": "Features that make the site easy to use"
+              }
             },
             {
               "say": "Describe each one: say what it is and how it helps the user.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "👥",
+                    "title": "User-centred",
+                    "text": "Designed around the people who will use it, involving them throughout."
+                  },
+                  {
+                    "icon": "🧭",
+                    "title": "Consistent layout",
+                    "text": "Same menu and footer on every page: customers always know where things are.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🌗",
+                    "title": "Good contrast",
+                    "text": "Dark text on a light background."
+                  },
+                  {
+                    "icon": "🔤",
+                    "title": "Clear fonts",
+                    "text": "Large, plain fonts."
+                  },
+                  {
+                    "icon": "⬜",
+                    "title": "White space",
+                    "text": "Room around each item, no clutter."
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "Responsive",
+                    "text": "Pages rearrange to fit any screen: book on a phone, tablet or laptop.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3,
+                "cap": "Say what it is and how it helps the user"
+              }
             }
           ],
           "tip": "Name the feature and say how it helps the user, e.g. 'good contrast so the text is easy to read'."
@@ -2710,26 +4628,143 @@
           "idea": {
             "title": "Sketch v working model",
             "text": "A wireframe is like an architect's floor plan: it shows where everything goes. A prototype is like a show house: a cut-down version you can actually walk around and try.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "📐",
+                  "title": "Wireframe = floor plan",
+                  "text": "Shows where everything goes."
+                },
+                {
+                  "icon": "🏠",
+                  "title": "Prototype = show house",
+                  "text": "A cut-down version you can walk around and try."
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "Picture each one: a wireframe is a quick box sketch of a page; a prototype is a cut-down working version of the system.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Wireframe",
+                  "Prototype"
+                ],
+                "rows": [
+                  [
+                    "What it is",
+                    "a box sketch of a page",
+                    "a cut-down working version"
+                  ]
+                ]
+              }
             },
             {
               "say": "Compare them on one thing at a time: detail (low v high fidelity), whether it works (static v clickable), stage (design v build), cost (cheap v costly).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Wireframe",
+                  "Prototype"
+                ],
+                "rows": [
+                  [
+                    "What it is",
+                    "a box sketch of a page",
+                    "a cut-down working version"
+                  ],
+                  [
+                    "Detail",
+                    "low fidelity",
+                    "high fidelity"
+                  ],
+                  [
+                    "Works?",
+                    "static",
+                    "clickable"
+                  ],
+                  [
+                    "Stage",
+                    "design",
+                    "build"
+                  ],
+                  [
+                    "Cost",
+                    "cheap, quick",
+                    "costs more"
+                  ]
+                ],
+                "cap": "Compare one thing at a time"
+              }
             },
             {
               "say": "Write each difference as 'a wireframe …, whereas a prototype …'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Wireframe",
+                  "Prototype"
+                ],
+                "rows": [
+                  [
+                    "What it is",
+                    "a box sketch of a page",
+                    "a cut-down working version"
+                  ],
+                  [
+                    "Detail",
+                    "low fidelity",
+                    "high fidelity"
+                  ],
+                  [
+                    "Works?",
+                    "static",
+                    "clickable"
+                  ],
+                  [
+                    "Stage",
+                    "design",
+                    "build"
+                  ],
+                  [
+                    "Cost",
+                    "cheap, quick",
+                    "costs more"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "cap": "A wireframe is low fidelity, whereas a prototype is high fidelity"
+              }
             }
           ],
           "tip": "Each difference must say something about both: 'a wireframe is cheap' alone doesn't say how a prototype differs."
@@ -2810,32 +4845,198 @@
           "idea": {
             "title": "Matching data to a type",
             "text": "Choose the type from what the data is and what you do with it: text is a string, a whole number you count or calculate with is an integer, and a yes/no answer is a Boolean.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Data",
+                "Type"
+              ],
+              "rows": [
+                [
+                  "text",
+                  "string"
+                ],
+                [
+                  "a whole number you count or calculate with",
+                  "integer"
+                ],
+                [
+                  "a yes/no answer",
+                  "Boolean"
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "Picture a checkout form: boxes for name and address, a quantity, card details, and tick boxes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "checkout.html",
+                "items": [
+                  [
+                    "h1",
+                    "Checkout"
+                  ],
+                  [
+                    "input",
+                    "Name:"
+                  ],
+                  [
+                    "input",
+                    "Delivery address:"
+                  ],
+                  [
+                    "input",
+                    "Quantity:"
+                  ],
+                  [
+                    "input",
+                    "Card number:"
+                  ],
+                  [
+                    "check",
+                    "I accept the terms and conditions"
+                  ],
+                  [
+                    "button",
+                    "Place order"
+                  ]
+                ],
+                "cap": "The checkout form"
+              }
             },
             {
               "say": "String: any text, e.g. the customer's name or delivery address.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "checkout.html",
+                "items": [
+                  [
+                    "h1",
+                    "Checkout"
+                  ],
+                  [
+                    "input",
+                    "Name:"
+                  ],
+                  [
+                    "input",
+                    "Delivery address:"
+                  ],
+                  [
+                    "input",
+                    "Quantity:"
+                  ],
+                  [
+                    "input",
+                    "Card number:"
+                  ],
+                  [
+                    "check",
+                    "I accept the terms and conditions"
+                  ],
+                  [
+                    "button",
+                    "Place order"
+                  ]
+                ],
+                "hl": [
+                  1,
+                  2
+                ],
+                "cap": "String: text, e.g. the name and the address"
+              }
             },
             {
               "say": "Integer: a whole number you count or calculate with, e.g. the quantity of each item ordered.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "checkout.html",
+                "items": [
+                  [
+                    "h1",
+                    "Checkout"
+                  ],
+                  [
+                    "input",
+                    "Name:"
+                  ],
+                  [
+                    "input",
+                    "Delivery address:"
+                  ],
+                  [
+                    "input",
+                    "Quantity:"
+                  ],
+                  [
+                    "input",
+                    "Card number:"
+                  ],
+                  [
+                    "check",
+                    "I accept the terms and conditions"
+                  ],
+                  [
+                    "button",
+                    "Place order"
+                  ]
+                ],
+                "hl": [
+                  3
+                ],
+                "cap": "Integer: the quantity, a whole number you count"
+              }
             },
             {
               "say": "Boolean: a yes/no (True/False) choice, e.g. the tick box 'I accept the terms and conditions'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "checkout.html",
+                "items": [
+                  [
+                    "h1",
+                    "Checkout"
+                  ],
+                  [
+                    "input",
+                    "Name:"
+                  ],
+                  [
+                    "input",
+                    "Delivery address:"
+                  ],
+                  [
+                    "input",
+                    "Quantity:"
+                  ],
+                  [
+                    "input",
+                    "Card number:"
+                  ],
+                  [
+                    "check",
+                    "I accept the terms and conditions"
+                  ],
+                  [
+                    "button",
+                    "Place order"
+                  ]
+                ],
+                "hl": [
+                  5
+                ],
+                "cap": "Boolean: ticked or not, True or False"
+              }
             }
           ],
           "tip": "The scheme also took card number, CCV and phone number as integers, but the quantity ordered is the safest integer to give."
@@ -3002,32 +5203,120 @@
           "idea": {
             "title": "The software development lifecycle",
             "text": "The SDLC is the series of stages a software project goes through: analyse what is needed, plan, design, build, test, then maintain it, and round again for the next version. Following it means nothing important is skipped.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "stages": [
+                "Analysis",
+                "Planning",
+                "Design",
+                "Development",
+                "Testing",
+                "Maintenance"
+              ],
+              "centre": "Round again for the next version"
+            }
           },
           "steps": [
             {
               "say": "Look at Figure 7: the SDLC splits a project into stages done in order, from analysis to maintenance.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cycle",
+                "stages": [
+                  "1 Analysis",
+                  "2 Planning",
+                  "3 Design",
+                  "4 Development",
+                  "5 Testing",
+                  "6 Maintenance"
+                ],
+                "at": 5,
+                "done": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "cap": "Figure 7: stages done in order, analysis to maintenance"
+              }
             },
             {
               "say": "Reason 1: a structured approach: each stage has a clear job, so a big, complex project becomes manageable.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧱",
+                    "title": "Structured",
+                    "text": "Each stage has a clear job: a big, complex project becomes manageable.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Reason 1"
+              }
             },
             {
               "say": "Reason 2: control: with every stage planned, the project is less likely to go over budget or miss its deadline.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧱",
+                    "title": "Structured",
+                    "text": "Each stage has a clear job: a big, complex project becomes manageable.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Control",
+                    "text": "Every stage planned: less likely to go over budget or miss the deadline.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Reason 2"
+              }
             },
             {
               "say": "Other reasons: better quality software that meets the users' requirements, better use of staff, and better communication between stakeholders.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧱",
+                    "title": "Structured",
+                    "text": "Each stage has a clear job: a big, complex project becomes manageable.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Control",
+                    "text": "Every stage planned: less likely to go over budget or miss the deadline.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "✅",
+                    "title": "Quality",
+                    "text": "Software that meets the users' requirements."
+                  },
+                  {
+                    "icon": "💬",
+                    "title": "Communication",
+                    "text": "Better use of staff and communication between stakeholders."
+                  }
+                ],
+                "cols": 2,
+                "cap": "Other reasons"
+              }
             }
           ],
           "tip": "Give two different reasons: if both say the same thing, only the better one earns a mark."
@@ -3089,32 +5378,142 @@
           "idea": {
             "title": "What it does v how well",
             "text": "A login page that lets the right person in passes a functional test. Whether it does so in under a second, for ten thousand users at once, and is easy to use, are non-functional questions.",
-            "vis": null
+            "vis": {
+              "t": "browser",
+              "url": "login.html",
+              "items": [
+                [
+                  "h1",
+                  "Log in"
+                ],
+                [
+                  "input",
+                  "Username:"
+                ],
+                [
+                  "input",
+                  "Password:"
+                ],
+                [
+                  "button",
+                  "Log in"
+                ]
+              ],
+              "cap": "Lets the right person in? Functional. In under a second, for 10,000 users? Non-functional."
+            }
           },
           "steps": [
             {
               "say": "Functional testing asks: does it do what it should? Each feature is checked against the requirements: given this input, is the output the expected one?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚙️",
+                    "title": "Functional",
+                    "text": "Does it do what it should? Each feature checked against the requirements: input → expected output.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Non-functional testing asks: how well does it do it? Speed, usability, reliability, security, and how it copes with many users at once.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚙️",
+                    "title": "Functional",
+                    "text": "Does it do what it should? Each feature checked against the requirements: input → expected output.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Non-functional",
+                    "text": "How well does it do it? Speed, usability, reliability, security, many users at once.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Give an example of each: unit or user acceptance testing is functional; performance, stress or security testing is non-functional.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚙️",
+                    "title": "Functional",
+                    "text": "Does it do what it should? Each feature checked against the requirements: input → expected output.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Non-functional",
+                    "text": "How well does it do it? Speed, usability, reliability, security, many users at once.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🧪",
+                    "title": "e.g. functional",
+                    "text": "Unit testing, user acceptance testing."
+                  },
+                  {
+                    "icon": "⏱️",
+                    "title": "e.g. non-functional",
+                    "text": "Performance, stress or security testing."
+                  }
+                ],
+                "cols": 2,
+                "cap": "An example of each"
+              }
             },
             {
               "say": "Write it as a contrast: 'functional testing checks …, whereas non-functional testing checks …'.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚙️",
+                    "title": "Functional",
+                    "text": "Does it do what it should? Each feature checked against the requirements: input → expected output.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Non-functional",
+                    "text": "How well does it do it? Speed, usability, reliability, security, many users at once.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🧪",
+                    "title": "e.g. functional",
+                    "text": "Unit testing, user acceptance testing."
+                  },
+                  {
+                    "icon": "⏱️",
+                    "title": "e.g. non-functional",
+                    "text": "Performance, stress or security testing."
+                  }
+                ],
+                "cols": 2,
+                "hl": [
+                  0,
+                  1
+                ],
+                "cap": "Functional checks what it does, whereas non-functional checks how well"
+              }
             }
           ],
           "tip": "'Distinguish' means describe both and show how they differ, ideally with an example of each, for 4 marks."
@@ -3221,32 +5620,112 @@
           "idea": {
             "title": "Unit versus system testing",
             "text": "A unit test checks one small part (a function or feature) in isolation, usually early and by the developer. A system test checks the complete, integrated application, end to end, against its requirements.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "u",
+                  "type": "process",
+                  "text": "Unit test: one part"
+                },
+                {
+                  "id": "s",
+                  "type": "process",
+                  "text": "System test: whole app"
+                }
+              ],
+              "edges": [
+                [
+                  "u",
+                  "s"
+                ]
+              ],
+              "cap": "Early, one part by the developer → the complete app, end to end"
+            }
           },
           "steps": [
             {
               "say": "A unit is the smallest piece you can test: one function or feature, tested on its own.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧩",
+                    "title": "Unit test",
+                    "text": "One function or feature, tested on its own.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "A social networking app for teenagers"
+              }
             },
             {
               "say": "So pick one feature of the app, such as uploading a profile picture, and say what you would give it and what result you expect.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧩",
+                    "title": "Unit test",
+                    "text": "Upload profile picture: a JPEG is saved and shown; a text file is rejected with an error.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Say what is put in and what result is expected"
+              }
             },
             {
               "say": "A system test checks the whole app working together, the way its users will use it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧩",
+                    "title": "Unit test",
+                    "text": "Upload profile picture: a JPEG is saved and shown; a text file is rejected with an error.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "System test",
+                    "text": "The whole app working together, the way its users will use it.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "So test something only the complete app can show: thousands of users posting and chatting at once, or that it keeps to privacy and security rules.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧩",
+                    "title": "Unit test",
+                    "text": "Upload profile picture: a JPEG is saved and shown; a text file is rejected with an error.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "System test",
+                    "text": "Thousands of users post and message at once: it stays responsive, every message arrives.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Only the complete app can show this"
+              }
             }
           ],
           "tip": "Make each example concrete: say what is put in and what result is expected."
@@ -3601,32 +6080,162 @@
           "idea": {
             "title": "Universal design",
             "text": "Designing a product so it can be used by as many people as possible, whatever their age, size or ability, without needing a special version.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "👥",
+                  "title": "As many people as possible",
+                  "text": "Whatever their age, size or ability."
+                },
+                {
+                  "icon": "🚫",
+                  "title": "No special version",
+                  "text": "One design that works for everyone."
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "The seven principles: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, size and space for approach and use.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "The seven principles of universal design"
+                ],
+                "rows": [
+                  [
+                    "Equitable use"
+                  ],
+                  [
+                    "Flexibility in use"
+                  ],
+                  [
+                    "Simple and intuitive use"
+                  ],
+                  [
+                    "Perceptible information"
+                  ],
+                  [
+                    "Tolerance for error"
+                  ],
+                  [
+                    "Low physical effort"
+                  ],
+                  [
+                    "Size and space for approach and use"
+                  ]
+                ],
+                "cap": "Name two of them exactly"
+              }
             },
             {
               "say": "Name two of them exactly: that is 1 mark each.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "The seven principles of universal design"
+                ],
+                "rows": [
+                  [
+                    "Equitable use"
+                  ],
+                  [
+                    "Flexibility in use"
+                  ],
+                  [
+                    "Simple and intuitive use"
+                  ],
+                  [
+                    "Perceptible information"
+                  ],
+                  [
+                    "Tolerance for error"
+                  ],
+                  [
+                    "Low physical effort"
+                  ],
+                  [
+                    "Size and space for approach and use"
+                  ]
+                ],
+                "hl": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ],
+                "cap": "1 mark for each one named"
+              }
             },
             {
               "say": "For each, describe a kiosk feature that meets it. Tolerance for error: the customer can review the order, remove items and confirm before paying.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "kiosk: your order",
+                "items": [
+                  [
+                    "h2",
+                    "Review your order"
+                  ],
+                  [
+                    "li",
+                    "Burger meal"
+                  ],
+                  [
+                    "li",
+                    "Large fries"
+                  ],
+                  [
+                    "button",
+                    "✕ Remove item"
+                  ],
+                  [
+                    "button",
+                    "Confirm and pay"
+                  ]
+                ],
+                "hl": [
+                  3,
+                  4
+                ],
+                "cap": "Tolerance for error: a wrong tap is easy to undo"
+              }
             },
             {
               "say": "Size and space for approach and use: screens at a height a wheelchair user or a child can reach, with room to get close.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "↩️",
+                    "title": "Tolerance for error",
+                    "text": "Review the order, remove items and confirm before paying.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "♿",
+                    "title": "Size and space",
+                    "text": "Some screens set lower, with floor space in front: wheelchair users and children can reach every button.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             }
           ],
           "tip": "Tie each explanation to the kiosk itself (its screen, menu and payment), not just a definition of the principle."

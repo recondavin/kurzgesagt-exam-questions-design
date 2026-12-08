@@ -1,0 +1,213 @@
+{
+ "chapter": 9,
+ "cards": [
+  {
+   "id": "2025-Q1::1",
+   "from": "2025-Q1",
+   "q": "a = 5; b = a + 2; b = 10; print(b). What is printed?",
+   "right": "10",
+   "wrong": [
+    "7",
+    "5",
+    "b"
+   ],
+   "why": "b is first 5 + 2 = 7, but b = 10 then replaces it. A variable holds one value at a time, so print(b) shows 10.",
+   "hook": "The last assignment before the print wins.",
+   "keys": [
+    "b = 10 then replaces it"
+   ]
+  },
+  {
+   "id": "2025-Q1::2",
+   "from": "2025-Q1",
+   "q": "a = 20; b = 10; c = a // b; print(c). What is printed?",
+   "right": "2",
+   "wrong": [
+    "2.0",
+    "0",
+    "10"
+   ],
+   "why": "// is whole-number (floor) division: 20 // 10 = 2, a whole number. 20 / 10 would give 2.0, and 20 % 10 gives the remainder, 0.",
+   "hook": "// whole number, / decimal, % remainder.",
+   "keys": [
+    "20 // 10 = 2"
+   ]
+  },
+  {
+   "id": "2025-Q1::3",
+   "from": "2025-Q1",
+   "q": "a = 21; b = 10; print(a % b). What is printed?",
+   "right": "1",
+   "wrong": [
+    "2",
+    "2.1",
+    "11"
+   ],
+   "why": "% gives the remainder after dividing: 21 = 2 × 10 + 1, so 21 % 10 = 1. The 2 is what 21 // 10 would give.",
+   "hook": "% asks: what is left over?",
+   "keys": [
+    "21 = 2 × 10 + 1"
+   ]
+  },
+  {
+   "id": "2025-Q1::4",
+   "from": "2025-Q1",
+   "q": "b = 10; c = 2; print(b == c). What is printed?",
+   "right": "False",
+   "wrong": [
+    "True",
+    "2",
+    "b == c"
+   ],
+   "why": "== compares two values and gives True or False; it does not assign. 10 == 2 is False, so print shows the word False.",
+   "hook": "= puts a value in; == asks a question.",
+   "keys": [
+    "10 == 2 is False"
+   ]
+  },
+  {
+   "id": "2025-Q9:(a):1",
+   "from": "2025-Q9",
+   "q": "Line 1 of a Python program reads: For i in range(1, 21): Why is this a syntax error?",
+   "right": "Keywords must be lowercase: for",
+   "wrong": [
+    "range must start at 0",
+    "The line needs a semicolon at the end",
+    "i must be set to a value before the loop"
+   ],
+   "why": "Python is case-sensitive and its keywords are lowercase, so For is not recognised: it must be for. range(1, 21) and the colon are fine.",
+   "hook": "Python keywords are all lowercase: for, if, elif, else, while.",
+   "keys": [
+    "keywords are lowercase"
+   ]
+  },
+  {
+   "id": "2025-Q9:(a):2",
+   "from": "2025-Q9",
+   "q": "A Python program has a line that is just the word else, with nothing after it. What is the syntax error?",
+   "right": "It needs a colon: else:",
+   "wrong": [
+    "It needs a condition, e.g. else i > 0:",
+    "It must be written as elif",
+    "It needs brackets: else()"
+   ],
+   "why": "else, like if, elif, for and while, must end with a colon. It never has a condition of its own.",
+   "hook": "A line that starts a block ends with a colon.",
+   "keys": [
+    "must end with a colon"
+   ]
+  },
+  {
+   "id": "2025-Q9:(b):1",
+   "from": "2025-Q9",
+   "q": "for i in range(1, 21): if i % 3 == 0 prints Fizz, elif i % 5 == 0 prints Buzz, elif i % 3 == 0 and i % 5 == 0 prints FizzBuzz. What is printed when i is 15?",
+   "right": "Fizz",
+   "wrong": [
+    "FizzBuzz",
+    "Buzz",
+    "Fizz, then FizzBuzz"
+   ],
+   "why": "Only the first true branch runs: 15 % 3 == 0 is true, so it prints Fizz and skips every elif below, including the FizzBuzz test.",
+   "hook": "if/elif: the first true test wins; the rest are skipped.",
+   "keys": [
+    "Only the first true branch runs"
+   ]
+  },
+  {
+   "id": "2025-Q9:(b):2",
+   "from": "2025-Q9",
+   "q": "A FizzBuzz program tests i % 3 == 0, then i % 5 == 0, then i % 3 == 0 and i % 5 == 0, so it never prints FizzBuzz. How should it be fixed?",
+   "right": "Test for both 3 and 5 first",
+   "wrong": [
+    "Change every elif to if",
+    "Use or instead of and",
+    "Test for 5 before testing for 3"
+   ],
+   "why": "Move the test i % 3 == 0 and i % 5 == 0 to the top of the if statement, so 15 is caught before the tests for 3 alone and 5 alone.",
+   "hook": "Put the narrowest test first.",
+   "keys": [
+    "to the top of the if statement"
+   ]
+  },
+  {
+   "id": "2025-Q9:(b):3",
+   "from": "2025-Q9",
+   "q": "A FizzBuzz program runs without crashing, but never prints FizzBuzz when it should. What kind of error is this?",
+   "right": "A logic error",
+   "wrong": [
+    "A syntax error",
+    "A runtime error",
+    "An overflow error"
+   ],
+   "why": "The code is valid and runs, but gives the wrong output: that is a logic error. A syntax error would stop it running at all.",
+   "hook": "Runs but wrong: logic. Won't run: syntax.",
+   "keys": [
+    "gives the wrong output"
+   ]
+  },
+  {
+   "id": "2026-Q1::1",
+   "from": "2026-Q1",
+   "q": "a = 0; b = 7; while b > 0: if b % 2 == 0: a = a + 2; b = b - 2; else: a = a + 1; b = b - 1. What are a and b after the first pass?",
+   "right": "a = 1, b = 6",
+   "wrong": [
+    "a = 2, b = 5",
+    "a = 1, b = 7",
+    "a = 0, b = 6"
+   ],
+   "why": "7 % 2 is 1, not 0, so 7 is odd and the else branch runs: a = 0 + 1 = 1 and b = 7 − 1 = 6.",
+   "hook": "Work out b % 2 first: 0 means even, 1 means odd.",
+   "keys": [
+    "7 % 2 is 1"
+   ]
+  },
+  {
+   "id": "2026-Q1::2",
+   "from": "2026-Q1",
+   "q": "In the loop while b > 0: if b % 2 == 0: a = a + 2; b = b - 2; else: a = a + 1; b = b - 1, a pass starts with a = 1, b = 6. What are a and b after it?",
+   "right": "a = 3, b = 4",
+   "wrong": [
+    "a = 2, b = 5",
+    "a = 3, b = 6",
+    "a = 2, b = 4"
+   ],
+   "why": "6 % 2 is 0, so 6 is even and the if branch runs: a = 1 + 2 = 3 and b = 6 − 2 = 4.",
+   "hook": "Each pass runs one branch, and that branch changes both variables.",
+   "keys": [
+    "6 % 2 is 0"
+   ]
+  },
+  {
+   "id": "2026-Q1::3",
+   "from": "2026-Q1",
+   "q": "a = 0; b = 7; while b > 0: if b % 2 == 0: a = a + 2; b = b - 2; else: a = a + 1; b = b - 1. What are a and b when the loop ends?",
+   "right": "a = 7, b = 0",
+   "wrong": [
+    "a = 5, b = 2",
+    "a = 8, b = −1",
+    "a = 9, b = −2"
+   ],
+   "why": "The passes give (1, 6), (3, 4), (5, 2) and (7, 0). Now b > 0 is false, so the loop stops with a = 7 and b = 0.",
+   "hook": "The test is checked before every pass: stop as soon as it is false.",
+   "keys": [
+    "b > 0 is false"
+   ]
+  },
+  {
+   "id": "2026-Q1::4",
+   "from": "2026-Q1",
+   "q": "a = 0; b = 7; while b > 0: if b % 2 == 0: a = a + 2; b = b - 2; else: a = a + 1; b = b - 1. How many times does the loop body run?",
+   "right": "4",
+   "wrong": [
+    "7",
+    "3",
+    "5"
+   ],
+   "why": "b goes 7 → 6 → 4 → 2 → 0: four passes. The next check, 0 > 0, is false, so the body does not run again.",
+   "hook": "Count the passes, not the checks: the last check fails.",
+   "keys": [
+    "four passes"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "chapter": 9,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:9:s1-1",
+   "from": "warm",
+   "q": "What does 17 % 5 give in Python?",
+   "right": "2",
+   "wrong": [
+    "3",
+    "3.4",
+    "85"
+   ],
+   "why": "% gives the remainder: 17 = 3 × 5 + 2, so 17 % 5 is 2. 17 // 5 is 3 and 17 / 5 is 3.4.",
+   "hook": "% remainder, // whole times, / exact answer.",
+   "keys": [
+    "% gives the remainder"
+   ],
+   "lvl": 1,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s1-2",
+   "from": "warm",
+   "q": "What is the data type of the value 3.0 in Python?",
+   "right": "Float",
+   "wrong": [
+    "Integer",
+    "String",
+    "Boolean"
+   ],
+   "why": "3.0 has a decimal point, so it is a float, even though its value is a whole number. 3 without the point would be an integer.",
+   "hook": "Look for the decimal point.",
+   "keys": [
+    "has a decimal point"
+   ],
+   "lvl": 1,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s1-3",
+   "from": "warm",
+   "q": "a = input() and the user types 3. b = input() and the user types 4. What does print(a + b) show?",
+   "right": "34",
+   "wrong": [
+    "7",
+    "7.0",
+    "an error"
+   ],
+   "why": "input() always gives a string, so a is \"3\" and b is \"4\". + joins strings: \"34\". Use int(input()) to add them as numbers.",
+   "hook": "input() gives text: convert with int() before doing sums.",
+   "keys": [
+    "input() always gives a string"
+   ],
+   "lvl": 2,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s1-4",
+   "from": "warm",
+   "q": "i = 1; while i < 10: i = i * 2. What is i when the loop stops?",
+   "right": "16",
+   "wrong": [
+    "8",
+    "10",
+    "32"
+   ],
+   "why": "i goes 1 → 2 → 4 → 8 → 16. 8 < 10 is True so it doubles to 16; then 16 < 10 is False and the loop stops.",
+   "hook": "The loop stops on the first value that fails the test.",
+   "keys": [
+    "16 < 10 is False"
+   ],
+   "lvl": 2,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s1-5",
+   "from": "warm",
+   "q": "def add_one(n): n = n + 1. The main program sets n = 3, calls add_one(n), then prints n. What is printed?",
+   "right": "3",
+   "wrong": [
+    "4",
+    "None",
+    "an error"
+   ],
+   "why": "n inside the function is a local copy: changing it doesn't change the main n. The function returns nothing, so the main n is still 3.",
+   "hook": "To get a value out of a function, return it.",
+   "keys": [
+    "a local copy"
+   ],
+   "lvl": 2,
+   "slot": 33
+  }
+ ]
+}

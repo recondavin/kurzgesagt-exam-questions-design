@@ -1,0 +1,261 @@
+{
+ "chapter": 9,
+ "cards": [
+  {
+   "id": "2020-Q1::1",
+   "from": "2020-Q1",
+   "q": "In JavaScript, let a = 5; and let b = 2;. What is the value of the expression a ** b?",
+   "right": "25",
+   "wrong": [
+    "10",
+    "32",
+    "7"
+   ],
+   "why": "** raises to a power: a ** b is 5 to the power 2, 5 × 5 = 25. 10 would be a * b, and 32 is b ** a, 2 to the power 5.",
+   "hook": "** is 'to the power of': the number on the left is the base.",
+   "keys": [
+    "5 × 5 = 25"
+   ]
+  },
+  {
+   "id": "2020-Q1::2",
+   "from": "2020-Q1",
+   "q": "In JavaScript, let a = 5; and let b = 2;. What is the value of the expression b % a?",
+   "right": "2",
+   "wrong": [
+    "1",
+    "0",
+    "0.4"
+   ],
+   "why": "% gives the remainder: b % a is 2 % 5. 5 goes into 2 zero times with 2 left over, so 2. a % b would be 1, and 0.4 is 2 / 5.",
+   "hook": "x % y with x smaller than y is just x.",
+   "keys": [
+    "2 left over"
+   ]
+  },
+  {
+   "id": "2020-Q10::1",
+   "from": "2020-Q10",
+   "q": "On a web page the list items Burger, Fish and Pasta (each in li tags) show as bullet points. Which tag name goes in the opening and closing tags around them?",
+   "right": "ul",
+   "wrong": [
+    "ol",
+    "li",
+    "list"
+   ],
+   "why": "Bullet points come from an unordered list, ul. An ordered list, ol, would number them 1, 2, 3; li marks each item, and there is no list tag.",
+   "hook": "ul = unordered = bullets; ol = ordered = numbers.",
+   "keys": [
+    "unordered list, ul"
+   ]
+  },
+  {
+   "id": "2020-Q10::2",
+   "from": "2020-Q10",
+   "q": "An HTML link's opening tag is written a ?=\"desserts.html\" (inside angle brackets). Which attribute name goes where the ? is, so that the link opens desserts.html?",
+   "right": "href",
+   "wrong": [
+    "src",
+    "link",
+    "url"
+   ],
+   "why": "The href attribute of the a tag gives the address the link goes to. src gives the file for an img, link is a separate tag, and url is not an attribute.",
+   "hook": "a href = where the link goes; img src = where the picture comes from.",
+   "keys": [
+    "href attribute"
+   ]
+  },
+  {
+   "id": "2020-Q11::1",
+   "from": "2020-Q11",
+   "q": "What does this JavaScript return when p is 85? `let g = \"Unsuccessful\"; if (p >= 80) g = \"Distinction\"; if (p >= 40) g = \"Pass\"; return g;`",
+   "right": "\"Pass\"",
+   "wrong": [
+    "\"Distinction\"",
+    "\"Unsuccessful\"",
+    "\"Distinction\" and \"Pass\""
+   ],
+   "why": "Both ifs are checked. 85 >= 80 sets \"Distinction\", then 85 >= 40 is also true and overwrites it with \"Pass\", the one value returned.",
+   "hook": "Separate ifs all run: the last true one wins.",
+   "keys": [
+    "overwrites it"
+   ]
+  },
+  {
+   "id": "2020-Q11::2",
+   "from": "2020-Q11",
+   "q": "A grade function has if (p >= 80) g = \"Distinction\"; and then if (p >= 40) g = \"Pass\";. Grades of 80 or more wrongly come back as Pass. Which change fixes it?",
+   "right": "Make the second if an else if",
+   "wrong": [
+    "Change p >= 40 to p > 40",
+    "Change p >= 80 to p > 80",
+    "Start g as \"Pass\""
+   ],
+   "why": "With else if, the Pass test is only made when p >= 80 was false, so a Distinction is never overwritten. Changing >= to > only moves a boundary.",
+   "hook": "Bands that exclude each other: if … else if … else.",
+   "keys": [
+    "only made when p >= 80 was false"
+   ]
+  },
+  {
+   "id": "2021-Q1::1",
+   "from": "2021-Q1",
+   "q": "What does this Python print? `x = 3; y = x; x = x+4; print(x, y)`",
+   "right": "7 3",
+   "wrong": [
+    "7 7",
+    "3 7",
+    "7, 3"
+   ],
+   "why": "y = x copies 3 into y. x = x+4 then makes x 7, but y keeps its 3. print(x, y) puts a space between the values: 7 3.",
+   "hook": "Assignment copies the value now; later changes to x don't follow it into y.",
+   "keys": [
+    "y keeps its 3"
+   ]
+  },
+  {
+   "id": "2021-Q1::2",
+   "from": "2021-Q1",
+   "q": "After `x = 6; y = 3; y = x-y-1` runs, what does `print(\"y is y\")` print?",
+   "right": "y is y",
+   "wrong": [
+    "y is 2",
+    "2 is 2",
+    "y is 3"
+   ],
+   "why": "Inside quotes, y is just a letter, so the string is printed exactly as written: y is y. The variable y is now 6 - 3 - 1 = 2, but it is never printed.",
+   "hook": "Quotes mean text: names inside a string are not replaced by values.",
+   "keys": [
+    "printed exactly as written"
+   ]
+  },
+  {
+   "id": "2021-Q4:(a):1",
+   "from": "2021-Q4",
+   "q": "To swap x and y, a student writes `x = y` and then `y = x`. If x is 1 and y is 2 to start, what do x and y hold afterwards?",
+   "right": "x = 2, y = 2",
+   "wrong": [
+    "x = 2, y = 1",
+    "x = 1, y = 1",
+    "x = 1, y = 2"
+   ],
+   "why": "x = y makes x 2, and the 1 in x is lost. Then y = x copies that 2 back into y, so both hold 2: x's value was overwritten before it was saved.",
+   "hook": "Assignment overwrites: save a value before you copy over it.",
+   "keys": [
+    "the 1 in x is lost"
+   ]
+  },
+  {
+   "id": "2021-Q4:(b):1",
+   "from": "2021-Q4",
+   "q": "Which lines correctly swap the values of x and y in Python?",
+   "right": "temp = x; x = y; y = temp",
+   "wrong": [
+    "temp = x; y = x; x = temp",
+    "x = y; y = x",
+    "temp = y; x = y; y = temp"
+   ],
+   "why": "Save x first: temp = x. Then x = y copies y over it, and y = temp gives y the saved original x. With x = 1, y = 2: temp = 1, x = 2, y = 1.",
+   "hook": "Swapping two full glasses needs a third, empty glass.",
+   "keys": [
+    "Save x first"
+   ]
+  },
+  {
+   "id": "2021-Q4:(b):2",
+   "from": "2021-Q4",
+   "q": "Which single line of Python swaps the values of x and y?",
+   "right": "x, y = y, x",
+   "wrong": [
+    "x = y, y = x",
+    "x == y; y == x",
+    "swap(x, y)"
+   ],
+   "why": "Python's tuple swap reads both values on the right first, then assigns them: x gets y's old value and y gets x's. == only compares, and Python has no built-in swap().",
+   "hook": "x, y = y, x: the right side first, then both at once.",
+   "keys": [
+    "reads both values on the right first"
+   ]
+  },
+  {
+   "id": "2021-Q6::1",
+   "from": "2021-Q6",
+   "q": "A travel agent's code: if num_adults > 1 and num_children > 0: Family discount; elif num_adults >= 10: Large group; elif num_adults >= 5: Small group; else: No discount. What does 1 adult with 3 children get?",
+   "right": "No discount",
+   "wrong": [
+    "Family discount",
+    "Small group",
+    "Large group"
+   ],
+   "why": "num_adults > 1 is false for one adult, so the family test fails; 1 is below 10 and below 5, so the else runs: No discount. A single parent gets nothing.",
+   "hook": "Trace with real numbers: check each condition in order until one is true.",
+   "keys": [
+    "num_adults > 1 is false"
+   ]
+  },
+  {
+   "id": "2021-Q6::2",
+   "from": "2021-Q6",
+   "q": "A travel agent's code: if num_adults > 1 and num_children > 0: Family discount; elif num_adults >= 10: Large group; elif num_adults >= 5: Small group; else: No discount. What does a group of 12 adults with 1 child get?",
+   "right": "Family discount",
+   "wrong": [
+    "Large group",
+    "Family and Large group",
+    "Small group"
+   ],
+   "why": "The first test is checked first: 12 > 1 and 1 > 0, so it prints Family discount and the elif tests are never checked. An if/elif chain runs only its first true branch.",
+   "hook": "if … elif: only the first true branch runs, so the order matters.",
+   "keys": [
+    "only its first true branch"
+   ]
+  },
+  {
+   "id": "2021-Q10:(a):1",
+   "from": "2021-Q10",
+   "q": "Which of these is a task for the project manager in a software design project?",
+   "right": "Keep the project on time and in budget",
+   "wrong": [
+    "Write the code for each module",
+    "Unit test each function",
+    "Design the database tables"
+   ],
+   "why": "A project manager runs the project rather than building it: planning the schedule, keeping it on time and within budget, and agreeing requirements with the customer.",
+   "hook": "Project manager: plans, people, money and time, not code.",
+   "keys": [
+    "on time and within budget"
+   ]
+  },
+  {
+   "id": "2021-Q10:(b):1",
+   "from": "2021-Q10",
+   "q": "How does a low-level computer program differ from a high-level one?",
+   "right": "It is built for one kind of processor",
+   "wrong": [
+    "It uses English-like words such as while",
+    "It runs on any machine unchanged",
+    "It is easier for people to read"
+   ],
+   "why": "Low-level code is machine code or assembly, made of one processor's own instructions, so it only runs on that kind of processor. English-like words are high-level.",
+   "hook": "Low = close to the hardware; high = close to English.",
+   "keys": [
+    "one processor's own instructions"
+   ]
+  },
+  {
+   "id": "2021-Q10:(b):2",
+   "from": "2021-Q10",
+   "q": "Before a program written in a high-level language such as Python can run on a CPU, what must happen to it?",
+   "right": "It is translated into machine code",
+   "wrong": [
+    "Nothing: the CPU runs Python directly",
+    "The programmer rewrites it in assembly",
+    "It is compressed into binary"
+   ],
+   "why": "A CPU only runs machine code, so a compiler or interpreter translates the high-level program into machine code. So one program can run on different machines.",
+   "hook": "Compiler or interpreter: the translator between you and the CPU.",
+   "keys": [
+    "translates the high-level program into machine code"
+   ]
+  }
+ ]
+}

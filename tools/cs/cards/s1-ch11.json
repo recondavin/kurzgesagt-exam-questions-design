@@ -1,0 +1,647 @@
+{
+ "chapter": 11,
+ "cards": [
+  {
+   "id": "2022-Q7:(a):1",
+   "from": "2022-Q7",
+   "q": "In 2021 the HSE suffered a ransomware attack. What is ransomware?",
+   "right": "Malware that locks data until a ransom is paid",
+   "wrong": [
+    "Malware that copies itself to other PCs",
+    "An email that tricks you into a password",
+    "Software that records what you type"
+   ],
+   "why": "Ransomware is malware that encrypts files or locks a system (or threatens to publish data) until the victim pays a ransom to the attacker.",
+   "hook": "Ransom = pay to get your data back.",
+   "keys": [
+    "encrypts files or locks a system",
+    "pays a ransom"
+   ]
+  },
+  {
+   "id": "2022-Q7:(a):2",
+   "from": "2022-Q7",
+   "q": "During the 2021 ransomware attack, why could the HSE not use its own IT systems?",
+   "right": "Its files were encrypted by the attackers",
+   "wrong": [
+    "Its computers were physically damaged",
+    "Its internet connection was cut",
+    "Its staff forgot their passwords"
+   ],
+   "why": "Ransomware scrambles the files with a key only the attacker has. Without the key nobody can open them, so the systems had to be shut down.",
+   "hook": "The data is still there, but locked.",
+   "keys": [
+    "a key only the attacker has"
+   ]
+  },
+  {
+   "id": "2022-Q7:(b):1",
+   "from": "2022-Q7",
+   "q": "Which measure lets a company recover its data after ransomware encrypts its files?",
+   "right": "Regular backups of the data",
+   "wrong": [
+    "A firewall",
+    "Anti-virus software",
+    "A strong password policy"
+   ],
+   "why": "A firewall, anti-virus and passwords help stop an attack getting in. Only a backup gives you a copy to restore once the files are already encrypted.",
+   "hook": "Prevention keeps it out; a backup gets you back.",
+   "keys": [
+    "a copy to restore"
+   ]
+  },
+  {
+   "id": "2022-Q7:(b):2",
+   "from": "2022-Q7",
+   "q": "Which pair are two clearly different measures to reduce the risk of a cyberattack?",
+   "right": "Anti-virus software and a password policy",
+   "wrong": [
+    "Anti-virus and anti-malware software",
+    "A long password and a strong password",
+    "A firewall and a hardware firewall"
+   ],
+   "why": "Anti-virus (technology) and a password policy (rules for people) are different ideas, a mark each. Anti-virus and anti-malware are the same idea.",
+   "hook": "Two measures, two different ideas.",
+   "keys": [
+    "the same idea"
+   ]
+  },
+  {
+   "id": "2022-Q9:(a):1",
+   "from": "2022-Q9",
+   "q": "Which is an example of machine learning being used to benefit society?",
+   "right": "Scanning X-rays to spot cancer early",
+   "wrong": [
+    "A calculator adding up a bill",
+    "A spreadsheet sorting names A to Z",
+    "Traffic lights on a fixed timer"
+   ],
+   "why": "A machine learning model trained on many labelled scans learns the patterns of disease and spots it early. The others follow fixed rules: no learning.",
+   "hook": "Machine learning learns patterns from data; a fixed rule never changes.",
+   "keys": [
+    "trained on many labelled scans",
+    "fixed rules"
+   ]
+  },
+  {
+   "id": "2022-Q9:(a):2",
+   "from": "2022-Q9",
+   "q": "How does a machine learning system learn to spot cancer in scans?",
+   "right": "It is trained on many labelled scans",
+   "wrong": [
+    "A doctor programs in every rule",
+    "It is given a list of every cancer",
+    "It searches the internet each time"
+   ],
+   "why": "It is not given rules: it is trained on many scans labelled 'cancer' or 'no cancer', finds the patterns itself, then predicts for new scans.",
+   "hook": "Examples in, patterns out.",
+   "keys": [
+    "finds the patterns itself"
+   ]
+  },
+  {
+   "id": "2022-Q9:(b):1",
+   "from": "2022-Q9",
+   "q": "Where does bias in a machine learning system usually come from?",
+   "right": "Bias in the data it was trained on",
+   "wrong": [
+    "The speed of the computer it runs on",
+    "Too little memory on the computer",
+    "The programming language used"
+   ],
+   "why": "The algorithm learns its patterns from its training data. If the data is biased or unrepresentative, the algorithm learns the bias and its output is biased too.",
+   "hook": "Bias in, bias out.",
+   "keys": [
+    "learns the bias"
+   ]
+  },
+  {
+   "id": "2022-Q9:(b):2",
+   "from": "2022-Q9",
+   "q": "A face recognition system was trained mostly on light-skinned faces. What is the likely result?",
+   "right": "More errors on darker-skinned faces",
+   "wrong": [
+    "Equal accuracy for every face",
+    "More errors on light-skinned faces",
+    "It refuses to recognise any face"
+   ],
+   "why": "It learned mostly from one group, so it recognises that group best and makes more mistakes on the groups it rarely saw.",
+   "hook": "A model is only as fair as its training data.",
+   "keys": [
+    "more mistakes on the groups it rarely saw"
+   ]
+  },
+  {
+   "id": "2024-Q5::1",
+   "from": "2024-Q5",
+   "q": "Figure 3 shows hardware milestones from the 1930s to the 1980s. Why was the transistor (1940s) significant?",
+   "right": "It replaced bulky, unreliable vacuum tubes",
+   "wrong": [
+    "It put a whole CPU on one chip",
+    "It linked computers in the first network",
+    "It was the first model of computing"
+   ],
+   "why": "Transistors replaced vacuum tubes, which were big, hot and burnt out. They are tiny, reliable and use little power: smaller, faster devices followed.",
+   "hook": "Significance = what it replaced and what it led to.",
+   "keys": [
+    "replaced vacuum tubes"
+   ]
+  },
+  {
+   "id": "2024-Q5::2",
+   "from": "2024-Q5",
+   "q": "Which milestone from the 1930s to the 1980s is considered the forerunner of the internet?",
+   "right": "ARPANET",
+   "wrong": [
+    "Integrated circuits",
+    "Microprocessors",
+    "Personal computers"
+   ],
+   "why": "ARPANET (1960s) linked computers in a network, and many protocols modern networks use were developed for it: it grew into the internet.",
+   "hook": "ARPANET: the first big network, the internet's ancestor.",
+   "keys": [
+    "grew into the internet"
+   ]
+  },
+  {
+   "id": "2024-Q5::3",
+   "from": "2024-Q5",
+   "q": "What was the significance of the integrated circuit (1950s)?",
+   "right": "Many transistors on one chip",
+   "wrong": [
+    "A whole CPU on one chip",
+    "Vacuum tubes replaced transistors",
+    "An affordable computer for every home"
+   ],
+   "why": "An integrated circuit puts many transistors on one chip, so circuits became much smaller, faster and cheaper than ones built from separate parts.",
+   "hook": "IC: many transistors on a chip. Microprocessor: a whole CPU on a chip.",
+   "keys": [
+    "many transistors on one chip"
+   ]
+  },
+  {
+   "id": "2024-Q5::4",
+   "from": "2024-Q5",
+   "q": "What was the significance of Turing machines (1930s)?",
+   "right": "A model of what can be computed",
+   "wrong": [
+    "The first electronic computer",
+    "The first network of computers",
+    "The first chip with a CPU on it"
+   ],
+   "why": "A Turing machine is an abstract model of computation: anything computable can be done by one, and it was used to prove that not everything is computable.",
+   "hook": "Turing machine: an idea on paper, not a real machine.",
+   "keys": [
+    "abstract model of computation"
+   ]
+  },
+  {
+   "id": "2024-Q7::1",
+   "from": "2024-Q7",
+   "q": "Biometric authentication (fingerprint, face, iris) is an emerging trend. Which is a potential disadvantage for society?",
+   "right": "A stolen fingerprint can't be changed",
+   "wrong": [
+    "Fingerprints are easy to guess",
+    "You must remember a long code",
+    "Everyone has the same fingerprint"
+   ],
+   "why": "Biometric data is sensitive. If a database of fingerprints or face scans is hacked, people cannot change them like a password: their privacy is at risk for life.",
+   "hook": "You can reset a password, not your face.",
+   "keys": [
+    "cannot change them like a password"
+   ]
+  },
+  {
+   "id": "2024-Q7::2",
+   "from": "2024-Q7",
+   "q": "Which is a potential advantage of biometric authentication?",
+   "right": "Unique to you: hard to forge or guess",
+   "wrong": [
+    "It can be reset if it is stolen",
+    "It works without any sensor",
+    "It needs a password as well"
+   ],
+   "why": "Fingerprints, faces and irises are unique to each person, so they are very hard to copy or guess, and there is nothing to remember.",
+   "hook": "Biometrics: something you are, not something you know.",
+   "keys": [
+    "unique to each person"
+   ]
+  },
+  {
+   "id": "2024-Q7::3",
+   "from": "2024-Q7",
+   "q": "Which is a potential disadvantage of quantum computing for society?",
+   "right": "It could break today's encryption",
+   "wrong": [
+    "It is slower than today's computers",
+    "It cannot solve real problems",
+    "It uses ordinary bits only"
+   ],
+   "why": "Quantum computers could solve some problems far faster, including the maths that today's encryption relies on, putting secure data at risk.",
+   "hook": "Faster at some problems, including code-breaking.",
+   "keys": [
+    "today's encryption relies on"
+   ]
+  },
+  {
+   "id": "2024-Q7::4",
+   "from": "2024-Q7",
+   "q": "What is the main advantage of edge computing?",
+   "right": "Less delay: data processed near its source",
+   "wrong": [
+    "Unlimited power on every device",
+    "All data goes to a far data centre",
+    "It needs no network at all"
+   ],
+   "why": "Edge computing processes data close to where it is made, so responses are faster (less latency): vital for self-driving cars and remote healthcare.",
+   "hook": "Edge = at the edge of the network, near the data.",
+   "keys": [
+    "close to where it is made"
+   ]
+  },
+  {
+   "id": "2024-Q12:(a):1",
+   "from": "2024-Q12",
+   "q": "'If you're not paying for the product, then you are the product.' What does this mean for free online apps?",
+   "right": "Your data and attention are what they sell",
+   "wrong": [
+    "Free apps are run by charities",
+    "You will be charged later",
+    "The app's code is free to copy"
+   ],
+   "why": "Free apps earn money from advertisers. They collect data on what you like, post and click, and sell targeted ads or the data itself: you pay with your data.",
+   "hook": "Free to use, paid for with your data.",
+   "keys": [
+    "you pay with your data"
+   ]
+  },
+  {
+   "id": "2024-Q12:(a):2",
+   "from": "2024-Q12",
+   "q": "How does a free social media app mostly earn its money?",
+   "right": "Selling targeted advertising",
+   "wrong": [
+    "A monthly fee from its users",
+    "Selling the phones it runs on",
+    "Charging for each post"
+   ],
+   "why": "Advertisers pay to reach the app's users, and the data collected about each user lets ads be targeted at them.",
+   "hook": "If it's free, follow the ads.",
+   "keys": [
+    "Advertisers pay to reach the app's users"
+   ]
+  },
+  {
+   "id": "2024-Q12:(b):1",
+   "from": "2024-Q12",
+   "q": "Free apps collect and sell their users' data. Which is an implication for how you use them?",
+   "right": "Think before sharing personal details",
+   "wrong": [
+    "Free apps never keep personal data",
+    "Share more so the ads stop",
+    "Privacy settings make no difference"
+   ],
+   "why": "Since everything you post, like and search for is collected and sold, be careful what personal information you share and check your privacy settings.",
+   "hook": "Post as if a stranger is reading: one may be.",
+   "keys": [
+    "be careful what personal information you share"
+   ]
+  },
+  {
+   "id": "2024-Q12:(b):2",
+   "from": "2024-Q12",
+   "q": "Why are many free apps designed to keep you scrolling for as long as possible?",
+   "right": "More time on the app means more ads seen",
+   "wrong": [
+    "Scrolling makes the phone run faster",
+    "The law requires them to",
+    "It uses less mobile data"
+   ],
+   "why": "The app earns from advertisers, so your attention is what it sells: the longer you stay, the more ads you see. This can lead to addictive use.",
+   "hook": "Your attention is the product.",
+   "keys": [
+    "your attention is what it sells"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(i):1",
+   "from": "2024-Q13",
+   "q": "What is meant by the term 'artificial intelligence'?",
+   "right": "Computers doing tasks that need human intelligence",
+   "wrong": [
+    "Any computer connected to the internet",
+    "A robot that looks like a human",
+    "A very fast calculator"
+   ],
+   "why": "AI is the science of making computer systems that do tasks that normally need human intelligence: seeing, understanding speech, deciding, translating.",
+   "hook": "AI: a machine doing what would need a person's thinking.",
+   "keys": [
+    "normally need human intelligence"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(i):2",
+   "from": "2024-Q13",
+   "q": "Which of these is an example of a task done by artificial intelligence?",
+   "right": "Recognising faces in photos",
+   "wrong": [
+    "Adding two numbers together",
+    "Saving a file to a disk",
+    "Printing a document"
+   ],
+   "why": "Recognising a face needs judgement a person would normally use (visual perception). The others follow fixed steps that need no intelligence.",
+   "hook": "AI tasks are the ones that need judgement.",
+   "keys": [
+    "visual perception"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(ii):1",
+   "from": "2024-Q13",
+   "q": "How does narrow AI differ from artificial general intelligence (AGI)?",
+   "right": "Narrow: one task. AGI: any task",
+   "wrong": [
+    "Narrow: any task. AGI: one task",
+    "Narrow: offline. AGI: online",
+    "Narrow: small code. AGI: big code"
+   ],
+   "why": "Narrow AI does one specific task and its skills can't be transferred. AGI would solve many kinds of problems in any area, learning and adapting like a person.",
+   "hook": "Every AI in use today is narrow; AGI doesn't exist yet.",
+   "keys": [
+    "skills can't be transferred"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(ii):2",
+   "from": "2024-Q13",
+   "q": "A chess program can beat grandmasters but can do nothing else. What kind of AI is it?",
+   "right": "Narrow AI",
+   "wrong": [
+    "Artificial general intelligence",
+    "Generative AI",
+    "Not AI at all"
+   ],
+   "why": "It is very good at one task and can't use those skills for anything else: that is narrow AI. AGI would handle any task.",
+   "hook": "One job, however well done, is narrow.",
+   "keys": [
+    "very good at one task"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(iii):1",
+   "from": "2024-Q13",
+   "q": "ChatGPT and Gemini are examples of generative AI. What is generative AI?",
+   "right": "AI that creates new content from a prompt",
+   "wrong": [
+    "AI that only sorts existing data",
+    "AI that copies web pages unchanged",
+    "AI that controls robots"
+   ],
+   "why": "Generative AI creates new, original content (text, images, code) in response to a prompt the user types in.",
+   "hook": "Generative = it generates something new.",
+   "keys": [
+    "in response to a prompt"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(iii):2",
+   "from": "2024-Q13",
+   "q": "Why should what a generative AI produces be checked before it is used?",
+   "right": "It can be wrong or made up",
+   "wrong": [
+    "It always copies someone else's work",
+    "It can only write in English",
+    "It deletes the prompt afterwards"
+   ],
+   "why": "Generative AI is not always correct: it can state made-up facts confidently, called hallucination, so its output must be used with caution.",
+   "hook": "Fluent is not the same as true.",
+   "keys": [
+    "called hallucination"
+   ]
+  },
+  {
+   "id": "2024-Q13:(a)(iv):1",
+   "from": "2024-Q13",
+   "q": "Which pair are two different types of output that generative AI can produce?",
+   "right": "Text and images",
+   "wrong": [
+    "An essay and a poem",
+    "A photo and a painting",
+    "A song and a melody"
+   ],
+   "why": "Text and images are different types. An essay and a poem are both text, a photo and a painting are both images, and a song and a melody are both music.",
+   "hook": "Two types, not two examples of one type.",
+   "keys": [
+    "both text"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(i):1",
+   "from": "2024-Q13",
+   "q": "A computer vision model puts a box round an object labelled 'cat: 94%'. What does the 94% represent?",
+   "right": "Its confidence that the box holds a cat",
+   "wrong": [
+    "94% of the picture is a cat",
+    "The cat fills 94% of the box",
+    "94% of cats look like this one"
+   ],
+   "why": "The model gives a score for how likely each label is. 'cat: 94%' means it is 94% confident it has identified a cat correctly.",
+   "hook": "A percentage on a label = how sure the model is.",
+   "keys": [
+    "94% confident"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(i):2",
+   "from": "2024-Q13",
+   "q": "Figure 5 labels four objects: cat 94%, cat 85%, dog 97%, duck 72%. Which label is the model least sure about?",
+   "right": "duck: 72%",
+   "wrong": [
+    "dog: 97%",
+    "cat: 85%",
+    "cat: 94%"
+   ],
+   "why": "The percentage is the model's confidence, so the lowest, 72% for the duck, is the one it is least sure of. 97% for the dog is the most sure.",
+   "hook": "Lowest score, least confident.",
+   "keys": [
+    "the lowest, 72% for the duck"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(ii):1",
+   "from": "2024-Q13",
+   "q": "Which is an application of computer vision?",
+   "right": "Checking X-rays for signs of disease",
+   "wrong": [
+    "Translating speech into text",
+    "Recommending films from viewing history",
+    "Predicting prices from sales figures"
+   ],
+   "why": "Computer vision identifies objects in images, such as signs of disease in X-rays and scans. Speech and viewing history are not images.",
+   "hook": "Computer vision = AI that sees.",
+   "keys": [
+    "identifies objects in images"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(ii):2",
+   "from": "2024-Q13",
+   "q": "Self-driving cars use computer vision. How could this benefit society?",
+   "right": "It spots pedestrians, so fewer accidents",
+   "wrong": [
+    "Cars can drive above the speed limit",
+    "Roads no longer need markings",
+    "It plays music passengers like"
+   ],
+   "why": "Cameras plus computer vision detect pedestrians, cyclists and other vehicles in real time, so the car can react and avoid accidents.",
+   "hook": "Name the application, then who it helps and how.",
+   "keys": [
+    "detect pedestrians, cyclists and other vehicles"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(ii):3",
+   "from": "2024-Q13",
+   "q": "Computer vision can check medical scans. How does this benefit patients?",
+   "right": "Disease found earlier, treated sooner",
+   "wrong": [
+    "Patients never need a doctor again",
+    "Scans no longer need to be taken",
+    "Hospitals need no electricity"
+   ],
+   "why": "The model can spot signs of disease such as tumours early, so patients start treatment sooner and more lives are saved.",
+   "hook": "Earlier detection, earlier treatment.",
+   "keys": [
+    "start treatment sooner"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(iii):1",
+   "from": "2024-Q13",
+   "q": "Could an online streaming service that recommends films based on users' viewing habits use machine learning?",
+   "right": "Yes: it finds patterns in viewing data",
+   "wrong": [
+    "No: it follows rules written in advance",
+    "Yes: because it uses the internet",
+    "No: films can't be analysed"
+   ],
+   "why": "Machine learning finds patterns in each user's viewing history, compares millions of users with similar tastes and predicts what they will want next.",
+   "hook": "Learns from data = machine learning.",
+   "keys": [
+    "finds patterns in each user's viewing history"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(iii):2",
+   "from": "2024-Q13",
+   "q": "An automated lawnmower turns away whenever a sensor detects an obstacle. Why does it not need machine learning?",
+   "right": "A fixed rule does it: sensor → turn",
+   "wrong": [
+    "It has no computer inside",
+    "It works outdoors",
+    "It moves too slowly to learn"
+   ],
+   "why": "It can work from fixed, pre-programmed rules (if a sensor detects an obstacle, turn away). It doesn't need to learn from data: automation, not ML.",
+   "hook": "Rules written in advance = automation, not learning.",
+   "keys": [
+    "fixed, pre-programmed rules"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(iv):1",
+   "from": "2024-Q13",
+   "q": "Which method could reduce bias in a computer vision application?",
+   "right": "Train it on diverse, representative images",
+   "wrong": [
+    "Train it on more images of one group",
+    "Make the model run faster",
+    "Use fewer training images"
+   ],
+   "why": "A model learns only from the images it is shown. A diverse dataset representing everyone it will be used on lets it recognise all groups equally well.",
+   "hook": "Fix the bias by fixing the data.",
+   "keys": [
+    "recognise all groups equally well"
+   ]
+  },
+  {
+   "id": "2024-Q13:(b)(iv):2",
+   "from": "2024-Q13",
+   "q": "A vision model works worse on one group of people. Why?",
+   "right": "That group was rare in its training images",
+   "wrong": [
+    "That group is harder to photograph",
+    "The camera was switched off",
+    "The model ran out of memory"
+   ],
+   "why": "A model learns from its training images: if a group is missing or rare in them, the model learns less about that group and makes more mistakes on it.",
+   "hook": "Rare in the data, worse in the results.",
+   "keys": [
+    "missing or rare"
+   ]
+  },
+  {
+   "id": "2024-Q13:(c):1",
+   "from": "2024-Q13",
+   "q": "In 2023 an open letter asked AI labs to pause training very powerful AI. Which is a reason given FOR the pause?",
+   "right": "Time to align AI with human values",
+   "wrong": [
+    "Breakthroughs in medicine would wait",
+    "Those who pause fall behind",
+    "A pause could not be enforced"
+   ],
+   "why": "Supporters wanted time for ethics: to make sure powerful AI is aligned with human values and doesn't damage privacy, accountability or fairness.",
+   "hook": "For: ethics and safety. Against: progress and competition.",
+   "keys": [
+    "aligned with human values"
+   ]
+  },
+  {
+   "id": "2024-Q13:(c):2",
+   "from": "2024-Q13",
+   "q": "Which is a reason some people gave AGAINST pausing the training of powerful AI?",
+   "right": "Those who pause fall behind rivals",
+   "wrong": [
+    "AI could be misused for cyber attacks",
+    "AI could invade people's privacy",
+    "Safeguards need time to be built"
+   ],
+   "why": "Countries and companies are in a race, so those who pause fall behind those who keep going, and a voluntary pause can't be enforced.",
+   "hook": "Competition: a pause only helps whoever doesn't pause.",
+   "keys": [
+    "fall behind those who keep going"
+   ]
+  },
+  {
+   "id": "2024-Q13:(c):3",
+   "from": "2024-Q13",
+   "q": "Supporters of the AI pause were worried about safety and security. Which risk fits that point?",
+   "right": "AI misused for cyber attacks or deepfakes",
+   "wrong": [
+    "Medical research slowing down",
+    "Companies losing their lead",
+    "A pause being impossible to enforce"
+   ],
+   "why": "Powerful AI could be misused (cyber attacks, scams, deepfakes, weapons) or have unintended consequences, and safeguards take time to build.",
+   "hook": "Safety: what could go wrong if it's misused.",
+   "keys": [
+    "safeguards take time to build"
+   ]
+  },
+  {
+   "id": "2024-Q13:(c):4",
+   "from": "2024-Q13",
+   "q": "Opponents argued a pause would hold back progress. Which example supports that argument?",
+   "right": "Breakthroughs in medicine would be delayed",
+   "wrong": [
+    "Deepfakes spread misinformation",
+    "AI makes biased decisions",
+    "AI could be used in weapons"
+   ],
+   "why": "AI is bringing breakthroughs in medicine, education and research, and could help with problems like climate change; a pause delays all of that.",
+   "hook": "Progress: the good that a pause would hold up.",
+   "keys": [
+    "a pause delays all of that"
+   ]
+  }
+ ]
+}

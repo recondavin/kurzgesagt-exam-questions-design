@@ -312,7 +312,7 @@
               ]
             },
             {
-              "say": "Line 8: else needs a colon at the end, just like if and elif. Line 9 prints number, a variable that was never given a value: it should print i.",
+              "say": "Line 8: else needs a colon at the end, just like if and elif. Line 9 prints number, a variable that was never given a value: it should print i. (Strictly, Python only finds that one when line 9 runs, as a NameError, but the scheme counts it.)",
               "math": [],
               "code": "else:\n    print(i)",
               "vis": null,

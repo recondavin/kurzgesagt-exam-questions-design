@@ -1,0 +1,24 @@
+{
+ "chapter": 11,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:11:s3-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 31,
+   "q": "In a Turing machine's state diagram, what does a state drawn as a double circle mean?",
+   "right": "A final (halt) state",
+   "wrong": [
+    "The start state",
+    "A state that loops forever",
+    "An error state"
+   ],
+   "why": "A double circle marks a final state: when the machine reaches it, it halts and the computation is finished.",
+   "hook": "Double circle = done.",
+   "keys": [
+    "A double circle marks a final state"
+   ]
+  }
+ ]
+}

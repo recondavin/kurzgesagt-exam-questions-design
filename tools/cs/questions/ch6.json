@@ -17422,38 +17422,241 @@
           "idea": {
             "title": "Small and fast, big and slower",
             "text": "The CPU works far faster than RAM can supply data, so a small amount of very fast cache memory sits on or beside the CPU, holding copies of the data and instructions it uses most often. RAM is much bigger but slower. Both lose their contents when the power goes off.",
-            "vis": null
+            "vis": {
+              "t": "cpu",
+              "cache": true,
+              "hl": [
+                "cache"
+              ],
+              "mem": [
+                [
+                  "OS",
+                  "running"
+                ],
+                [
+                  "Browser",
+                  "open"
+                ],
+                [
+                  "Essay.docx",
+                  "open"
+                ],
+                [
+                  "Music app",
+                  "open"
+                ]
+              ],
+              "flow": [
+                [
+                  "ram",
+                  "cache",
+                  "data",
+                  "copy"
+                ],
+                [
+                  "cache",
+                  "cu",
+                  null,
+                  "fast"
+                ]
+              ],
+              "cap": "Cache: small and fast, on the CPU. RAM: big and slower."
+            }
           },
           "steps": [
             {
               "say": "What they share: cache and RAM are both volatile primary memory. They temporarily hold the data and instructions the CPU needs, and lose them when the power is off.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "cache": true,
+                "hl": [
+                  "cache",
+                  "ram"
+                ],
+                "mem": [
+                  [
+                    "OS",
+                    "running"
+                  ],
+                  [
+                    "Browser",
+                    "open"
+                  ],
+                  [
+                    "Essay.docx",
+                    "open"
+                  ],
+                  [
+                    "Music app",
+                    "open"
+                  ]
+                ],
+                "cap": "Both volatile primary memory: lost when the power goes off"
+              }
             },
             {
               "say": "Purpose of cache: keep copies of the most frequently used data and instructions right beside the CPU, so it doesn't have to wait for RAM.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "cache": true,
+                "hl": [
+                  "cache"
+                ],
+                "mem": [
+                  [
+                    "OS",
+                    "running"
+                  ],
+                  [
+                    "Browser",
+                    "open"
+                  ],
+                  [
+                    "Essay.docx",
+                    "open"
+                  ],
+                  [
+                    "Music app",
+                    "open"
+                  ]
+                ],
+                "flow": [
+                  [
+                    "cache",
+                    "cu",
+                    null,
+                    "most-used data"
+                  ]
+                ],
+                "cap": "Cache: copies of the most-used data, right beside the CPU"
+              }
             },
             {
               "say": "Purpose of RAM: hold the programs and data currently in use by the operating system and the open applications, a much larger working memory.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "cache": true,
+                "hl": [
+                  "ram",
+                  "mem0",
+                  "mem1",
+                  "mem2",
+                  "mem3"
+                ],
+                "mem": [
+                  [
+                    "OS",
+                    "running"
+                  ],
+                  [
+                    "Browser",
+                    "open"
+                  ],
+                  [
+                    "Essay.docx",
+                    "open"
+                  ],
+                  [
+                    "Music app",
+                    "open"
+                  ]
+                ],
+                "cap": "RAM: the programs and data in use now, a much bigger store"
+              }
             },
             {
               "say": "Speed: cache is significantly faster than RAM. If the CPU finds what it needs in cache it gets it at once; if not, it has to fetch it from slower RAM.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cpu",
+                "cache": true,
+                "hl": [
+                  "cache",
+                  "ram",
+                  "data"
+                ],
+                "mem": [
+                  [
+                    "OS",
+                    "running"
+                  ],
+                  [
+                    "Browser",
+                    "open"
+                  ],
+                  [
+                    "Essay.docx",
+                    "open"
+                  ],
+                  [
+                    "Music app",
+                    "open"
+                  ]
+                ],
+                "flow": [
+                  [
+                    "cache",
+                    "cu",
+                    null,
+                    "in cache: at once"
+                  ],
+                  [
+                    "ram",
+                    "cache",
+                    "data",
+                    "not in cache: wait"
+                  ]
+                ],
+                "cap": "Cache is much faster than RAM"
+              }
             },
             {
               "say": "That is the trade-off: cache is fast but small and expensive, RAM is larger and cheaper but slower.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Cache",
+                  "RAM"
+                ],
+                "rows": [
+                  [
+                    "Speed",
+                    "very fast",
+                    "slower"
+                  ],
+                  [
+                    "Size",
+                    "small",
+                    "large"
+                  ],
+                  [
+                    "Cost",
+                    "expensive",
+                    "cheaper"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "cap": "The trade-off: fast but small, or big but slower"
+              }
             }
           ],
           "tip": "Compare means write about both cache and RAM under each heading."
@@ -17488,7 +17691,40 @@
           "idea": {
             "title": "Words to gates",
             "text": "\"Both ... and ...\" means an AND gate: its output is 1 only when both inputs are 1. \"Or\" means an OR gate: its output is 1 when at least one input is 1. Turn the sentence into a logic expression first, then draw one gate for each operator.",
-            "vis": null
+            "vis": {
+              "t": "gates",
+              "inputs": {
+                "X": 1,
+                "Y": 0
+              },
+              "gates": [
+                {
+                  "id": "a",
+                  "type": "AND",
+                  "in": [
+                    "X",
+                    "Y"
+                  ]
+                },
+                {
+                  "id": "o",
+                  "type": "OR",
+                  "in": [
+                    "X",
+                    "Y"
+                  ]
+                }
+              ],
+              "out": [
+                "a",
+                "o"
+              ],
+              "outName": [
+                "both 1?",
+                "at least one 1?"
+              ],
+              "cap": "\"both … and\" → AND;  \"or\" → OR"
+            }
           },
           "steps": [
             {
@@ -17497,25 +17733,129 @@
                 "\\text{Grant access} = (A \\text{ AND } B) \\text{ OR } C"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Input",
+                  "Means",
+                  "1",
+                  "0"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "Username",
+                    "correct",
+                    "incorrect"
+                  ],
+                  [
+                    "B",
+                    "Password",
+                    "correct",
+                    "incorrect"
+                  ],
+                  [
+                    "C",
+                    "Admin override",
+                    "on",
+                    "off"
+                  ]
+                ],
+                "cap": "Grant access = (A AND B) OR C"
+              }
             },
             {
               "say": "Username and password must both be correct, so A and B are the two inputs of an AND gate (flat back, rounded front).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B"
+                ],
+                "gates": [
+                  {
+                    "id": "and",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  }
+                ],
+                "out": "and",
+                "outName": "A AND B",
+                "cap": "Both must be correct: an AND gate"
+              }
             },
             {
               "say": "The override works on its own, so the AND gate's output and C are the two inputs of an OR gate (curved back, pointed front).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "gates": [
+                  {
+                    "id": "and",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  },
+                  {
+                    "id": "or",
+                    "type": "OR",
+                    "in": [
+                      "and",
+                      "C"
+                    ]
+                  }
+                ],
+                "out": "or",
+                "outName": "(A AND B) OR C",
+                "cap": "The override works on its own: an OR gate"
+              }
             },
             {
               "say": "The OR gate's output is the result: 1 grants access, 0 blocks it. Label A, B, C and the output.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "gates": [
+                  {
+                    "id": "and",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  },
+                  {
+                    "id": "or",
+                    "type": "OR",
+                    "in": [
+                      "and",
+                      "C"
+                    ]
+                  }
+                ],
+                "out": "or",
+                "outName": "Grant access",
+                "cap": "1 grants access, 0 blocks it"
+              }
             },
             {
               "say": "Check a case: correct username, wrong password, override on. The AND gives 0, but the OR still gives 1, so access is granted.",
@@ -17523,7 +17863,35 @@
                 "1 \\text{ AND } 0 = 0,\\quad 0 \\text{ OR } 1 = 1"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "gates",
+                "inputs": {
+                  "A": 1,
+                  "B": 0,
+                  "C": 1
+                },
+                "gates": [
+                  {
+                    "id": "and",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  },
+                  {
+                    "id": "or",
+                    "type": "OR",
+                    "in": [
+                      "and",
+                      "C"
+                    ]
+                  }
+                ],
+                "out": "or",
+                "outName": "Grant access",
+                "cap": "1 AND 0 = 0, then 0 OR 1 = 1: access granted"
+              }
             }
           ],
           "tip": "A mark goes on each gate and each connection, so draw clear gate shapes and label every input."
@@ -17603,32 +17971,287 @@
           "idea": {
             "title": "Cloud storage",
             "text": "Cloud storage keeps files on servers owned and run by a provider in large data centres, reached over the internet, instead of on a server in your own building.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "nodes": [
+                {
+                  "id": "pc",
+                  "kind": "pc",
+                  "label": "School PC",
+                  "x": 0,
+                  "y": 50
+                },
+                {
+                  "id": "net",
+                  "kind": "cloud",
+                  "label": "Internet",
+                  "x": 50,
+                  "y": 50
+                },
+                {
+                  "id": "srv",
+                  "kind": "server",
+                  "label": "Provider's servers",
+                  "x": 100,
+                  "y": 50
+                }
+              ],
+              "links": [
+                [
+                  "pc",
+                  "net"
+                ],
+                [
+                  "net",
+                  "srv"
+                ]
+              ],
+              "send": [
+                {
+                  "path": [
+                    "pc",
+                    "net",
+                    "srv"
+                  ],
+                  "label": "files",
+                  "stay": true
+                }
+              ],
+              "hl": [
+                "srv"
+              ],
+              "h": 170,
+              "cap": "Files kept on a provider's servers, reached over the internet"
+            }
           },
           "steps": [
             {
               "say": "With a local server the school owns, runs and backs up the machine itself. With cloud storage a provider does that, and the school reaches its files over the internet.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "School PC",
+                    "x": 25,
+                    "y": 20
+                  },
+                  {
+                    "id": "loc",
+                    "kind": "server",
+                    "label": "Local server",
+                    "x": 0,
+                    "y": 20
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 60,
+                    "y": 20
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "Provider's servers",
+                    "x": 100,
+                    "y": 20
+                  }
+                ],
+                "links": [
+                  [
+                    "pc",
+                    "loc"
+                  ],
+                  [
+                    "pc",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "srv"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "pc",
+                      "net",
+                      "srv"
+                    ],
+                    "label": "records"
+                  }
+                ],
+                "hl": [
+                  "srv"
+                ],
+                "h": 300,
+                "cap": "Local: the school runs the server. Cloud: the provider does."
+              }
             },
             {
               "say": "Advantage: the records can be accessed from anywhere with an internet connection, e.g. by a teacher at home or on a school tour.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "School PC",
+                    "x": 25,
+                    "y": 20
+                  },
+                  {
+                    "id": "loc",
+                    "kind": "server",
+                    "label": "Local server",
+                    "x": 0,
+                    "y": 20
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 60,
+                    "y": 20
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "Provider's servers",
+                    "x": 100,
+                    "y": 20
+                  },
+                  {
+                    "id": "home",
+                    "kind": "laptop",
+                    "label": "Teacher at home",
+                    "x": 15,
+                    "y": 100
+                  },
+                  {
+                    "id": "tour",
+                    "kind": "phone",
+                    "label": "On a school tour",
+                    "x": 100,
+                    "y": 100
+                  }
+                ],
+                "links": [
+                  [
+                    "pc",
+                    "loc"
+                  ],
+                  [
+                    "pc",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "srv"
+                  ],
+                  [
+                    "home",
+                    "net"
+                  ],
+                  [
+                    "tour",
+                    "net"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "home",
+                      "net",
+                      "srv"
+                    ],
+                    "label": "request"
+                  },
+                  {
+                    "path": [
+                      "srv",
+                      "net",
+                      "home"
+                    ],
+                    "label": "records",
+                    "c": "blue",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "home",
+                  "tour"
+                ],
+                "h": 300,
+                "cap": "Access from anywhere with an internet connection"
+              }
             },
             {
               "say": "Other advantages the scheme takes: no physical servers to maintain, automatic backups and updates (less risk of losing data), and storage that easily scales up.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🌍",
+                    "title": "Access anywhere",
+                    "text": "Records can be reached from any device with an internet connection.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🛠️",
+                    "title": "No servers to run",
+                    "text": "The school no longer buys or maintains its own server.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💾",
+                    "title": "Automatic backups",
+                    "text": "The provider backs up and updates, so less risk of losing data.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Scales up",
+                    "text": "More storage can be added easily as the school needs it.",
+                    "tone": "good"
+                  }
+                ],
+                "hl": [
+                  0
+                ]
+              }
             },
             {
               "say": "\"Outline\" wants the advantage plus a sentence on why it helps the school.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🌍",
+                    "title": "The advantage",
+                    "text": "Records can be reached from anywhere with internet.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🏠",
+                    "title": "Why it helps",
+                    "text": "A teacher can check or update them while working from home.",
+                    "tone": "good"
+                  }
+                ]
+              }
             }
           ],
           "tip": null
@@ -17689,32 +18312,246 @@
           "idea": {
             "title": "Someone else holds your data",
             "text": "In the cloud the records sit on another company's servers, reached over the internet. The school stays responsible for them, so it must think about who could get at them and whether it can always reach them.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "nodes": [
+                {
+                  "id": "pc",
+                  "kind": "pc",
+                  "label": "School PC",
+                  "x": 0,
+                  "y": 50
+                },
+                {
+                  "id": "net",
+                  "kind": "cloud",
+                  "label": "Internet",
+                  "x": 50,
+                  "y": 50
+                },
+                {
+                  "id": "srv",
+                  "kind": "server",
+                  "label": "Provider's servers",
+                  "x": 100,
+                  "y": 50
+                }
+              ],
+              "links": [
+                [
+                  "pc",
+                  "net"
+                ],
+                [
+                  "net",
+                  "srv"
+                ]
+              ],
+              "send": [
+                {
+                  "path": [
+                    "pc",
+                    "net",
+                    "srv"
+                  ],
+                  "label": "records",
+                  "stay": true
+                }
+              ],
+              "hl": [
+                "srv"
+              ],
+              "h": 170,
+              "cap": "Another company's servers hold the data; the school is still responsible"
+            }
           },
           "steps": [
             {
               "say": "Student records are sensitive personal data (names, addresses, results, medical notes), so think about who could get at them.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "School PC",
+                    "x": 0,
+                    "y": 20
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 60,
+                    "y": 20
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "Provider's servers",
+                    "x": 100,
+                    "y": 20
+                  }
+                ],
+                "links": [
+                  [
+                    "pc",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "srv"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "pc",
+                      "net",
+                      "srv"
+                    ],
+                    "label": "student records",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "srv"
+                ],
+                "h": 300,
+                "cap": "Names, addresses, results, medical notes: sensitive personal data"
+              }
             },
             {
               "say": "Concern: security and privacy. If the provider is hacked, students' data could be stolen or leaked.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "School PC",
+                    "x": 0,
+                    "y": 20
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 60,
+                    "y": 20
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "Provider's servers",
+                    "x": 100,
+                    "y": 20
+                  },
+                  {
+                    "id": "hack",
+                    "kind": "laptop",
+                    "label": "Hacker",
+                    "x": 100,
+                    "y": 100
+                  }
+                ],
+                "links": [
+                  [
+                    "pc",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "srv"
+                  ],
+                  [
+                    "hack",
+                    "net"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "srv",
+                      "net",
+                      "hack"
+                    ],
+                    "label": "stolen data",
+                    "c": "pink",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "hack"
+                ],
+                "h": 300,
+                "cap": "If the provider is hacked, the records could be stolen or leaked"
+              }
             },
             {
               "say": "Other concerns the scheme takes: the school needs a reliable internet connection to reach the records; data protection law (GDPR) sets rules on how and where the data is kept; ongoing cost.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🔒",
+                    "title": "Security & privacy",
+                    "text": "If the provider is hacked, students' data could be stolen or leaked.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📶",
+                    "title": "Internet needed",
+                    "text": "No reliable connection means no access to the records.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Data protection law",
+                    "text": "GDPR sets rules on how and where the data is kept.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Ongoing cost",
+                    "text": "The school pays the provider for as long as it uses the service.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  0
+                ]
+              }
             },
             {
               "say": "\"Explain\" wants the concern and what could go wrong because of it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🔒",
+                    "title": "The concern",
+                    "text": "The security and privacy of sensitive student records.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚠️",
+                    "title": "What could go wrong",
+                    "text": "A hack on the provider leaks names, results and medical notes.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Make (a) and (b) different points, e.g. access from anywhere in (a) and security in (b)."

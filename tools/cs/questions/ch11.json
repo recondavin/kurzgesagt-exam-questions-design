@@ -411,32 +411,132 @@
           "idea": {
             "title": "A Turing machine",
             "text": "An imaginary machine with an endless tape of cells, a head that reads and writes one cell at a time, and a table of rules: in this state, reading this symbol, write that symbol, move, and go to that state.",
-            "vis": null
+            "vis": {
+              "t": "array",
+              "vals": [
+                "B",
+                "0",
+                "1",
+                "1",
+                "B",
+                "B"
+              ],
+              "ptr": {
+                "head": 2
+              },
+              "label": "In this state, reading 1: write, move, change state",
+              "cap": "A tape, a head and a table of rules"
+            }
           },
           "steps": [
             {
               "say": "A Turing machine is very simple: a tape of cells, a read/write head, and a small table of rules (state and symbol read give the symbol to write, the move and the next state).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📼",
+                    "title": "Very simple",
+                    "text": "A tape of cells, a read/write head and a small table of rules."
+                  }
+                ],
+                "hl": [
+                  0
+                ]
+              }
             },
             {
               "say": "Turing argued that, simple as it is, it can carry out any algorithm at all: anything that can be computed can be computed by a Turing machine.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📼",
+                    "title": "Very simple",
+                    "text": "A tape of cells, a read/write head and a small table of rules."
+                  },
+                  {
+                    "icon": "🧮",
+                    "title": "Any algorithm",
+                    "text": "Anything that can be computed can be computed by a Turing machine.",
+                    "tone": "good"
+                  }
+                ],
+                "hl": [
+                  1
+                ]
+              }
             },
             {
               "say": "So it is a tool for reasoning about every computer at once: if no Turing machine can solve a problem (such as deciding whether any program will halt), no real computer can either.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📼",
+                    "title": "Very simple",
+                    "text": "A tape of cells, a read/write head and a small table of rules."
+                  },
+                  {
+                    "icon": "🧮",
+                    "title": "Any algorithm",
+                    "text": "Anything that can be computed can be computed by a Turing machine.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🛑",
+                    "title": "Limits for all",
+                    "text": "If no Turing machine can solve it (e.g. halting), no computer can."
+                  }
+                ],
+                "hl": [
+                  2
+                ]
+              }
             },
             {
               "say": "A universal Turing machine reads another machine's rules from its tape and runs them, the idea behind the stored-program computers we use today.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "📼",
+                    "title": "Very simple",
+                    "text": "A tape of cells, a read/write head and a small table of rules."
+                  },
+                  {
+                    "icon": "🧮",
+                    "title": "Any algorithm",
+                    "text": "Anything that can be computed can be computed by a Turing machine.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🛑",
+                    "title": "Limits for all",
+                    "text": "If no Turing machine can solve it (e.g. halting), no computer can."
+                  },
+                  {
+                    "icon": "💻",
+                    "title": "Universal machine",
+                    "text": "Reads another machine's rules from its tape: the stored-program idea."
+                  }
+                ],
+                "hl": [
+                  3
+                ]
+              }
             }
           ],
           "tip": "Build the answer around the key phrase: it can compute anything that is computable."
@@ -470,26 +570,155 @@
           "idea": {
             "title": "Reading a state diagram",
             "text": "Circles are states and arrows are transitions. An arrow labelled (0,1) means: if the head reads 0, write 1 and follow the arrow to the next state. A double circle marks a final (halt) state.",
-            "vis": null
+            "vis": {
+              "t": "network",
+              "h": 180,
+              "nodes": [
+                {
+                  "id": "a",
+                  "kind": "node",
+                  "name": "A",
+                  "label": "a state",
+                  "x": 15,
+                  "y": 50
+                },
+                {
+                  "id": "b",
+                  "kind": "node",
+                  "name": "B",
+                  "label": "final state",
+                  "x": 85,
+                  "y": 50
+                }
+              ],
+              "links": [
+                [
+                  "a",
+                  "b",
+                  "(0,1) →"
+                ]
+              ],
+              "hl": [
+                "b"
+              ],
+              "cap": "(0,1): if the head reads 0, write 1 and go to B"
+            }
           },
           "steps": [
             {
               "say": "S2 is drawn with a double circle: in a state diagram that marks a final (accepting) state.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 200,
+                "nodes": [
+                  {
+                    "id": "s1",
+                    "kind": "node",
+                    "name": "S1",
+                    "label": "loops (0,0) and (1,1)",
+                    "x": 15,
+                    "y": 50
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "node",
+                    "name": "S2",
+                    "label": "final state (double circle)",
+                    "x": 85,
+                    "y": 50
+                  }
+                ],
+                "links": [
+                  [
+                    "s1",
+                    "s2",
+                    "(B,0) →"
+                  ]
+                ],
+                "hl": [
+                  "s2"
+                ],
+                "cap": "S2 is drawn with a double circle: a final state"
+              }
             },
             {
               "say": "No arrows leave S2, so once the machine is there it has no more rules to follow: it halts.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 200,
+                "nodes": [
+                  {
+                    "id": "s1",
+                    "kind": "node",
+                    "name": "S1",
+                    "label": "loops (0,0) and (1,1)",
+                    "x": 15,
+                    "y": 50
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "node",
+                    "name": "S2",
+                    "label": "no arrows leave: halt",
+                    "x": 85,
+                    "y": 50
+                  }
+                ],
+                "links": [
+                  [
+                    "s1",
+                    "s2",
+                    "(B,0) →"
+                  ]
+                ],
+                "hl": [
+                  "s2"
+                ],
+                "cap": "No rules out of S2: the machine stops"
+              }
             },
             {
               "say": "The only way into S2 is (B,0), reading the blank after the input. So reaching S2 means the whole input has been processed and the computation is complete.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "h": 200,
+                "nodes": [
+                  {
+                    "id": "s1",
+                    "kind": "node",
+                    "name": "S1",
+                    "label": "loops (0,0) and (1,1)",
+                    "x": 15,
+                    "y": 50
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "node",
+                    "name": "S2",
+                    "label": "input finished: halt",
+                    "x": 85,
+                    "y": 50
+                  }
+                ],
+                "links": [
+                  [
+                    "s1",
+                    "s2",
+                    "(B,0) →"
+                  ]
+                ],
+                "hl": [
+                  "s1",
+                  "s2"
+                ],
+                "cap": "Only (B,0), the blank after the input, leads into S2"
+              }
             }
           ],
           "tip": null
@@ -563,7 +792,50 @@
               "say": "Each arrow is labelled (input read, output written). The row given is the top loop, (0,0): in S1, read 0, write 0, stay in S1.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Current State",
+                  "Input",
+                  "Output",
+                  "Next State"
+                ],
+                "rows": [
+                  [
+                    "S1",
+                    "0",
+                    "0",
+                    "S1"
+                  ],
+                  [
+                    "S1",
+                    "?",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "S1",
+                    "?",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "cap": "Top loop (0,0): read 0, write 0, stay in S1"
+              }
             },
             {
               "say": "The bottom loop, (1,1): in S1, read 1, write 1 and come back to S1.",
@@ -571,7 +843,50 @@
                 "\\text{S1} \\xrightarrow{(1,\\,1)} \\text{S1}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Current State",
+                  "Input",
+                  "Output",
+                  "Next State"
+                ],
+                "rows": [
+                  [
+                    "S1",
+                    "0",
+                    "0",
+                    "S1"
+                  ],
+                  [
+                    "S1",
+                    "1",
+                    "1",
+                    "S1"
+                  ],
+                  [
+                    "S1",
+                    "?",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "cap": "Bottom loop (1,1): read 1, write 1, stay in S1"
+              }
             },
             {
               "say": "The arrow (B,0) goes from S1 to S2: in S1, read a blank, write 0 and move to S2.",
@@ -579,7 +894,50 @@
                 "\\text{S1} \\xrightarrow{(B,\\,0)} \\text{S2}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Current State",
+                  "Input",
+                  "Output",
+                  "Next State"
+                ],
+                "rows": [
+                  [
+                    "S1",
+                    "0",
+                    "0",
+                    "S1"
+                  ],
+                  [
+                    "S1",
+                    "1",
+                    "1",
+                    "S1"
+                  ],
+                  [
+                    "S1",
+                    "B",
+                    "0",
+                    "S2"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "cap": "Arrow (B,0) to S2: read B, write 0, go to S2"
+              }
             }
           ],
           "tip": "Each row comes from one arrow: the state it starts at, the two symbols on it (read, then write), and the state it points to."
@@ -665,7 +1023,78 @@
           "idea": {
             "title": "One step of a Turing machine",
             "text": "Read the symbol under the head, find the rule for that symbol in the current state, write the rule's output in the cell, change to the rule's next state, then move the head one cell to the right.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "r",
+                  "type": "process",
+                  "text": "Read the symbol"
+                },
+                {
+                  "id": "f",
+                  "type": "process",
+                  "text": "Find its rule"
+                },
+                {
+                  "id": "w",
+                  "type": "process",
+                  "text": "Write the output"
+                },
+                {
+                  "id": "s",
+                  "type": "process",
+                  "text": "Go to next state"
+                },
+                {
+                  "id": "m",
+                  "type": "process",
+                  "text": "Move head right"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "Halt state?"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Stop"
+                }
+              ],
+              "edges": [
+                [
+                  "r",
+                  "f"
+                ],
+                [
+                  "f",
+                  "w"
+                ],
+                [
+                  "w",
+                  "s"
+                ],
+                [
+                  "s",
+                  "m"
+                ],
+                [
+                  "m",
+                  "d"
+                ],
+                [
+                  "d",
+                  "e",
+                  "yes"
+                ],
+                [
+                  "d",
+                  "r",
+                  "no"
+                ]
+              ]
+            }
           },
           "steps": [
             {
@@ -674,7 +1103,27 @@
                 "\\text{S1}:\\ 0 \\to 0,\\quad 1 \\to 1"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "B"
+                ],
+                "ptr": {
+                  "head": 1
+                },
+                "label": "Row 2 · S1 reads 0, writes 0, stays in S1",
+                "done": [
+                  0
+                ],
+                "hl": [
+                  1
+                ]
+              }
             },
             {
               "say": "So as the head moves right over 1, 0, 1, 1, 0 the tape never changes and the state stays S1: rows 3, 4 and 5 are all 10110B in S1.",
@@ -682,7 +1131,30 @@
                 "\\texttt{10\\underline{1}10B},\\quad \\texttt{101\\underline{1}0B},\\quad \\texttt{1011\\underline{0}B}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "B"
+                ],
+                "ptr": {
+                  "head": 4
+                },
+                "label": "Rows 3–5 · S1 reads 1, 1, 0: the tape stays 10110B",
+                "done": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "hl": [
+                  4
+                ]
+              }
             },
             {
               "say": "When the head reaches the blank B, the rule (B,0) writes 0 there and moves to S2, the halt state. Row 6: 101100 in S2.",
@@ -690,7 +1162,31 @@
                 "\\texttt{10110\\underline{0}}\\quad \\text{S2}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "array",
+                "vals": [
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                "ptr": {
+                  "head": 5
+                },
+                "label": "Row 6 · read B, write 0, go to S2 (halt): 101100",
+                "done": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "hl": [
+                  5
+                ]
+              }
             },
             {
               "say": "The machine has put a 0 on the end of the binary number, which doubles it: 10110 is 22 and 101100 is 44.",
@@ -699,7 +1195,13 @@
                 "101100_2 = 44 = 2 \\times 22"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "101100",
+                "n": 6,
+                "sum": "101100 = 32 + 8 + 4 = 44 = 2 × 22",
+                "cap": "10110 = 16 + 4 + 2 = 22: a 0 on the end doubles it"
+              }
             }
           ],
           "tip": "Write out the whole tape in every row, even when nothing has changed: each correct row earns a mark."
@@ -849,44 +1351,248 @@
           "idea": {
             "title": "Artificial intelligence",
             "text": "AI is software that does tasks that normally need human intelligence, such as recognising images, understanding speech or making decisions. Most modern AI uses machine learning: it learns patterns from large amounts of data instead of following rules written by a programmer.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "d",
+                  "type": "start",
+                  "text": "Lots of example data"
+                },
+                {
+                  "id": "l",
+                  "type": "process",
+                  "text": "Learn the patterns"
+                },
+                {
+                  "id": "i",
+                  "type": "io",
+                  "text": "New input: a scan"
+                },
+                {
+                  "id": "m",
+                  "type": "process",
+                  "text": "Model decides"
+                },
+                {
+                  "id": "o",
+                  "type": "end",
+                  "text": "Prediction"
+                }
+              ],
+              "edges": [
+                [
+                  "d",
+                  "l"
+                ],
+                [
+                  "l",
+                  "i"
+                ],
+                [
+                  "i",
+                  "m"
+                ],
+                [
+                  "m",
+                  "o"
+                ]
+              ],
+              "path": [
+                "d",
+                "l",
+                "i",
+                "m",
+                "o"
+              ],
+              "cap": "Machine learning: patterns from data, not rules from a programmer"
+            }
           },
           "steps": [
             {
               "say": "Plan four developed points: two positive effects and two negative ones. Each earns 2 marks when it is explained, not just named.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "slots",
+                "boxes": [
+                  {
+                    "n": "2",
+                    "label": "Positive"
+                  },
+                  {
+                    "n": "2",
+                    "label": "Positive"
+                  },
+                  {
+                    "n": "2",
+                    "label": "Negative"
+                  },
+                  {
+                    "n": "2",
+                    "label": "Negative"
+                  }
+                ],
+                "op": "+",
+                "result": "8 marks"
+              }
             },
             {
               "say": "Positive: AI can improve and save lives, e.g. spotting cancer in medical scans or predicting extreme weather.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🩺",
+                    "title": "Saves lives",
+                    "text": "Spots cancer in medical scans; predicts extreme weather.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Positive: AI analyses huge data sets far faster than people, finding patterns humans would miss, and makes daily life easier (traffic management, shopping suggestions).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🩺",
+                    "title": "Saves lives",
+                    "text": "Spots cancer in medical scans; predicts extreme weather.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📊",
+                    "title": "Huge data sets",
+                    "text": "Finds patterns people would miss, fast: traffic, shopping.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Negative: AI could replace humans in many jobs, from drivers to office work, causing unemployment.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🩺",
+                    "title": "Saves lives",
+                    "text": "Spots cancer in medical scans; predicts extreme weather.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📊",
+                    "title": "Huge data sets",
+                    "text": "Finds patterns people would miss, fast: traffic, shopping.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💼",
+                    "title": "Jobs",
+                    "text": "Could replace people, from drivers to office work: unemployment.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Negative: AI needs vast amounts of personal data, which raises privacy issues, and it raises ethical questions when it makes life-or-death decisions with no emotion, such as drones in war.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🩺",
+                    "title": "Saves lives",
+                    "text": "Spots cancer in medical scans; predicts extreme weather.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📊",
+                    "title": "Huge data sets",
+                    "text": "Finds patterns people would miss, fast: traffic, shopping.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💼",
+                    "title": "Jobs",
+                    "text": "Could replace people, from drivers to office work: unemployment.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "Needs vast amounts of personal data, which could be misused.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Ethics",
+                    "text": "Life-or-death decisions with no emotion, e.g. drones in war.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             },
             {
               "say": "Finish with your view of the quote, e.g. that the threat comes from how AI is used, so it needs regulation rather than fear.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "🩺",
+                    "title": "Saves lives",
+                    "text": "Spots cancer in medical scans; predicts extreme weather.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📊",
+                    "title": "Huge data sets",
+                    "text": "Finds patterns people would miss, fast: traffic, shopping.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💼",
+                    "title": "Jobs",
+                    "text": "Could replace people, from drivers to office work: unemployment.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "Needs vast amounts of personal data, which could be misused.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚖️",
+                    "title": "Ethics",
+                    "text": "Life-or-death decisions with no emotion, e.g. drones in war.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "💬",
+                    "title": "My view",
+                    "text": "The threat is in how AI is used: regulate it rather than fear it.",
+                    "tone": "hl"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Balance the answer: only the two best positive and two best negative points are marked, so four negatives cannot earn full marks."
@@ -964,26 +1670,228 @@
           "idea": {
             "title": "Data held to ransom",
             "text": "Ransomware takes an organisation's own data hostage: it scrambles the files with a key only the attacker has. Without the key, nobody can use them, which is why the HSE had to shut its IT systems down.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "📄",
+                  "title": "Before",
+                  "text": "Patient records the HSE can open and use.",
+                  "tone": "good"
+                },
+                {
+                  "icon": "🔒",
+                  "title": "After the attack",
+                  "text": "Scrambled with a key only the attacker has: no one can use them.",
+                  "tone": "bad"
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "Say what it is: a type of malware (malicious software), often let in through a phishing email or a weak password.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "att",
+                    "kind": "laptop",
+                    "label": "Attacker",
+                    "x": 0,
+                    "y": 15
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 33,
+                    "y": 15
+                  },
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "HSE staff PC",
+                    "x": 62,
+                    "y": 75
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "HSE systems",
+                    "x": 100,
+                    "y": 75
+                  }
+                ],
+                "links": [
+                  [
+                    "att",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "pc"
+                  ],
+                  [
+                    "pc",
+                    "srv"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "att",
+                      "net",
+                      "pc"
+                    ],
+                    "label": "phishing email",
+                    "c": "pink",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "pc"
+                ],
+                "cap": "Malware gets in, e.g. through a phishing email"
+              }
             },
             {
               "say": "Say what it does: it encrypts the victim's files or locks the whole system so they can't be used, or threatens to publish the data.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "att",
+                    "kind": "laptop",
+                    "label": "Attacker",
+                    "x": 0,
+                    "y": 15
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 33,
+                    "y": 15
+                  },
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "HSE staff PC",
+                    "x": 62,
+                    "y": 75
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "🔒 Files encrypted",
+                    "x": 100,
+                    "y": 75
+                  }
+                ],
+                "links": [
+                  [
+                    "att",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "pc"
+                  ],
+                  [
+                    "pc",
+                    "srv"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "pc",
+                      "srv"
+                    ],
+                    "label": "ransomware",
+                    "c": "pink",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "srv"
+                ],
+                "cap": "It encrypts the files or locks the system: nothing can be used"
+              }
             },
             {
               "say": "Say where the name comes from: the attacker demands a ransom, usually in cryptocurrency, to unlock the data, often with a deadline.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "att",
+                    "kind": "laptop",
+                    "label": "Attacker",
+                    "x": 0,
+                    "y": 15
+                  },
+                  {
+                    "id": "net",
+                    "kind": "cloud",
+                    "label": "Internet",
+                    "x": 33,
+                    "y": 15
+                  },
+                  {
+                    "id": "pc",
+                    "kind": "pc",
+                    "label": "HSE staff PC",
+                    "x": 62,
+                    "y": 75
+                  },
+                  {
+                    "id": "srv",
+                    "kind": "server",
+                    "label": "🔒 Files encrypted",
+                    "x": 100,
+                    "y": 75
+                  }
+                ],
+                "links": [
+                  [
+                    "att",
+                    "net"
+                  ],
+                  [
+                    "net",
+                    "pc"
+                  ],
+                  [
+                    "pc",
+                    "srv"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "att",
+                      "net",
+                      "pc"
+                    ],
+                    "label": "Pay ransom in Bitcoin",
+                    "c": "blue",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "att"
+                ],
+                "cap": "A ransom is demanded to unlock the data"
+              }
             }
           ],
           "tip": "Give all three ideas, malware, encrypts or blocks the data, a ransom is demanded, for a 'very good description'."
@@ -1095,26 +2003,164 @@
           "idea": {
             "title": "Defence in layers",
             "text": "No one measure stops every attack, so organisations stack them: technology (firewalls, anti-virus, encryption, updates), rules (password policies) and people (staff who can spot a phishing email). Backups mean that even if ransomware gets in, the data can be restored.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "🛡️",
+                  "title": "Technology",
+                  "text": "Firewalls, anti-virus, encryption and updates."
+                },
+                {
+                  "icon": "📋",
+                  "title": "Rules",
+                  "text": "A strong password policy for every account."
+                },
+                {
+                  "icon": "👥",
+                  "title": "People",
+                  "text": "Staff trained to spot a phishing email."
+                },
+                {
+                  "icon": "💾",
+                  "title": "Backups",
+                  "text": "If ransomware gets in, the data can be restored."
+                }
+              ],
+              "cols": 2,
+              "cap": "Measures stacked in layers"
+            }
           },
           "steps": [
             {
               "say": "Think of how attackers get in: weak passwords, unpatched software, staff opening infected email attachments.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🔑",
+                    "title": "Weak passwords",
+                    "text": "Guessed or stolen, they let an attacker log in.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🩹",
+                    "title": "Unpatched software",
+                    "text": "Known security holes are left open.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📎",
+                    "title": "Infected email",
+                    "text": "Staff open an attachment or link with malware.",
+                    "tone": "bad"
+                  }
+                ],
+                "cols": 3,
+                "cap": "How attackers get in"
+              }
             },
             {
               "say": "Match a measure to each: a strong password policy, anti-virus software and a firewall, updates, staff training, encryption, backups.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🔑",
+                    "title": "Weak passwords",
+                    "text": "Guessed or stolen, they let an attacker log in.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🩹",
+                    "title": "Unpatched software",
+                    "text": "Known security holes are left open.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📎",
+                    "title": "Infected email",
+                    "text": "Staff open an attachment or link with malware.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔑",
+                    "title": "Password policy",
+                    "text": "Long, unique passwords for every account.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🩹",
+                    "title": "Updates",
+                    "text": "Patch software as soon as fixes come out.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🛡️",
+                    "title": "Anti-virus",
+                    "text": "Scans attachments and blocks known malware.",
+                    "tone": "good"
+                  }
+                ],
+                "cols": 3,
+                "cap": "A measure for each way in"
+              }
             },
             {
               "say": "Pick two that are clearly different and state each in a line.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🔑",
+                    "title": "Weak passwords",
+                    "text": "Guessed or stolen, they let an attacker log in.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🩹",
+                    "title": "Unpatched software",
+                    "text": "Known security holes are left open.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "📎",
+                    "title": "Infected email",
+                    "text": "Staff open an attachment or link with malware.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔑",
+                    "title": "Password policy",
+                    "text": "Long, unique passwords for every account.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🩹",
+                    "title": "Updates",
+                    "text": "Patch software as soon as fixes come out.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🛡️",
+                    "title": "Anti-virus",
+                    "text": "Scans attachments and blocks known malware.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3,
+                "hl": [
+                  3,
+                  5
+                ],
+                "cap": "Two clearly different measures"
+              }
             }
           ],
           "tip": "Make the two measures clearly different: 'anti-virus' and 'anti-malware' are the same idea."
@@ -1251,26 +2297,166 @@
           "idea": {
             "title": "Learning from data",
             "text": "A machine learning system is not given rules: it is trained on many examples (scans labelled 'cancer' or 'no cancer', say), finds the patterns itself, then uses them to make predictions about new data.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "a",
+                  "type": "io",
+                  "text": "Labelled scans"
+                },
+                {
+                  "id": "b",
+                  "type": "process",
+                  "text": "Learn the patterns"
+                },
+                {
+                  "id": "c",
+                  "type": "io",
+                  "text": "A new scan"
+                },
+                {
+                  "id": "d",
+                  "type": "process",
+                  "text": "Use the patterns"
+                },
+                {
+                  "id": "e",
+                  "type": "io",
+                  "text": "Predict: cancer?"
+                }
+              ],
+              "edges": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c"
+                ],
+                [
+                  "c",
+                  "d"
+                ],
+                [
+                  "d",
+                  "e"
+                ]
+              ],
+              "hl": "b",
+              "cap": "Trained on examples, not given rules"
+            }
           },
           "steps": [
             {
               "say": "Machine learning finds patterns in large amounts of data and uses them to make predictions or decisions.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Machine learning",
+                    "text": "Finds patterns in lots of data, then predicts or decides.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "Think of areas where spotting patterns helps people: health, transport, the environment, education, security.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Machine learning",
+                    "text": "Finds patterns in lots of data, then predicts or decides.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🏥",
+                    "title": "Health",
+                    "text": "Spot disease in scans."
+                  },
+                  {
+                    "icon": "🚗",
+                    "title": "Transport",
+                    "text": "Self-driving cars."
+                  },
+                  {
+                    "icon": "🌍",
+                    "title": "Environment",
+                    "text": "Forecast weather and pollution."
+                  },
+                  {
+                    "icon": "🎓",
+                    "title": "Education",
+                    "text": "Lessons that adapt to each student."
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Security",
+                    "text": "Detect fraud and spam."
+                  }
+                ],
+                "cols": 3,
+                "cap": "Areas where spotting patterns helps people"
+              }
             },
             {
               "say": "For each example say what it does and how that helps, e.g. reading X-rays to catch cancer early.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🤖",
+                    "title": "Machine learning",
+                    "text": "Finds patterns in lots of data, then predicts or decides.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🏥",
+                    "title": "Health",
+                    "text": "Reads X-rays and scans to catch cancer early.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🚗",
+                    "title": "Transport",
+                    "text": "Self-driving cars spot pedestrians: safer roads.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🌍",
+                    "title": "Environment",
+                    "text": "Forecast weather and pollution."
+                  },
+                  {
+                    "icon": "🎓",
+                    "title": "Education",
+                    "text": "Lessons that adapt to each student."
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Security",
+                    "text": "Detect fraud and spam."
+                  }
+                ],
+                "cols": 3,
+                "hl": [
+                  1,
+                  2
+                ],
+                "cap": "Say what each does and how it helps"
+              }
             }
           ],
           "tip": "Give two examples from different areas, and say how each one benefits people."
@@ -1319,26 +2505,151 @@
           "idea": {
             "title": "Bias in, bias out",
             "text": "An algorithm has no opinions of its own: it copies the patterns in its training data. Unfair patterns in the data become unfair decisions, made automatically and at scale.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "📥",
+                  "title": "Bias in",
+                  "text": "Unfair patterns in the training data...",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "📤",
+                  "title": "Bias out",
+                  "text": "...become unfair decisions, made automatically and at scale.",
+                  "tone": "bad"
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "A machine learning algorithm learns its patterns from training data, so it can only be as fair as that data.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "d",
+                    "type": "io",
+                    "text": "Training data"
+                  },
+                  {
+                    "id": "l",
+                    "type": "process",
+                    "text": "Algorithm learns"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "Its decisions"
+                  }
+                ],
+                "edges": [
+                  [
+                    "d",
+                    "l"
+                  ],
+                  [
+                    "l",
+                    "o"
+                  ]
+                ],
+                "path": [
+                  "d",
+                  "l",
+                  "o"
+                ],
+                "hl": "l",
+                "cap": "It can only be as fair as its data"
+              }
             },
             {
               "say": "If the data is biased, unrepresentative or reflecting past human prejudice, the algorithm learns that bias too.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "d",
+                    "type": "io",
+                    "text": "Biased training data"
+                  },
+                  {
+                    "id": "l",
+                    "type": "process",
+                    "text": "Algorithm learns"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "Its decisions"
+                  }
+                ],
+                "edges": [
+                  [
+                    "d",
+                    "l"
+                  ],
+                  [
+                    "l",
+                    "o"
+                  ]
+                ],
+                "path": [
+                  "d",
+                  "l",
+                  "o"
+                ],
+                "hl": "d",
+                "cap": "Unrepresentative data, or past human prejudice"
+              }
             },
             {
               "say": "So its output is biased: e.g. face recognition trained mostly on light-skinned faces makes more mistakes on darker-skinned faces.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "d",
+                    "type": "io",
+                    "text": "Biased training data"
+                  },
+                  {
+                    "id": "l",
+                    "type": "process",
+                    "text": "Algorithm learns"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "Biased decisions"
+                  }
+                ],
+                "edges": [
+                  [
+                    "d",
+                    "l"
+                  ],
+                  [
+                    "l",
+                    "o"
+                  ]
+                ],
+                "path": [
+                  "d",
+                  "l",
+                  "o"
+                ],
+                "hl": "o",
+                "cap": "e.g. more face-recognition errors on darker skin"
+              }
             }
           ],
           "tip": "Link cause to effect: biased data in, biased decisions out. Saying only 'AI can be biased' is a fair description, 1 mark."
@@ -1554,32 +2865,171 @@
           "idea": {
             "title": "Significance means what changed",
             "text": "To explain why a milestone matters, say what it replaced or made possible, and what came after because of it.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "⏪",
+                  "title": "What it replaced",
+                  "text": "What was there before, and its problems."
+                },
+                {
+                  "icon": "⭐",
+                  "title": "The milestone",
+                  "text": "The new idea or invention."
+                },
+                {
+                  "icon": "⏩",
+                  "title": "What it led to",
+                  "text": "What it made possible afterwards."
+                }
+              ],
+              "cols": 3
+            }
           },
           "steps": [
             {
               "say": "Choose the milestone you can say most about. The name earns no marks on its own: all 6 are for the significance.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📜",
+                    "title": "Turing Machines",
+                    "text": "1930s"
+                  },
+                  {
+                    "icon": "🔌",
+                    "title": "Transistors",
+                    "text": "1940s"
+                  },
+                  {
+                    "icon": "🔲",
+                    "title": "Integrated Circuits",
+                    "text": "1950s"
+                  },
+                  {
+                    "icon": "🌐",
+                    "title": "ARPANET",
+                    "text": "1960s"
+                  },
+                  {
+                    "icon": "⚙️",
+                    "title": "Microprocessors",
+                    "text": "1970s"
+                  },
+                  {
+                    "icon": "🖥️",
+                    "title": "Personal Computers",
+                    "text": "1980s"
+                  }
+                ],
+                "cols": 3,
+                "hl": [
+                  1
+                ],
+                "cap": "Figure 3. Pick one: the name alone earns no marks"
+              }
             },
             {
               "say": "Say what it replaced or made possible: the transistor replaced bulky, unreliable vacuum tubes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💡",
+                    "title": "Vacuum tube",
+                    "text": "Big, hot, power-hungry and often burnt out.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔌",
+                    "title": "Transistor",
+                    "text": "Tiny, reliable and uses little power.",
+                    "tone": "good"
+                  }
+                ],
+                "cols": 3,
+                "cap": "The transistor replaced the vacuum tube"
+              }
             },
             {
               "say": "Then say what that led to: smaller, faster, more energy-efficient devices, and the semiconductor chips all modern computers are built from.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💡",
+                    "title": "Vacuum tube",
+                    "text": "Big, hot, power-hungry and often burnt out.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔌",
+                    "title": "Transistor",
+                    "text": "Tiny, reliable and uses little power.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "What it led to",
+                    "text": "Smaller, faster, energy-efficient devices: the chips in every computer.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "The others in a line each: Turing machines, a model of what can be computed (and proof that not everything can); integrated circuits, many transistors on one chip; ARPANET, the forerunner of the internet; microprocessors, a whole CPU on one chip; personal computers, affordable computers for everyone.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📜",
+                    "title": "Turing Machines",
+                    "text": "1930s: a model of what can be computed, and proof that not everything can."
+                  },
+                  {
+                    "icon": "🔌",
+                    "title": "Transistors",
+                    "text": "1940s: replaced vacuum tubes; smaller, faster, more efficient devices."
+                  },
+                  {
+                    "icon": "🔲",
+                    "title": "Integrated Circuits",
+                    "text": "1950s: many transistors on one chip: smaller, faster, cheaper."
+                  },
+                  {
+                    "icon": "🌐",
+                    "title": "ARPANET",
+                    "text": "1960s: the forerunner of the internet."
+                  },
+                  {
+                    "icon": "⚙️",
+                    "title": "Microprocessors",
+                    "text": "1970s: a whole CPU on one chip."
+                  },
+                  {
+                    "icon": "🖥️",
+                    "title": "Personal Computers",
+                    "text": "1980s: affordable computers for everyone."
+                  }
+                ],
+                "cols": 3,
+                "hl": [
+                  1
+                ],
+                "cap": "The significance of each milestone"
+              }
             }
           ],
           "tip": "Two linked points (what it replaced or made possible, and what that led to) lift a fair answer to a very good one."
@@ -1868,32 +3318,142 @@
           "idea": {
             "title": "Impact on society",
             "text": "An advantage or disadvantage on society is what the technology would change for people: what it lets them do better, or what risk it brings, and why.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "👍",
+                  "title": "Advantage",
+                  "text": "What it lets people do better, and why.",
+                  "tone": "good"
+                },
+                {
+                  "icon": "⚠️",
+                  "title": "Disadvantage",
+                  "text": "What risk it brings, and why it matters.",
+                  "tone": "bad"
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "Pick the trend you can explain best. Its name earns no marks on its own: the 3 + 3 marks are for the advantage and the disadvantage.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚛️",
+                    "title": "Quantum computing",
+                    "text": "Some problems solved far faster."
+                  },
+                  {
+                    "icon": "📡",
+                    "title": "Edge computing",
+                    "text": "Data processed close to where it is made."
+                  },
+                  {
+                    "icon": "🔗",
+                    "title": "Internet of Things",
+                    "text": "Everyday devices connected online."
+                  },
+                  {
+                    "icon": "👆",
+                    "title": "Biometric authentication",
+                    "text": "Your fingerprint, face or iris as your ID."
+                  },
+                  {
+                    "icon": "⛓️",
+                    "title": "Blockchain",
+                    "text": "A shared record that is hard to alter."
+                  }
+                ],
+                "cols": 3,
+                "hl": [
+                  3
+                ],
+                "cap": "Pick one: its name earns no marks"
+              }
             },
             {
               "say": "For the advantage, say what it does better and why: biometrics use features unique to you (fingerprint, face, iris), so they are hard to forge or guess.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "👍",
+                    "title": "Advantage",
+                    "text": "Unique to you, so very hard to forge or guess, and nothing to remember.",
+                    "tone": "good"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Biometric authentication"
+              }
             },
             {
               "say": "For the disadvantage, give a real risk and why it matters: biometric data is sensitive, and unlike a password it cannot be changed if it is stolen.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "👍",
+                    "title": "Advantage",
+                    "text": "Unique to you, so very hard to forge or guess, and nothing to remember.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⚠️",
+                    "title": "Disadvantage",
+                    "text": "If a fingerprint database is hacked, you can't change your fingerprint like a password.",
+                    "tone": "bad"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Biometric authentication"
+              }
             },
             {
               "say": "The other trends in a line each: quantum, much faster on some problems but could break today's encryption; edge, low latency but limited power on the devices; IoT, convenience but privacy and security risks; blockchain, records that are hard to alter but huge energy use.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Trend",
+                  "Advantage",
+                  "Disadvantage"
+                ],
+                "rows": [
+                  [
+                    "Quantum",
+                    "much faster on some problems",
+                    "could break today's encryption"
+                  ],
+                  [
+                    "Edge",
+                    "low latency",
+                    "limited power on the devices"
+                  ],
+                  [
+                    "IoT",
+                    "convenience",
+                    "privacy and security risks"
+                  ],
+                  [
+                    "Blockchain",
+                    "records hard to alter",
+                    "huge energy use"
+                  ]
+                ]
+              }
             }
           ],
           "tip": "Give the reason with each point: a bare \"faster\" or \"expensive\" is a fair answer (2 marks), the why makes it very good (3)."
@@ -1959,26 +3519,233 @@
           "idea": {
             "title": "Free is paid for somehow",
             "text": "A free app still has costs. Most free apps earn their money from advertisers, who pay to reach the app's users and for data about them.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "📱",
+                  "title": "Free app",
+                  "text": "Costs money to run, but users pay nothing."
+                },
+                {
+                  "icon": "💶",
+                  "title": "Advertisers",
+                  "text": "Pay to reach the app's users, and for data about them."
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "Ask how a free app pays its bills: mostly by selling advertising.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "you",
+                    "kind": "phone",
+                    "label": "You",
+                    "x": 0,
+                    "y": 50
+                  },
+                  {
+                    "id": "app",
+                    "kind": "server",
+                    "label": "Free app",
+                    "x": 45,
+                    "y": 50
+                  },
+                  {
+                    "id": "adv",
+                    "kind": "pc",
+                    "label": "Advertisers",
+                    "x": 100,
+                    "y": 10
+                  },
+                  {
+                    "id": "tp",
+                    "kind": "server",
+                    "label": "Third parties",
+                    "x": 100,
+                    "y": 90
+                  }
+                ],
+                "links": [
+                  [
+                    "you",
+                    "app"
+                  ],
+                  [
+                    "app",
+                    "adv"
+                  ],
+                  [
+                    "app",
+                    "tp"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "adv",
+                      "app"
+                    ],
+                    "label": "€ for ads",
+                    "c": "green",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "app"
+                ],
+                "cap": "The app is paid by advertisers, not by you"
+              }
             },
             {
               "say": "Advertisers pay for users' attention and for data about them, so the app collects data on everything you do: likes, searches, posts, time spent.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "you",
+                    "kind": "phone",
+                    "label": "You",
+                    "x": 0,
+                    "y": 50
+                  },
+                  {
+                    "id": "app",
+                    "kind": "server",
+                    "label": "Free app",
+                    "x": 45,
+                    "y": 50
+                  },
+                  {
+                    "id": "adv",
+                    "kind": "pc",
+                    "label": "Advertisers",
+                    "x": 100,
+                    "y": 10
+                  },
+                  {
+                    "id": "tp",
+                    "kind": "server",
+                    "label": "Third parties",
+                    "x": 100,
+                    "y": 90
+                  }
+                ],
+                "links": [
+                  [
+                    "you",
+                    "app"
+                  ],
+                  [
+                    "app",
+                    "adv"
+                  ],
+                  [
+                    "app",
+                    "tp"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "you",
+                      "app"
+                    ],
+                    "label": "likes, searches, posts",
+                    "c": "pink",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "you"
+                ],
+                "cap": "It collects data on everything you do"
+              }
             },
             {
               "say": "That data is analysed to target ads at you, or sold to third parties. Your data and attention are what is sold: you pay with them instead of money.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "you",
+                    "kind": "phone",
+                    "label": "You",
+                    "x": 0,
+                    "y": 50
+                  },
+                  {
+                    "id": "app",
+                    "kind": "server",
+                    "label": "Free app",
+                    "x": 45,
+                    "y": 50
+                  },
+                  {
+                    "id": "adv",
+                    "kind": "pc",
+                    "label": "Advertisers",
+                    "x": 100,
+                    "y": 10
+                  },
+                  {
+                    "id": "tp",
+                    "kind": "server",
+                    "label": "Third parties",
+                    "x": 100,
+                    "y": 90
+                  }
+                ],
+                "links": [
+                  [
+                    "you",
+                    "app"
+                  ],
+                  [
+                    "app",
+                    "adv"
+                  ],
+                  [
+                    "app",
+                    "tp"
+                  ]
+                ],
+                "send": [
+                  {
+                    "path": [
+                      "app",
+                      "you"
+                    ],
+                    "label": "targeted ads",
+                    "c": "blue",
+                    "stay": true
+                  },
+                  {
+                    "path": [
+                      "app",
+                      "tp"
+                    ],
+                    "label": "your data",
+                    "c": "pink",
+                    "stay": true
+                  }
+                ],
+                "hl": [
+                  "tp"
+                ],
+                "cap": "Your data and attention are what is sold"
+              }
             }
           ],
           "tip": null
@@ -2039,19 +3806,75 @@
               "say": "An implication is a consequence for how you use the apps, so start from what the quote tells you: your data and attention are being sold.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💰",
+                    "title": "The quote",
+                    "text": "Your data and attention are what the free app sells.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Privacy: since what you share is collected and sold, think before posting personal details and check your privacy settings.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💰",
+                    "title": "The quote",
+                    "text": "Your data and attention are what the free app sells.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "Think before posting personal details, and check your privacy settings."
+                  }
+                ],
+                "cols": 2,
+                "hl": [
+                  1
+                ]
+              }
             },
             {
               "say": "Other good answers: the app is built to hold your attention, so watch out for addictive scrolling; read the terms and conditions before you sign up.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "💰",
+                    "title": "The quote",
+                    "text": "Your data and attention are what the free app sells.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "Think before posting personal details, and check your privacy settings."
+                  },
+                  {
+                    "icon": "📱",
+                    "title": "Attention",
+                    "text": "The app is built to hold you: watch out for addictive scrolling."
+                  },
+                  {
+                    "icon": "📜",
+                    "title": "Terms",
+                    "text": "Read the terms and conditions before you sign up."
+                  }
+                ],
+                "cols": 2
+              }
             }
           ],
           "tip": "Explain why it matters, linking back to the quote: \"because my data is what they sell\"."
@@ -2118,13 +3941,65 @@
               "say": "Start from what makes it \"intelligent\": it does things we would normally need a human's thinking for.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧠",
+                    "title": "Human intelligence",
+                    "text": "Tasks that need a person's thinking and judgement."
+                  },
+                  {
+                    "icon": "🤖",
+                    "title": "Artificial intelligence",
+                    "text": "A computer system doing those tasks itself.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Then give examples of those tasks: seeing (visual perception), understanding speech, making decisions, translating.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🧠",
+                    "title": "Human intelligence",
+                    "text": "Tasks that need a person's thinking and judgement."
+                  },
+                  {
+                    "icon": "🤖",
+                    "title": "Artificial intelligence",
+                    "text": "A computer system doing those tasks itself.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "👁️",
+                    "title": "Seeing",
+                    "text": "Recognising objects and faces in images."
+                  },
+                  {
+                    "icon": "🗣️",
+                    "title": "Speech",
+                    "text": "Understanding what people say."
+                  },
+                  {
+                    "icon": "🎯",
+                    "title": "Decisions",
+                    "text": "Choosing what to do from the data."
+                  },
+                  {
+                    "icon": "🌐",
+                    "title": "Translating",
+                    "text": "From one language to another."
+                  }
+                ],
+                "cols": 2
+              }
             }
           ],
           "tip": "A definition plus one or two examples of human-like tasks shows clear understanding."
@@ -2183,26 +4058,88 @@
           "idea": {
             "title": "One task or any task",
             "text": "Every AI in use today is narrow: very good at one job. AGI, an AI with general, human-like ability across any task, does not exist yet.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "✅",
+                  "title": "Today",
+                  "text": "Every AI in use is narrow: very good at one job."
+                },
+                {
+                  "icon": "🔮",
+                  "title": "Not yet",
+                  "text": "AGI: general, human-like ability across any task."
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "Narrow AI does a single task: a chess program, a spam filter or a face-unlock system. It can't use those skills for anything else.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "♟️",
+                    "title": "Narrow AI",
+                    "text": "One task only: chess, a spam filter or face unlock. Its skills can't be transferred.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "AGI would be general: one system that could solve many kinds of complex problems in different areas, learning and adapting by itself like a person.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "♟️",
+                    "title": "Narrow AI",
+                    "text": "One task only: chess, a spam filter or face unlock. Its skills can't be transferred.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🧠",
+                    "title": "AGI",
+                    "text": "One system for many kinds of problem in any area, learning and adapting like a person.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Say both sides and the contrast: one task with no transfer, versus any task with learning and adapting.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Narrow AI",
+                  "AGI"
+                ],
+                "rows": [
+                  [
+                    "Tasks",
+                    "one specific task",
+                    "many, in any area"
+                  ],
+                  [
+                    "Skills",
+                    "can't be transferred",
+                    "learns and adapts by itself"
+                  ]
+                ]
+              }
             }
           ],
           "tip": null
@@ -2259,19 +4196,112 @@
               "say": "\"Generative\" means it generates: it creates new content (an essay, a picture, a program) that did not exist before.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "ai",
+                    "type": "process",
+                    "text": "Generative AI"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "New content"
+                  }
+                ],
+                "edges": [
+                  [
+                    "ai",
+                    "o"
+                  ]
+                ],
+                "hl": "o",
+                "cap": "An essay, a picture, a program: made new"
+              }
             },
             {
               "say": "It does this in response to a prompt: the user types a request and it produces content to match.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "p",
+                    "type": "io",
+                    "text": "Prompt typed in"
+                  },
+                  {
+                    "id": "ai",
+                    "type": "process",
+                    "text": "Generative AI"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "New content"
+                  }
+                ],
+                "edges": [
+                  [
+                    "p",
+                    "ai"
+                  ],
+                  [
+                    "ai",
+                    "o"
+                  ]
+                ],
+                "hl": "p",
+                "cap": "It answers the user's prompt"
+              }
             },
             {
               "say": "For a very good answer add a caution: it is not always correct and can make things up, called hallucination.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "p",
+                    "type": "io",
+                    "text": "Prompt typed in"
+                  },
+                  {
+                    "id": "ai",
+                    "type": "process",
+                    "text": "Generative AI"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "New content"
+                  },
+                  {
+                    "id": "c",
+                    "type": "decision",
+                    "text": "Is it correct?"
+                  }
+                ],
+                "edges": [
+                  [
+                    "p",
+                    "ai"
+                  ],
+                  [
+                    "ai",
+                    "o"
+                  ],
+                  [
+                    "o",
+                    "c"
+                  ]
+                ],
+                "hl": "c",
+                "cap": "It can be wrong or made up: hallucination"
+              }
             }
           ],
           "tip": null
@@ -2425,13 +4455,78 @@
               "say": "Think of what you can ask a generative AI to make: text, images, video, music or computer code.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📝",
+                    "title": "Text",
+                    "text": "Essays, emails, poems."
+                  },
+                  {
+                    "icon": "🖼️",
+                    "title": "Images",
+                    "text": "Paintings, cartoons, photos."
+                  },
+                  {
+                    "icon": "🎬",
+                    "title": "Video",
+                    "text": "Clips and animations."
+                  },
+                  {
+                    "icon": "🎵",
+                    "title": "Music",
+                    "text": "Songs and sound."
+                  },
+                  {
+                    "icon": "💻",
+                    "title": "Code",
+                    "text": "Computer programs."
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "Name two different types, one per line: e.g. text and images.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "📝",
+                    "title": "Text",
+                    "text": "Essays, emails, poems."
+                  },
+                  {
+                    "icon": "🖼️",
+                    "title": "Images",
+                    "text": "Paintings, cartoons, photos."
+                  },
+                  {
+                    "icon": "🎬",
+                    "title": "Video",
+                    "text": "Clips and animations."
+                  },
+                  {
+                    "icon": "🎵",
+                    "title": "Music",
+                    "text": "Songs and sound."
+                  },
+                  {
+                    "icon": "💻",
+                    "title": "Code",
+                    "text": "Computer programs."
+                  }
+                ],
+                "cols": 3,
+                "hl": [
+                  0,
+                  1
+                ],
+                "cap": "Two different types: text and images"
+              }
             }
           ],
           "tip": "Give two different types: \"an essay\" and \"a poem\" are both text."
@@ -2472,20 +4567,77 @@
           "idea": {
             "title": "Confidence, not certainty",
             "text": "A classification model never just says \"cat\": it gives a score for how likely each label is, and shows the label with its score.",
-            "vis": null
+            "vis": {
+              "t": "pscale",
+              "marks": [
+                {
+                  "v": 0.94,
+                  "label": "cat",
+                  "show": "94%",
+                  "hl": true
+                }
+              ],
+              "cap": "How sure the model is: 0% to 100%"
+            }
           },
           "steps": [
             {
               "say": "Each box is an object the model found, with the label it chose: cat, dog or duck.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🐱",
+                    "title": "cat: 94%",
+                    "text": "A kitten in the bucket"
+                  },
+                  {
+                    "icon": "🐱",
+                    "title": "cat: 85%",
+                    "text": "A kitten in the bucket"
+                  },
+                  {
+                    "icon": "🐶",
+                    "title": "dog: 97%",
+                    "text": "The puppy"
+                  },
+                  {
+                    "icon": "🦆",
+                    "title": "duck: 72%",
+                    "text": "The toy duck"
+                  }
+                ],
+                "cols": 4,
+                "cap": "Each box: an object found, and the label chosen"
+              }
             },
             {
               "say": "The percentage is its confidence that the label is right: 97% sure the big box is a dog, but only 72% sure about the duck.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bars",
+                "vals": [
+                  94,
+                  85,
+                  97,
+                  72
+                ],
+                "labels": [
+                  "cat",
+                  "cat",
+                  "dog",
+                  "duck"
+                ],
+                "hl": [
+                  2,
+                  3
+                ],
+                "ylab": "confidence (%)",
+                "cap": "97% sure of the dog, only 72% of the duck"
+              }
             }
           ],
           "tip": null
@@ -2879,25 +5031,114 @@
               "say": "An application is a place where recognising objects in images is useful: hospitals, roads, shops, farms, factories.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🏥",
+                    "title": "Hospitals",
+                    "text": "X-rays and scans."
+                  },
+                  {
+                    "icon": "🚗",
+                    "title": "Roads",
+                    "text": "Cars that see."
+                  },
+                  {
+                    "icon": "🛒",
+                    "title": "Shops",
+                    "text": "Self-checkouts."
+                  },
+                  {
+                    "icon": "🌾",
+                    "title": "Farms",
+                    "text": "Crops and animals."
+                  },
+                  {
+                    "icon": "🏭",
+                    "title": "Factories",
+                    "text": "Faulty products."
+                  }
+                ],
+                "cols": 3,
+                "cap": "Where recognising objects in images helps"
+              }
             },
             {
               "say": "Medical imaging: the model looks through X-rays and scans for signs of disease, so disease can be detected early.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🏥",
+                    "title": "Medical imaging",
+                    "text": "Looks through X-rays and scans for signs of disease, so it is found early.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "Self-driving cars: cameras plus computer vision spot pedestrians, cyclists and other cars, so the car can react and avoid accidents.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🏥",
+                    "title": "Medical imaging",
+                    "text": "Looks through X-rays and scans for signs of disease, so it is found early.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🚗",
+                    "title": "Self-driving cars",
+                    "text": "Cameras spot pedestrians, cyclists and cars, so the car can react in time.",
+                    "tone": "hl"
+                  }
+                ],
+                "cols": 2
+              }
             },
             {
               "say": "For each benefit, say who it helps and how: patients treated sooner, fewer people hurt on the roads.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "🏥",
+                    "title": "Medical imaging",
+                    "text": "Looks through X-rays and scans for signs of disease, so it is found early.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "🚗",
+                    "title": "Self-driving cars",
+                    "text": "Cameras spot pedestrians, cyclists and cars, so the car can react in time.",
+                    "tone": "hl"
+                  },
+                  {
+                    "icon": "👥",
+                    "title": "Patients",
+                    "text": "Treated sooner: more lives saved.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "👥",
+                    "title": "Road users",
+                    "text": "Fewer accidents: fewer people hurt on the roads.",
+                    "tone": "good"
+                  }
+                ],
+                "cols": 2,
+                "cap": "Who it helps, and how"
+              }
             }
           ],
           "tip": null
@@ -3053,32 +5294,167 @@
           "idea": {
             "title": "Learning from data or following rules",
             "text": "Machine learning finds patterns in lots of data and makes predictions from them. A system that only follows rules a programmer wrote in advance is automation, not machine learning.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "items": [
+                {
+                  "icon": "📈",
+                  "title": "Machine learning",
+                  "text": "Finds patterns in lots of data and predicts from them.",
+                  "tone": "hl"
+                },
+                {
+                  "icon": "📏",
+                  "title": "Fixed rules",
+                  "text": "Follows rules a programmer wrote in advance: automation."
+                }
+              ],
+              "cols": 2
+            }
           },
           "steps": [
             {
               "say": "The yes or no earns no marks: the 2 marks for each scenario are for the reason.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Scenario",
+                  "ML?",
+                  "Why"
+                ],
+                "rows": [
+                  [
+                    "1 Film recommendations",
+                    "",
+                    ""
+                  ],
+                  [
+                    "2 Robot lawnmower",
+                    "",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "cap": "2 marks each, for the reason"
+              }
             },
             {
               "say": "Scenario 1: recommendations come from patterns in huge amounts of viewing data, compared across millions of users. That is what machine learning does, so yes.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Scenario",
+                  "ML?",
+                  "Why"
+                ],
+                "rows": [
+                  [
+                    "1 Film recommendations",
+                    "Yes",
+                    "finds patterns in millions of users' viewing"
+                  ],
+                  [
+                    "2 Robot lawnmower",
+                    "",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              }
             },
             {
               "say": "Scenario 2: a lawnmower can avoid obstacles with simple fixed rules (sensor triggered, turn), so it does not need to learn: no. (Yes is also accepted, if you justify it as AI path planning.)",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Scenario",
+                  "ML?",
+                  "Why"
+                ],
+                "rows": [
+                  [
+                    "1 Film recommendations",
+                    "Yes",
+                    "finds patterns in millions of users' viewing"
+                  ],
+                  [
+                    "2 Robot lawnmower",
+                    "No",
+                    "fixed rules: sensor triggered → turn"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "cap": "Yes is also accepted, justified as AI path planning"
+              }
             },
             {
               "say": "Whichever you state, justify it: does the system learn from data, or follow rules written in advance?",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Scenario",
+                  "ML?",
+                  "Why"
+                ],
+                "rows": [
+                  [
+                    "1 Film recommendations",
+                    "Yes",
+                    "finds patterns in millions of users' viewing"
+                  ],
+                  [
+                    "2 Robot lawnmower",
+                    "No",
+                    "fixed rules: sensor triggered → turn"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "cap": "Learns from data, or follows rules written in advance?"
+              }
             }
           ],
           "tip": null
@@ -3155,26 +5531,94 @@
           "idea": {
             "title": "Bias comes from the training data",
             "text": "A model only learns from the examples it is shown. If some groups are missing or rare in the training images, it will work worse for them.",
-            "vis": null
+            "vis": {
+              "t": "bag",
+              "groups": [
+                {
+                  "label": "group A",
+                  "n": 7,
+                  "c": "blue"
+                },
+                {
+                  "label": "group B",
+                  "n": 2,
+                  "c": "orange"
+                }
+              ],
+              "unit": "training images",
+              "frac": false,
+              "cap": "Few images of group B: the model learns less about it"
+            }
           },
           "steps": [
             {
               "say": "Ask where the bias comes from: a model trained mostly on images of one group works less well on everyone else.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚠️",
+                    "title": "Where bias comes from",
+                    "text": "Trained mostly on images of one group, it works less well on everyone else.",
+                    "tone": "bad"
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "So fix the data: make the training images diverse and representative of the whole population the app is used on.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚠️",
+                    "title": "Where bias comes from",
+                    "text": "Trained mostly on images of one group, it works less well on everyone else.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🌍",
+                    "title": "Diverse data",
+                    "text": "Training images of every skin tone, age and gender, in fair proportions.",
+                    "tone": "good"
+                  }
+                ],
+                "cols": 3
+              }
             },
             {
               "say": "Explain the effect: the model then learns to recognise all groups equally well, so its errors are not concentrated on one group.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⚠️",
+                    "title": "Where bias comes from",
+                    "text": "Trained mostly on images of one group, it works less well on everyone else.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🌍",
+                    "title": "Diverse data",
+                    "text": "Training images of every skin tone, age and gender, in fair proportions.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "✅",
+                    "title": "The effect",
+                    "text": "It learns all groups equally well: errors aren't concentrated on one group.",
+                    "tone": "good"
+                  }
+                ],
+                "cols": 3
+              }
             }
           ],
           "tip": "Name the method and explain why it reduces bias: that is the difference between 2 and 3 marks."
@@ -3309,7 +5753,29 @@
           "idea": {
             "title": "A discussion question",
             "text": "Discuss means give reasons on both sides and explain each one. The scheme marks up to two points for the pause and two against it, 3 marks each.",
-            "vis": null
+            "vis": {
+              "t": "slots",
+              "boxes": [
+                {
+                  "n": "3",
+                  "label": "For 1"
+                },
+                {
+                  "n": "3",
+                  "label": "For 2"
+                },
+                {
+                  "n": "3",
+                  "label": "Against 1"
+                },
+                {
+                  "n": "3",
+                  "label": "Against 2"
+                }
+              ],
+              "op": "+",
+              "result": "3 + 3 + 3 + 3 = 12 marks"
+            }
           },
           "steps": [
             {
@@ -3322,31 +5788,137 @@
               "say": "For: ethics. There needs to be time to make sure AI is aligned with human values and doesn't damage privacy, accountability or fairness.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⏸️",
+                    "title": "For: ethics",
+                    "text": "Time to align AI with human values: privacy, accountability, fairness."
+                  }
+                ],
+                "cols": 2,
+                "cap": "For the pause"
+              }
             },
             {
               "say": "For: safety and security. Powerful AI could be misused (cyber attacks, weapons, misinformation) or have unintended consequences, and safeguards take time.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⏸️",
+                    "title": "For: ethics",
+                    "text": "Time to align AI with human values: privacy, accountability, fairness."
+                  },
+                  {
+                    "icon": "⏸️",
+                    "title": "For: safety",
+                    "text": "Misuse (cyber attacks, weapons, misinformation) needs safeguards first."
+                  }
+                ],
+                "cols": 2,
+                "cap": "For the pause"
+              }
             },
             {
               "say": "Against: progress. AI is bringing breakthroughs in medicine, education and research, and could help with problems like climate change; a pause delays all of that.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⏸️",
+                    "title": "For: ethics",
+                    "text": "Time to align AI with human values: privacy, accountability, fairness."
+                  },
+                  {
+                    "icon": "⏸️",
+                    "title": "For: safety",
+                    "text": "Misuse (cyber attacks, weapons, misinformation) needs safeguards first."
+                  },
+                  {
+                    "icon": "▶️",
+                    "title": "Against: progress",
+                    "text": "A pause delays breakthroughs in medicine, education and research."
+                  }
+                ],
+                "cols": 2,
+                "cap": "Against the pause"
+              }
             },
             {
               "say": "Against: competition. Countries and companies are in a race, so those who pause fall behind those who don't, and a voluntary pause can't be enforced.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⏸️",
+                    "title": "For: ethics",
+                    "text": "Time to align AI with human values: privacy, accountability, fairness."
+                  },
+                  {
+                    "icon": "⏸️",
+                    "title": "For: safety",
+                    "text": "Misuse (cyber attacks, weapons, misinformation) needs safeguards first."
+                  },
+                  {
+                    "icon": "▶️",
+                    "title": "Against: progress",
+                    "text": "A pause delays breakthroughs in medicine, education and research."
+                  },
+                  {
+                    "icon": "▶️",
+                    "title": "Against: competition",
+                    "text": "Those who pause fall behind; a voluntary pause can't be enforced."
+                  }
+                ],
+                "cols": 2,
+                "cap": "Against the pause"
+              }
             },
             {
               "say": "Explain each point: say why it leads people to support or oppose the pause, not just name it.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "items": [
+                  {
+                    "icon": "⏸️",
+                    "title": "For: ethics",
+                    "text": "Time to align AI with human values: privacy, accountability, fairness."
+                  },
+                  {
+                    "icon": "⏸️",
+                    "title": "For: safety",
+                    "text": "Misuse (cyber attacks, weapons, misinformation) needs safeguards first."
+                  },
+                  {
+                    "icon": "▶️",
+                    "title": "Against: progress",
+                    "text": "A pause delays breakthroughs in medicine, education and research."
+                  },
+                  {
+                    "icon": "▶️",
+                    "title": "Against: competition",
+                    "text": "Those who pause fall behind; a voluntary pause can't be enforced."
+                  }
+                ],
+                "cols": 2,
+                "hl": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "cap": "Each point named and explained: 3 marks"
+              }
             }
           ],
           "tip": "Keep the sides balanced: a third point on one side earns nothing, so make it two for and two against."
@@ -3495,38 +6067,208 @@
           "idea": {
             "title": "AI learns from past cases",
             "text": "A diagnostic AI is trained on large sets of past cases, such as labelled scans, and learns to spot the patterns in them. It is fast and never tires, but it only knows what was in its training data and does not understand the patient as a person.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "d",
+                  "type": "io",
+                  "text": "Labelled past scans"
+                },
+                {
+                  "id": "t",
+                  "type": "process",
+                  "text": "Train: find patterns"
+                },
+                {
+                  "id": "n",
+                  "type": "io",
+                  "text": "New patient's scan"
+                },
+                {
+                  "id": "m",
+                  "type": "process",
+                  "text": "Match the patterns"
+                },
+                {
+                  "id": "o",
+                  "type": "io",
+                  "text": "Suggested diagnosis"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Doctor decides"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "d"
+                ],
+                [
+                  "d",
+                  "t"
+                ],
+                [
+                  "t",
+                  "n"
+                ],
+                [
+                  "n",
+                  "m"
+                ],
+                [
+                  "m",
+                  "o"
+                ],
+                [
+                  "o",
+                  "e"
+                ]
+              ],
+              "path": [
+                "s",
+                "d",
+                "t",
+                "n",
+                "m",
+                "o",
+                "e"
+              ],
+              "cap": "It only knows what was in its training data"
+            }
           },
           "steps": [
             {
               "say": "The quote says computers may become very powerful, but people still matter. So give one real strength of AI and one real reason a doctor is still needed.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 1,
+                "items": [
+                  {
+                    "icon": "💬",
+                    "title": "The quote",
+                    "text": "Computers may one day be smarter than humans, but people power still matters.",
+                    "tone": "hl"
+                  }
+                ],
+                "cap": "So: one real strength of AI, one reason a doctor is still needed"
+              }
             },
             {
               "say": "Benefit: AI can analyse medical images, test results and records in seconds, spotting patterns a doctor might miss, so the diagnosis is faster and can be more accurate.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⚡",
+                    "title": "Benefit: fast",
+                    "text": "AI analyses scans and test results in seconds, spotting patterns a doctor might miss.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Other benefits the scheme takes: early detection of diseases such as cancer, less routine work for doctors, and being available 24/7, even where there are no specialists.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⚡",
+                    "title": "Benefit: fast",
+                    "text": "AI analyses scans and test results in seconds, spotting patterns a doctor might miss.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "👍",
+                    "title": "More benefits",
+                    "text": "Early detection of cancers, less routine work for doctors, available 24/7.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Limitation: AI lacks human judgement. It can't read a patient's emotions or weigh up their situation the way a doctor does: that is the \"people power\" in the quote.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⚡",
+                    "title": "Benefit: fast",
+                    "text": "AI analyses scans and test results in seconds, spotting patterns a doctor might miss.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "👍",
+                    "title": "More benefits",
+                    "text": "Early detection of cancers, less routine work for doctors, available 24/7.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧑‍⚕️",
+                    "title": "Limitation",
+                    "text": "No human judgement: AI can't read a patient's emotions or situation.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  2
+                ]
+              }
             },
             {
               "say": "Other limitations: biased or incomplete training data gives wrong results for some groups, it may not know a new disease, patient data must be kept private, its reasoning is hard to explain, and it is costly.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⚡",
+                    "title": "Benefit: fast",
+                    "text": "AI analyses scans and test results in seconds, spotting patterns a doctor might miss.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "👍",
+                    "title": "More benefits",
+                    "text": "Early detection of cancers, less routine work for doctors, available 24/7.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🧑‍⚕️",
+                    "title": "Limitation",
+                    "text": "No human judgement: AI can't read a patient's emotions or situation.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "⚠️",
+                    "title": "More limitations",
+                    "text": "Biased training data, new diseases, privacy, hard to explain, costly.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Describe, don't just name: say what the benefit or limitation is and why it matters for patients."
@@ -3812,38 +6554,226 @@
           "idea": {
             "title": "Automation",
             "text": "Automation means a computer system carries out a process that people used to do step by step, following rules or a trained model. It is often faster, cheaper and works around the clock; the trade-offs are cost, errors, security, fairness and jobs.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🤖",
+                  "title": "Automated",
+                  "text": "A computer does every step itself, by rules or a trained model.",
+                  "tone": "hl"
+                },
+                {
+                  "icon": "👍",
+                  "title": "Often",
+                  "text": "Faster, cheaper, and working around the clock.",
+                  "tone": "good"
+                },
+                {
+                  "icon": "⚠️",
+                  "title": "Trade-offs",
+                  "text": "Cost, errors, security, fairness and jobs.",
+                  "tone": "bad"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "To automate a process is to have a computer do the whole job without a person doing each step: answering, deciding, calculating or moving things.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "Start"
+                  },
+                  {
+                    "id": "i",
+                    "type": "io",
+                    "text": "Request comes in"
+                  },
+                  {
+                    "id": "p",
+                    "type": "process",
+                    "text": "Computer follows rules"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "Result sent out"
+                  },
+                  {
+                    "id": "e",
+                    "type": "end",
+                    "text": "End"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "i"
+                  ],
+                  [
+                    "i",
+                    "p"
+                  ],
+                  [
+                    "p",
+                    "o"
+                  ],
+                  [
+                    "o",
+                    "e"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "i",
+                  "p",
+                  "o",
+                  "e"
+                ],
+                "cap": "No person does any of the steps"
+              }
             },
             {
               "say": "Pick two clearly different examples and say what is automated, e.g. a chatbot answering customer questions, and payroll software working out and paying wages.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "💬",
+                    "title": "Chatbots",
+                    "text": "Answer customers' questions automatically, day or night.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payroll",
+                    "text": "Works out and pays every employee's wages.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Other examples the scheme takes: shopping recommendations, self-driving cars, medical monitoring, smart homes, card payments, school administration systems.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "💬",
+                    "title": "Chatbots",
+                    "text": "Answer customers' questions automatically, day or night.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payroll",
+                    "text": "Works out and pays every employee's wages.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "➕",
+                    "title": "More examples",
+                    "text": "Self-driving cars, smart homes, card payments, shopping suggestions.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "For the limitation, take one of your examples and say what goes wrong, e.g. chatbots replace customer-service jobs and can't cope with unusual or emotional queries.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "💬",
+                    "title": "Chatbots",
+                    "text": "Answer customers' questions automatically, day or night.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payroll",
+                    "text": "Works out and pays every employee's wages.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "➕",
+                    "title": "More examples",
+                    "text": "Self-driving cars, smart homes, card payments, shopping suggestions.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⚠️",
+                    "title": "Limitation",
+                    "text": "Chatbots replace customer-service jobs and can't cope with unusual or emotional queries.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  0
+                ]
+              }
             },
             {
               "say": "Other limitations: high cost to build and maintain, errors in the data giving wrong outcomes, cyberattacks, and privacy or fairness concerns.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "💬",
+                    "title": "Chatbots",
+                    "text": "Answer customers' questions automatically, day or night.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💶",
+                    "title": "Payroll",
+                    "text": "Works out and pays every employee's wages.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "➕",
+                    "title": "More examples",
+                    "text": "Self-driving cars, smart homes, card payments, shopping suggestions.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⚠️",
+                    "title": "Limitation",
+                    "text": "Chatbots replace customer-service jobs and can't cope with unusual or emotional queries.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔻",
+                    "title": "More limitations",
+                    "text": "High cost, errors in the data, cyberattacks, privacy and fairness.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  0
+                ]
+              }
             }
           ],
           "tip": "Name each example precisely (not just \"computers\"), and tie the limitation to one of your two examples."
@@ -3974,38 +6904,244 @@
           "idea": {
             "title": "Personalised feeds",
             "text": "Platforms record what each user likes, shares, watches and searches for, and their algorithms use it to choose what to show next. In an election that targeting can inform voters, but it can also narrow or distort what they see.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "d",
+                  "type": "io",
+                  "text": "Likes, shares, searches"
+                },
+                {
+                  "id": "a",
+                  "type": "process",
+                  "text": "Algorithm ranks posts"
+                },
+                {
+                  "id": "f",
+                  "type": "io",
+                  "text": "Personalised feed"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "User reacts"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "d"
+                ],
+                [
+                  "d",
+                  "a"
+                ],
+                [
+                  "a",
+                  "f"
+                ],
+                [
+                  "f",
+                  "e"
+                ]
+              ],
+              "path": [
+                "s",
+                "d",
+                "a",
+                "f",
+                "e"
+              ],
+              "cap": "What you do decides what you see next"
+            }
           },
           "steps": [
             {
               "say": "Personalising means the platform uses your data (likes, shares, searches, location) to choose which posts and ads you see.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "network",
+                "nodes": [
+                  {
+                    "id": "u",
+                    "kind": "phone",
+                    "label": "A voter's phone",
+                    "x": 15,
+                    "y": 50
+                  },
+                  {
+                    "id": "p",
+                    "kind": "server",
+                    "label": "Platform's servers",
+                    "x": 85,
+                    "y": 50
+                  }
+                ],
+                "links": [
+                  [
+                    "u",
+                    "p"
+                  ]
+                ],
+                "h": 190,
+                "send": [
+                  {
+                    "path": [
+                      "u",
+                      "p"
+                    ],
+                    "label": "likes, shares, searches"
+                  },
+                  {
+                    "path": [
+                      "p",
+                      "u"
+                    ],
+                    "label": "chosen posts and ads",
+                    "c": "blue",
+                    "stay": true
+                  }
+                ],
+                "cap": "Your data decides which posts and ads you see"
+              }
             },
             {
               "say": "Advantage: voters get content relevant to their interests, so they learn the parties' positions on the issues they care about and make more informed decisions.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🗳️",
+                    "title": "Informed voters",
+                    "text": "Voters see the parties' positions on the issues they care about.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Other advantages: more engagement can raise turnout, and parties can reach the right audience, saving time and money.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🗳️",
+                    "title": "Informed voters",
+                    "text": "Voters see the parties' positions on the issues they care about.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Engagement",
+                    "text": "More interest can mean a higher turnout.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🎯",
+                    "title": "Right audience",
+                    "text": "Parties reach the right people, saving time and money.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Risk: echo chambers (filter bubbles). Users may only see views they already agree with and never hear the other side, which can divide voters.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🗳️",
+                    "title": "Informed voters",
+                    "text": "Voters see the parties' positions on the issues they care about.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Engagement",
+                    "text": "More interest can mean a higher turnout.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🎯",
+                    "title": "Right audience",
+                    "text": "Parties reach the right people, saving time and money.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔁",
+                    "title": "Echo chamber",
+                    "text": "Users only see views they already agree with, so voters divide.",
+                    "tone": "bad"
+                  }
+                ],
+                "hl": [
+                  3
+                ]
+              }
             },
             {
               "say": "Other risks: false or misleading posts tailored to a user's beliefs spread quickly, and collecting people's political data raises privacy concerns.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "🗳️",
+                    "title": "Informed voters",
+                    "text": "Voters see the parties' positions on the issues they care about.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "📈",
+                    "title": "Engagement",
+                    "text": "More interest can mean a higher turnout.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🎯",
+                    "title": "Right audience",
+                    "text": "Parties reach the right people, saving time and money.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "🔁",
+                    "title": "Echo chamber",
+                    "text": "Users only see views they already agree with, so voters divide.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🤥",
+                    "title": "False posts",
+                    "text": "Misleading posts tailored to a user's beliefs spread fast.",
+                    "tone": "bad"
+                  },
+                  {
+                    "icon": "🔒",
+                    "title": "Privacy",
+                    "text": "People's political data is collected and used.",
+                    "tone": "bad"
+                  }
+                ]
+              }
             }
           ],
           "tip": "Explain each point fully: say what happens and why it matters in an election, not just a word like \"privacy\"."

@@ -842,7 +842,41 @@
           "idea": {
             "title": "Arithmetic operators",
             "text": "* multiplies, ** raises to a power, / divides (in JavaScript it keeps any decimal part), % gives the remainder after dividing, and ++ adds 1 to a variable.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Operator",
+                "Does",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "*",
+                  "multiply",
+                  "7 * 2 → 14"
+                ],
+                [
+                  "**",
+                  "power",
+                  "3 ** 2 → 9"
+                ],
+                [
+                  "/",
+                  "divide",
+                  "7 / 2 → 3.5"
+                ],
+                [
+                  "%",
+                  "remainder",
+                  "7 % 2 → 1"
+                ],
+                [
+                  "++",
+                  "add 1",
+                  "x is 4, ++x → 5"
+                ]
+              ]
+            }
           },
           "steps": [
             {
@@ -851,7 +885,27 @@
                 "5 \\times 2 = 10"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let a = 5;",
+                  "let b = 2;",
+                  "",
+                  "a * b",
+                  "a ** b",
+                  "a / b",
+                  "b % a",
+                  "++a"
+                ],
+                "at": 4,
+                "vars": {
+                  "a": 5,
+                  "b": 2
+                },
+                "out": [
+                  "a * b → 10"
+                ]
+              }
             },
             {
               "say": "a ** b is a to the power of b: 5 squared.",
@@ -859,7 +913,28 @@
                 "5^{2} = 5 \\times 5 = 25"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let a = 5;",
+                  "let b = 2;",
+                  "",
+                  "a * b",
+                  "a ** b",
+                  "a / b",
+                  "b % a",
+                  "++a"
+                ],
+                "at": 5,
+                "vars": {
+                  "a": 5,
+                  "b": 2
+                },
+                "out": [
+                  "a * b → 10",
+                  "a ** b → 25"
+                ]
+              }
             },
             {
               "say": "/ is ordinary division. JavaScript has no separate whole-number division, so 5 / 2 keeps its decimal part.",
@@ -867,7 +942,29 @@
                 "5 \\div 2 = 2.5"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let a = 5;",
+                  "let b = 2;",
+                  "",
+                  "a * b",
+                  "a ** b",
+                  "a / b",
+                  "b % a",
+                  "++a"
+                ],
+                "at": 6,
+                "vars": {
+                  "a": 5,
+                  "b": 2
+                },
+                "out": [
+                  "a * b → 10",
+                  "a ** b → 25",
+                  "a / b → 2.5"
+                ]
+              }
             },
             {
               "say": "% gives the remainder. b % a is 2 % 5: 5 goes into 2 zero times, leaving 2 over.",
@@ -875,7 +972,30 @@
                 "2 = 0 \\times 5 + 2"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let a = 5;",
+                  "let b = 2;",
+                  "",
+                  "a * b",
+                  "a ** b",
+                  "a / b",
+                  "b % a",
+                  "++a"
+                ],
+                "at": 7,
+                "vars": {
+                  "a": 5,
+                  "b": 2
+                },
+                "out": [
+                  "a * b → 10",
+                  "a ** b → 25",
+                  "a / b → 2.5",
+                  "b % a → 2"
+                ]
+              }
             },
             {
               "say": "++a adds 1 to a before its value is used, so the result is the new value of a.",
@@ -883,7 +1003,31 @@
                 "5 + 1 = 6"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "let a = 5;",
+                  "let b = 2;",
+                  "",
+                  "a * b",
+                  "a ** b",
+                  "a / b",
+                  "b % a",
+                  "++a"
+                ],
+                "at": 8,
+                "vars": {
+                  "a": 6,
+                  "b": 2
+                },
+                "out": [
+                  "a * b → 10",
+                  "a ** b → 25",
+                  "a / b → 2.5",
+                  "b % a → 2",
+                  "++a → 6"
+                ]
+              }
             }
           ],
           "tip": "Read the order carefully: b % a is 2 % 5, which is 2, not a % b, which would be 1."
@@ -958,14 +1102,68 @@
           "idea": {
             "title": "Tags and attributes",
             "text": "HTML wraps content in tags: an opening tag <name> and a matching closing tag </name>. Extra information about an element, such as where a link goes, is an attribute inside the opening tag, written name=\"value\".",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🏷️",
+                  "title": "Opening tag",
+                  "text": "<p> starts an element."
+                },
+                {
+                  "icon": "🔚",
+                  "title": "Closing tag",
+                  "text": "</p> ends it: the same name with a /."
+                },
+                {
+                  "icon": "🔗",
+                  "title": "Attribute",
+                  "text": "Extra information inside the opening tag: href=\"page.html\".",
+                  "tone": "hl"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Every opening tag has a matching closing tag. The last line is </html>, so the first tag, which opens the whole page, is html.",
               "math": [],
               "code": "<html>\n  ...\n</html>",
-              "vis": null,
+              "vis": {
+                "t": "browser",
+                "url": "School Canteen",
+                "items": [
+                  [
+                    "h1",
+                    "Menu"
+                  ],
+                  [
+                    "li",
+                    "Burger"
+                  ],
+                  [
+                    "li",
+                    "Fish"
+                  ],
+                  [
+                    "li",
+                    "Pasta"
+                  ],
+                  [
+                    "a",
+                    "Click here for desserts."
+                  ]
+                ],
+                "hl": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "cap": "❶ html: <html> … </html> holds the whole page"
+              },
               "codeHl": [
                 1,
                 3
@@ -975,13 +1173,73 @@
               "say": "The text between <h1> and </h1> is shown as the big heading. The browser shows the heading Menu, so gap 2 is Menu.",
               "math": [],
               "code": "<h1>Menu</h1>",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "School Canteen",
+                "items": [
+                  [
+                    "h1",
+                    "Menu"
+                  ],
+                  [
+                    "li",
+                    "Burger"
+                  ],
+                  [
+                    "li",
+                    "Fish"
+                  ],
+                  [
+                    "li",
+                    "Pasta"
+                  ],
+                  [
+                    "a",
+                    "Click here for desserts."
+                  ]
+                ],
+                "hl": [
+                  0
+                ],
+                "cap": "❷ Menu: the text between <h1> and </h1>"
+              }
             },
             {
               "say": "The <li> items appear as bullet points, so they sit in an unordered list, ul. (An ordered list, ol, would number them 1, 2, 3.)",
               "math": [],
               "code": "<ul>\n  <li>Burger</li>\n  <li>Fish</li>\n  <li>Pasta</li>\n</ul>",
-              "vis": null,
+              "vis": {
+                "t": "browser",
+                "url": "School Canteen",
+                "items": [
+                  [
+                    "h1",
+                    "Menu"
+                  ],
+                  [
+                    "li",
+                    "Burger"
+                  ],
+                  [
+                    "li",
+                    "Fish"
+                  ],
+                  [
+                    "li",
+                    "Pasta"
+                  ],
+                  [
+                    "a",
+                    "Click here for desserts."
+                  ]
+                ],
+                "hl": [
+                  1,
+                  2,
+                  3
+                ],
+                "cap": "❸ ul: bullet points make an unordered list"
+              },
               "codeHl": [
                 1,
                 5
@@ -991,7 +1249,36 @@
               "say": "The page a link goes to is given by the href attribute of the <a> tag.",
               "math": [],
               "code": "<a href=\"desserts.html\">here</a>",
-              "vis": null
+              "vis": {
+                "t": "browser",
+                "url": "School Canteen",
+                "items": [
+                  [
+                    "h1",
+                    "Menu"
+                  ],
+                  [
+                    "li",
+                    "Burger"
+                  ],
+                  [
+                    "li",
+                    "Fish"
+                  ],
+                  [
+                    "li",
+                    "Pasta"
+                  ],
+                  [
+                    "a",
+                    "Click here for desserts."
+                  ]
+                ],
+                "hl": [
+                  4
+                ],
+                "cap": "❹ href: the attribute that says where the link goes"
+              }
             }
           ],
           "tip": "Gap 3 appears twice: the same tag name, ul, goes in the opening and the closing tag."
@@ -1063,14 +1350,52 @@
           "idea": {
             "title": "Two ifs or else if",
             "text": "Two separate if statements are both checked, one after the other, so the second can undo what the first did. With else if, the second test is only made when the first was false, so only one branch runs.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "⚠️",
+                  "title": "Two ifs",
+                  "text": "Both tests are checked, so the second can overwrite what the first did.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "✅",
+                  "title": "if … else if",
+                  "text": "The second test is only made when the first was false: one branch runs.",
+                  "tone": "good"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Try a grade of 85. Line 4: 85 >= 80 is true, so gradeDescription becomes \"Distinction\".",
               "math": [],
               "code": "if (percentageGrade >= 80)\n    gradeDescription = \"Distinction\";",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function getGradeDescription(percentageGrade) {",
+                  "    let gradeDescription = \"Unsuccessful\";",
+                  "",
+                  "    if (percentageGrade >= 80)",
+                  "        gradeDescription = \"Distinction\";",
+                  "",
+                  "    if (percentageGrade >= 40)",
+                  "        gradeDescription = \"Pass\";",
+                  "",
+                  "    return gradeDescription;",
+                  "",
+                  " }"
+                ],
+                "at": 5,
+                "hl": [
+                  4
+                ],
+                "cap": "85 ≥ 80, so gradeDescription = \"Distinction\""
+              },
               "codeHl": [
                 1,
                 2
@@ -1080,7 +1405,31 @@
               "say": "Line 7 is a separate if, so it is checked too: 85 >= 40 is also true, and \"Distinction\" is overwritten with \"Pass\". Every grade of 80 or over comes back as Pass.",
               "math": [],
               "code": "if (percentageGrade >= 40)\n    gradeDescription = \"Pass\";",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function getGradeDescription(percentageGrade) {",
+                  "    let gradeDescription = \"Unsuccessful\";",
+                  "",
+                  "    if (percentageGrade >= 80)",
+                  "        gradeDescription = \"Distinction\";",
+                  "",
+                  "    if (percentageGrade >= 40)",
+                  "        gradeDescription = \"Pass\";",
+                  "",
+                  "    return gradeDescription;",
+                  "",
+                  " }"
+                ],
+                "at": 8,
+                "hl": [
+                  4
+                ],
+                "bad": [
+                  7
+                ],
+                "cap": "85 ≥ 40 too: gradeDescription is overwritten with \"Pass\""
+              },
               "codeHl": [
                 1,
                 2
@@ -1090,7 +1439,27 @@
               "say": "Fix: make the second test else if, so it is only checked when the grade is under 80.",
               "math": [],
               "code": "if (percentageGrade >= 80)\n    gradeDescription = \"Distinction\";\nelse if (percentageGrade >= 40)\n    gradeDescription = \"Pass\";",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function getGradeDescription(percentageGrade) {",
+                  "    let gradeDescription = \"Unsuccessful\";",
+                  "",
+                  "    if (percentageGrade >= 80)",
+                  "        gradeDescription = \"Distinction\";",
+                  "",
+                  "    if (percentageGrade >= 40)",
+                  "        gradeDescription = \"Pass\";",
+                  "",
+                  "    return gradeDescription;",
+                  "",
+                  " }"
+                ],
+                "fix": {
+                  "7": "    else if (percentageGrade >= 40)"
+                },
+                "cap": "else if: only checked when the grade is under 80"
+              },
               "codeHl": [
                 3
               ]
@@ -1099,13 +1468,63 @@
               "say": "Check each band: 85 gives Distinction, 50 gives Pass, and 30 passes neither test, so it keeps the starting value, Unsuccessful.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function getGradeDescription(percentageGrade) {",
+                  "    let gradeDescription = \"Unsuccessful\";",
+                  "",
+                  "    if (percentageGrade >= 80)",
+                  "        gradeDescription = \"Distinction\";",
+                  "",
+                  "    if (percentageGrade >= 40)",
+                  "        gradeDescription = \"Pass\";",
+                  "",
+                  "    return gradeDescription;",
+                  "",
+                  " }"
+                ],
+                "fix": {
+                  "7": "    else if (percentageGrade >= 40)"
+                },
+                "at": 10,
+                "out": [
+                  "85 → Distinction",
+                  "50 → Pass",
+                  "30 → Unsuccessful"
+                ],
+                "cap": "Every band now gets the right descriptor"
+              }
             },
             {
               "say": "Another fix: swap the two if statements. Test >= 40 first and >= 80 second, so a high grade's Pass is then overwritten with Distinction.",
               "math": [],
               "code": "if (percentageGrade >= 40)\n    gradeDescription = \"Pass\";\n\nif (percentageGrade >= 80)\n    gradeDescription = \"Distinction\";",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "function getGradeDescription(percentageGrade) {",
+                  "    let gradeDescription = \"Unsuccessful\";",
+                  "",
+                  "    if (percentageGrade >= 80)",
+                  "        gradeDescription = \"Distinction\";",
+                  "",
+                  "    if (percentageGrade >= 40)",
+                  "        gradeDescription = \"Pass\";",
+                  "",
+                  "    return gradeDescription;",
+                  "",
+                  " }"
+                ],
+                "fix": {
+                  "4": "    if (percentageGrade >= 40)",
+                  "5": "        gradeDescription = \"Pass\";",
+                  "7": "    if (percentageGrade >= 80)",
+                  "8": "        gradeDescription = \"Distinction\";"
+                },
+                "at": 8,
+                "cap": "Swapped: 85 gets \"Pass\", then \"Distinction\" overwrites it"
+              },
               "codeHl": [
                 1,
                 4
@@ -1179,14 +1598,54 @@
           "idea": {
             "title": "Assignment copies a value",
             "text": "x = 3 stores 3 in x. y = x copies the value x has now into y, and changing x later does not change y. print(a, b) prints the values with a space between them.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "a = 1",
+                "b = a",
+                "a = 5",
+                "print(a, b)"
+              ],
+              "at": 4,
+              "vars": {
+                "a": 5,
+                "b": 1
+              },
+              "out": [
+                "5 1"
+              ],
+              "cap": "b got a copy of 1: changing a later does not change b"
+            }
           },
           "steps": [
             {
               "say": "Lines 1-2: x is 3. A print with a comma prints the text, a space, then the value: x is 3.",
               "math": [],
               "code": "x = 3\nprint(\"x is\", x)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 3",
+                  "print(\"x is\", x)",
+                  "",
+                  "y = x",
+                  "x = x+4",
+                  "print(x, y)",
+                  "",
+                  "x = y*2",
+                  "print(x, 2**y)",
+                  "",
+                  "y = x-y-1",
+                  "print(\"y is y\")"
+                ],
+                "at": 2,
+                "vars": {
+                  "x": 3
+                },
+                "out": [
+                  "x is 3"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -1195,7 +1654,32 @@
               "say": "Line 4 copies x's value, 3, into y. Line 5 then makes x 3 + 4 = 7, but y keeps its 3. Line 6 prints 7 3.",
               "math": [],
               "code": "y = x\nx = x+4\nprint(x, y)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 3",
+                  "print(\"x is\", x)",
+                  "",
+                  "y = x",
+                  "x = x+4",
+                  "print(x, y)",
+                  "",
+                  "x = y*2",
+                  "print(x, 2**y)",
+                  "",
+                  "y = x-y-1",
+                  "print(\"y is y\")"
+                ],
+                "at": 6,
+                "vars": {
+                  "x": 7,
+                  "y": 3
+                },
+                "out": [
+                  "x is 3",
+                  "7 3"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -1208,7 +1692,33 @@
                 "2^{3} = 8"
               ],
               "code": "x = y*2\nprint(x, 2**y)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 3",
+                  "print(\"x is\", x)",
+                  "",
+                  "y = x",
+                  "x = x+4",
+                  "print(x, y)",
+                  "",
+                  "x = y*2",
+                  "print(x, 2**y)",
+                  "",
+                  "y = x-y-1",
+                  "print(\"y is y\")"
+                ],
+                "at": 9,
+                "vars": {
+                  "x": 6,
+                  "y": 3
+                },
+                "out": [
+                  "x is 3",
+                  "7 3",
+                  "6 8"
+                ]
+              },
               "codeHl": [
                 2
               ]
@@ -1217,7 +1727,38 @@
               "say": "Line 11 changes y to 6 - 3 - 1 = 2, but line 12 prints the string \"y is y\": inside quotes, y is just a letter, not the variable. Output: y is y.",
               "math": [],
               "code": "y = x-y-1\nprint(\"y is y\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 3",
+                  "print(\"x is\", x)",
+                  "",
+                  "y = x",
+                  "x = x+4",
+                  "print(x, y)",
+                  "",
+                  "x = y*2",
+                  "print(x, 2**y)",
+                  "",
+                  "y = x-y-1",
+                  "print(\"y is y\")"
+                ],
+                "at": 12,
+                "hl": [
+                  12
+                ],
+                "vars": {
+                  "x": 6,
+                  "y": 2
+                },
+                "out": [
+                  "x is 3",
+                  "7 3",
+                  "6 8",
+                  "y is y"
+                ],
+                "cap": "Inside quotes, y is just a letter"
+              },
               "codeHl": [
                 2
               ]
@@ -1280,7 +1821,20 @@
           "idea": {
             "title": "Assignment overwrites",
             "text": "x = y puts a copy of y's value into x. Whatever x held before is replaced and gone for good.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "x = 4",
+                "y = 9",
+                "x = y"
+              ],
+              "at": 3,
+              "vars": {
+                "x": 9,
+                "y": 9
+              },
+              "cap": "x's 4 is replaced and gone for good"
+            }
           },
           "steps": [
             {
@@ -1289,7 +1843,21 @@
                 "x = 2,\\quad y = 2"
               ],
               "code": "x = 1\ny = 2\nx = y",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "x = y",
+                  "y = x"
+                ],
+                "at": 3,
+                "vars": {
+                  "x": 2,
+                  "y": 2
+                },
+                "cap": "x = y: the 1 in x is lost"
+              },
               "codeHl": [
                 3
               ]
@@ -1298,13 +1866,43 @@
               "say": "Line 2, y = x: y gets x's value, which is now 2. Both variables hold 2.",
               "math": [],
               "code": "y = x",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "x = y",
+                  "y = x"
+                ],
+                "at": 4,
+                "vars": {
+                  "x": 2,
+                  "y": 2
+                },
+                "cap": "y = x copies the 2 back: both hold 2"
+              }
             },
             {
               "say": "The original value of x was overwritten before it could be copied into y. To swap, it has to be saved somewhere first.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "x = y",
+                  "y = x"
+                ],
+                "bad": [
+                  3
+                ],
+                "vars": {
+                  "x": 2,
+                  "y": 2
+                },
+                "cap": "x's 1 was overwritten before it was saved"
+              }
             }
           ],
           "tip": null
@@ -1367,20 +1965,73 @@
           "idea": {
             "title": "A temporary variable",
             "text": "To swap two values you need somewhere to keep one of them while the other is copied over it, just as swapping the drinks in two full glasses needs a third glass.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🥛",
+                  "title": "A into the spare",
+                  "text": "The third glass keeps A's drink safe."
+                },
+                {
+                  "icon": "🥛",
+                  "title": "B into A",
+                  "text": "A is empty, so B's drink can go in."
+                },
+                {
+                  "icon": "🥛",
+                  "title": "Spare into B",
+                  "text": "B gets A's old drink: swapped.",
+                  "tone": "good"
+                }
+              ]
+            }
           },
           "steps": [
             {
               "say": "Save x's value first, in a temporary variable, before anything overwrites it.",
               "math": [],
               "code": "temp = x",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "temp = x",
+                  "x = y",
+                  "y = temp"
+                ],
+                "at": 3,
+                "vars": {
+                  "x": 1,
+                  "y": 2,
+                  "temp": 1
+                },
+                "cap": "x's 1 is saved in temp"
+              }
             },
             {
               "say": "Now x can safely take y's value.",
               "math": [],
               "code": "temp = x\nx = y",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "temp = x",
+                  "x = y",
+                  "y = temp"
+                ],
+                "at": 4,
+                "vars": {
+                  "x": 2,
+                  "y": 2,
+                  "temp": 1
+                },
+                "cap": "x takes y's 2: its 1 is still in temp"
+              },
               "codeHl": [
                 2
               ]
@@ -1389,7 +2040,23 @@
               "say": "Finally y takes the saved original x from temp.",
               "math": [],
               "code": "temp = x\nx = y\ny = temp",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "temp = x",
+                  "x = y",
+                  "y = temp"
+                ],
+                "at": 5,
+                "vars": {
+                  "x": 2,
+                  "y": 1,
+                  "temp": 1
+                },
+                "cap": "y takes the saved 1"
+              },
               "codeHl": [
                 3
               ]
@@ -1398,7 +2065,20 @@
               "say": "Check with x = 1 and y = 2: temp = 1, x = 2, y = 1, so they are swapped. Python also has a one-line swap.",
               "math": [],
               "code": "x, y = y, x",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "x = 1",
+                  "y = 2",
+                  "x, y = y, x"
+                ],
+                "at": 3,
+                "vars": {
+                  "x": 2,
+                  "y": 1
+                },
+                "cap": "Python's one-line swap: both values are read, then assigned"
+              }
             }
           ],
           "tip": "Give the steps in order (a short code example makes the description clear)."
@@ -1536,20 +2216,145 @@
           "idea": {
             "title": "if ... elif runs one branch",
             "text": "Python checks the conditions of an if/elif/else chain from the top and runs only the first one that is true. So the order of the tests decides which discount a group gets.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "d1",
+                  "type": "decision",
+                  "text": "1st test true?"
+                },
+                {
+                  "id": "b1",
+                  "type": "process",
+                  "text": "Run 1st branch"
+                },
+                {
+                  "id": "d2",
+                  "type": "decision",
+                  "text": "2nd test true?"
+                },
+                {
+                  "id": "b2",
+                  "type": "process",
+                  "text": "Run 2nd branch"
+                },
+                {
+                  "id": "b3",
+                  "type": "process",
+                  "text": "Run else branch"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Next line"
+                }
+              ],
+              "edges": [
+                [
+                  "d1",
+                  "b1",
+                  "yes"
+                ],
+                [
+                  "d1",
+                  "d2",
+                  "no"
+                ],
+                [
+                  "b1",
+                  "e"
+                ],
+                [
+                  "d2",
+                  "b2",
+                  "yes"
+                ],
+                [
+                  "d2",
+                  "b3",
+                  "no"
+                ],
+                [
+                  "b2",
+                  "e"
+                ],
+                [
+                  "b3",
+                  "e"
+                ]
+              ],
+              "path": [
+                "d1",
+                "d2",
+                "b2",
+                "e"
+              ],
+              "hl": "b2",
+              "cap": "Only the first true test's branch runs"
+            }
           },
           "steps": [
             {
               "say": "Only the first true condition in an if/elif chain runs, so try different groups and see which line each one reaches.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "num_adults = int(input(\"Enter the number of adults: \"))",
+                  "num_children = int(input(\"Enter the number of children: \"))",
+                  "",
+                  "if num_adults > 1 and num_children > 0:",
+                  "    print(\"Family discount\")",
+                  "elif num_adults >= 10:",
+                  "    print(\"Large group discount\")",
+                  "elif num_adults >= 5:",
+                  "    print(\"Small group discount\")",
+                  "else:",
+                  "    print(\"No discount\")"
+                ],
+                "hl": [
+                  4,
+                  6,
+                  8,
+                  10
+                ],
+                "cap": "Tests are tried from the top: the first true one wins"
+              }
             },
             {
               "say": "One adult with three children: num_adults > 1 is false, and 1 is below 10 and 5, so it prints No discount. A single parent gets nothing, while two adults with one child get a family discount.",
               "math": [],
               "code": "if num_adults > 1 and num_children > 0:",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "num_adults = int(input(\"Enter the number of adults: \"))",
+                  "num_children = int(input(\"Enter the number of children: \"))",
+                  "",
+                  "if num_adults > 1 and num_children > 0:",
+                  "    print(\"Family discount\")",
+                  "elif num_adults >= 10:",
+                  "    print(\"Large group discount\")",
+                  "elif num_adults >= 5:",
+                  "    print(\"Small group discount\")",
+                  "else:",
+                  "    print(\"No discount\")"
+                ],
+                "at": 11,
+                "bad": [
+                  4
+                ],
+                "vars": {
+                  "num_adults": 1,
+                  "num_children": 3
+                },
+                "out": [
+                  "No discount"
+                ],
+                "cap": "1 adult, 3 children: no discount"
+              },
               "codeHl": [
                 1
               ]
@@ -1558,7 +2363,34 @@
               "say": "Twelve adults with one child: line 4 is true, so it prints Family discount and stops. The large group discount on line 6 is never checked, though 12 adults with no children would get it.",
               "math": [],
               "code": "if num_adults > 1 and num_children > 0:\n    print(\"Family discount\")\nelif num_adults >= 10:\n    print(\"Large group discount\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "num_adults = int(input(\"Enter the number of adults: \"))",
+                  "num_children = int(input(\"Enter the number of children: \"))",
+                  "",
+                  "if num_adults > 1 and num_children > 0:",
+                  "    print(\"Family discount\")",
+                  "elif num_adults >= 10:",
+                  "    print(\"Large group discount\")",
+                  "elif num_adults >= 5:",
+                  "    print(\"Small group discount\")",
+                  "else:",
+                  "    print(\"No discount\")"
+                ],
+                "at": 5,
+                "hl": [
+                  6
+                ],
+                "vars": {
+                  "num_adults": 12,
+                  "num_children": 1
+                },
+                "out": [
+                  "Family discount"
+                ],
+                "cap": "12 adults, 1 child: line 6 is never reached"
+              },
               "codeHl": [
                 1,
                 2
@@ -1568,7 +2400,35 @@
               "say": "Children are never counted in the group tests: one adult with ten children (11 people) gets No discount, while five adults on their own get a Small group discount.",
               "math": [],
               "code": "elif num_adults >= 10:\n    print(\"Large group discount\")\nelif num_adults >= 5:\n    print(\"Small group discount\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "num_adults = int(input(\"Enter the number of adults: \"))",
+                  "num_children = int(input(\"Enter the number of children: \"))",
+                  "",
+                  "if num_adults > 1 and num_children > 0:",
+                  "    print(\"Family discount\")",
+                  "elif num_adults >= 10:",
+                  "    print(\"Large group discount\")",
+                  "elif num_adults >= 5:",
+                  "    print(\"Small group discount\")",
+                  "else:",
+                  "    print(\"No discount\")"
+                ],
+                "at": 11,
+                "hl": [
+                  6,
+                  8
+                ],
+                "vars": {
+                  "num_adults": 1,
+                  "num_children": 10
+                },
+                "out": [
+                  "No discount"
+                ],
+                "cap": "11 people, no discount: children are not counted"
+              },
               "codeHl": [
                 1,
                 3
@@ -1758,32 +2618,128 @@
           "idea": {
             "title": "The project manager",
             "text": "The project manager usually does not write the code: they plan the project, find the people and resources, hand out the work, keep it on schedule and on budget, and keep the customer and the team talking.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "📅",
+                  "title": "Plan",
+                  "text": "Draw up the schedule and hand out the work."
+                },
+                {
+                  "icon": "👥",
+                  "title": "Resources",
+                  "text": "Find the people and the equipment."
+                },
+                {
+                  "icon": "⏱️",
+                  "title": "Time and budget",
+                  "text": "Keep the project on schedule and on budget."
+                },
+                {
+                  "icon": "💬",
+                  "title": "Communication",
+                  "text": "Keep the customer and the team talking."
+                }
+              ],
+              "cap": "The project manager runs the project; others write the code"
+            }
           },
           "steps": [
             {
               "say": "Think of what keeps a project running rather than what builds the software: plans, people, money and time.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 2,
+                "items": [
+                  {
+                    "icon": "⌨️",
+                    "title": "Builds the software",
+                    "text": "Designers, programmers and testers."
+                  },
+                  {
+                    "icon": "🧭",
+                    "title": "Keeps it running",
+                    "text": "Plans, people, money and time: the project manager.",
+                    "tone": "hl"
+                  }
+                ],
+                "hl": [
+                  1
+                ]
+              }
             },
             {
               "say": "Planning: draw up the schedule with key dates and milestones, and assign design, coding and testing tasks to team members.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📅",
+                    "title": "Planning",
+                    "text": "Set the schedule, key dates and milestones; assign tasks.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Control: monitor progress so the project is delivered on time and within budget, and get the staff and equipment it needs.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📅",
+                    "title": "Planning",
+                    "text": "Set the schedule, key dates and milestones; assign tasks.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⏱️",
+                    "title": "Control",
+                    "text": "Monitor progress: on time, within budget, with the staff needed.",
+                    "tone": "good"
+                  }
+                ]
+              }
             },
             {
               "say": "Communication: agree the requirements with the customer, keep in touch with them, and keep the team motivated.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "cards",
+                "cols": 3,
+                "items": [
+                  {
+                    "icon": "📅",
+                    "title": "Planning",
+                    "text": "Set the schedule, key dates and milestones; assign tasks.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "⏱️",
+                    "title": "Control",
+                    "text": "Monitor progress: on time, within budget, with the staff needed.",
+                    "tone": "good"
+                  },
+                  {
+                    "icon": "💬",
+                    "title": "Communication",
+                    "text": "Agree requirements with the customer; keep the team motivated.",
+                    "tone": "good"
+                  }
+                ]
+              }
             }
           ],
           "tip": "One clear task in each box is enough: each is worth 1 mark."
@@ -1841,32 +2797,203 @@
           "idea": {
             "title": "Levels of language",
             "text": "A CPU can only run machine code: binary instructions from its own instruction set. Low-level languages are close to that; high-level languages are close to English and must be translated before they can run.",
-            "vis": null
+            "vis": {
+              "t": "cycle",
+              "linear": true,
+              "stages": [
+                "High-level",
+                "Assembly",
+                "Machine code",
+                "CPU hardware"
+              ],
+              "at": 2,
+              "cap": "Only machine code runs: higher levels are translated down to it"
+            }
           },
           "steps": [
             {
               "say": "Low-level: machine code (binary 1s and 0s) or assembly language (short mnemonics such as LOAD and ADD), which match the CPU's own instructions one for one.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Low-level",
+                  "High-level"
+                ],
+                "rows": [
+                  [
+                    "Written in",
+                    "machine code or assembly",
+                    ""
+                  ],
+                  [
+                    "Looks like",
+                    "1s and 0s; LOAD, ADD",
+                    ""
+                  ],
+                  [
+                    "Translation",
+                    "1 for 1 to CPU instructions",
+                    ""
+                  ],
+                  [
+                    "Runs on",
+                    "",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "cap": "Close to the CPU's own instructions"
+              }
             },
             {
               "say": "Each instruction belongs to one processor's instruction set, so a low-level program runs only on that kind of processor, but it gives direct control of the hardware.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Low-level",
+                  "High-level"
+                ],
+                "rows": [
+                  [
+                    "Written in",
+                    "machine code or assembly",
+                    ""
+                  ],
+                  [
+                    "Looks like",
+                    "1s and 0s; LOAD, ADD",
+                    ""
+                  ],
+                  [
+                    "Translation",
+                    "1 for 1 to CPU instructions",
+                    ""
+                  ],
+                  [
+                    "Runs on",
+                    "one processor type",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "cap": "Direct control of the hardware, but only on that processor"
+              }
             },
             {
               "say": "High-level: languages such as Python and JavaScript use English-like words (while, if, print), so they are easier for people to read and write.",
               "math": [],
               "code": "while count < 10:\n    print(count)",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Low-level",
+                  "High-level"
+                ],
+                "rows": [
+                  [
+                    "Written in",
+                    "machine code or assembly",
+                    "English-like words"
+                  ],
+                  [
+                    "Looks like",
+                    "1s and 0s; LOAD, ADD",
+                    "while, if, print"
+                  ],
+                  [
+                    "Translation",
+                    "1 for 1 to CPU instructions",
+                    ""
+                  ],
+                  [
+                    "Runs on",
+                    "one processor type",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "cap": "Easier for people to read and write"
+              }
             },
             {
               "say": "A high-level program is translated into machine code by a compiler or interpreter, so the same program can run on different machines: it is machine independent.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "",
+                  "Low-level",
+                  "High-level"
+                ],
+                "rows": [
+                  [
+                    "Written in",
+                    "machine code or assembly",
+                    "English-like words"
+                  ],
+                  [
+                    "Looks like",
+                    "1s and 0s; LOAD, ADD",
+                    "while, if, print"
+                  ],
+                  [
+                    "Translation",
+                    "1 for 1 to CPU instructions",
+                    "compiler or interpreter"
+                  ],
+                  [
+                    "Runs on",
+                    "one processor type",
+                    "different machines"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "cap": "Machine independent"
+              }
             }
           ],
           "tip": "Compare the two on the same points: what the code looks like, what it runs on, and whether it needs translating."
@@ -1944,14 +3071,64 @@
           "idea": {
             "title": "Local variables",
             "text": "A variable given a value inside a function is local: it belongs to that function only, even when it has the same name as one outside. So the a and b inside func are separate from the a and b of the main program, and only the value the function returns comes back out.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "icon": "🏠",
+                  "title": "Main program",
+                  "text": "Has its own a and b. func cannot change them."
+                },
+                {
+                  "icon": "📦",
+                  "title": "Inside func",
+                  "text": "A new, local a and b that vanish when func returns."
+                },
+                {
+                  "icon": "↩️",
+                  "title": "return",
+                  "text": "Only the returned value comes back out."
+                }
+              ]
+            }
           },
           "steps": [
             {
-              "say": "Python skips the function definition and starts at line 8: a is 5 and b is 10. Line 10 prints a, so the first line is 5.",
+              "say": "Python stores the function but skips its body until it is called, so the work starts at line 8: a is 5 and b is 10. Line 10 prints a, so the first line is 5.",
               "math": [],
               "code": "a = 5\nb = 10\nprint(a)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def func(a):",
+                  "    a = a + 1",
+                  "    b = 15",
+                  "    print(a)",
+                  "    print(b)",
+                  "    return(a)",
+                  "",
+                  "a = 5",
+                  "b = 10",
+                  "print(a)",
+                  "b = func(a)",
+                  "print(a)",
+                  "print(b)"
+                ],
+                "at": 10,
+                "hl": [
+                  8,
+                  9,
+                  10
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 10
+                },
+                "out": [
+                  "5"
+                ]
+              },
               "codeHl": [
                 3
               ]
@@ -1960,7 +3137,40 @@
               "say": "Line 11 calls func(a), passing in the value 5. Inside the function a is a new local variable: a = a + 1 makes it 6, and b = 15 is a new local b.",
               "math": [],
               "code": "def func(a):\n    a = a + 1\n    b = 15",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def func(a):",
+                  "    a = a + 1",
+                  "    b = 15",
+                  "    print(a)",
+                  "    print(b)",
+                  "    return(a)",
+                  "",
+                  "a = 5",
+                  "b = 10",
+                  "print(a)",
+                  "b = func(a)",
+                  "print(a)",
+                  "print(b)"
+                ],
+                "at": 3,
+                "hl": [
+                  1,
+                  2,
+                  3,
+                  11
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 10,
+                  "local a": 6,
+                  "local b": 15
+                },
+                "out": [
+                  "5"
+                ]
+              },
               "codeHl": [
                 2,
                 3
@@ -1970,7 +3180,40 @@
               "say": "Lines 4 and 5 print the function's own a and b: 6, then 15.",
               "math": [],
               "code": "    print(a)\n    print(b)\n    return(a)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def func(a):",
+                  "    a = a + 1",
+                  "    b = 15",
+                  "    print(a)",
+                  "    print(b)",
+                  "    return(a)",
+                  "",
+                  "a = 5",
+                  "b = 10",
+                  "print(a)",
+                  "b = func(a)",
+                  "print(a)",
+                  "print(b)"
+                ],
+                "at": 5,
+                "hl": [
+                  4,
+                  5
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 10,
+                  "local a": 6,
+                  "local b": 15
+                },
+                "out": [
+                  "5",
+                  "6",
+                  "15"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -1980,7 +3223,39 @@
               "say": "The function returns 6 and line 11 stores it in the main program's b. The main a was never changed: the function changed only its own copy.",
               "math": [],
               "code": "b = func(a)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def func(a):",
+                  "    a = a + 1",
+                  "    b = 15",
+                  "    print(a)",
+                  "    print(b)",
+                  "    return(a)",
+                  "",
+                  "a = 5",
+                  "b = 10",
+                  "print(a)",
+                  "b = func(a)",
+                  "print(a)",
+                  "print(b)"
+                ],
+                "at": 11,
+                "hl": [
+                  6,
+                  11
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 6
+                },
+                "out": [
+                  "5",
+                  "6",
+                  "15"
+                ],
+                "cap": "func returns 6 into the main b; the main a is still 5"
+              },
               "codeHl": [
                 1
               ]
@@ -1989,7 +3264,40 @@
               "say": "Line 12 prints the main a, still 5, and line 13 prints b, now 6. Output: 5, 6, 15, 5, 6.",
               "math": [],
               "code": "print(a)\nprint(b)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "def func(a):",
+                  "    a = a + 1",
+                  "    b = 15",
+                  "    print(a)",
+                  "    print(b)",
+                  "    return(a)",
+                  "",
+                  "a = 5",
+                  "b = 10",
+                  "print(a)",
+                  "b = func(a)",
+                  "print(a)",
+                  "print(b)"
+                ],
+                "at": 13,
+                "hl": [
+                  12,
+                  13
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 6
+                },
+                "out": [
+                  "5",
+                  "6",
+                  "15",
+                  "5",
+                  "6"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -2102,14 +3410,86 @@
           "idea": {
             "title": "Data types",
             "text": "A data type says what kind of value a variable holds and what can be done with it: a string is text, an integer a whole number, a float a number with a decimal point, a Boolean is True or False, and a list holds several values in order.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "Type",
+                "Holds",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "String",
+                  "text",
+                  "\"hello\""
+                ],
+                [
+                  "Integer",
+                  "a whole number",
+                  "42"
+                ],
+                [
+                  "Float",
+                  "a number with a decimal point",
+                  "3.5"
+                ],
+                [
+                  "Boolean",
+                  "True or False",
+                  "True"
+                ],
+                [
+                  "List",
+                  "several values in order",
+                  "[1, 2, 3]"
+                ]
+              ]
+            }
           },
           "steps": [
             {
               "say": "Ciara is a name, made of letters: text is a String.",
               "math": [],
               "code": "name = \"Ciara\"\nprint(type(name))    # <class 'str'>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Column A (Value)",
+                  "Column B (Data Type)"
+                ],
+                "rows": [
+                  [
+                    "Ciara",
+                    "String"
+                  ],
+                  [
+                    "255",
+                    ""
+                  ],
+                  [
+                    "083-1234567",
+                    ""
+                  ],
+                  [
+                    "1.5, 1.7, 1.2, 0.9, 1.3",
+                    ""
+                  ],
+                  [
+                    "False",
+                    ""
+                  ],
+                  [
+                    "−99.99",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -2118,7 +3498,49 @@
               "say": "For numbers, look for a decimal point: 255 is a whole number, an Integer; −99.99 has a decimal point, so it is a Float (the minus sign only makes it negative).",
               "math": [],
               "code": "print(type(255))     # <class 'int'>\nprint(type(-99.99))  # <class 'float'>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Column A (Value)",
+                  "Column B (Data Type)"
+                ],
+                "rows": [
+                  [
+                    "Ciara",
+                    "String"
+                  ],
+                  [
+                    "255",
+                    "Integer"
+                  ],
+                  [
+                    "083-1234567",
+                    ""
+                  ],
+                  [
+                    "1.5, 1.7, 1.2, 0.9, 1.3",
+                    ""
+                  ],
+                  [
+                    "False",
+                    ""
+                  ],
+                  [
+                    "−99.99",
+                    "Float"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    5,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -2128,7 +3550,45 @@
               "say": "083-1234567 is a phone number. It starts with 0 and has a dash, and you never do sums with it, so it is stored as a String.",
               "math": [],
               "code": "phone = \"083-1234567\"\nprint(type(phone))   # <class 'str'>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Column A (Value)",
+                  "Column B (Data Type)"
+                ],
+                "rows": [
+                  [
+                    "Ciara",
+                    "String"
+                  ],
+                  [
+                    "255",
+                    "Integer"
+                  ],
+                  [
+                    "083-1234567",
+                    "String"
+                  ],
+                  [
+                    "1.5, 1.7, 1.2, 0.9, 1.3",
+                    ""
+                  ],
+                  [
+                    "False",
+                    ""
+                  ],
+                  [
+                    "−99.99",
+                    "Float"
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -2137,7 +3597,45 @@
               "say": "1.5, 1.7, 1.2, 0.9, 1.3 is several values in order, separated by commas: a List (an array).",
               "math": [],
               "code": "heights = [1.5, 1.7, 1.2, 0.9, 1.3]\nprint(type(heights)) # <class 'list'>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Column A (Value)",
+                  "Column B (Data Type)"
+                ],
+                "rows": [
+                  [
+                    "Ciara",
+                    "String"
+                  ],
+                  [
+                    "255",
+                    "Integer"
+                  ],
+                  [
+                    "083-1234567",
+                    "String"
+                  ],
+                  [
+                    "1.5, 1.7, 1.2, 0.9, 1.3",
+                    "List"
+                  ],
+                  [
+                    "False",
+                    ""
+                  ],
+                  [
+                    "−99.99",
+                    "Float"
+                  ]
+                ],
+                "hl": [
+                  [
+                    3,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -2146,7 +3644,45 @@
               "say": "False is one of the only two Boolean values, True and False.",
               "math": [],
               "code": "print(type(False))   # <class 'bool'>",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Column A (Value)",
+                  "Column B (Data Type)"
+                ],
+                "rows": [
+                  [
+                    "Ciara",
+                    "String"
+                  ],
+                  [
+                    "255",
+                    "Integer"
+                  ],
+                  [
+                    "083-1234567",
+                    "String"
+                  ],
+                  [
+                    "1.5, 1.7, 1.2, 0.9, 1.3",
+                    "List"
+                  ],
+                  [
+                    "False",
+                    "Boolean"
+                  ],
+                  [
+                    "−99.99",
+                    "Float"
+                  ]
+                ],
+                "hl": [
+                  [
+                    4,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 1
               ]
@@ -2233,7 +3769,62 @@
           "idea": {
             "title": "Tracing a while loop",
             "text": "A trace table records the variables' values as the program runs. A while loop checks its condition before every pass; as soon as the condition is False the loop stops, and the last row holds the values that made it False.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "i",
+                  "type": "process",
+                  "text": "x = 10, y = 5"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "x >= y?"
+                },
+                {
+                  "id": "b",
+                  "type": "process",
+                  "text": "x − 1, y + 1"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Stop"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "i"
+                ],
+                [
+                  "i",
+                  "d"
+                ],
+                [
+                  "d",
+                  "b",
+                  "True"
+                ],
+                [
+                  "b",
+                  "d"
+                ],
+                [
+                  "d",
+                  "e",
+                  "False"
+                ]
+              ],
+              "hl": "d",
+              "cap": "The condition is checked before every pass"
+            }
           },
           "steps": [
             {
@@ -2242,7 +3833,27 @@
                 "10 \\geq 5 \\;\\text{True}"
               ],
               "code": "x = 10\ny = 5\n\nwhile x >= y:\n   x = x - 1\n   y = y + 1",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "x",
+                  "y",
+                  "x >= y?"
+                ],
+                "rows": [
+                  [
+                    "10",
+                    "5",
+                    "10 ≥ 5 True"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
               "codeHl": [
                 1,
                 2,
@@ -2256,7 +3867,36 @@
                 "y = 5 + 1 = 6"
               ],
               "code": "   x = x - 1\n   y = y + 1",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "x",
+                  "y",
+                  "x >= y?"
+                ],
+                "rows": [
+                  [
+                    "10",
+                    "5",
+                    "10 ≥ 5 True"
+                  ],
+                  [
+                    "9",
+                    "6",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -2269,7 +3909,45 @@
                 "x = 8,\\; y = 7"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "x",
+                  "y",
+                  "x >= y?"
+                ],
+                "rows": [
+                  [
+                    "10",
+                    "5",
+                    "10 ≥ 5 True"
+                  ],
+                  [
+                    "9",
+                    "6",
+                    "9 ≥ 6 True"
+                  ],
+                  [
+                    "8",
+                    "7",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "Check: 8 >= 7 is True, so the third pass gives x = 7 and y = 8.",
@@ -2278,7 +3956,50 @@
                 "x = 7,\\; y = 8"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "x",
+                  "y",
+                  "x >= y?"
+                ],
+                "rows": [
+                  [
+                    "10",
+                    "5",
+                    "10 ≥ 5 True"
+                  ],
+                  [
+                    "9",
+                    "6",
+                    "9 ≥ 6 True"
+                  ],
+                  [
+                    "8",
+                    "7",
+                    "8 ≥ 7 True"
+                  ],
+                  [
+                    "7",
+                    "8",
+                    ""
+                  ]
+                ],
+                "hl": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ]
+              }
             },
             {
               "say": "Check: 7 >= 8 is False, so the loop stops. The table ends with 7 and 8.",
@@ -2286,7 +4007,43 @@
                 "7 \\geq 8 \\;\\text{False}"
               ],
               "code": "while x >= y:",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "x",
+                  "y",
+                  "x >= y?"
+                ],
+                "rows": [
+                  [
+                    "10",
+                    "5",
+                    "10 ≥ 5 True"
+                  ],
+                  [
+                    "9",
+                    "6",
+                    "9 ≥ 6 True"
+                  ],
+                  [
+                    "8",
+                    "7",
+                    "8 ≥ 7 True"
+                  ],
+                  [
+                    "7",
+                    "8",
+                    "7 ≥ 8 False"
+                  ]
+                ],
+                "hl": [
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "cap": "7 ≥ 8 is False: the loop stops, so no fifth row"
+              },
               "codeHl": [
                 1
               ]
@@ -2327,7 +4084,24 @@
           "idea": {
             "title": "print with end=\" \"",
             "text": "print normally finishes with a new line. end=\" \" makes it finish with a space instead, so the next print carries on along the same line.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "print(1)",
+                "print(2)",
+                "print(3, end=\" \")",
+                "print(4)"
+              ],
+              "hl": [
+                3
+              ],
+              "out": [
+                "1",
+                "2",
+                "3 4"
+              ],
+              "cap": "end=\" \" ends with a space, so 4 carries on the same line"
+            }
           },
           "steps": [
             {
@@ -2336,7 +4110,26 @@
                 "27 < 39 \\Rightarrow \\text{True}"
               ],
               "code": "number = 27\nwhile number < 39:\n    print(number, end=\" \")\n    number = number + 3",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 27",
+                  "while number < 39:",
+                  "    print(number, end=\" \")",
+                  "    number = number + 3"
+                ],
+                "at": 4,
+                "hl": [
+                  2,
+                  3
+                ],
+                "vars": {
+                  "number": 30
+                },
+                "out": [
+                  "27"
+                ]
+              },
               "codeHl": [
                 1,
                 2
@@ -2348,7 +4141,26 @@
                 "27 \\to 30 \\to 33 \\to 36 \\to 39"
               ],
               "code": "number = 27\nwhile number < 39:\n    print(number, end=\" \")\n    number = number + 3",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 27",
+                  "while number < 39:",
+                  "    print(number, end=\" \")",
+                  "    number = number + 3"
+                ],
+                "at": 4,
+                "hl": [
+                  3,
+                  4
+                ],
+                "vars": {
+                  "number": 36
+                },
+                "out": [
+                  "27 30 33"
+                ]
+              },
               "codeHl": [
                 3,
                 4
@@ -2360,7 +4172,25 @@
                 "36 < 39 \\Rightarrow \\text{True}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 27",
+                  "while number < 39:",
+                  "    print(number, end=\" \")",
+                  "    number = number + 3"
+                ],
+                "at": 4,
+                "hl": [
+                  2
+                ],
+                "vars": {
+                  "number": 39
+                },
+                "out": [
+                  "27 30 33 36"
+                ]
+              }
             },
             {
               "say": "Now 39 < 39 is False (39 is not less than itself), so the loop stops: 39 is never printed.",
@@ -2368,13 +4198,51 @@
                 "39 < 39 \\Rightarrow \\text{False}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 27",
+                  "while number < 39:",
+                  "    print(number, end=\" \")",
+                  "    number = number + 3"
+                ],
+                "at": 2,
+                "hl": [
+                  2
+                ],
+                "vars": {
+                  "number": 39,
+                  "39 < 39": "False"
+                },
+                "out": [
+                  "27 30 33 36"
+                ],
+                "cap": "39 < 39 is False: the loop stops and 39 is never printed"
+              }
             },
             {
               "say": "end=\" \" puts a space after each value instead of a new line, so all four values come out on one line: 27 30 33 36.",
               "math": [],
               "code": "    print(number, end=\" \")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 27",
+                  "while number < 39:",
+                  "    print(number, end=\" \")",
+                  "    number = number + 3"
+                ],
+                "hl": [
+                  3
+                ],
+                "vars": {
+                  "number": 39
+                },
+                "out": [
+                  "27 30 33 36"
+                ],
+                "cap": "end=\" \": a space after each value instead of a new line"
+              },
               "codeHl": [
                 1
               ]
@@ -2517,14 +4385,100 @@
           "idea": {
             "title": "% is the remainder",
             "text": "a % b gives the remainder when a is divided by b, so a % b == 0 means b divides a exactly, and a % b != 0 means it does not.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "a % b",
+                "Remainder",
+                "Does b divide a?"
+              ],
+              "rows": [
+                [
+                  "12 % 4",
+                  "0",
+                  "yes: 4 × 3 = 12"
+                ],
+                [
+                  "14 % 4",
+                  "2",
+                  "no: 2 left over"
+                ]
+              ],
+              "hl": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "cap": "% 0 means it divides exactly"
+            }
           },
           "steps": [
             {
               "say": "Line 2 joins two tests with or: the function returns True (a leap year) if either one is true. Each test is one rule.",
               "math": [],
               "code": "def is_leap_year(y):\n   if (y % 400 == 0) or ((y % 4 == 0) and (y % 100 != 0)):\n      return True\n   else:\n      return False",
-              "vis": null,
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "is_leap_year(y)"
+                  },
+                  {
+                    "id": "r1",
+                    "type": "decision",
+                    "text": "y % 400 == 0?"
+                  },
+                  {
+                    "id": "r2",
+                    "type": "decision",
+                    "text": "y % 4 == 0 and y % 100 != 0?"
+                  },
+                  {
+                    "id": "f",
+                    "type": "end",
+                    "text": "return False"
+                  },
+                  {
+                    "id": "t",
+                    "type": "end",
+                    "text": "return True"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2",
+                    "no"
+                  ],
+                  [
+                    "r2",
+                    "f",
+                    "no"
+                  ],
+                  [
+                    "r1",
+                    "t",
+                    "yes"
+                  ],
+                  [
+                    "r2",
+                    "t",
+                    "yes"
+                  ]
+                ],
+                "hl": [
+                  "r1",
+                  "r2"
+                ],
+                "cap": "Rule 1 or rule 2: either one gives True"
+              },
               "codeHl": [
                 2,
                 3
@@ -2536,7 +4490,69 @@
                 "2000 \\,\\%\\, 400 = 0 \\Rightarrow \\text{leap year}"
               ],
               "code": "   if (y % 400 == 0) or ...",
-              "vis": null,
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "is_leap_year(y)"
+                  },
+                  {
+                    "id": "r1",
+                    "type": "decision",
+                    "text": "y % 400 == 0?"
+                  },
+                  {
+                    "id": "r2",
+                    "type": "decision",
+                    "text": "y % 4 == 0 and y % 100 != 0?"
+                  },
+                  {
+                    "id": "f",
+                    "type": "end",
+                    "text": "return False"
+                  },
+                  {
+                    "id": "t",
+                    "type": "end",
+                    "text": "return True"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2",
+                    "no"
+                  ],
+                  [
+                    "r2",
+                    "f",
+                    "no"
+                  ],
+                  [
+                    "r1",
+                    "t",
+                    "yes"
+                  ],
+                  [
+                    "r2",
+                    "t",
+                    "yes"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "r1",
+                  "t"
+                ],
+                "hl": "r1",
+                "cap": "Rule 1: 2000 % 400 = 0, a leap year"
+              },
               "codeHl": [
                 1
               ]
@@ -2547,7 +4563,70 @@
                 "2024 \\,\\%\\, 4 = 0,\\quad 2024 \\,\\%\\, 100 = 24 \\ne 0 \\Rightarrow \\text{leap year}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "is_leap_year(y)"
+                  },
+                  {
+                    "id": "r1",
+                    "type": "decision",
+                    "text": "y % 400 == 0?"
+                  },
+                  {
+                    "id": "r2",
+                    "type": "decision",
+                    "text": "y % 4 == 0 and y % 100 != 0?"
+                  },
+                  {
+                    "id": "f",
+                    "type": "end",
+                    "text": "return False"
+                  },
+                  {
+                    "id": "t",
+                    "type": "end",
+                    "text": "return True"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2",
+                    "no"
+                  ],
+                  [
+                    "r2",
+                    "f",
+                    "no"
+                  ],
+                  [
+                    "r1",
+                    "t",
+                    "yes"
+                  ],
+                  [
+                    "r2",
+                    "t",
+                    "yes"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "r1",
+                  "r2",
+                  "t"
+                ],
+                "hl": "r2",
+                "cap": "Rule 2: 2024 % 4 = 0 and 2024 % 100 = 24, a leap year"
+              }
             },
             {
               "say": "Both parts of rule 2 matter: 2100 divides by 4 but also by 100 (and not by 400), so it is not a leap year.",
@@ -2555,7 +4634,70 @@
                 "2100 \\,\\%\\, 100 = 0,\\quad 2100 \\,\\%\\, 400 = 100 \\Rightarrow \\text{not a leap year}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "is_leap_year(y)"
+                  },
+                  {
+                    "id": "r1",
+                    "type": "decision",
+                    "text": "y % 400 == 0?"
+                  },
+                  {
+                    "id": "r2",
+                    "type": "decision",
+                    "text": "y % 4 == 0 and y % 100 != 0?"
+                  },
+                  {
+                    "id": "f",
+                    "type": "end",
+                    "text": "return False"
+                  },
+                  {
+                    "id": "t",
+                    "type": "end",
+                    "text": "return True"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2",
+                    "no"
+                  ],
+                  [
+                    "r2",
+                    "f",
+                    "no"
+                  ],
+                  [
+                    "r1",
+                    "t",
+                    "yes"
+                  ],
+                  [
+                    "r2",
+                    "t",
+                    "yes"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "r1",
+                  "r2",
+                  "f"
+                ],
+                "hl": "r2",
+                "cap": "2100 % 100 = 0 (and 2100 % 400 = 100): not a leap year"
+              }
             },
             {
               "say": "If neither rule holds, the else on line 4 returns False: 2025 does not divide by 4, so it is not a leap year.",
@@ -2563,7 +4705,70 @@
                 "2025 \\,\\%\\, 4 = 1"
               ],
               "code": "def is_leap_year(y):\n   if (y % 400 == 0) or ((y % 4 == 0) and (y % 100 != 0)):\n      return True\n   else:\n      return False",
-              "vis": null,
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "is_leap_year(y)"
+                  },
+                  {
+                    "id": "r1",
+                    "type": "decision",
+                    "text": "y % 400 == 0?"
+                  },
+                  {
+                    "id": "r2",
+                    "type": "decision",
+                    "text": "y % 4 == 0 and y % 100 != 0?"
+                  },
+                  {
+                    "id": "f",
+                    "type": "end",
+                    "text": "return False"
+                  },
+                  {
+                    "id": "t",
+                    "type": "end",
+                    "text": "return True"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "r1"
+                  ],
+                  [
+                    "r1",
+                    "r2",
+                    "no"
+                  ],
+                  [
+                    "r2",
+                    "f",
+                    "no"
+                  ],
+                  [
+                    "r1",
+                    "t",
+                    "yes"
+                  ],
+                  [
+                    "r2",
+                    "t",
+                    "yes"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "r1",
+                  "r2",
+                  "f"
+                ],
+                "hl": "f",
+                "cap": "2025 % 4 = 1: neither rule holds, so False"
+              },
               "codeHl": [
                 4,
                 5
@@ -2653,14 +4858,59 @@
           "idea": {
             "title": "A variable holds one value at a time",
             "text": "Each assignment replaces a variable's old value, and the right-hand side is worked out with the values the variables have at that moment. print shows the value right now, not an earlier one.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "x = 4",
+                "x = x + 1",
+                "print(x)"
+              ],
+              "at": 3,
+              "vars": {
+                "x": 5
+              },
+              "out": [
+                "5"
+              ],
+              "cap": "x = x + 1 uses the old x (4), then replaces it: 5"
+            }
           },
           "steps": [
             {
               "say": "Lines 1 to 3: a is 5 and b is first 5 + 2 = 7, but line 3 overwrites b with 10. So lines 4 and 5 print 5 and then 10.",
               "math": [],
               "code": "a = 5\nb = a + 2\nb = 10\nprint(a)\nprint(b)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 5",
+                  "b = a + 2",
+                  "b = 10",
+                  "print(a)",
+                  "print(b)",
+                  "a = b * 2",
+                  "c = a // b",
+                  "print(a)",
+                  "print(c)",
+                  "a = a + 1",
+                  "print(a % b)",
+                  "print(b == c)"
+                ],
+                "at": 5,
+                "hl": [
+                  2,
+                  3
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 10
+                },
+                "out": [
+                  "5",
+                  "10"
+                ],
+                "cap": "b was 7 for a moment; line 3 replaces it with 10"
+              },
               "codeHl": [
                 3,
                 4,
@@ -2674,7 +4924,40 @@
                 "c = 20 \\mathbin{//} 10 = 2"
               ],
               "code": "a = b * 2\nc = a // b\nprint(a)\nprint(c)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 5",
+                  "b = a + 2",
+                  "b = 10",
+                  "print(a)",
+                  "print(b)",
+                  "a = b * 2",
+                  "c = a // b",
+                  "print(a)",
+                  "print(c)",
+                  "a = a + 1",
+                  "print(a % b)",
+                  "print(b == c)"
+                ],
+                "at": 9,
+                "hl": [
+                  6,
+                  7
+                ],
+                "vars": {
+                  "a": 20,
+                  "b": 10,
+                  "c": 2
+                },
+                "out": [
+                  "5",
+                  "10",
+                  "20",
+                  "2"
+                ],
+                "cap": "a = 10 × 2 = 20;  c = 20 // 10 = 2"
+              },
               "codeHl": [
                 1,
                 2
@@ -2687,7 +4970,41 @@
                 "21 = 2 \\times 10 + 1 \\;\\Rightarrow\\; 21 \\,\\%\\, 10 = 1"
               ],
               "code": "a = a + 1\nprint(a % b)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 5",
+                  "b = a + 2",
+                  "b = 10",
+                  "print(a)",
+                  "print(b)",
+                  "a = b * 2",
+                  "c = a // b",
+                  "print(a)",
+                  "print(c)",
+                  "a = a + 1",
+                  "print(a % b)",
+                  "print(b == c)"
+                ],
+                "at": 11,
+                "hl": [
+                  10,
+                  11
+                ],
+                "vars": {
+                  "a": 21,
+                  "b": 10,
+                  "c": 2
+                },
+                "out": [
+                  "5",
+                  "10",
+                  "20",
+                  "2",
+                  "1"
+                ],
+                "cap": "21 = 2 × 10 + 1, so 21 % 10 = 1"
+              },
               "codeHl": [
                 2
               ]
@@ -2698,7 +5015,41 @@
                 "10 == 2 \\;\\Rightarrow\\; \\texttt{False}"
               ],
               "code": "print(b == c)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 5",
+                  "b = a + 2",
+                  "b = 10",
+                  "print(a)",
+                  "print(b)",
+                  "a = b * 2",
+                  "c = a // b",
+                  "print(a)",
+                  "print(c)",
+                  "a = a + 1",
+                  "print(a % b)",
+                  "print(b == c)"
+                ],
+                "at": 12,
+                "hl": [
+                  12
+                ],
+                "vars": {
+                  "a": 21,
+                  "b": 10,
+                  "c": 2
+                },
+                "out": [
+                  "5",
+                  "10",
+                  "20",
+                  "2",
+                  "1",
+                  "False"
+                ],
+                "cap": "== compares: 10 == 2 is False"
+              },
               "codeHl": [
                 1
               ]
@@ -2861,14 +5212,41 @@
           "idea": {
             "title": "Syntax errors break the language's rules",
             "text": "A syntax error is code Python can't read at all, such as a misspelt keyword or a missing bracket, quote or colon, so the program won't even start. Python is case-sensitive, and every for, if, elif and else line ends with a colon.",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "if x > 3",
+                "    print(\"big\")"
+              ],
+              "bad": [
+                1
+              ],
+              "cap": "No colon after if x > 3: Python can't read it, so nothing runs"
+            }
           },
           "steps": [
             {
               "say": "Line 1: Python is case-sensitive and its keywords are lowercase, so For is not recognised. It must be for.",
               "math": [],
               "code": "for i in range(1, 21):",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "For i in range(1, 21):",
+                  "    if i % 3 == 0:",
+                  "        print(\"Fizz\"",
+                  "    elif i % 5 == 0:",
+                  "        print(Buzz\")",
+                  "    elif i % 3 == 0 and i % 5 == 0:",
+                  "        print(\"FizzBuzz\")",
+                  "    else",
+                  "        print(number)"
+                ],
+                "bad": [
+                  1
+                ],
+                "cap": "Line 1: keywords are lowercase, so For must be for"
+              },
               "codeHl": [
                 1
               ]
@@ -2877,17 +5255,61 @@
               "say": "Brackets and quotes come in pairs. Line 3 is missing its closing bracket, and line 5 is missing the opening quote before Buzz. Fixed, they read:",
               "math": [],
               "code": "print(\"Fizz\")\nprint(\"Buzz\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "For i in range(1, 21):",
+                  "    if i % 3 == 0:",
+                  "        print(\"Fizz\"",
+                  "    elif i % 5 == 0:",
+                  "        print(Buzz\")",
+                  "    elif i % 3 == 0 and i % 5 == 0:",
+                  "        print(\"FizzBuzz\")",
+                  "    else",
+                  "        print(number)"
+                ],
+                "bad": [
+                  3,
+                  5
+                ],
+                "fix": {
+                  "1": "for i in range(1, 21):"
+                },
+                "cap": "Line 3: no closing bracket. Line 5: no opening quote."
+              },
               "codeHl": [
                 1,
                 2
               ]
             },
             {
-              "say": "Line 8: else needs a colon at the end, just like if and elif. Line 9 prints number, a variable that was never given a value: it should print i.",
+              "say": "Line 8: else needs a colon at the end, just like if and elif. Line 9 prints number, a variable that was never given a value: it should print i. (Strictly, Python only finds that one when line 9 runs, as a NameError, but the scheme counts it.)",
               "math": [],
               "code": "else:\n    print(i)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "For i in range(1, 21):",
+                  "    if i % 3 == 0:",
+                  "        print(\"Fizz\"",
+                  "    elif i % 5 == 0:",
+                  "        print(Buzz\")",
+                  "    elif i % 3 == 0 and i % 5 == 0:",
+                  "        print(\"FizzBuzz\")",
+                  "    else",
+                  "        print(number)"
+                ],
+                "bad": [
+                  8,
+                  9
+                ],
+                "fix": {
+                  "1": "for i in range(1, 21):",
+                  "3": "        print(\"Fizz\")",
+                  "5": "        print(\"Buzz\")"
+                },
+                "cap": "Line 8: no colon. Line 9: number was never set."
+              },
               "codeHl": [
                 1,
                 2
@@ -2897,7 +5319,54 @@
               "say": "You only need two. For each, give the line number and exactly what is wrong, e.g. \"Line 8: missing colon after else\".",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Line",
+                  "Syntax error"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "For should be for"
+                  ],
+                  [
+                    "3",
+                    "missing closing bracket"
+                  ],
+                  [
+                    "5",
+                    "missing opening quote"
+                  ],
+                  [
+                    "8",
+                    "missing colon after else"
+                  ],
+                  [
+                    "9",
+                    "number is never defined"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "cap": "Any two, each with its line and the fix: 1 mark each"
+              }
             }
           ],
           "tip": "Name the line and the exact fix: \"line 3 is wrong\" on its own won't earn the mark."
@@ -2975,7 +5444,28 @@
           "idea": {
             "title": "Only the first true branch runs",
             "text": "Python checks an if/elif/else chain from the top and runs only the first branch whose condition is true; the rest are skipped. So a narrow test (divisible by both) must come before a broad one (divisible by 3).",
-            "vis": null
+            "vis": {
+              "t": "code",
+              "lines": [
+                "x = 15",
+                "if x > 5:",
+                "    print(\"big\")",
+                "elif x > 10:",
+                "    print(\"huge\")"
+              ],
+              "at": 3,
+              "hl": [
+                2,
+                3
+              ],
+              "vars": {
+                "x": 15
+              },
+              "out": [
+                "big"
+              ],
+              "cap": "x > 10 is true too, but it is never checked"
+            }
           },
           "steps": [
             {
@@ -2985,13 +5475,62 @@
                 "15 \\,\\%\\, 5 = 0"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "÷ by 3 only",
+                  "÷ by both",
+                  "÷ by 5 only"
+                ],
+                "rows": [
+                  [
+                    "3, 6, 9, 12, 18",
+                    "15",
+                    "5, 10, 20"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "cap": "From 1 to 20, only 15 is divisible by both 3 and 5"
+              }
             },
             {
               "say": "But the first test is i % 3 == 0. For 15 it is true, so Python prints Fizz and skips every elif below it, including the FizzBuzz test.",
               "math": [],
               "code": "if i % 3 == 0:\n    print(\"Fizz\")\nelif i % 5 == 0:\n    print(\"Buzz\")\nelif i % 3 == 0 and i % 5 == 0:\n    print(\"FizzBuzz\")",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "for i in range(1, 21):",
+                  "    if i % 3 == 0:",
+                  "        print(\"Fizz\")",
+                  "    elif i % 5 == 0:",
+                  "        print(\"Buzz\")",
+                  "    elif i % 3 == 0 and i % 5 == 0:",
+                  "        print(\"FizzBuzz\")",
+                  "    else:",
+                  "        print(i)"
+                ],
+                "at": 3,
+                "hl": [
+                  2,
+                  3
+                ],
+                "vars": {
+                  "i": 15
+                },
+                "out": [
+                  "…",
+                  "13",
+                  "14",
+                  "Fizz"
+                ],
+                "cap": "i = 15: the first test is already true, so it prints Fizz"
+              },
               "codeHl": [
                 1,
                 2
@@ -3001,13 +5540,70 @@
               "say": "So the program runs without crashing but never prints FizzBuzz (with the syntax fixed it prints ... 13, 14, Fizz, 16 ...). Wrong output from code that runs is a logic error.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "for i in range(1, 21):",
+                  "    if i % 3 == 0:",
+                  "        print(\"Fizz\")",
+                  "    elif i % 5 == 0:",
+                  "        print(\"Buzz\")",
+                  "    elif i % 3 == 0 and i % 5 == 0:",
+                  "        print(\"FizzBuzz\")",
+                  "    else:",
+                  "        print(i)"
+                ],
+                "at": 1,
+                "bad": [
+                  6,
+                  7
+                ],
+                "vars": {
+                  "i": 16
+                },
+                "out": [
+                  "…",
+                  "13",
+                  "14",
+                  "Fizz",
+                  "16"
+                ],
+                "cap": "Lines 6 and 7 are never reached: a logic error"
+              }
             },
             {
               "say": "Solution: test for both first. Move the FizzBuzz test to the top of the if statement, then test 3 and 5 on their own.",
               "math": [],
               "code": "for i in range(1, 21):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "for i in range(1, 21):",
+                  "    if i % 3 == 0 and i % 5 == 0:",
+                  "        print(\"FizzBuzz\")",
+                  "    elif i % 3 == 0:",
+                  "        print(\"Fizz\")",
+                  "    elif i % 5 == 0:",
+                  "        print(\"Buzz\")",
+                  "    else:",
+                  "        print(i)"
+                ],
+                "at": 3,
+                "hl": [
+                  2,
+                  3
+                ],
+                "vars": {
+                  "i": 15
+                },
+                "out": [
+                  "…",
+                  "13",
+                  "14",
+                  "FizzBuzz"
+                ],
+                "cap": "Test for both first: now 15 prints FizzBuzz"
+              },
               "codeHl": [
                 2,
                 3
@@ -3017,7 +5613,42 @@
               "say": "Now 15 prints FizzBuzz, while 3, 6, 9, 12 and 18 still print Fizz and 5, 10 and 20 print Buzz.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "i",
+                  "prints"
+                ],
+                "rows": [
+                  [
+                    "15",
+                    "FizzBuzz"
+                  ],
+                  [
+                    "3, 6, 9, 12, 18",
+                    "Fizz"
+                  ],
+                  [
+                    "5, 10, 20",
+                    "Buzz"
+                  ],
+                  [
+                    "the other 11",
+                    "the number"
+                  ]
+                ],
+                "hl": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "cap": "With the order fixed, every value prints the right word"
+              }
             }
           ],
           "tip": "A logic error doesn't stop the program, it gives the wrong result: say which value shows it (here 15) and what it prints instead."
@@ -3105,7 +5736,27 @@
           "idea": {
             "title": "Odd or even with %",
             "text": "b % 2 is the remainder when b is divided by 2: 0 means b is even, 1 means it is odd. Each pass of the loop runs one branch, which changes both a and b, and the loop stops once b > 0 is false.",
-            "vis": null
+            "vis": {
+              "t": "table",
+              "head": [
+                "b",
+                "b % 2",
+                "so b is"
+              ],
+              "rows": [
+                [
+                  "4",
+                  "0",
+                  "even"
+                ],
+                [
+                  "5",
+                  "1",
+                  "odd"
+                ]
+              ],
+              "cap": "The remainder after dividing by 2: 0 even, 1 odd"
+            }
           },
           "steps": [
             {
@@ -3115,7 +5766,31 @@
                 "a = 0 + 1 = 1,\\quad b = 7 - 1 = 6"
               ],
               "code": "else:\n    a = a + 1\n    b = b - 1",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 0",
+                  "b = 7",
+                  "while b > 0:",
+                  "    if b % 2 == 0:",
+                  "        a = a + 2",
+                  "        b = b - 2",
+                  "    else:",
+                  "        a = a + 1",
+                  "        b = b - 1"
+                ],
+                "at": 9,
+                "hl": [
+                  7,
+                  8,
+                  9
+                ],
+                "vars": {
+                  "a": 1,
+                  "b": 6
+                },
+                "cap": "7 % 2 = 1, odd: the else branch. Row: 1, 6"
+              },
               "codeHl": [
                 2,
                 3
@@ -3127,7 +5802,31 @@
                 "a = 1 + 2 = 3,\\quad b = 6 - 2 = 4"
               ],
               "code": "if b % 2 == 0:\n    a = a + 2\n    b = b - 2",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 0",
+                  "b = 7",
+                  "while b > 0:",
+                  "    if b % 2 == 0:",
+                  "        a = a + 2",
+                  "        b = b - 2",
+                  "    else:",
+                  "        a = a + 1",
+                  "        b = b - 1"
+                ],
+                "at": 6,
+                "hl": [
+                  4,
+                  5,
+                  6
+                ],
+                "vars": {
+                  "a": 3,
+                  "b": 4
+                },
+                "cap": "6 % 2 = 0, even: the if branch. Row: 3, 4"
+              },
               "codeHl": [
                 2,
                 3
@@ -3139,7 +5838,31 @@
                 "a = 3 + 2 = 5,\\quad b = 4 - 2 = 2"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "a = 0",
+                  "b = 7",
+                  "while b > 0:",
+                  "    if b % 2 == 0:",
+                  "        a = a + 2",
+                  "        b = b - 2",
+                  "    else:",
+                  "        a = a + 1",
+                  "        b = b - 1"
+                ],
+                "at": 6,
+                "hl": [
+                  4,
+                  5,
+                  6
+                ],
+                "vars": {
+                  "a": 5,
+                  "b": 2
+                },
+                "cap": "4 is even again. Row: 5, 2"
+              }
             },
             {
               "say": "b = 2 is even: a becomes 7 and b becomes 0. Now b > 0 is false, so the loop stops, which matches the last row given, 7, 0.",
@@ -3147,7 +5870,62 @@
                 "a = 5 + 2 = 7,\\quad b = 2 - 2 = 0"
               ],
               "code": "while b > 0:",
-              "vis": null,
+              "vis": {
+                "t": "table",
+                "head": [
+                  "a",
+                  "b"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "7"
+                  ],
+                  [
+                    "1",
+                    "6"
+                  ],
+                  [
+                    "3",
+                    "4"
+                  ],
+                  [
+                    "5",
+                    "2"
+                  ],
+                  [
+                    "7",
+                    "0"
+                  ]
+                ],
+                "hl": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "cap": "2 is even: 7, 0. Then 0 > 0 is False and the loop stops"
+              },
               "codeHl": [
                 1
               ]

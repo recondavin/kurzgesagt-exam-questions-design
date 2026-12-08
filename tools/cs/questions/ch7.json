@@ -29161,7 +29161,13 @@
           "idea": {
             "title": "Four bits per hex digit",
             "text": "Each hexadecimal digit stands for exactly 4 bits, from 0000 (0) to 1111 (F = 15). So 16 bits are 4 hex digits, and the highest value has every bit set to 1.",
-            "vis": null
+            "vis": {
+              "t": "bits",
+              "bits": "1111",
+              "hex": true,
+              "sum": "8 + 4 + 2 + 1 = 15",
+              "cap": "4 bits: from 0000 (0) up to 1111 (15 = F)"
+            }
           },
           "steps": [
             {
@@ -29170,7 +29176,13 @@
                 "16 \\div 4 = 4 \\text{ hex digits}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "0000000000000000",
+                "hex": true,
+                "show": false,
+                "cap": "16 bits = 4 groups of 4 = 4 hex digits"
+              }
             },
             {
               "say": "The highest value has all 16 bits set to 1.",
@@ -29178,7 +29190,13 @@
                 "\\texttt{1111 1111 1111 1111}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "1111111111111111",
+                "hex": true,
+                "sum": "every bit set to 1",
+                "cap": "The highest value: all 16 bits are 1"
+              }
             },
             {
               "say": "Each group of four 1s is 8 + 4 + 2 + 1 = 15, which is the hex digit F.",
@@ -29186,7 +29204,19 @@
                 "\\texttt{1111} = 8 + 4 + 2 + 1 = 15 = \\text{F}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "1111111111111111",
+                "hex": true,
+                "hl": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "sum": "1111 = 8 + 4 + 2 + 1 = 15 = F",
+                "cap": "Each group of four 1s is the hex digit F"
+              }
             },
             {
               "say": "So the answer is FFFF. (In denary that is 65 535, one less than 2 to the power 16.)",
@@ -29194,7 +29224,13 @@
                 "\\text{FFFF}_{16} = 2^{16} - 1 = 65\\,535"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "1111111111111111",
+                "hex": true,
+                "sum": "F F F F  =  FFFF",
+                "cap": "FFFF = 2¹⁶ − 1 = 65 535 in denary"
+              }
             }
           ],
           "tip": "Give the answer in hexadecimal as asked: 65 535 is the same value in denary, but not what the question wants."
@@ -29214,14 +29250,40 @@
           "idea": {
             "title": "Each hex digit is a nibble",
             "text": "Convert each hex digit on its own into 4 bits (a nibble) using the place values 8, 4, 2 and 1, then write the nibbles side by side.",
-            "vis": null
+            "vis": {
+              "t": "bits",
+              "bits": "1010",
+              "hex": true,
+              "sum": "8 + 2 = 10",
+              "cap": "One hex digit, one nibble: A = 1010"
+            }
           },
           "steps": [
             {
               "say": "Split 3F into its two hex digits, 3 and F. Each one becomes 4 bits.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "table",
+                "head": [
+                  "Hex digit",
+                  "3",
+                  "F"
+                ],
+                "rows": [
+                  [
+                    "Denary",
+                    "3",
+                    "15"
+                  ],
+                  [
+                    "4 bits",
+                    "? ? ? ?",
+                    "? ? ? ?"
+                  ]
+                ],
+                "cap": "Two hex digits: each one becomes 4 bits"
+              }
             },
             {
               "say": "3 = 2 + 1, so it is 0011.",
@@ -29229,7 +29291,13 @@
                 "3 = 0 \\times 8 + 0 \\times 4 + 1 \\times 2 + 1 \\times 1 = \\texttt{0011}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "0011",
+                "hex": true,
+                "sum": "2 + 1 = 3",
+                "cap": "The first hex digit, 3: 0011"
+              }
             },
             {
               "say": "F is 15 = 8 + 4 + 2 + 1, so it is 1111.",
@@ -29237,7 +29305,13 @@
                 "\\text{F} = 15 = 8 + 4 + 2 + 1 = \\texttt{1111}"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "1111",
+                "hex": true,
+                "sum": "8 + 4 + 2 + 1 = 15",
+                "cap": "The second hex digit, F: 1111"
+              }
             },
             {
               "say": "Put them side by side: 0011 1111. Check: 3F is 3 sixteens and 15 ones, 63, and so is the binary.",
@@ -29246,7 +29320,12 @@
                 "\\texttt{00111111} = 32 + 16 + 8 + 4 + 2 + 1 = 63"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "bits",
+                "bits": "00111111",
+                "hex": true,
+                "cap": "0011 1111, and 3F = 3 × 16 + 15 = 63: the same value"
+              }
             }
           ],
           "tip": "Keep the two leading zeros: the question asks for 8 bits, and 111111 on its own loses a mark."
@@ -29313,14 +29392,92 @@
           "idea": {
             "title": "A counting loop",
             "text": "A while loop needs three things: a starting value set before the loop, a condition checked before every pass, and a change inside the loop that moves the value towards making the condition false, or it never stops.",
-            "vis": null
+            "vis": {
+              "t": "flow",
+              "nodes": [
+                {
+                  "id": "s",
+                  "type": "start",
+                  "text": "Start"
+                },
+                {
+                  "id": "i",
+                  "type": "process",
+                  "text": "Set start value"
+                },
+                {
+                  "id": "d",
+                  "type": "decision",
+                  "text": "Condition true?"
+                },
+                {
+                  "id": "b",
+                  "type": "process",
+                  "text": "Do the work"
+                },
+                {
+                  "id": "c",
+                  "type": "process",
+                  "text": "Change the value"
+                },
+                {
+                  "id": "e",
+                  "type": "end",
+                  "text": "Stop"
+                }
+              ],
+              "edges": [
+                [
+                  "s",
+                  "i"
+                ],
+                [
+                  "i",
+                  "d"
+                ],
+                [
+                  "d",
+                  "b",
+                  "yes"
+                ],
+                [
+                  "b",
+                  "c"
+                ],
+                [
+                  "c",
+                  "d"
+                ],
+                [
+                  "d",
+                  "e",
+                  "no"
+                ]
+              ],
+              "hl": [
+                "i",
+                "d",
+                "c"
+              ],
+              "cap": "Start value, a test before every pass, a change inside"
+            }
           },
           "steps": [
             {
               "say": "Start the counter at the first value to display.",
               "math": [],
               "code": "number = 0",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 0"
+                ],
+                "at": 1,
+                "vars": {
+                  "number": 0
+                },
+                "out": []
+              },
               "codeHl": [
                 1
               ]
@@ -29329,7 +29486,19 @@
               "say": "Loop while number <= 12. The test is checked before each pass, so 12 is still displayed, and the loop stops once number passes 12.",
               "math": [],
               "code": "number = 0\nwhile number <= 12:",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 0",
+                  "while number <= 12:"
+                ],
+                "at": 2,
+                "vars": {
+                  "number": 0
+                },
+                "out": [],
+                "cap": "0 <= 12 is True: the loop runs"
+              },
               "codeHl": [
                 2
               ]
@@ -29338,7 +29507,27 @@
               "say": "Inside the loop, display number first and then add 3 to it.",
               "math": [],
               "code": "number = 0\nwhile number <= 12:\n    print(number)\n    number = number + 3",
-              "vis": null,
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 0",
+                  "while number <= 12:",
+                  "    print(number)",
+                  "    number = number + 3"
+                ],
+                "at": 4,
+                "hl": [
+                  3,
+                  4
+                ],
+                "vars": {
+                  "number": 3
+                },
+                "out": [
+                  "0"
+                ],
+                "cap": "Display first, then add 3"
+              },
               "codeHl": [
                 3,
                 4
@@ -29350,13 +29539,104 @@
                 "0 \\to 3 \\to 6 \\to 9 \\to 12 \\to 15\\ (\\text{stop})"
               ],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "code",
+                "lines": [
+                  "number = 0",
+                  "while number <= 12:",
+                  "    print(number)",
+                  "    number = number + 3"
+                ],
+                "at": 2,
+                "vars": {
+                  "number": 15
+                },
+                "out": [
+                  "0",
+                  "3",
+                  "6",
+                  "9",
+                  "12"
+                ],
+                "cap": "15 <= 12 is False: the loop ends after 12"
+              }
             },
             {
               "say": "As a flowchart: Start, then number = 0, then a decision \"number <= 12?\". True: output number, add 3, and arrow back to the decision. False: Stop.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "flow",
+                "nodes": [
+                  {
+                    "id": "s",
+                    "type": "start",
+                    "text": "Start"
+                  },
+                  {
+                    "id": "i",
+                    "type": "process",
+                    "text": "number = 0"
+                  },
+                  {
+                    "id": "d",
+                    "type": "decision",
+                    "text": "number <= 12?"
+                  },
+                  {
+                    "id": "o",
+                    "type": "io",
+                    "text": "Output number"
+                  },
+                  {
+                    "id": "a",
+                    "type": "process",
+                    "text": "number = number + 3"
+                  },
+                  {
+                    "id": "e",
+                    "type": "end",
+                    "text": "Stop"
+                  }
+                ],
+                "edges": [
+                  [
+                    "s",
+                    "i"
+                  ],
+                  [
+                    "i",
+                    "d"
+                  ],
+                  [
+                    "d",
+                    "o",
+                    "True"
+                  ],
+                  [
+                    "o",
+                    "a"
+                  ],
+                  [
+                    "a",
+                    "d"
+                  ],
+                  [
+                    "d",
+                    "e",
+                    "False"
+                  ]
+                ],
+                "path": [
+                  "s",
+                  "i",
+                  "d",
+                  "o",
+                  "a",
+                  "d",
+                  "e"
+                ]
+              }
             }
           ],
           "tip": "Display before you add. If you add 3 first, the loop shows 3, 6, 9, 12 and 15 instead."

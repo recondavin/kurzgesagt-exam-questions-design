@@ -1,0 +1,202 @@
+{
+ "chapter": 6,
+ "cards": [
+  {
+   "id": "2026-Q2::1",
+   "from": "2026-Q2",
+   "q": "Cache and RAM are both volatile memory used by the CPU. What is the purpose of cache memory?",
+   "right": "Hold copies of the most-used data near the CPU",
+   "wrong": [
+    "Keep programs safe when the power is off",
+    "Hold every program and file that is open",
+    "Store the instructions that start the computer"
+   ],
+   "why": "Cache keeps copies of the data and instructions the CPU uses most often right beside it, so the CPU has to wait for slower RAM less often.",
+   "hook": "Cache is the CPU's desk drawer: small, close, the most-used things.",
+   "keys": [
+    "uses most often",
+    "wait for slower RAM less often"
+   ]
+  },
+  {
+   "id": "2026-Q2::2",
+   "from": "2026-Q2",
+   "q": "Cache and RAM are both volatile memory used by the CPU. What is the purpose of RAM?",
+   "right": "Hold the programs and data in use right now",
+   "wrong": [
+    "Keep data safe when the computer is off",
+    "Hold only the few items the CPU uses most",
+    "Store the start-up instructions permanently"
+   ],
+   "why": "RAM is the main working memory: it holds the operating system, the open applications and their data while they are in use. It is much larger than cache.",
+   "hook": "RAM is the workbench: everything you are working on now.",
+   "keys": [
+    "the open applications",
+    "much larger than cache"
+   ]
+  },
+  {
+   "id": "2026-Q2::3",
+   "from": "2026-Q2",
+   "q": "Compare cache and RAM under the heading speed.",
+   "right": "Cache is much faster than RAM",
+   "wrong": [
+    "RAM is faster than cache",
+    "RAM is faster because it is bigger",
+    "Both are equally fast; cache is just closer"
+   ],
+   "why": "Cache is built from faster, more expensive memory on or beside the CPU, so it is much faster than RAM. RAM is larger and cheaper, but slower.",
+   "hook": "Fast, small, dear: cache. Big, cheaper, slower: RAM.",
+   "keys": [
+    "much faster than RAM"
+   ]
+  },
+  {
+   "id": "2026-Q2::4",
+   "from": "2026-Q2",
+   "q": "The CPU needs an instruction that is not in its cache. What happens?",
+   "right": "It fetches it from the slower RAM",
+   "wrong": [
+    "The program stops with an error",
+    "It fetches it from ROM instead",
+    "It reads it straight from the hard disk"
+   ],
+   "why": "That is a cache miss: the CPU has to get it from RAM, which takes longer. A copy is then usually kept in cache in case it is needed again.",
+   "hook": "Hit: found in cache, fast. Miss: off to RAM, slower.",
+   "keys": [
+    "a cache miss",
+    "get it from RAM"
+   ]
+  },
+  {
+   "id": "2026-Q3::1",
+   "from": "2026-Q3",
+   "q": "A login is granted when the username (A) and the password (B) are both correct, or an administrator override (C) is on. Which logic expression is this?",
+   "right": "(A AND B) OR C",
+   "wrong": [
+    "A AND (B OR C)",
+    "(A OR B) AND C",
+    "A AND B AND C"
+   ],
+   "why": "Username and password must both be right: A AND B. The override works on its own, so that result is ORed with C: (A AND B) OR C.",
+   "hook": "\"Both … and\" is AND, \"or\" is OR; bracket the \"both\" part first.",
+   "keys": [
+    "A AND B",
+    "(A AND B) OR C"
+   ]
+  },
+  {
+   "id": "2026-Q3::2",
+   "from": "2026-Q3",
+   "q": "In a login circuit, the username check A and the password check B must both be 1 (correct). Which gate combines A and B?",
+   "right": "AND",
+   "wrong": [
+    "OR",
+    "NAND",
+    "XOR"
+   ],
+   "why": "An AND gate outputs 1 only when both of its inputs are 1: a correct username and a correct password. It is drawn with a flat back and a round front.",
+   "hook": "AND: every input 1. OR: at least one input 1.",
+   "keys": [
+    "only when both of its inputs are 1"
+   ]
+  },
+  {
+   "id": "2026-Q3::3",
+   "from": "2026-Q3",
+   "q": "A login circuit gives Grant access = (A AND B) OR C, using one AND gate and one OR gate. What are the two inputs of the OR gate?",
+   "right": "The AND gate's output and C",
+   "wrong": [
+    "A and C",
+    "B and C",
+    "A and B"
+   ],
+   "why": "The OR gate takes the result of A AND B as one input and the override C as the other; its output is Grant access.",
+   "hook": "One gate per operator: the bracket's gate feeds the outer one.",
+   "keys": [
+    "the result of A AND B"
+   ]
+  },
+  {
+   "id": "2026-Q3::4",
+   "from": "2026-Q3",
+   "q": "Grant access = (A AND B) OR C. The username is correct (A = 1), the password is wrong (B = 0) and the override is on (C = 1). What do the gates output?",
+   "right": "AND 0, then OR 1: access granted",
+   "wrong": [
+    "AND 0, then OR 0: access blocked",
+    "AND 1, then OR 1: access granted",
+    "AND 1, then OR 0: access blocked"
+   ],
+   "why": "1 AND 0 = 0, because the password is wrong. Then 0 OR 1 = 1, because the override is on, so access is granted.",
+   "hook": "OR is 1 if any input is 1; AND needs every input to be 1.",
+   "keys": [
+    "1 AND 0 = 0",
+    "0 OR 1 = 1"
+   ]
+  },
+  {
+   "id": "2026-Q5:(a):1",
+   "from": "2026-Q5",
+   "q": "A school moves its student records from a local server to a cloud storage service. Which is an advantage for the school?",
+   "right": "Records can be reached from anywhere online",
+   "wrong": [
+    "The records no longer need the internet",
+    "The school keeps physical control of the server",
+    "The records can never be hacked"
+   ],
+   "why": "The files sit on the provider's servers and are reached over the internet, so a teacher can open them at home or on a school tour.",
+   "hook": "Cloud: someone else's servers, reached from anywhere online.",
+   "keys": [
+    "reached over the internet"
+   ]
+  },
+  {
+   "id": "2026-Q5:(a):2",
+   "from": "2026-Q5",
+   "q": "Why does moving its records to cloud storage reduce a school's maintenance work?",
+   "right": "The provider maintains, backs up and updates",
+   "wrong": [
+    "Data in the cloud never needs backing up",
+    "Cloud files take up no storage space",
+    "The school's own server updates itself"
+   ],
+   "why": "The cloud provider owns and maintains the hardware in its data centres, handling backups and updates, so the school no longer has to.",
+   "hook": "Pay the provider, and the server's upkeep is their job.",
+   "keys": [
+    "handling backups and updates"
+   ]
+  },
+  {
+   "id": "2026-Q5:(b):1",
+   "from": "2026-Q5",
+   "q": "A school keeps sensitive student records (names, addresses, results, medical notes) in the cloud. Which is a real concern?",
+   "right": "A hack on the provider could leak them",
+   "wrong": [
+    "They can only be opened inside the school",
+    "Cloud storage can't hold that much data",
+    "Records in the cloud are never backed up"
+   ],
+   "why": "The records sit on another company's servers on the internet. If those are hacked, students' personal data could be stolen, and the school is still responsible.",
+   "hook": "Someone else holds your data: ask who else could get at it.",
+   "keys": [
+    "students' personal data could be stolen"
+   ]
+  },
+  {
+   "id": "2026-Q5:(b):2",
+   "from": "2026-Q5",
+   "q": "Apart from security, which concern applies when a school keeps its records in the cloud?",
+   "right": "It needs a reliable internet connection",
+   "wrong": [
+    "It must buy and run its own server",
+    "The data is lost when the power goes off",
+    "Every PC needs a bigger hard drive"
+   ],
+   "why": "The records can only be reached over the internet: if the connection goes down, staff can't get at them. Data protection law (GDPR) and cost are other concerns.",
+   "hook": "No internet, no cloud.",
+   "keys": [
+    "only be reached over the internet"
+   ]
+  }
+ ]
+}

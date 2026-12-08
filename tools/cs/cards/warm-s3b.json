@@ -1,0 +1,42 @@
+{
+ "chapter": 12,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:12:s3-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 34,
+   "q": "In which kind of development process is each stage (requirements, design, build, test) done once, in order?",
+   "right": "Staged (waterfall)",
+   "wrong": [
+    "Iterative",
+    "Agile",
+    "Prototyping"
+   ],
+   "why": "A staged or waterfall process does each stage once, in order. Iterative and agile processes go round design, build and test many times.",
+   "hook": "Waterfall flows one way: down the stages, never back up.",
+   "keys": [
+    "does each stage once, in order"
+   ]
+  },
+  {
+   "id": "warm:12:s3-2",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 34,
+   "q": "What is a computer model?",
+   "right": "A program that imitates a real system",
+   "wrong": [
+    "A small physical copy of a computer",
+    "A diagram of a computer's parts",
+    "A list of a computer's specifications"
+   ],
+   "why": "A computer model is a program that imitates a real system, such as traffic or a virus spreading; running it is a simulation.",
+   "hook": "Model = the program; simulation = running it.",
+   "keys": [
+    "imitates a real system"
+   ]
+  }
+ ]
+}

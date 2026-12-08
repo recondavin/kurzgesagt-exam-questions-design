@@ -752,8 +752,10 @@
     if (v.pick != null) for (var p = order.length - 1; p >= 0; p--) if (groups[order[p]] && groups[order[p]].label.toLowerCase() === String(v.pick).toLowerCase()) { pickAt = p; break; }
     var balls = order.map(function (gi, idx) {
       var g = groups[gi], col = idx % per, row = Math.floor(idx / per);
-      var x = jx + 10 + r + col * (2 * r + 3) + (row % 2 ? r * .5 : 0) + (rand() - .5) * 2, y = jy + jh - 6 - r - row * (2 * r + 1) + (rand() - .5) * 2;
-      if (row % 2 && col === per - 1) x -= r;
+      // An odd row sits half a ball over, unless it is full (then the half ball would push its last ball into the
+      // jar's side or onto its neighbour).
+      var off = row % 2 && (row + 1) * per > order.length ? r * .5 : 0;
+      var x = jx + 10 + r + col * (2 * r + 3) + off + (rand() - .5) * 2, y = jy + jh - 6 - r - row * (2 * r + 1) + (rand() - .5) * 2;
       grads[g.c] = grads[g.c] || ballGrad(s, g.c);
       var on = !any || hl.some(function (h) { return h.toLowerCase() === g.label.toLowerCase(); });
       var bw = el('g', { class: 'mx-bwrap' + (any && !on ? ' is-dim' : '') }, s), c = el('circle', { cx: x, cy: y, r: r, fill: grads[g.c], class: 'mx-ball' + (any && on ? ' is-hl' : '') }, bw);

@@ -1,0 +1,138 @@
+{
+ "chapter": 7,
+ "cards": [
+  {
+   "id": "2026-Q4:(a):1",
+   "from": "2026-Q4",
+   "q": "What is the highest hexadecimal number that can be represented using 16 bits?",
+   "right": "FFFF",
+   "wrong": [
+    "FF",
+    "65535",
+    "10000"
+   ],
+   "why": "Each hex digit is 4 bits, so 16 bits make 4 hex digits. The highest has every bit set to 1, and 1111 = F: FFFF (65 535 in denary).",
+   "hook": "Bits ÷ 4 = hex digits; all 1s is all Fs.",
+   "keys": [
+    "16 bits make 4 hex digits",
+    "1111 = F"
+   ]
+  },
+  {
+   "id": "2026-Q4:(a):2",
+   "from": "2026-Q4",
+   "q": "How many hexadecimal digits are needed to write a 16-bit number?",
+   "right": "4",
+   "wrong": [
+    "16",
+    "2",
+    "8"
+   ],
+   "why": "One hex digit stands for exactly 4 bits (0000 to 1111), so 16 ÷ 4 = 4 hex digits.",
+   "hook": "One hex digit = one nibble = 4 bits.",
+   "keys": [
+    "16 ÷ 4 = 4"
+   ]
+  },
+  {
+   "id": "2026-Q4:(b):1",
+   "from": "2026-Q4",
+   "q": "Convert the hexadecimal number 3F into its 8-bit binary equivalent.",
+   "right": "0011 1111",
+   "wrong": [
+    "111111",
+    "1111 0011",
+    "0011 1110"
+   ],
+   "why": "Convert each hex digit to 4 bits: 3 = 0011 and F = 15 = 1111. Side by side: 0011 1111. Keep the two leading zeros to make 8 bits.",
+   "hook": "One hex digit → one nibble, then join them in the same order.",
+   "keys": [
+    "3 = 0011",
+    "F = 15 = 1111"
+   ]
+  },
+  {
+   "id": "2026-Q4:(b):2",
+   "from": "2026-Q4",
+   "q": "What is the denary value of the hexadecimal number 3F?",
+   "right": "63",
+   "wrong": [
+    "315",
+    "48",
+    "18"
+   ],
+   "why": "The left digit counts sixteens: 3 × 16 = 48, and F is 15 ones: 48 + 15 = 63. Check: 0011 1111 = 32 + 16 + 8 + 4 + 2 + 1 = 63.",
+   "hook": "Two hex digits: sixteens, then ones.",
+   "keys": [
+    "3 × 16 = 48",
+    "48 + 15 = 63"
+   ]
+  },
+  {
+   "id": "2026-Q6::1",
+   "from": "2026-Q6",
+   "q": "A while loop must display the values 0, 3, 6, 9 and 12. What should the counter be set to before the loop?",
+   "right": "number = 0",
+   "wrong": [
+    "number = 3",
+    "number = 12",
+    "number = 1"
+   ],
+   "why": "The first value displayed is 0, so start the counter at 0 before the loop; each pass then displays it and adds 3.",
+   "hook": "Start the counter where the output starts.",
+   "keys": [
+    "start the counter at 0"
+   ]
+  },
+  {
+   "id": "2026-Q6::2",
+   "from": "2026-Q6",
+   "q": "number starts at 0 and goes up by 3 each pass. Which loop test displays exactly 0, 3, 6, 9 and 12?",
+   "right": "while number <= 12",
+   "wrong": [
+    "while number < 12",
+    "while number == 12",
+    "while number >= 12"
+   ],
+   "why": "The test is checked before each pass. With <= 12 the pass for 12 still runs; at 15 it is false and the loop ends. < 12 would stop before showing 12.",
+   "hook": "Check the last value: it must still pass the test.",
+   "keys": [
+    "checked before each pass",
+    "< 12 would stop before showing 12"
+   ]
+  },
+  {
+   "id": "2026-Q6::3",
+   "from": "2026-Q6",
+   "q": "number = 0; while number <= 12: number = number + 3; print(number). What does this display?",
+   "right": "3, 6, 9, 12, 15",
+   "wrong": [
+    "0, 3, 6, 9, 12",
+    "3, 6, 9, 12",
+    "0, 3, 6, 9, 12, 15"
+   ],
+   "why": "It adds 3 before it prints, so the first value shown is 3, and the pass that starts at 12 shows 15. Print first, then add 3, to get 0 to 12.",
+   "hook": "Display, then change: the order inside the loop matters.",
+   "keys": [
+    "adds 3 before it prints",
+    "Print first, then add 3"
+   ]
+  },
+  {
+   "id": "2026-Q6::4",
+   "from": "2026-Q6",
+   "q": "number = 0; while number <= 12: print(number). The line number = number + 3 has been left out. What happens?",
+   "right": "It prints 0 over and over, forever",
+   "wrong": [
+    "It prints 0 once and stops",
+    "It prints 0, 3, 6, 9, 12",
+    "It prints nothing at all"
+   ],
+   "why": "Nothing inside the loop changes number, so number <= 12 stays true and the loop never ends: an infinite loop printing 0.",
+   "hook": "Every while loop needs a change that makes its test false.",
+   "keys": [
+    "an infinite loop"
+   ]
+  }
+ ]
+}

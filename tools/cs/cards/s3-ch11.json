@@ -1,0 +1,165 @@
+{
+ "chapter": 11,
+ "cards": [
+  {
+   "id": "2020-Q14:(a):1",
+   "from": "2020-Q14",
+   "q": "Why are Turing machines so important as a computational tool?",
+   "right": "They can compute anything that is computable",
+   "wrong": [
+    "They were the first electronic computers",
+    "They can solve every problem, even halting",
+    "They broke the Enigma code in the war"
+   ],
+   "why": "A Turing machine is a simple abstract model, yet it can carry out any algorithm: anything computable can be computed by one. So it shows what any computer can and cannot do.",
+   "hook": "Turing machine: imaginary, simple, and as powerful as any computer.",
+   "keys": [
+    "anything computable can be computed by one"
+   ]
+  },
+  {
+   "id": "2020-Q14:(a):2",
+   "from": "2020-Q14",
+   "q": "A universal Turing machine reads another machine's rules from its tape and runs them. Which idea in today's computers does this lead to?",
+   "right": "The stored-program computer",
+   "wrong": [
+    "The graphical user interface",
+    "The transistor",
+    "Cloud computing"
+   ],
+   "why": "Keeping the program (the rules) on the tape with the data is the idea behind the stored-program computer: programs are held in memory just like data.",
+   "hook": "Program and data in the same memory: Turing's universal machine.",
+   "keys": [
+    "stored-program computer"
+   ]
+  },
+  {
+   "id": "2020-Q14:(b)(i):1",
+   "from": "2020-Q14",
+   "q": "In a Turing machine's state diagram, state S2 is drawn as a double circle. The only arrow into it is (B,0) from S1, and no arrows leave it. What is the significance of S2?",
+   "right": "It is the final (halt) state",
+   "wrong": [
+    "It is the start state",
+    "It is an error (reject) state",
+    "It is where the blanks are stored"
+   ],
+   "why": "A double circle marks a final state. No rules leave S2, so the machine halts there: the input has been processed and the computation is complete.",
+   "hook": "Double circle = the end: the machine halts.",
+   "keys": [
+    "A double circle marks a final state"
+   ]
+  },
+  {
+   "id": "2020-Q14:(b)(ii):1",
+   "from": "2020-Q14",
+   "q": "A Turing machine's state diagram has an arrow labelled (B,0) from S1 to S2, where a label means (read, write). Which transition table row does it give (current state, input, output, next state)?",
+   "right": "S1, B, 0, S2",
+   "wrong": [
+    "S1, 0, B, S2",
+    "S2, B, 0, S1",
+    "S1, B, 0, S1"
+   ],
+   "why": "Each arrow gives one row: it starts at S1, reads B, writes 0 and points to S2. Swapping read and write gives 0, B; swapping the states reverses the arrow.",
+   "hook": "Arrow to row: from, read, write, to.",
+   "keys": [
+    "starts at S1, reads B, writes 0 and points to S2"
+   ]
+  },
+  {
+   "id": "2020-Q14:(b)(iii):1",
+   "from": "2020-Q14",
+   "q": "A Turing machine in state S1 writes back every 0 or 1 it reads and moves right; on a blank B it writes 0 and halts in S2. It starts on the tape 10110B. What is on the tape when it halts?",
+   "right": "101100",
+   "wrong": [
+    "10110B",
+    "010010",
+    "101101"
+   ],
+   "why": "Each 0 and 1 is written back unchanged and the state stays S1. At the blank, (B,0) writes 0 and moves to S2, the halt state: 10110B becomes 101100.",
+   "hook": "Trace cell by cell: read, look up the rule, write, move.",
+   "keys": [
+    "writes 0 and moves to S2"
+   ]
+  },
+  {
+   "id": "2020-Q14:(b)(iii):2",
+   "from": "2020-Q14",
+   "q": "A Turing machine turns the tape 10110B into 101100 by writing a 0 on the blank. 10110 in binary is 22. What number is 101100 in binary?",
+   "right": "44",
+   "wrong": [
+    "22",
+    "23",
+    "11"
+   ],
+   "why": "101100 = 32 + 8 + 4 = 44. A 0 on the end of a binary number moves every bit one place left, which doubles it: 2 × 22 = 44.",
+   "hook": "Binary: a 0 on the end doubles the number (like × 10 in decimal).",
+   "keys": [
+    "32 + 8 + 4 = 44"
+   ]
+  },
+  {
+   "id": "2020-Q14:(c):1",
+   "from": "2020-Q14",
+   "q": "Bill Gates said humans should be worried about AI. Which of these is a positive effect of AI on society?",
+   "right": "Spotting cancer early in medical scans",
+   "wrong": [
+    "Replacing drivers and office staff",
+    "Collecting vast amounts of personal data",
+    "Drones making life-or-death decisions"
+   ],
+   "why": "AI trained on many scans can spot cancer earlier and more accurately, saving lives. Job losses, privacy and autonomous weapons are negative effects.",
+   "hook": "Positives save lives and time; negatives cost jobs, privacy and control.",
+   "keys": [
+    "saving lives"
+   ]
+  },
+  {
+   "id": "2020-Q14:(c):2",
+   "from": "2020-Q14",
+   "q": "Why can AI find patterns that humans miss, for example when predicting the weather?",
+   "right": "It analyses huge data sets very fast",
+   "wrong": [
+    "It follows rules written for each case",
+    "It understands the data the way people do",
+    "It needs no data to learn"
+   ],
+   "why": "Machine learning goes through far more data than any person could, far faster, and learns the patterns in it instead of following rules written by a programmer.",
+   "hook": "Machine learning: patterns from data, not rules from a programmer.",
+   "keys": [
+    "far more data than any person could"
+   ]
+  },
+  {
+   "id": "2020-Q14:(c):3",
+   "from": "2020-Q14",
+   "q": "Which is a negative effect of AI on society that supports Bill Gates's warning?",
+   "right": "It could replace people, causing unemployment",
+   "wrong": [
+    "It finds patterns in huge data sets",
+    "It helps doctors spot cancer early",
+    "It can predict extreme weather"
+   ],
+   "why": "AI can do work people are paid for, from driving to call centres and office work, so many jobs could go, causing unemployment.",
+   "hook": "Ask who loses out: the workers whose jobs AI can do.",
+   "keys": [
+    "causing unemployment"
+   ]
+  },
+  {
+   "id": "2020-Q14:(c):4",
+   "from": "2020-Q14",
+   "q": "A shopping AI learns from millions of people's purchase and location histories. Which negative effect of AI does this raise most directly?",
+   "right": "A risk to privacy: data could be misused",
+   "wrong": [
+    "Job losses: it replaces shop staff",
+    "Ethics: it makes life-or-death choices",
+    "Cost: it is too expensive to run"
+   ],
+   "why": "To learn, it gathers vast amounts of personal data about people's lives. That raises privacy issues: the data could be leaked, sold or misused.",
+   "hook": "AI runs on data, and data about people is private.",
+   "keys": [
+    "vast amounts of personal data"
+   ]
+  }
+ ]
+}

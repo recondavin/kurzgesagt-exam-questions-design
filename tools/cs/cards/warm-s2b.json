@@ -1,0 +1,42 @@
+{
+ "chapter": 11,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:11:s2-1",
+   "from": "warm",
+   "q": "What does an AI system that diagnoses from scans learn from?",
+   "right": "Its training data: past labelled cases",
+   "wrong": [
+    "Rules a programmer writes for every case",
+    "Nothing: it already knows medicine",
+    "The patient's feelings during the scan"
+   ],
+   "why": "Machine learning finds patterns in large sets of past examples, such as labelled scans. It only knows what was in that training data.",
+   "hook": "Machine learning: patterns from examples, not hand-written rules.",
+   "keys": [
+    "large sets of past examples"
+   ],
+   "lvl": 1,
+   "slot": 34
+  },
+  {
+   "id": "warm:11:s2-2",
+   "from": "warm",
+   "q": "What does it mean to automate a process with computing technology?",
+   "right": "A computer does the job, no person each step",
+   "wrong": [
+    "A person uses a computer to work faster",
+    "Files are stored online instead of locally",
+    "A robot is built to look like a human"
+   ],
+   "why": "Automation means a computer system carries out the whole process itself, following rules or a trained model, where people used to do each step.",
+   "hook": "Automated: the computer does every step itself.",
+   "keys": [
+    "carries out the whole process itself"
+   ],
+   "lvl": 1,
+   "slot": 34
+  }
+ ]
+}

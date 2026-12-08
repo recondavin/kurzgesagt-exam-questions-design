@@ -547,38 +547,597 @@
           "idea": {
             "title": "Cleaning data",
             "text": "Raw data usually has mistakes: duplicate records, missing values, impossible values and values written in different formats. They must be found and fixed (the data cleaned) before the data can be analysed.",
-            "vis": null
+            "vis": {
+              "t": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "icon": "🔁",
+                  "title": "Duplicates",
+                  "text": "The same record entered twice.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "❓",
+                  "title": "Missing values",
+                  "text": "A field left blank.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "🚫",
+                  "title": "Impossible values",
+                  "text": "A value that cannot be true, like a negative age.",
+                  "tone": "bad"
+                },
+                {
+                  "icon": "🔀",
+                  "title": "Mixed formats",
+                  "text": "The same kind of value written in different ways.",
+                  "tone": "bad"
+                }
+              ],
+              "cap": "Find them and fix them (clean the data) before analysing it"
+            }
           },
           "steps": [
             {
               "say": "Compare the records with each other: Ogene, M, 16, 12.14 appears twice, so the same result was entered twice (a duplicate).",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "100m race",
+                    "cols": [
+                      "Surname",
+                      "Gender",
+                      "Age",
+                      "Time"
+                    ],
+                    "rows": [
+                      [
+                        "Murphy",
+                        "M",
+                        "17",
+                        "13,12"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Mc Intyre",
+                        "F.",
+                        "17",
+                        "12.87"
+                      ],
+                      [
+                        "Lopez",
+                        "F",
+                        "-18",
+                        "14.01"
+                      ],
+                      [
+                        "",
+                        "F",
+                        "17",
+                        "1 329"
+                      ],
+                      [
+                        "McCarthy",
+                        "M",
+                        "77",
+                        "13.65"
+                      ],
+                      [
+                        "Ó Brádaigh",
+                        "f",
+                        "16",
+                        "13.09"
+                      ]
+                    ]
+                  }
+                ],
+                "bad": {
+                  "100m race": {
+                    "cells": [
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        2,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ]
+                    ]
+                  }
+                },
+                "hl": {
+                  "100m race": {
+                    "rows": [
+                      1
+                    ]
+                  }
+                },
+                "cap": "A duplicate: Ogene, M, 16, 12.14 is entered twice"
+              }
             },
             {
               "say": "Look for missing values: the sixth record has no surname.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "100m race",
+                    "cols": [
+                      "Surname",
+                      "Gender",
+                      "Age",
+                      "Time"
+                    ],
+                    "rows": [
+                      [
+                        "Murphy",
+                        "M",
+                        "17",
+                        "13,12"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Mc Intyre",
+                        "F.",
+                        "17",
+                        "12.87"
+                      ],
+                      [
+                        "Lopez",
+                        "F",
+                        "-18",
+                        "14.01"
+                      ],
+                      [
+                        "",
+                        "F",
+                        "17",
+                        "1 329"
+                      ],
+                      [
+                        "McCarthy",
+                        "M",
+                        "77",
+                        "13.65"
+                      ],
+                      [
+                        "Ó Brádaigh",
+                        "f",
+                        "16",
+                        "13.09"
+                      ]
+                    ]
+                  }
+                ],
+                "bad": {
+                  "100m race": {
+                    "cells": [
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        2,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        5,
+                        0
+                      ]
+                    ]
+                  }
+                },
+                "hl": {
+                  "100m race": {
+                    "rows": [
+                      5
+                    ]
+                  }
+                },
+                "cap": "A missing value: no surname"
+              }
             },
             {
               "say": "Check every Gender is written the same way, M or F: Mc Intyre has F. (with a dot) and Ó Brádaigh has a small f.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "100m race",
+                    "cols": [
+                      "Surname",
+                      "Gender",
+                      "Age",
+                      "Time"
+                    ],
+                    "rows": [
+                      [
+                        "Murphy",
+                        "M",
+                        "17",
+                        "13,12"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Mc Intyre",
+                        "F.",
+                        "17",
+                        "12.87"
+                      ],
+                      [
+                        "Lopez",
+                        "F",
+                        "-18",
+                        "14.01"
+                      ],
+                      [
+                        "",
+                        "F",
+                        "17",
+                        "1 329"
+                      ],
+                      [
+                        "McCarthy",
+                        "M",
+                        "77",
+                        "13.65"
+                      ],
+                      [
+                        "Ó Brádaigh",
+                        "f",
+                        "16",
+                        "13.09"
+                      ]
+                    ]
+                  }
+                ],
+                "bad": {
+                  "100m race": {
+                    "cells": [
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        2,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        5,
+                        0
+                      ],
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        7,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "hl": {
+                  "100m race": {
+                    "cols": [
+                      "Gender"
+                    ]
+                  }
+                },
+                "cap": "Gender in different formats: F. and f"
+              }
             },
             {
               "say": "Check every Age is possible for a school race: -18 is negative and 77 is far too old.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "100m race",
+                    "cols": [
+                      "Surname",
+                      "Gender",
+                      "Age",
+                      "Time"
+                    ],
+                    "rows": [
+                      [
+                        "Murphy",
+                        "M",
+                        "17",
+                        "13,12"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Mc Intyre",
+                        "F.",
+                        "17",
+                        "12.87"
+                      ],
+                      [
+                        "Lopez",
+                        "F",
+                        "-18",
+                        "14.01"
+                      ],
+                      [
+                        "",
+                        "F",
+                        "17",
+                        "1 329"
+                      ],
+                      [
+                        "McCarthy",
+                        "M",
+                        "77",
+                        "13.65"
+                      ],
+                      [
+                        "Ó Brádaigh",
+                        "f",
+                        "16",
+                        "13.09"
+                      ]
+                    ]
+                  }
+                ],
+                "bad": {
+                  "100m race": {
+                    "cells": [
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        2,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        5,
+                        0
+                      ],
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        7,
+                        1
+                      ],
+                      [
+                        4,
+                        2
+                      ],
+                      [
+                        6,
+                        2
+                      ]
+                    ]
+                  }
+                },
+                "hl": {
+                  "100m race": {
+                    "cols": [
+                      "Age"
+                    ]
+                  }
+                },
+                "cap": "Impossible ages: −18 and 77"
+              }
             },
             {
               "say": "Check every Time has the same format, like 12.14: 13,12 uses a comma and 1 329 has a space and no decimal point.",
               "math": [],
               "code": "",
-              "vis": null
+              "vis": {
+                "t": "db",
+                "tables": [
+                  {
+                    "name": "100m race",
+                    "cols": [
+                      "Surname",
+                      "Gender",
+                      "Age",
+                      "Time"
+                    ],
+                    "rows": [
+                      [
+                        "Murphy",
+                        "M",
+                        "17",
+                        "13,12"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Ogene",
+                        "M",
+                        "16",
+                        "12.14"
+                      ],
+                      [
+                        "Mc Intyre",
+                        "F.",
+                        "17",
+                        "12.87"
+                      ],
+                      [
+                        "Lopez",
+                        "F",
+                        "-18",
+                        "14.01"
+                      ],
+                      [
+                        "",
+                        "F",
+                        "17",
+                        "1 329"
+                      ],
+                      [
+                        "McCarthy",
+                        "M",
+                        "77",
+                        "13.65"
+                      ],
+                      [
+                        "Ó Brádaigh",
+                        "f",
+                        "16",
+                        "13.09"
+                      ]
+                    ]
+                  }
+                ],
+                "bad": {
+                  "100m race": {
+                    "cells": [
+                      [
+                        2,
+                        0
+                      ],
+                      [
+                        2,
+                        1
+                      ],
+                      [
+                        2,
+                        2
+                      ],
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        5,
+                        0
+                      ],
+                      [
+                        3,
+                        1
+                      ],
+                      [
+                        7,
+                        1
+                      ],
+                      [
+                        4,
+                        2
+                      ],
+                      [
+                        6,
+                        2
+                      ],
+                      [
+                        0,
+                        3
+                      ],
+                      [
+                        5,
+                        3
+                      ]
+                    ]
+                  }
+                },
+                "hl": {
+                  "100m race": {
+                    "cols": [
+                      "Time"
+                    ]
+                  }
+                },
+                "cap": "Times in different formats: 13,12 and 1 329"
+              }
             }
           ],
           "tip": "Say exactly which value is wrong and why (e.g. \"Lopez's age, -18, is negative\"), and give three different problems."

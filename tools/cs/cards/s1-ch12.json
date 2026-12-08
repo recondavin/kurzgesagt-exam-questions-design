@@ -1,0 +1,453 @@
+{
+ "chapter": 12,
+ "cards": [
+  {
+   "id": "2022-Q13:(a)(i):1",
+   "from": "2022-Q13",
+   "q": "K-9 Kennels, a dog boarding business, needs an information system. What is an information system?",
+   "right": "Software that organises and analyses business data",
+   "wrong": [
+    "The computers the business owns",
+    "A website that sells dog products",
+    "A list of the staff's passwords"
+   ],
+   "why": "An information system is the software used to organise and analyse business data and streamline the day-to-day running of the business.",
+   "hook": "Information system: data in, useful information out.",
+   "keys": [
+    "organise and analyse business data"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(ii):1",
+   "from": "2022-Q13",
+   "q": "Which of these is an information system benefiting K-9 Kennels, a dog boarding business?",
+   "right": "Owners book and pay online, automatically",
+   "wrong": [
+    "A new fence round the kennel yard",
+    "A faster broadband connection",
+    "A new printer for the office"
+   ],
+   "why": "An information system is software for the business's data: bookings and payments taken online at any hour and recorded automatically, saving staff time.",
+   "hook": "Make each benefit specific to the business.",
+   "keys": [
+    "saving staff time"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(ii):2",
+   "from": "2022-Q13",
+   "q": "John and Mary want to know K-9 Kennels' busiest months so they can plan staff. What in an information system helps?",
+   "right": "Reports from the stored booking data",
+   "wrong": [
+    "A firewall on the office network",
+    "A wireframe of the shop page",
+    "A backup of last year's emails"
+   ],
+   "why": "The system's records can produce reports, such as the busiest months and most popular services, which help John and Mary plan and make decisions.",
+   "hook": "Records become reports, reports become decisions.",
+   "keys": [
+    "produce reports"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(iii):1",
+   "from": "2022-Q13",
+   "q": "John and Mary will pay for K-9 Kennels' new system, say what it must do and approve it. What is their role?",
+   "right": "Client and project sponsor",
+   "wrong": [
+    "End-users",
+    "Developers",
+    "Testers"
+   ],
+   "why": "They pay for the system, set its requirements and approve the design: the client and project sponsor. Their customers, the dog owners, are the end-users.",
+   "hook": "The client pays and decides; the end-users use it.",
+   "keys": [
+    "the client and project sponsor"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(iii):2",
+   "from": "2022-Q13",
+   "q": "Dog owners will book and pay for K-9 Kennels' services through the new system. What is their role?",
+   "right": "End-users",
+   "wrong": [
+    "Project sponsors",
+    "System analysts",
+    "Programmers"
+   ],
+   "why": "The dog owners are the customers who will use the system to book and pay for boarding, grooming and training: the end-users.",
+   "hook": "End-user: the person at the screen.",
+   "keys": [
+    "the end-users"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(iii):3",
+   "from": "2022-Q13",
+   "q": "In a software project, what is a stakeholder?",
+   "right": "Anyone who affects or is affected by it",
+   "wrong": [
+    "Only the person who pays for it",
+    "Only the programmers who build it",
+    "Someone who owns shares in it"
+   ],
+   "why": "A stakeholder is anyone who affects or is affected by the system: the client who pays, the people who use it and the team who build it.",
+   "hook": "Stakeholders: client, users, developers, and more.",
+   "keys": [
+    "affects or is affected by the system"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(iv):1",
+   "from": "2022-Q13",
+   "q": "Which topic is most likely to be discussed at the first meeting with K-9 Kennels about its new system?",
+   "right": "What the system must do (requirements)",
+   "wrong": [
+    "The colours of the buttons",
+    "Fixing bugs found in testing",
+    "The code for the checkout page"
+   ],
+   "why": "The first meeting is the analysis stage: the developers learn the requirements, the budget, the schedule and the contract before any design starts.",
+   "hook": "First meeting: listen before you design.",
+   "keys": [
+    "the analysis stage"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(v):1",
+   "from": "2022-Q13",
+   "q": "Which is a reason to choose a web application rather than a mobile app?",
+   "right": "Works on any device with a browser",
+   "wrong": [
+    "Can send push notifications",
+    "Works offline",
+    "Runs faster and more smoothly"
+   ],
+   "why": "A web app runs in a browser, so one version works on every device with nothing to download. Notifications, offline use and speed favour a mobile app.",
+   "hook": "Web: anywhere, nothing to install. App: fast, offline, notifications.",
+   "keys": [
+    "nothing to download"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(v):2",
+   "from": "2022-Q13",
+   "q": "Which is a reason to choose a mobile application rather than a web app?",
+   "right": "It can send push notifications",
+   "wrong": [
+    "Nothing to download or install",
+    "One version for every device",
+    "Found by search engines"
+   ],
+   "why": "A mobile app is installed on the phone, so it can send notifications ('Your dog's grooming is booked'), run faster and work offline.",
+   "hook": "Installed on the phone, so it can reach you.",
+   "keys": [
+    "installed on the phone"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(vi):1",
+   "from": "2022-Q13",
+   "q": "Why is the choice of software development process important when developing a system?",
+   "right": "It allows better estimates of time and cost",
+   "wrong": [
+    "It decides the programming language",
+    "It makes testing unnecessary",
+    "It sets the price of the hardware"
+   ],
+   "why": "The right process gives a clear plan of the task ahead, so time and cost can be estimated better, the client stays informed and problems are found early.",
+   "hook": "The process is the plan for the whole project.",
+   "keys": [
+    "a clear plan of the task ahead"
+   ]
+  },
+  {
+   "id": "2022-Q13:(a)(vi):2",
+   "from": "2022-Q13",
+   "q": "A client's requirements are likely to keep changing. Which development process suits the project best?",
+   "right": "Agile: short cycles with feedback",
+   "wrong": [
+    "Waterfall: each stage finished first",
+    "Testing only at the very end",
+    "Design after deployment"
+   ],
+   "why": "Agile builds the system in short cycles, showing the client a working piece each time, so changes are easy. Waterfall suits fixed requirements.",
+   "hook": "Changing needs: agile. Fixed needs: waterfall.",
+   "keys": [
+    "short cycles"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(i):1",
+   "from": "2022-Q13",
+   "q": "On a wireframe of K-9 Kennels' shop page, what is the cart icon in the header for?",
+   "right": "To link to the checkout page",
+   "wrong": [
+    "To add the item to the cart",
+    "To show the item's price",
+    "To open the home page"
+   ],
+   "why": "The cart icon links to the checkout page; each item's 'Add to Cart' button adds that item. An annotation on the wireframe says so.",
+   "hook": "Annotate each element with its purpose.",
+   "keys": [
+    "links to the checkout page"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(i):2",
+   "from": "2022-Q13",
+   "q": "What is drawn in a wireframe of a web page?",
+   "right": "Labelled boxes showing where things go",
+   "wrong": [
+    "Final colours, fonts and photos",
+    "Working buttons users can click",
+    "The program code of the page"
+   ],
+   "why": "A wireframe is a low-fidelity sketch: plain labelled boxes (an image box with an X) showing the layout, with no real colours, photos or code.",
+   "hook": "Wireframe: the layout's skeleton.",
+   "keys": [
+    "low-fidelity sketch"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(ii):1",
+   "from": "2022-Q13",
+   "q": "Which is a feature of user-centred design?",
+   "right": "Users test the design and give feedback",
+   "wrong": [
+    "Users see it only when it's finished",
+    "The developers decide everything",
+    "Features chosen to be cheap to code"
+   ],
+   "why": "User-centred design involves the users throughout: their needs shape the design, and they try it out and give feedback at each stage.",
+   "hook": "Design with the users, not just for them.",
+   "keys": [
+    "involves the users throughout"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(ii):2",
+   "from": "2022-Q13",
+   "q": "Good contrast between text and background is a user-centred design feature. How does it help the user?",
+   "right": "The text is easy to read",
+   "wrong": [
+    "Pages load faster",
+    "Data is stored securely",
+    "The site ranks higher in searches"
+   ],
+   "why": "Dark text on a light background (or the reverse) makes every word easy to read, including for users with poor eyesight.",
+   "hook": "Name the feature, then say how it helps the user.",
+   "keys": [
+    "easy to read"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(iii):1",
+   "from": "2022-Q13",
+   "q": "Which is a difference between a wireframe and a prototype?",
+   "right": "A prototype can be clicked; a wireframe can't",
+   "wrong": [
+    "A wireframe has real content",
+    "A wireframe costs more to make",
+    "A wireframe is made after it"
+   ],
+   "why": "A wireframe is a static, low-fidelity sketch drawn early in design; a prototype is a cut-down working version users can click through, which costs more.",
+   "hook": "Wireframe = floor plan; prototype = show house.",
+   "keys": [
+    "cut-down working version"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(iv):1",
+   "from": "2022-Q13",
+   "q": "Which piece of data on a checkout page is best stored as a Boolean?",
+   "right": "Whether the customer accepts the terms",
+   "wrong": [
+    "The quantity of each item",
+    "The delivery address",
+    "The customer's name"
+   ],
+   "why": "A Boolean is True or False: a tick box such as 'I accept the terms and conditions'. The quantity is an integer; the name and address are strings.",
+   "hook": "Yes/no → Boolean. Text → string. Count → integer.",
+   "keys": [
+    "True or False"
+   ]
+  },
+  {
+   "id": "2022-Q13:(b)(iv):2",
+   "from": "2022-Q13",
+   "q": "Which piece of data on a checkout page is best stored as an integer?",
+   "right": "The quantity of each item ordered",
+   "wrong": [
+    "The customer's name",
+    "The delivery address",
+    "Whether the terms are accepted"
+   ],
+   "why": "An integer is a whole number you count or calculate with, such as the quantity ordered. Names and addresses are strings; the tick box is a Boolean.",
+   "hook": "If you count it or do sums with it, it's a number.",
+   "keys": [
+    "a whole number you count or calculate with"
+   ]
+  },
+  {
+   "id": "2023-Q12:(a):1",
+   "from": "2023-Q12",
+   "q": "A Software Development Lifecycle (SDLC) is usually followed when creating information systems. Why is it important?",
+   "right": "It gives a structured approach",
+   "wrong": [
+    "It removes the need for testing",
+    "It lets you skip the design stage",
+    "It makes the software free"
+   ],
+   "why": "The SDLC splits a project into stages with clear jobs, which reduces complexity, keeps the budget under control and improves the software's quality.",
+   "hook": "Stages in order: nothing important is skipped.",
+   "keys": [
+    "reduces complexity"
+   ]
+  },
+  {
+   "id": "2023-Q12:(a):2",
+   "from": "2023-Q12",
+   "q": "An SDLC ring has six stages: Analysis, Planning, Design, Development, Testing, Maintenance. Which stage comes straight after Testing?",
+   "right": "Maintenance",
+   "wrong": [
+    "Development",
+    "Analysis",
+    "Deployment"
+   ],
+   "why": "In this ring the order is Analysis, Planning, Design, Development, Testing, then Maintenance, which leads back round to Analysis for the next version.",
+   "hook": "Build, test, maintain, round again.",
+   "keys": [
+    "then Maintenance"
+   ]
+  },
+  {
+   "id": "2023-Q12:(b):1",
+   "from": "2023-Q12",
+   "q": "What does functional testing check?",
+   "right": "Whether the system does what it should",
+   "wrong": [
+    "How fast it responds under load",
+    "How easy it is to use",
+    "How well it resists attacks"
+   ],
+   "why": "Functional testing checks each feature against the requirements: given this input, is the output the expected one? Speed, usability and security are non-functional.",
+   "hook": "Functional: what it does. Non-functional: how well.",
+   "keys": [
+    "checks each feature against the requirements"
+   ]
+  },
+  {
+   "id": "2023-Q12:(b):2",
+   "from": "2023-Q12",
+   "q": "Which of these is a non-functional test?",
+   "right": "A stress test with 1000 users at once",
+   "wrong": [
+    "Clicking 'Book' creates a booking",
+    "A unit test of the login function",
+    "Checking each feature gives the right output"
+   ],
+   "why": "A stress test checks how well the system copes (performance) with many users at once: non-functional. The others check what it does: functional.",
+   "hook": "How well, how fast, how many: non-functional.",
+   "keys": [
+    "how well the system copes"
+   ]
+  },
+  {
+   "id": "2024-Q6::1",
+   "from": "2024-Q6",
+   "q": "Which is a unit test case for a social networking app for teenagers?",
+   "right": "Upload a JPEG: the picture is saved",
+   "wrong": [
+    "1000s of users post at once: it stays fast",
+    "Users try the whole app before launch",
+    "Check the app and server work together"
+   ],
+   "why": "A unit test checks one function or feature on its own, e.g. the upload-profile-picture function. Many users at once is a system test.",
+   "hook": "Unit = one part alone. System = the whole app.",
+   "keys": [
+    "one function or feature on its own"
+   ]
+  },
+  {
+   "id": "2024-Q6::2",
+   "from": "2024-Q6",
+   "q": "Which is a system test case for a social networking app for teenagers?",
+   "right": "Many users post at once: it stays fast",
+   "wrong": [
+    "Upload a JPEG: the picture is saved",
+    "One function returns the right value",
+    "A text file upload is rejected"
+   ],
+   "why": "A system test checks the complete, integrated app end to end, such as thousands of simulated users posting and messaging at once.",
+   "hook": "Only the whole app can show how it copes with everyone.",
+   "keys": [
+    "complete, integrated app end to end"
+   ]
+  },
+  {
+   "id": "2024-Q6::3",
+   "from": "2024-Q6",
+   "q": "A unit test gives an app's upload-profile-picture function a text file instead of an image. What result should the test expect?",
+   "right": "It is rejected with an error message",
+   "wrong": [
+    "It is saved as the profile picture",
+    "The whole app crashes",
+    "Nothing is shown at all"
+   ],
+   "why": "A good test case states the input and the expected result: invalid input should be rejected cleanly with a clear error, not saved or crash the app.",
+   "hook": "Test the bad inputs too, and say what should happen.",
+   "keys": [
+    "the input and the expected result"
+   ]
+  },
+  {
+   "id": "2024-Q10::1",
+   "from": "2024-Q10",
+   "q": "Fast-food kiosks let customers order without a cashier. Which is a principle of universal design?",
+   "right": "Tolerance for error",
+   "wrong": [
+    "Consistent branding",
+    "Responsive web design",
+    "Search engine optimisation"
+   ],
+   "why": "The seven principles: equitable use, flexibility in use, simple and intuitive use, perceptible information, tolerance for error, low physical effort, size and space.",
+   "hook": "Universal design: usable by as many people as possible.",
+   "keys": [
+    "tolerance for error"
+   ]
+  },
+  {
+   "id": "2024-Q10::2",
+   "from": "2024-Q10",
+   "q": "A kiosk shows the whole order to review, with a Remove button and a confirm screen before paying. Which universal design principle does it meet?",
+   "right": "Tolerance for error",
+   "wrong": [
+    "Equitable use",
+    "Low physical effort",
+    "Perceptible information"
+   ],
+   "why": "Reviewing, removing and confirming before paying means a wrong tap is easy to undo: tolerance for error.",
+   "hook": "Mistakes easy to undo = tolerance for error.",
+   "keys": [
+    "a wrong tap is easy to undo"
+   ]
+  },
+  {
+   "id": "2024-Q10::3",
+   "from": "2024-Q10",
+   "q": "Some kiosk screens are set lower, with clear floor space in front, so wheelchair users and children can reach every button. Which principle is this?",
+   "right": "Size and space for approach and use",
+   "wrong": [
+    "Flexibility in use",
+    "Simple and intuitive use",
+    "Low physical effort"
+   ],
+   "why": "Screens at a height everyone can reach, with room to get close, meet size and space for approach and use.",
+   "hook": "Can everyone reach it and get close to it?",
+   "keys": [
+    "room to get close"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "chapter": 9,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:9:s3-1",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "In JavaScript, what is the value of 7 / 2?",
+   "right": "3.5",
+   "wrong": [
+    "3",
+    "1",
+    "4"
+   ],
+   "why": "JavaScript's / always keeps the decimal part: 7 ÷ 2 = 3.5. Python's // would give 3, and the remainder, 7 % 2, is 1.",
+   "hook": "In JavaScript, / gives the exact answer, decimals and all.",
+   "keys": [
+    "keeps the decimal part"
+   ]
+  },
+  {
+   "id": "warm:9:s3-2",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What is the value of 17 % 5?",
+   "right": "2",
+   "wrong": [
+    "3",
+    "3.4",
+    "15"
+   ],
+   "why": "% gives the remainder: 5 goes into 17 three times (15), leaving 2. 3 is how many times, 3.4 is 17 / 5.",
+   "hook": "% = what is left over after dividing.",
+   "keys": [
+    "leaving 2"
+   ]
+  },
+  {
+   "id": "warm:9:s3-3",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "What does this Python print? `a = 2; b = a; a = 9; print(a, b)`",
+   "right": "9 2",
+   "wrong": [
+    "9 9",
+    "2 9",
+    "2 2"
+   ],
+   "why": "b = a copies the value 2 into b. Changing a to 9 afterwards does not change b, so it prints 9 2.",
+   "hook": "= copies a value; it does not tie two variables together.",
+   "keys": [
+    "does not change b"
+   ]
+  },
+  {
+   "id": "warm:9:s3-4",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "In Python, an if/elif chain is checked with score = 70: `if score >= 50:` … `elif score >= 40:` …. Both conditions are true. Which branches run?",
+   "right": "Only the first",
+   "wrong": [
+    "Both, in order",
+    "Only the second",
+    "Neither"
+   ],
+   "why": "An if/elif chain runs only the first branch whose condition is true; the elif is not even checked. Two separate ifs would both run.",
+   "hook": "elif = 'otherwise, if': it only gets a look when everything above was false.",
+   "keys": [
+    "only the first branch whose condition is true"
+   ]
+  },
+  {
+   "id": "warm:9:s3-5",
+   "from": "warm",
+   "lvl": 1,
+   "slot": 33,
+   "q": "What does `print(\"x is\", 5)` output in Python?",
+   "right": "x is 5",
+   "wrong": [
+    "x is, 5",
+    "\"x is\" 5",
+    "('x is', 5)"
+   ],
+   "why": "print with commas prints each value with a space between and without quotes: x is 5.",
+   "hook": "Commas in print become spaces; the quotes are not printed.",
+   "keys": [
+    "a space between"
+   ]
+  },
+  {
+   "id": "warm:9:s3-6",
+   "from": "warm",
+   "lvl": 2,
+   "slot": 33,
+   "q": "Which statement about high-level languages such as Python is true?",
+   "right": "They are translated into machine code",
+   "wrong": [
+    "The CPU runs them directly",
+    "They run on one processor only",
+    "They are written in binary"
+   ],
+   "why": "A CPU only runs machine code, so a compiler or interpreter translates a high-level program first. That is what lets it run on different machines.",
+   "hook": "High-level: English-like, translated, machine independent.",
+   "keys": [
+    "translates a high-level program first"
+   ]
+  }
+ ]
+}

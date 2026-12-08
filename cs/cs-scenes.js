@@ -41,7 +41,7 @@
     weights.forEach(function (w, i) {
       var g = el('g', { class: 'cs-place' + (b[i] ? ' is-on' : '') + (hl.indexOf(i) >= 0 ? ' is-hl' : '') }, s);
       // Over 8 bits the place values get long: with hex each nibble shows 8 4 2 1; otherwise they shrink to fit.
-      var pv = v.hex && n > 8 ? String(Math.pow(2, 3 - i % 4)) : (w < 0 ? '−' : '') + Math.abs(w), pt = txt(g, X(i) + cw / 2, 26, pv, 'cs-placet');
+      var pv = v.hex && (n > 8 || v.nibbles) ? String(Math.pow(2, 3 - i % 4)) : (w < 0 ? '−' : '') + Math.abs(w), pt = txt(g, X(i) + cw / 2, 26, pv, 'cs-placet');
       if (pv.length * 8.4 > cw - 2) pt.style.fontSize = Math.max(8, (cw - 2) / (pv.length * .6)) + 'px';
       q.fade(g, KK + 'w' + i, 25, 300);
       var c = el('g', { class: 'cs-bit' + (b[i] ? ' is-on' : '') + (hl.indexOf(i) >= 0 ? ' is-hl' : '') }, s);
@@ -530,8 +530,11 @@
     var shown = L.map(function (l, i) { return i; });
     if (L.length > 16) { var from = clamp((at || 1) - 8, 0, L.length - 16); shown = shown.slice(from, from + 16); }
     var nv = v.vars ? Object.keys(v.vars).length : 0, outs = list(v.out).map(String);
-    var sideH = (v.vars ? 26 + nv * 30 : 0) + (v.out ? 34 + Math.max(1, outs.length) * 19 : 0);
-    var codeH = top + shown.length * LH + 16, stackH = stack ? (v.vars ? 26 + 30 * Math.ceil(nv / 3) : 0) + (v.out ? 34 + Math.max(1, outs.length) * 19 : 0) + 12 : 0;
+    // A long variable name (or a name and value too long for one row) puts every name above its value: rows of 44.
+    var tall = Object.keys(v.vars || {}).some(function (n) { var val = v.vars[n]; return n.length > 10 || (n.length * 8 + 14) + String(val == null ? '' : val).length * 8 + 14 > (stack ? 160 : 186); });
+    var VH = tall ? 44 : 30;
+    var sideH = (v.vars ? 26 + nv * VH : 0) + (v.out ? 34 + Math.max(1, outs.length) * 19 : 0);
+    var codeH = top + shown.length * LH + 16, stackH = stack ? (v.vars ? 26 + VH * Math.ceil(nv / 3) : 0) + (v.out ? 34 + Math.max(1, outs.length) * 19 : 0) + 12 : 0;
     var H = stack ? codeH + stackH : Math.max(codeH, sideH + 18, 80);
     var s = svgBox(W, H, 'mx-code'), KK = 'code' + L.length + ':';
     el('rect', { x: 4, y: 4, width: codeW, height: (stack ? codeH : H) - 8, rx: 10, class: 'cs-codebg' }, s);
@@ -555,20 +558,28 @@
       if (v.vars) {
         txt(s, sx, y0 + 10, 'Variables', 'cs-codehead', 'start');
         Object.keys(v.vars).forEach(function (name, i) {
-          var val = v.vars[name], g = el('g', { class: 'cs-var' }, s), y = y0 + 22 + (stack ? Math.floor(i / 3) : i) * 30;
+          var val = v.vars[name], g = el('g', { class: 'cs-var' }, s), y = y0 + 22 + (stack ? Math.floor(i / 3) : i) * VH;
           if (stack) g.setAttribute('transform', 'translate(' + (i % 3) * (side + 6) + ',0)');
-          var nameW = clamp(String(name).length * 8 + 14, 34, 96);
-          el('rect', { x: sx, y: y, width: nameW, height: 24, rx: 6, class: 'cs-varname' }, g);
-          txt(g, sx + nameW / 2, y + 16.5, name, 'cs-varnamet');
-          var vg = el('g', {}, g);
-          el('rect', { x: sx + nameW + 4, y: y, width: side - nameW - 8, height: 24, rx: 6, class: 'cs-varval' }, vg);
-          var vt = txt(vg, sx + nameW + 4 + (side - nameW - 8) / 2, y + 16.5, val == null ? '' : typeof val === 'string' && v.quote ? '"' + val + '"' : val, 'cs-varvalt');
-          var vlen = String(val).length;
-          if (vlen * 8 > side - nameW - 14) vt.style.fontSize = Math.max(8, (side - nameW - 14) / (vlen * .62)) + 'px';
+          var sv = val == null ? '' : typeof val === 'string' && v.quote ? '"' + val + '"' : val, vlen = String(sv).length, vg = el('g', {}, g), vt;
+          if (tall) {
+            // The name on its own line, the value's box the full width under it.
+            var nt = txt(g, sx + 2, y + 11, name, 'cs-varnamet', 'start');
+            if (String(name).length * 7.3 > side - 8) nt.style.fontSize = Math.max(8, (side - 8) / (String(name).length * .62)) + 'px';
+            el('rect', { x: sx, y: y + 16, width: side - 4, height: 24, rx: 6, class: 'cs-varval' }, vg);
+            vt = txt(vg, sx + (side - 4) / 2, y + 32.5, sv, 'cs-varvalt');
+            if (vlen * 8 > side - 14) vt.style.fontSize = Math.max(8, (side - 14) / (vlen * .62)) + 'px';
+          } else {
+            var nameW = clamp(String(name).length * 8 + 14, 34, 96);
+            el('rect', { x: sx, y: y, width: nameW, height: 24, rx: 6, class: 'cs-varname' }, g);
+            txt(g, sx + nameW / 2, y + 16.5, name, 'cs-varnamet');
+            el('rect', { x: sx + nameW + 4, y: y, width: side - nameW - 8, height: 24, rx: 6, class: 'cs-varval' }, vg);
+            vt = txt(vg, sx + nameW + 4 + (side - nameW - 8) / 2, y + 16.5, sv, 'cs-varvalt');
+            if (vlen * 8 > side - nameW - 14) vt.style.fontSize = Math.max(8, (side - nameW - 14) / (vlen * .62)) + 'px';
+          }
           q.fade(g, KK + 'var' + name, 40, 260);
           q.pop(vg, KK + 'val' + name + '=' + JSON.stringify(val), 140, 420);
         });
-        y0 += 26 + (stack ? Math.ceil(nv / 3) : nv) * 30 + 8;
+        y0 += 26 + (stack ? Math.ceil(nv / 3) : nv) * VH + 8;
       }
       if (v.out) {
         if (stack) side = W - 12;
@@ -602,7 +613,7 @@
       S.forEach(function (t, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; pos.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); });
     }
     var s = svgBox(W, H, 'mx-cycle'), under = el('g', {}, s);
-    if (!v.linear && v.centre) { var ct = el('g', {}, s); lines(ct, W / 2, H / 2 - 4, v.centre, 16, 17, 'cs-cyclecentre', 'middle', 2); q.fade(ct, KK + 'c' + v.centre, 200); }
+    if (!v.linear && v.centre) { var ct = el('g', {}, s); lines(ct, W / 2, H / 2 - 4 - (Math.min(3, wrap(v.centre, 18).length) - 1) * 8.5 + 8.5, v.centre, 18, 17, 'cs-cyclecentre', 'middle', 3); q.fade(ct, KK + 'c' + v.centre, 200); }
     S.forEach(function (t, i) {
       if (v.linear && i === n - 1) return;
       var a = pos[i], b = pos[(i + 1) % n], d;
@@ -650,8 +661,10 @@
       el('path', { d: 'M' + x + ' ' + (mid + (up ? -9 : 9)) + 'V' + (mid + (up ? -26 : 26)), class: 'cs-tlstem' }, g);
       txt(g, x, up ? mid - 34 : mid + 46, e[0], 'cs-tlyear');
       var gapX = n > 1 ? (x1 - x0 - 40) / (n - 1) : 400, per = Math.max(9, Math.floor(Math.min(170, 2 * gapX - 14) / 6.6));
-      var nl = Math.min(3, wrap(e[1], per).length);
-      lines(g, x, up ? mid - 52 - (nl - 1) * 14 : mid + 64, e[1], per, 14, 'cs-tltext', 'middle', 3);
+      var wl = wrap(e[1], per), nl = Math.min(3, wl.length);
+      // The first and last labels move in so they aren't cut off at the picture's edge.
+      var half = Math.max.apply(null, wl.map(function (l) { return l.length; }).concat([0])) * 3.3 + 4, tx = clamp(x, 6 + half, W - 6 - half);
+      lines(g, tx, up ? mid - 52 - (nl - 1) * 14 : mid + 64, e[1], per, 14, 'cs-tltext', 'middle', 3);
       q.pop(g, KK + 'e' + e[0] + e[1], 160, 420);
     });
     return s;
@@ -661,10 +674,19 @@
   // items [{icon, title, text, tone: hl | good | bad}], cols (1-4).
   function cards(v, q) {
     var I = (v.items || []).slice(0, 8), W = 520, cols = clamp(+v.cols || Math.min(I.length, I.length > 4 ? 3 : I.length) || 1, 1, 4), gap = 10;
-    var cw = (W - 16 - gap * (cols - 1)) / cols, per = Math.max(12, Math.floor((cw - 20) / 7.1)), rowsOf = [];
-    var tper = function (it) { return Math.floor((cw - (it.icon ? 42 : 12) - 8) / 7.6); };
-    var tl = function (it) { return Math.min(2, Math.max(1, wrap(it.title || '', tper(it)).length)); };
-    I.forEach(function (it, i) { var r = Math.floor(i / cols); rowsOf[r] = Math.max(rowsOf[r] || 0, Math.min(5, wrap(it.text, per).length) + (tl(it) - 1)); });
+    var cw = (W - 16 - gap * (cols - 1)) / cols, per = Math.max(12, Math.floor((cw - 22) / 6.3)), rowsOf = [];
+    // A title sits beside its icon. If its longest word doesn't fit there even at 11px, the title goes under the
+    // icon, across the card; its letters shrink (down to 10px) until the longest word fits.
+    var fit = function (it) {
+      var long = Math.max.apply(null, String(it.title || '').split(/\s+/).map(function (w) { return w.length; }).concat([1]));
+      var size = function (room) { return Math.max(10, Math.min(13.5, 13.5 * room / (7.6 * long))); };
+      var room = cw - (it.icon ? 42 : 12) - 8, under = false;
+      if (it.icon && long * 7.6 * 11 / 13.5 > room) { under = true; room = cw - 24; }
+      var fs = size(room), n = Math.max(4, Math.floor(room / (7.6 * fs / 13.5)));
+      return { fs: fs, per: n, under: under, k: Math.min(2, Math.max(1, wrap(it.title || '', n).length)) };
+    };
+    var extra = function (it) { var f = fit(it); return (f.k - 1) + (f.under ? 1.4 : 0); };
+    I.forEach(function (it, i) { var r = Math.floor(i / cols); rowsOf[r] = Math.max(rowsOf[r] || 0, Math.min(8, wrap(it.text, per).length) + extra(it)); });
     var rowH = rowsOf.map(function (k) { return 52 + k * 15 + 8; }), H = 8 + rowH.reduce(function (a, b) { return a + b + gap; }, 0);
     var s = svgBox(W, H, 'mx-cards'), KK = 'cards:', y = 8;
     I.forEach(function (it, i) {
@@ -672,9 +694,10 @@
       var g = el('g', { class: 'cs-card' + (it.tone ? ' is-' + it.tone : '') + (list(v.hl).map(Number).indexOf(i) >= 0 ? ' is-hl' : '') }, s);
       el('rect', { x: x, y: yy, width: cw, height: rowH[r], rx: 12, class: 'cs-cardbox' }, g);
       if (it.icon) txt(g, x + 22, yy + 30, it.icon, 'cs-cardicon');
-      var tx = it.icon ? x + 42 : x + 12;
-      var nt = lines(g, tx, yy + 27, it.title || '', tper(it), 15, 'cs-cardtitle', 'start', 2);
-      lines(g, x + 12, yy + 54 + (Math.max(1, nt) - 1) * 15, it.text || '', per, 15, 'cs-cardtext', 'start', 5);
+      var f = fit(it), tg = el('g', {}, g), tx = it.icon && !f.under ? x + 42 : x + 12, ty = f.under ? yy + 27 + 21 : yy + 27;
+      var nt = lines(tg, tx, ty, it.title || '', f.per, 15, 'cs-cardtitle', 'start', 2);
+      if (f.fs < 13.5) [].forEach.call(tg.childNodes, function (t) { t.style.fontSize = f.fs + 'px'; });
+      lines(g, x + 12, yy + 54 + (Math.max(1, nt) - 1) * 15 + (f.under ? 21 : 0), it.text || '', per, 15, 'cs-cardtext', 'start', 8);
       q.rise(g, KK + i + (it.title || '') + (it.text || ''), 220);
       y = Math.max(y, yy + rowH[r]);
     });

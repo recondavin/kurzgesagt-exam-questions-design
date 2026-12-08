@@ -1,0 +1,150 @@
+{
+ "chapter": 9,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:9:s2-1",
+   "from": "warm",
+   "q": "What does 17 // 5 give in Python?",
+   "right": "3",
+   "wrong": [
+    "3.4",
+    "2",
+    "4"
+   ],
+   "why": "// is whole-number (floor) division: 5 goes into 17 three whole times, so 17 // 5 = 3. 17 / 5 is 3.4 and 17 % 5 is 2.",
+   "hook": "// keeps the whole number and throws away the rest.",
+   "keys": [
+    "17 // 5 = 3"
+   ],
+   "lvl": 1,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-2",
+   "from": "warm",
+   "q": "What does 17 % 5 give in Python?",
+   "right": "2",
+   "wrong": [
+    "3",
+    "3.4",
+    "0.4"
+   ],
+   "why": "% gives the remainder: 17 = 3 × 5 + 2, so 17 % 5 = 2.",
+   "hook": "% is the remainder, a whole number left over.",
+   "keys": [
+    "17 = 3 × 5 + 2"
+   ],
+   "lvl": 1,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-3",
+   "from": "warm",
+   "q": "x = 4; x = 9; print(x). What is printed?",
+   "right": "9",
+   "wrong": [
+    "4",
+    "13",
+    "4 9"
+   ],
+   "why": "A variable holds one value at a time: x = 9 replaces the 4, so print(x) shows 9.",
+   "hook": "A new assignment overwrites the old value.",
+   "keys": [
+    "x = 9 replaces the 4"
+   ],
+   "lvl": 1,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-4",
+   "from": "warm",
+   "q": "In Python, what is the difference between = and ==?",
+   "right": "= assigns a value; == compares two",
+   "wrong": [
+    "= compares two values; == assigns",
+    "They do exactly the same thing",
+    "== assigns one value to two variables"
+   ],
+   "why": "x = 5 puts 5 into x. x == 5 asks whether x equals 5 and gives True or False.",
+   "hook": "One = sets, two == check.",
+   "keys": [
+    "x == 5 asks whether x equals 5"
+   ],
+   "lvl": 1,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-5",
+   "from": "warm",
+   "q": "Which test is True exactly when the whole number n is odd?",
+   "right": "n % 2 == 1",
+   "wrong": [
+    "n % 2 == 0",
+    "n // 2 == 1",
+    "n / 2 == 1"
+   ],
+   "why": "An odd number leaves a remainder of 1 when divided by 2 (9 % 2 = 1); an even number leaves 0.",
+   "hook": "% 2 tells odd (1) from even (0).",
+   "keys": [
+    "a remainder of 1"
+   ],
+   "lvl": 2,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-6",
+   "from": "warm",
+   "q": "x = 1; while x < 10: x = x * 2. What is x when the loop ends?",
+   "right": "16",
+   "wrong": [
+    "8",
+    "10",
+    "32"
+   ],
+   "why": "x doubles: 2, 4, 8, 16. At 8 the test 8 < 10 is still true, so it doubles again to 16; then 16 < 10 is false and the loop stops.",
+   "hook": "The test runs before each pass, so the loop can overshoot the limit.",
+   "keys": [
+    "16 < 10 is false"
+   ],
+   "lvl": 2,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-7",
+   "from": "warm",
+   "q": "x = 8; if x > 5: print(\"A\"); elif x > 2: print(\"B\"); else: print(\"C\"). What is printed?",
+   "right": "A",
+   "wrong": [
+    "A, then B",
+    "B",
+    "C"
+   ],
+   "why": "Only the first true branch runs: 8 > 5 is true, so A is printed and the elif is skipped, even though 8 > 2 is true as well.",
+   "hook": "if/elif/else: one branch at most, the first true one.",
+   "keys": [
+    "Only the first true branch runs"
+   ],
+   "lvl": 2,
+   "slot": 33
+  },
+  {
+   "id": "warm:9:s2-8",
+   "from": "warm",
+   "q": "Which of these is a syntax error, not a logic error?",
+   "right": "A missing colon after an if",
+   "wrong": [
+    "A loop that stops one value too early",
+    "Using + where − was needed",
+    "Two tests in the wrong order"
+   ],
+   "why": "A syntax error breaks Python's rules, so the code won't run at all, like a missing colon. The others run but give wrong results: logic errors.",
+   "hook": "Won't run: syntax. Runs but wrong: logic.",
+   "keys": [
+    "won't run at all"
+   ],
+   "lvl": 1,
+   "slot": 33
+  }
+ ]
+}

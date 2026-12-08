@@ -1,0 +1,96 @@
+{
+ "chapter": 12,
+ "warm": true,
+ "cards": [
+  {
+   "id": "warm:12:s1-1",
+   "from": "warm",
+   "q": "An email pretends to be from your bank and asks you to type in your password. What kind of attack is this?",
+   "right": "Phishing",
+   "wrong": [
+    "Ransomware",
+    "A virus",
+    "A denial of service attack"
+   ],
+   "why": "Phishing tricks people into giving away details such as passwords. Ransomware is malware that encrypts files until a ransom is paid.",
+   "hook": "Phishing = fishing for your details.",
+   "keys": [
+    "tricks people into giving away details"
+   ],
+   "lvl": 1,
+   "slot": 34
+  },
+  {
+   "id": "warm:12:s1-2",
+   "from": "warm",
+   "q": "A spam filter learns from thousands of emails users have marked as spam. Is this machine learning or a fixed rule?",
+   "right": "Machine learning",
+   "wrong": [
+    "A fixed rule",
+    "Neither: it's a database",
+    "A wireframe"
+   ],
+   "why": "It finds the patterns of spam itself from labelled examples and improves as it sees more. A fixed rule is written in advance and never changes.",
+   "hook": "Learns from examples = machine learning.",
+   "keys": [
+    "finds the patterns of spam itself"
+   ],
+   "lvl": 2,
+   "slot": 34
+  },
+  {
+   "id": "warm:12:s1-3",
+   "from": "warm",
+   "q": "Which kind of testing checks one function or feature on its own?",
+   "right": "Unit testing",
+   "wrong": [
+    "System testing",
+    "Acceptance testing",
+    "Stress testing"
+   ],
+   "why": "A unit test checks one small part in isolation, usually by the developer. A system test checks the whole app working together.",
+   "hook": "Unit = the smallest part you can test.",
+   "keys": [
+    "one small part in isolation"
+   ],
+   "lvl": 1,
+   "slot": 34
+  },
+  {
+   "id": "warm:12:s1-4",
+   "from": "warm",
+   "q": "Which is a low-fidelity sketch of a page's layout, drawn before any real design or code?",
+   "right": "A wireframe",
+   "wrong": [
+    "A prototype",
+    "A flowchart",
+    "A trace table"
+   ],
+   "why": "A wireframe shows where each element goes with plain labelled boxes. A prototype is a cut-down working version you can click.",
+   "hook": "Wireframe first, prototype later.",
+   "keys": [
+    "plain labelled boxes"
+   ],
+   "lvl": 1,
+   "slot": 34
+  },
+  {
+   "id": "warm:12:s1-5",
+   "from": "warm",
+   "q": "Which development process finishes each stage (analysis, design, build, test) before starting the next?",
+   "right": "Waterfall",
+   "wrong": [
+    "Agile",
+    "Iterative",
+    "Prototyping"
+   ],
+   "why": "In waterfall each stage is done once, in order, like water down steps. Agile works in short repeated cycles with feedback.",
+   "hook": "Waterfall flows one way; agile loops.",
+   "keys": [
+    "each stage is done once, in order"
+   ],
+   "lvl": 1,
+   "slot": 34
+  }
+ ]
+}

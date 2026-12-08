@@ -101,7 +101,8 @@
 .cs-dbcell { fill: #0F191D; stroke: #26353C; stroke-width: 1.5; }
 .cs-dbcell.is-col { fill: #1B2418; }
 .cs-dbrow.is-hl .cs-dbcell { fill: #3A2F05; stroke: #FFC800; }
-.cs-dbcell.is-bad { fill: rgba(255, 75, 75, .22); stroke: #FF4B4B; }
+/* A red cell stays red in a lit row. */
+.cs-dbcell.is-bad, .cs-dbrow .cs-dbcell.is-bad { fill: rgba(255, 75, 75, .22); stroke: #FF4B4B; }
 .mx-svg .cs-dbcellt { fill: #F1F7FB; font: 600 11.5px 'DejaVu Sans Mono', Menlo, monospace; }
 .cs-dblink { fill: none; stroke: #8FD8FB; stroke-width: 2; stroke-linejoin: round; }
 .mx-svg .cs-dblinkt { fill: #8FD8FB; font: 700 11px Nunito, sans-serif; }
@@ -145,9 +146,11 @@
 .mx-svg .cs-tltext { fill: #DCE7EC; font: 700 11.5px Nunito, sans-serif; }
 /* cards */
 .cs-cardbox { fill: #16232A; stroke: #37464F; stroke-width: 1.5; }
-.cs-card.is-hl .cs-cardbox { fill: #3A2F05; stroke: #FFC800; }
 .cs-card.is-good .cs-cardbox { fill: #12302B; stroke: #2BD4BD; }
 .cs-card.is-bad .cs-cardbox { fill: rgba(255, 75, 75, .14); stroke: #FF4B4B; }
+/* Lit wins over a tone's border; a card without a tone is filled too. */
+.cs-card.is-hl .cs-cardbox { stroke: #FFC800; stroke-width: 3; }
+.cs-card.is-hl:not(.is-good):not(.is-bad) .cs-cardbox { fill: #3A2F05; }
 .mx-svg .cs-cardicon { font: 400 22px 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; }
 .mx-svg .cs-cardtitle { fill: #FFFFFF; font: 800 13.5px Nunito, sans-serif; }
 .mx-svg .cs-cardtext { fill: #C9D6DD; font: 600 12px Nunito, sans-serif; }

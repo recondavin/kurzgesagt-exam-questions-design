@@ -1,0 +1,149 @@
+{
+ "chapter": 11,
+ "cards": [
+  {
+   "id": "2025-Q6::1",
+   "from": "2025-Q6",
+   "q": "Which is a benefit of using artificial intelligence (AI) in medical diagnosis?",
+   "right": "It spots patterns in scans that doctors miss",
+   "wrong": [
+    "It understands each patient's feelings",
+    "It can never make a wrong diagnosis",
+    "It needs no training data"
+   ],
+   "why": "Trained on many past cases, AI analyses images, test results and records very quickly and can spot patterns a doctor might miss, so diseases are found earlier.",
+   "hook": "AI's strengths: speed, patterns, never tired.",
+   "keys": [
+    "spot patterns a doctor might miss"
+   ]
+  },
+  {
+   "id": "2025-Q6::2",
+   "from": "2025-Q6",
+   "q": "A professor says computers may one day be smarter than humans, but we shouldn't forget \"people power\". Which limitation of AI in medical diagnosis does this point to?",
+   "right": "It lacks human judgement and empathy",
+   "wrong": [
+    "It is too slow to read medical scans",
+    "It cannot store patient records",
+    "It only works with paper records"
+   ],
+   "why": "AI can't understand a patient's emotions or weigh up their situation the way a doctor does, and those matter in clinical decisions: the people power still needed.",
+   "hook": "AI suggests; a doctor with judgement decides.",
+   "keys": [
+    "can't understand a patient's emotions"
+   ]
+  },
+  {
+   "id": "2025-Q6::3",
+   "from": "2025-Q6",
+   "q": "A diagnosis AI was trained mostly on scans from one group of patients. What is the risk?",
+   "right": "Less accurate results for other groups",
+   "wrong": [
+    "It refuses to read anyone else's scans",
+    "It becomes faster for other groups",
+    "None: AI is never biased"
+   ],
+   "why": "An AI only knows its training data. Biased or incomplete data gives wrong results for patients unlike those it learned from, and it may miss new diseases.",
+   "hook": "Bias in, bias out: the data shapes the model.",
+   "keys": [
+    "only knows its training data"
+   ]
+  },
+  {
+   "id": "2025-Q10::1",
+   "from": "2025-Q10",
+   "q": "Which of these is an example of computing technology automating a process?",
+   "right": "A chatbot answering customers' questions",
+   "wrong": [
+    "Typing an essay in a word processor",
+    "Sending a text message to a friend",
+    "Searching the web for a recipe"
+   ],
+   "why": "Automation means the computer does the whole job itself: a chatbot reads each question and replies with no person involved. Typing or searching is a person at work.",
+   "hook": "Automated means no person doing each step.",
+   "keys": [
+    "the computer does the whole job itself"
+   ]
+  },
+  {
+   "id": "2025-Q10::2",
+   "from": "2025-Q10",
+   "q": "Which is a limitation of using chatbots to automate customer support?",
+   "right": "They struggle with unusual or emotional queries",
+   "wrong": [
+    "They only work during office hours",
+    "They answer far more slowly than staff",
+    "They cost nothing to build or run"
+   ],
+   "why": "A chatbot follows rules or a trained model, so an unusual or upset customer may not be understood. It also replaces customer-service jobs.",
+   "hook": "Limits of automation: cost, errors, security, fairness, jobs.",
+   "keys": [
+    "replaces customer-service jobs"
+   ]
+  },
+  {
+   "id": "2025-Q10::3",
+   "from": "2025-Q10",
+   "q": "A company uses software to automate its payroll. Which is a limitation of this?",
+   "right": "Errors in the data can pay people wrongly",
+   "wrong": [
+    "Wages are worked out more quickly",
+    "Wages are worked out the same way each time",
+    "Staff are paid on time, automatically"
+   ],
+   "why": "The software trusts its data: a wrong hours figure or tax rate is applied to everyone automatically, so a mistake can spread before a person notices.",
+   "hook": "Automation repeats mistakes as fast as it repeats right answers.",
+   "keys": [
+    "applied to everyone automatically"
+   ]
+  },
+  {
+   "id": "2025-Q11::1",
+   "from": "2025-Q11",
+   "q": "Social media platforms use users' data to personalise content. Which is an advantage of this in a political election?",
+   "right": "Voters see views on the issues they care about",
+   "wrong": [
+    "Voters see every party's posts equally",
+    "Voters' data is kept completely private",
+    "Voters only see posts that agree with them"
+   ],
+   "why": "Personalised feeds show voters content relevant to their interests, so they learn the parties' positions on the issues that matter to them and make informed decisions.",
+   "hook": "Advantage: relevant, informed, engaged voters.",
+   "keys": [
+    "make informed decisions"
+   ]
+  },
+  {
+   "id": "2025-Q11::2",
+   "from": "2025-Q11",
+   "q": "A personalised feed shows a user only political posts that agree with the views they already hold. What is this risk called?",
+   "right": "An echo chamber (filter bubble)",
+   "wrong": [
+    "A data breach",
+    "Phishing",
+    "Targeted advertising"
+   ],
+   "why": "An echo chamber or filter bubble: the algorithm keeps showing what you already agree with, so you never meet the other side, and voters become more divided.",
+   "hook": "Bubble: your own views echoed back at you.",
+   "keys": [
+    "echo chamber or filter bubble"
+   ]
+  },
+  {
+   "id": "2025-Q11::3",
+   "from": "2025-Q11",
+   "q": "Which is a risk of social media platforms personalising political content during an election?",
+   "right": "Misleading posts tailored to beliefs spread",
+   "wrong": [
+    "Voters learn about the issues they care about",
+    "Parties reach the right audience cheaply",
+    "More people take an interest and vote"
+   ],
+   "why": "Algorithms push what each user is likely to engage with, so false or misleading posts that suit their beliefs spread quickly. Collecting political data also risks privacy.",
+   "hook": "Ask who gains, and who could be misled.",
+   "keys": [
+    "false or misleading posts"
+   ]
+  }
+ ]
+}

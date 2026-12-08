@@ -1,0 +1,37 @@
+{
+ "chapter": 8,
+ "cards": [
+  {
+   "id": "2020-Q9::1",
+   "from": "2020-Q9",
+   "q": "Raw data from a 100m school race has the fields Surname, Gender, Age and Time. Which entry is a real problem with the data?",
+   "right": "Lopez: an age of -18",
+   "wrong": [
+    "Ó Brádaigh: a fada in a surname",
+    "Mc Intyre: a space in a surname",
+    "Murphy: an age of 17"
+   ],
+   "why": "An age can't be negative, so -18 is impossible. Fadas and spaces are normal in Irish surnames, and 17 is a fine age for a school race.",
+   "hook": "Ask of every value: is it possible, is it there, is it written the same way?",
+   "keys": [
+    "can't be negative"
+   ]
+  },
+  {
+   "id": "2020-Q9::2",
+   "from": "2020-Q9",
+   "q": "In the race data most times look like 12.14, but Murphy's time is 13,12 and another record's time is 1 329. What kind of problem is this?",
+   "right": "Inconsistent format",
+   "wrong": [
+    "A duplicate record",
+    "A missing value",
+    "An outlier (anomaly)"
+   ],
+   "why": "Times should all be written the same way, like 12.14. 13,12 uses a comma and 1 329 a space with no point: the same kind of value in different formats.",
+   "hook": "Same field, same format: a comma or a space where the point should be is a format error.",
+   "keys": [
+    "in different formats"
+   ]
+  }
+ ]
+}
