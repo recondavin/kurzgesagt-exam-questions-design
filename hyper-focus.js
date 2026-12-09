@@ -353,6 +353,9 @@
         waiting = -1;
         caret(null);
         label();
+        // A page still to come takes no room (see .hf-pending in the page's styles), so it is laid out again before
+        // the page draws its picture into it.
+        items[g].classList.remove('hf-pending');
         items[g].dispatchEvent(new CustomEvent('hf-page', { bubbles: true }));
         run(g);
         return true;
