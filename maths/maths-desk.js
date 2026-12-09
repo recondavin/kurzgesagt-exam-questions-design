@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var PAGE = 'maths.html';
-  var V = 'maths-10';
+  var V = 'maths-11';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 

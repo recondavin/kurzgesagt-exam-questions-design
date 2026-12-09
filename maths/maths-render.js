@@ -107,6 +107,72 @@
     var bits = String(s).replace(/\bor\b|\band\b|;|\|/gi, ',').replace(/[a-z]\s*=/gi, '').split(',');
     return bits.map(function (b) { return b.trim(); }).filter(Boolean).map(evalNum);
   }
+  // Why a wrong answer is wrong, without giving it away (the user's list for all questions: "explain why an answer is
+  // wrong"): a sign, a power of 10 (decimal point or units), π left in or out, a square or square root, double or
+  // half, off by one, rounding; else too big or too small. CS has the same in cs/cs-mark.js.
+  function numWhy(v, want, tol) {
+    function near(x) { return Math.abs(v - x) <= Math.max(tol || 0, 1e-6 * Math.max(1, Math.abs(x))); }
+    if (want && near(-want)) return 'Right size, wrong sign.';
+    if (want) for (var k = 1; k <= 6; k++) { var f = Math.pow(10, k); if (near(want * f) || near(want / f)) return 'The digits look right, but it\'s ' + f + ' times too ' + (Math.abs(v) > Math.abs(want) ? 'big' : 'small') + ': check the decimal point or the units.'; }
+    if (want && Math.abs(want % Math.PI) > 1e-6 && (near(want * Math.PI) || near(want / Math.PI))) return Math.abs(v) > Math.abs(want) ? 'Check π: it looks like it\'s in there one time too many.' : 'Check π: it looks like it\'s been left out.';
+    if (want && Math.abs(want) !== 1 && want > 0 && v > 0 && (near(want * want) || near(Math.sqrt(want)))) return near(want * want) ? 'Yours is the answer squared: is there a square (or a square root) too many?' : 'Yours is the square root of the answer: did a square go missing?';
+    if (want && (near(want * 2) || near(want / 2))) return 'Yours is ' + (Math.abs(v) > Math.abs(want) ? 'double' : 'half') + ' the answer.';
+    if (Math.round(want) === want && Math.round(v) === v && Math.abs(v - want) === 1) return 'Off by one: check whether you count the first (or the last) one.';
+    if (Math.abs(v - want) <= 0.02 * Math.abs(want)) return 'Very close: check your rounding (round only at the end, to what the question asks).';
+    return 'Yours is too ' + (v > want ? 'big' : 'small') + '.';
+  }
+  // The terms of a polynomial in one letter (up to x⁴), when both are one: which power is off.
+  function terms(f, name) {
+    var xs = [-2, -1, 0, 1, 2], ys = xs.map(function (x) { var o = {}; o[name] = x; return f(o); });
+    if (!ys.every(isFinite)) return null;
+    var n = 5, A = xs.map(function (x, i) { return [1, x, x * x, x * x * x, x * x * x * x, ys[i]]; });
+    for (var c = 0; c < n; c++) {
+      var piv = c; for (var r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+      var tmp = A[c]; A[c] = A[piv]; A[piv] = tmp;
+      for (var r2 = 0; r2 < n; r2++) if (r2 !== c) { var m = A[r2][c] / A[c][c]; for (var k = c; k <= n; k++) A[r2][k] -= m * A[c][k]; }
+    }
+    var co = A.map(function (row, i) { return row[n] / row[i]; });
+    var ok = [0.37, 2.6, -3.1].every(function (x) { var o = {}; o[name] = x; var y = f(o), g = co.reduce(function (s, a, i) { return s + a * Math.pow(x, i); }, 0); return Math.abs(y - g) <= 1e-6 * Math.max(1, Math.abs(y)); });
+    return ok ? co : null;
+  }
+  function exprWhy(user, right, name) {
+    var xs = [-2.3, -0.7, 0.4, 1.9, 3.1], d = [], r = [], i, o;
+    for (i = 0; i < xs.length; i++) { o = {}; o[name] = xs[i]; var u = user(o), w = right(o); if (!isFinite(u) || !isFinite(w)) return ''; d.push(u - w); r.push(w ? u / w : null); }
+    if (d.every(function (v) { return Math.abs(v - d[0]) < 1e-6 * Math.max(1, Math.abs(d[0])); })) return 'Every term with ' + name + ' is right; the number on its own is off.';
+    if (r.every(function (v) { return v != null && Math.abs(v + 1) < 1e-6; })) return 'Every sign is the wrong way round.';
+    if (r.every(function (v) { return v != null && Math.abs(v - r[0]) < 1e-6 * Math.max(1, Math.abs(r[0])); })) return 'It\'s ' + (Math.abs(r[0]) > 1 ? +Math.abs(r[0]).toFixed(3) + ' times too big' : 'too small, by ' + +(1 / Math.abs(r[0])).toFixed(3) + ' times') + (r[0] < 0 ? ', with the sign flipped' : '') + '.';
+    var cu = terms(user, name), cr = terms(right, name);
+    if (cu && cr) {
+      var off = []; for (i = 0; i < 5; i++) if (Math.abs(cu[i] - cr[i]) > 1e-6 * Math.max(1, Math.abs(cr[i]))) off.push(i);
+      var nm = function (k) { return k === 0 ? 'the number on its own' : 'the ' + name + (k > 1 ? '⁰¹²³⁴'[k] : '') + ' term'; };
+      if (off.length && off.length < 3) return (off.length === 1 ? 'Only ' + nm(off[0]) + ' is wrong' : nm(off[0]) + ' and ' + nm(off[1]) + ' are wrong') + '; the rest is right.';
+    }
+    return '';
+  }
+  function lineOf(F) {
+    var c = F({ x: 0, y: 0 }), a = F({ x: 1, y: 0 }) - c, b = F({ x: 0, y: 1 }) - c;
+    var lin = [[2.5, -1.5], [-3, 4]].every(function (p) { var v = F({ x: p[0], y: p[1] }); return Math.abs(v - (a * p[0] + b * p[1] + c)) < 1e-6 * Math.max(1, Math.abs(v)); });
+    return lin ? { a: a, b: b, c: c } : null;
+  }
+  function lineWhy(U, R) {
+    var u = lineOf(U), r = lineOf(R);
+    if (!u || !r || Math.abs(r.b) < 1e-9) return '';
+    if (Math.abs(u.b) < 1e-9) return 'Yours is a straight up-and-down line (no y in it).';
+    var mu = -u.a / u.b, mr = -r.a / r.b, close = function (p, q) { return Math.abs(p - q) < 1e-6 * Math.max(1, Math.abs(q)); };
+    if (close(mu, mr)) return 'Right slope, but your line is in the wrong place: check the point you put in.';
+    if (mr && close(mu, -mr)) return 'Your slope has the wrong sign.';
+    if (mr && close(mu, -1 / mr)) return 'That\'s the slope of a line at right angles to the one you want.';
+    if (mr && close(mu, 1 / mr)) return 'Your slope is upside down: it\'s the change in y over the change in x.';
+    var cu = -u.c / u.b, cr = -r.c / r.b;
+    if (close(cu, cr)) return 'It cuts the y-axis in the right place, but the slope is wrong.';
+    return 'The slope is wrong (and so the line).';
+  }
+  // What people type that the reader below doesn't take as it is: a mixed number ("1 1/2"), a decimal comma ("2,5"),
+  // ≈ or ~ in front, and a percent for a decimal (45% for 0.45, when the answer isn't a percent itself).
+  function tidy(raw, comma) {
+    raw = raw.replace(/^[≈~]\s*|^(about|approx\.?|approximately)\s+/i, '').replace(/(^|[^\d.])(\d+)\s+(\d+)\s*\/\s*(\d+)(?![\d.])/g, '$1($2+$3/$4)')
+    return comma ? raw.replace(/(\d),(\d{1,2})(?![\d.,])/g, '$1.$2') : raw;
+  }
   function check(ans, input) {
     var raw = String(input == null ? '' : input).trim();
     if (!ans) return { error: 'no answer' };
@@ -115,18 +181,24 @@
     if (!raw) return { error: 'Type your answer first.' };
     try {
       if (ans.type === 'number') {
-        var v = evalNum(stripUnits(raw.replace(/^[a-z]+\s*=\s*/i, '')));
-        return { ok: close(v, ans.value, ans.tol), show: show };
+        var t1 = tidy(raw.replace(/^[a-z]+\s*=\s*/i, ''), true), v = evalNum(stripUnits(t1.split('=').pop()));
+        if (!close(v, ans.value, ans.tol) && /%\s*$/.test(t1) && ans.unit !== '%' && close(v / 100, ans.value, ans.tol)) v = v / 100;
+        var okN = close(v, ans.value, ans.tol);
+        return { ok: okN, show: show, note: okN ? '' : numWhy(v, ans.value, ans.tol) };
       }
       if (ans.type === 'numbers') {
-        var got = numbersIn(stripUnits(raw)), want = ans.values.slice();
-        if (got.length !== want.length) return { ok: false, show: show, note: 'There should be ' + want.length + ' answers.' };
-        var ok = got.every(function (g) { var k = want.findIndex(function (w) { return close(g, w, ans.tol); }); if (k < 0) return false; want.splice(k, 1); return true; });
-        return { ok: ok, show: show };
+        var got = numbersIn(stripUnits(tidy(raw))), want = ans.values.slice();
+        if (got.length !== want.length) return { ok: false, show: show, note: 'There should be ' + want.length + ' answers; you have ' + got.length + '.' };
+        var bad = got.filter(function (g) { var k = want.findIndex(function (w) { return close(g, w, ans.tol); }); if (k < 0) return true; want.splice(k, 1); return false; });
+        return { ok: !bad.length, show: show, note: bad.length ? (bad.length < got.length ? (got.length - bad.length) + ' of your ' + got.length + (got.length - bad.length > 1 ? ' are' : ' is') + ' right; ' + bad.join(', ') + (bad.length > 1 ? ' aren\'t' : ' isn\'t') + '.' + (bad.length === 1 && want.length === 1 ? ' ' + numWhy(bad[0], want[0], ans.tol) : '')
+          : 'None of them is right.' + (got.length === 1 ? ' ' + numWhy(got[0], want[0], ans.tol) : '')) : '' };
       }
       if (ans.type === 'point') {
-        var p = numbersIn(stripUnits(raw.replace(/[()]/g, '')));
-        return { ok: p.length === 2 && close(p[0], ans.value[0], ans.tol || 1e-6) && close(p[1], ans.value[1], ans.tol || 1e-6), show: show };
+        var p = numbersIn(stripUnits(tidy(raw).replace(/[()]/g, ''))), T = ans.tol || 1e-6;
+        var okX = p.length === 2 && close(p[0], ans.value[0], T), okY = p.length === 2 && close(p[1], ans.value[1], T);
+        var swap = p.length === 2 && close(p[0], ans.value[1], T) && close(p[1], ans.value[0], T);
+        return { ok: okX && okY, show: show, note: okX && okY ? '' : p.length !== 2 ? 'A point is two numbers: (x, y).' : swap ? 'You swapped them: a point is (x, y), across then up.'
+          : okX ? 'Your x is right; your y isn\'t. ' + numWhy(p[1], ans.value[1], T) : okY ? 'Your y is right; your x isn\'t. ' + numWhy(p[0], ans.value[0], T) : 'Neither the x nor the y is right.' };
       }
       if (ans.type === 'expr') {
         var name = (ans.var || 'x').toLowerCase(), user = compile(raw.replace(/^[a-z]+\s*[′'’]*\s*(\([a-z]\))?\s*=\s*/i, '').replace(/^dy\/dx\s*=\s*/i, '')), right = compile(ans.value);
@@ -134,7 +206,7 @@
           var o = {}; o[name] = x; var a = user(o), b = right(o);
           return isFinite(a) && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
         });
-        return { ok: same, show: show };
+        return { ok: same, show: show, note: same ? '' : exprWhy(user, right, name) };
       }
       if (ans.type === 'equation') {
         var side = function (e) { var h = e.split('='); if (h.length !== 2) throw new Error('='); var l = compile(h[0]), r = compile(h[1]); return function (v) { return l(v) - r(v); }; };
@@ -144,7 +216,7 @@
           if (Math.abs(r) < 1e-9) return Math.abs(u) < 1e-9;
           var ratio = u / r; if (k === null) k = ratio; return Math.abs(ratio - k) < 1e-6 * Math.max(1, Math.abs(k)) && Math.abs(k) > 1e-9;
         });
-        return { ok: eq, show: show };
+        return { ok: eq, show: show, note: eq ? '' : lineWhy(U, R) };
       }
     } catch (e) { return { error: 'I couldn’t read that. Type just the answer, like ' + (ans.type === 'expr' ? '6x − 4' : ans.type === 'point' ? '(2, −5)' : ans.type === 'equation' ? 'y = 2x + 1' : ans.type === 'numbers' ? '1, 3' : '12.5') + '.' }; }
     return { ok: null, show: show };

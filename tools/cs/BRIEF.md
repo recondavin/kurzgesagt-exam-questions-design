@@ -77,8 +77,20 @@ with most of its marks (its parts keep their own `chapter`). Do not touch any ot
 ## Answers (what the student types, and how it is marked)
 The site checks a typed answer against the marking scheme. Use the type that fits the part:
 - `{"type": "text", "value": "01111001", "accept": ["1111001"]}`: one exact answer (a binary or hex number, a
-  letter, a word); spaces and case don't matter; `accept` lists other forms the scheme takes.
-- `{"type": "number", "value": 4096, "tol": 0.5, "unit": "bytes"}`: a numeric answer (file sizes, counts).
+  letter, a word); spaces and case don't matter; `accept` lists other forms the scheme takes. The marker also takes,
+  without listing them: "the answer is ..." or "=" in front and a full stop after; a base after it (₂, ₁₆, "base 2");
+  binary or hex with or without leading zeros; a list with any separators and brackets ("A, C, B" = "A → C → B" =
+  "[A, C, B]"); the value's words in a short sentence with no "not" in it; a one-letter slip in a word of six or more
+  letters. So `accept` is for forms that mean the same in other words (abbreviations, other names, other right
+  answers). A value is taken as hex only if it has a digit ("4B") or a hex form is in `accept` ("FFFF16", "#FFFF").
+- `{"type": "number", "value": 4096, "tol": 0.5, "unit": "bytes"}`: a numeric answer (file sizes, counts). Taken as
+  written with units, as a sum ("2^12", "C9 = 12*16 + 9 = 201": the part after the last "="), or as a word (one to
+  twelve, sixteen, twenty).
+- A table's blank cells take True/False as T/F, a number with a trailing .0 or a leading 0, a list with any spacing or
+  brackets, and the word with something after it ("Even (2)") when no other word of that column is in it.
+- A wrong answer gets a note on why, worked out by the marker, not written in the data: the other number base, bits
+  in reverse order, which bits are wrong, items in the wrong order, a point said about the other thing compared or
+  with a "not", a point nearly made, off by one, a power of 10, bits for values. Nothing to add for it.
 - `{"type": "choice", "options": ["A", "B", "C", "D"], "value": 2}`: pick one.
 - `{"type": "keys", "need": 2, "points": [
      {"text": "The scheme's point in its words", "marks": 3, "alts": [["word1|synonym", "word2"], ["other way"]]}]}`:

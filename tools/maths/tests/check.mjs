@@ -91,5 +91,25 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
     });
   }
 }
-console.log(parts + ' parts, ' + checked + ' answers checked, ' + bad + ' problems');
+// Other ways of writing a right answer, and the notes on a wrong one (the user's list "for ALL questions").
+const FORMS = [
+  [{ type: 'number', value: 2.5, tol: 0.01 }, '2,5', true], [{ type: 'number', value: 2.5, tol: 0.01 }, '2 1/2', true],
+  [{ type: 'number', value: 0.45, tol: 0.001 }, '45%', true], [{ type: 'number', value: 27.75, tol: 0.26 }, '≈ 27.6', true],
+  [{ type: 'number', value: 50, tol: 0.5 }, 'x = 2*25 = 50', true],
+  [{ type: 'number', value: 76800, tol: 0.5 }, '-76800', false, 'wrong sign'], [{ type: 'number', value: 76800, tol: 0.5 }, '7680', false, '10 times too small'],
+  [{ type: 'number', value: 113.1, tol: 0.05 }, '36', false, 'π'], [{ type: 'number', value: 12, tol: 0 }, '13', false, 'Off by one'],
+  [{ type: 'number', value: 3.14, tol: 0.005 }, '3.2', false, 'rounding'],
+  [{ type: 'numbers', values: [0.8, 5.2], tol: 0.05 }, '0.8, -5.2', false, '1 of your 2 is right'],
+  [{ type: 'point', value: [3, 5] }, '(5, 3)', false, 'swapped'], [{ type: 'point', value: [3, 5] }, '(3, 6)', false, 'x is right'],
+  [{ type: 'expr', value: '12*x^2-6*x+1', var: 'x' }, '12x^2-6x+5', false, 'number on its own'],
+  [{ type: 'expr', value: '12*x^2-6*x+1', var: 'x' }, '12x^2+6x+1', false, 'Only the x term'],
+  [{ type: 'expr', value: '-8*t+16', var: 't' }, '8t-16', false, 'sign'],
+  [{ type: 'equation', value: 'y=3*x+4' }, 'y = 3x + 7', false, 'Right slope'], [{ type: 'equation', value: 'y=3*x+4' }, 'y = -x/3 + 4', false, 'right angles'],
+];
+FORMS.forEach(([a, input, ok, bit]) => {
+  const r = M.check(a, input);
+  if (!!r.ok !== ok) fail('checker', JSON.stringify(input) + ' should be marked ' + (ok ? 'right' : 'wrong') + (r.error ? ' (' + r.error + ')' : ''));
+  if (bit && (r.note || '').indexOf(bit) < 0) fail('checker', JSON.stringify(input) + ': the note should say "' + bit + '", not "' + (r.note || '') + '"');
+});
+console.log(parts + ' parts, ' + checked + ' answers checked, ' + FORMS.length + ' checker cases, ' + bad + ' problems');
 process.exit(bad ? 1 : 0);

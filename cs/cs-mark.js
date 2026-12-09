@@ -128,6 +128,61 @@
     return out.join(' ');
   }
 
+  // ---------- why a point was missed ----------
+  // The user's list "for ALL questions": "explain why an answer is wrong". Under each point an answer missed, what it
+  // looks like went wrong: said about the other one of the two ("You said this about analogue..."), said with a "not",
+  // or nearly made (every word group of one way of making it but one). The part's note keeps to counts, so the fix box
+  // (scheme covered) can show it too.
+  var ACR = { ram: 1, rom: 1, http: 1, https: 1, ui: 1, ui1: 1, ui2: 1, pc: 1, acc: 1, ip: 1, voip: 1, ascii: 1, agi: 1, www: 1, ssd: 1, hdd: 1, cpu: 1, ai: 1 };
+  function sideName(a, key) {
+    var alts = String((a.subjects || {})[key] || key).split('|'), n = alts[0];
+    if (alts.indexOf(key) >= 0 && key.length > n.length) n = key;
+    return n.split(' ').map(function (w) { return ACR[w] || w.length === 1 ? w.toUpperCase() : w; }).join(' ');
+  }
+  function firstWords(group) { return String(group).split('|')[0].trim(); }
+  function sideWhy(a, alt, toks, said) {
+    var gs = Array.isArray(alt) ? alt : [alt], who = null, out = null;
+    gs.forEach(function (g) {
+      if (/^@/.test(g)) { who = String(g).slice(1); return; }
+      if (out || who == null) return;
+      var phs = String(g).split('|');
+      if (phs.some(function (ph) { return phraseAt(ph, toks).some(function (i) { return about(said, i) === who && !denied(toks, i); }); })) return;
+      phs.forEach(function (ph) {
+        phraseAt(ph, toks).forEach(function (i) {
+          var k = about(said, i);
+          if (k === who && denied(toks, i)) out = out || { kind: 'not', want: who };
+          else if (k && k !== who && (!out || out.kind !== 'side')) out = { kind: 'side', said: k, want: who };
+        });
+      });
+    });
+    return out;
+  }
+  function pointWhy(a, p, toks, said, isCode, c) {
+    var alts = p.alts || [], i, w;
+    if (said) for (i = 0; i < alts.length; i++) {
+      if (!(Array.isArray(alts[i]) ? alts[i] : [alts[i]]).some(function (g) { return /^@/.test(g); }) || !altIn(alts[i], toks, null)) continue;
+      if ((w = sideWhy(a, alts[i], toks, said))) {
+        w.text = w.kind === 'side' ? 'You said this about ' + sideName(a, w.said) + ', but it\'s a point about ' + sideName(a, w.want) + '.'
+          : 'You said it with a “not”, so it doesn\'t count for ' + sideName(a, w.want) + '.';
+        return w;
+      }
+    }
+    for (i = 0; i < alts.length; i++) {
+      var gs = (Array.isArray(alts[i]) ? alts[i] : [alts[i]]).filter(function (g) { return !/^@/.test(g); });
+      if (gs.length < 2) continue;
+      var miss = gs.filter(function (g) { return isCode ? !codeAlt(g, c) : !groupIn(g, toks); });
+      if (miss.length === 1) return { kind: 'near', text: isCode ? 'Nearly: the code also needs “' + firstWords(miss[0]) + '”.' : 'Nearly made: it also needs “' + firstWords(miss[0]) + '”.' };
+    }
+    return null;
+  }
+  function keysNote(a, need, n, why, what) {
+    if (n >= need) return '';
+    var s = 'The scheme wants ' + need + ' ' + what + (need > 1 ? 's' : '') + '; you made ' + n + '.', side = why.filter(function (w) { return w && w.kind === 'side'; })[0];
+    if (side) s += ' You gave a point to ' + sideName(a, side.said) + ' that belongs to ' + sideName(a, side.want) + ': say which one each point is about.';
+    else if (why.some(function (w) { return w && w.kind === 'not'; })) s += ' One point is said with a “not”, which turns it round.';
+    else if (why.some(function (w) { return w && w.kind === 'near'; })) s += ' ' + (why.filter(function (w) { return w && w.kind === 'near'; }).length > 1 ? 'Some points are' : 'One point is') + ' nearly made: say it in full.';
+    return s;
+  }
   function keys(a, input, marks) {
     var toks = words(input), pts = a.points || [], said = a.subjects ? named(a.subjects, toks) : null;
     var hits = pts.map(function (p) { return (p.alts || []).some(function (alt) { return altIn(alt, toks, said); }); });
@@ -136,8 +191,8 @@
     // Marks for the best `need` points earned, scaled to the part's marks when they're given.
     var full = per.slice(0, need).reduce(function (s, v) { return s + v; }, 0) || need, max = marks || full;
     var got = Math.round(max * Math.min(1, earned.slice(0, need).reduce(function (s, v) { return s + v; }, 0) / full) * 10) / 10;
-    var n = hits.filter(Boolean).length;
-    return { ok: n >= need, got: got, max: max, points: hits, note: n >= need ? '' : 'The scheme wants ' + need + ' point' + (need > 1 ? 's' : '') + '; you made ' + n + '.' };
+    var n = hits.filter(Boolean).length, why = pts.map(function (p, i) { return hits[i] ? null : pointWhy(a, p, toks, said); });
+    return { ok: n >= need, got: got, max: max, points: hits, why: why.map(function (w) { return w ? w.text : ''; }), note: keysNote(a, need, n, why, 'point') };
   }
   // Code: compared with its spaces taken out, in lower case, every quote the same.
   function flat(s) { return low(s).replace(/[\u2018\u2019\u201c\u201d']/g, '"').replace(/\s+/g, ''); }
@@ -153,24 +208,163 @@
     var earned = pts.map(function (p, i) { return hits[i] ? (p.marks || 1) : 0; }).sort(function (x, y) { return y - x; });
     var full = per.slice(0, need).reduce(function (s, v) { return s + v; }, 0) || need, max = marks || full;
     var got = Math.round(max * Math.min(1, earned.slice(0, need).reduce(function (s, v) { return s + v; }, 0) / full) * 10) / 10;
-    var n = hits.filter(Boolean).length;
-    return { ok: n >= need, got: got, max: max, points: hits, note: n >= need ? '' : 'The scheme wants ' + need + ' thing' + (need > 1 ? 's' : '') + ' in the code; yours has ' + n + '.' };
+    var n = hits.filter(Boolean).length, why = pts.map(function (p, i) { return hits[i] ? null : pointWhy(a, p, [], null, true, c); });
+    return { ok: n >= need, got: got, max: max, points: hits, why: why.map(function (w) { return w ? w.text : ''; }),
+      note: n >= need ? '' : 'The scheme wants ' + need + ' thing' + (need > 1 ? 's' : '') + ' in the code; yours has ' + n + '.' + (why.some(Boolean) ? ' Some are nearly there: look at the points below.' : '') };
   }
+
+  // ---------- one-line answers: every way of writing the right one ----------
+  // (the user's list: "accept every valid answer regardless of formatting"). Before comparing: "the answer is" or "="
+  // in front, a full stop after, a base written after (₂, ₁₆, "base 2"). Then, besides the scheme's own forms: binary
+  // or hex with or without leading zeros (a tip says how many bits the exam wants), a list with any separators
+  // ("A, C, B" = "A C B" = "A → C → B" = "[A, C, B]"), the answer's words inside a short sentence ("it's a linear
+  // search") when no "not" is in it, and a one-letter slip in a long word ("Gigabite").
+  function clean(s) {
+    return String(s == null ? '' : s).trim().replace(/^(the\s+)?(answer|result)\s*(is|=|:)\s*/i, '').replace(/^[=:]\s*/, '')
+      .replace(/[.!]+$/, '').replace(/[₀-₉]+$/, '').replace(/\s*\(\s*base\s*\d+\s*\)$|\s+(in\s+)?base\s*\d+$/i, '').trim();
+  }
+  // Binary: 0s and 1s (spaces between groups); hex: no spaces, and a digit with its letters ("4B", "1F44D") or a hex
+  // form among the scheme's ("FFFF16", "#FFFF"), so "ABBA" (cups) and "A C B D A" (a route) aren't hex.
+  function baseOf(v, a) {
+    var r = String(v == null ? '' : v).trim(), s = squash(r);
+    if (/^[01\s]+$/.test(r) && s.length >= 4) return 2;
+    if (/^(0x|#|&)?[0-9a-f]+$/i.test(r) && /[a-f]/i.test(s) && (/\d/.test(s) || ((a && a.accept) || []).some(function (x) { return /^(0x|#|&)|(16|h)$/i.test(String(x).trim()); }))) return 16;
+    return 0;
+  }
+  function unzero(v) { return v.replace(/^0+(?=.)/, ''); }
+  function digitsOf(v, b) { v = squash(v).replace(b === 2 ? /^0b/ : /^[#&]/, ''); return (b === 2 ? /^[01]+$/ : /^[0-9a-f]+$/).test(v) ? v : null; }
+  function items(s) {
+    var t = low(s).replace(/[\[\]{}()]/g, ' ').trim();
+    if (!/[,→;]|->|\s/.test(t)) return null;
+    var xs = t.split(/\s*(?:,|;|→|->|\bthen\b|\band\b)\s*|\s+/).filter(Boolean);
+    return xs.length >= 2 ? xs : null;
+  }
+  function sameItems(x, y) { return !!(x && y && x.length === y.length && x.every(function (v, i) { return v === y[i]; })); }
+  function lev(x, y) {
+    var d = [], i, j;
+    for (i = 0; i <= x.length; i++) { d[i] = [i]; for (j = 1; j <= y.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1),
+      i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1] ? d[i - 2][j - 2] + 1 : 99) : j; }
+    return d[x.length][y.length];
+  }
+  function hasNot(toks) { return toks.some(function (t) { return NOT[t]; }); }
   function exact(a, input) {
-    var v = squash(input), all = [a.value].concat(a.accept || []).map(squash);
-    return all.indexOf(v) >= 0;
+    var raw = clean(input), v = squash(raw), all = [a.value].concat(a.accept || []), sq = all.map(squash), b = baseOf(a.value, a);
+    if (sq.indexOf(v) >= 0 || sq.indexOf(squash(String(input == null ? '' : input).trim().replace(/[.!]+$/, ''))) >= 0) return { ok: true };
+    if (b) {
+      var d = digitsOf(raw, b), want = squash(a.value).replace(/^[#&]/, '');
+      if (d && unzero(d) === unzero(want)) return { ok: true, tip: d.length < want.length && b === 2 ? 'In the exam, write all ' + want.length + ' bits: ' + a.value + '.' : '' };
+      return { ok: false };
+    }
+    var mine = items(raw);
+    if (mine && all.some(function (x) { return sameItems(items(x), mine); })) return { ok: true };
+    var toks = words(raw);
+    if (!hasNot(toks)) for (var i = 0; i < all.length; i++) {
+      var w = words(all[i]);
+      if (!w.length || w.join('').length < 3 || !/[a-z]/.test(w.join('')) || toks.length > w.length + 5) continue;
+      for (var s = 0; s + w.length <= toks.length; s++) if (w.every(function (x, j) { return nameHit(x, toks[s + j]); })) return { ok: true };
+    }
+    for (var k = 0; k < all.length; k++) {
+      var x = squash(all[k]);
+      if (/^[a-z]{6,}$/.test(x) && /^[a-z]+$/.test(v) && lev(v, x) <= (x.length >= 10 ? 2 : 1)) return { ok: true, tip: 'Watch the spelling: ' + all[k] + '.' };
+    }
+    return { ok: false };
+  }
+  function ordinal(n) { return n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+  var BOOL = { 'true': 1, t: 1, yes: 1, '1': 1, 'false': 0, f: 0, no: 0, '0': 0 };
+  // Why a one-line answer is wrong, without giving the answer away.
+  function textWhy(a, input) {
+    var raw = clean(input), v = squash(raw), want = squash(a.value), b = baseOf(a.value, a);
+    if (b === 2) {
+      var d = digitsOf(raw, 2), val = parseInt(want, 2);
+      if (!d) {
+        if (/^\d+$/.test(v) && parseInt(v, 10) === val) return 'That\'s the number in decimal. The question wants it in binary: only 0s and 1s.';
+        if (/^[0-9a-f]+$/.test(v) && parseInt(v, 16) === val) return 'That\'s the number in hex. The question wants it in binary: each hex digit is 4 bits.';
+        return 'Binary only uses the digits 0 and 1.';
+      }
+      var pad = function (s) { while (s.length < want.length) s = '0' + s; return s; }, mine = pad(d);
+      if (mine.split('').reverse().join('') === want || unzero(d.split('').reverse().join('')) === unzero(want)) return 'The bits are right but in reverse order: the biggest place value goes on the left.';
+      if (unzero(d).length !== unzero(want).length) return 'Yours is worth ' + parseInt(d, 2) + ' in decimal, which is too ' + (parseInt(d, 2) > val ? 'big' : 'small') + '. Check each place value.';
+      if (mine.length === want.length) {
+        var at = []; for (var i = 0; i < want.length; i++) if (mine[i] !== want[i]) at.push(ordinal(i + 1));
+        return at.length + ' bit' + (at.length > 1 ? 's are' : ' is') + ' wrong (the ' + (at.length > 3 ? at.slice(0, 3).join(', ') + '...' : at.join(' and ')) + ' from the left).';
+      }
+      return 'Yours has ' + d.length + ' bits; the answer has ' + want.length + '. Check each place value.';
+    }
+    if (b === 16) {
+      var h = digitsOf(raw, 16), hv = parseInt(want, 16);
+      if (/^[01]+$/.test(v) && v.length > 4 && parseInt(v, 2) === hv) return 'That\'s binary. Split the bits into groups of 4 from the right and write each group as one hex digit.';
+      if (/^\d+$/.test(v) && parseInt(v, 10) === hv) return 'That\'s the number in decimal. The question wants hex (0 to 9, then A to F).';
+      var groups = raw.split(/[\s,]+/).filter(Boolean);
+      if (groups.length > 1 && groups.every(function (g) { return /^\d+$/.test(g) && +g < 16; }) && groups.map(function (g) { return (+g).toString(16); }).join('') === unzero(want)) return 'In hex, 10 to 15 are written as one digit each: A to F (11 is B).';
+      if (!h) return 'Hex only uses 0 to 9 and A to F.';
+      if (unzero(h).split('').reverse().join('') === unzero(want)) return 'The digits are right but in reverse order.';
+      if (unzero(h).length === unzero(want).length) {
+        var hw = unzero(want), hh = unzero(h), n = 0; for (var j = 0; j < hw.length; j++) if (hw[j] !== hh[j]) n++;
+        return n + ' digit' + (n > 1 ? 's are' : ' is') + ' wrong.';
+      }
+      return 'Yours has ' + unzero(h).length + ' hex digits; the answer has ' + unzero(want).length + '.';
+    }
+    var tk = words(raw);
+    if (hasNot(tk) && exact(a, tk.filter(function (x) { return !NOT[x]; }).join(' ')).ok) return 'You wrote it with a “not”, which turns it round.';
+    if (want in BOOL && v in BOOL && BOOL[want] !== BOOL[v]) return 'It\'s the other one: go through the condition again with the values given.';
+    var mine2 = items(raw), best = null;
+    [a.value].concat(a.accept || []).forEach(function (x) {
+      var w = items(x); if (!w || !mine2) return;
+      var k = 0; while (k < w.length && k < mine2.length && w[k] === mine2[k]) k++;
+      if (!best || k > best.k) best = { k: k, w: w };
+    });
+    if (best && (best.w.length >= 3 || /[,→]|->/.test(a.value))) {
+      var w2 = best.w, sorted = function (x) { return x.slice().sort().join(' '); };
+      if (sorted(w2) === sorted(mine2)) return 'The right ' + (w2.length > 2 ? 'items' : 'two') + ', in the wrong order from the ' + ordinal(best.k + 1) + ' one.';
+      if (w2.length !== mine2.length) return 'The answer has ' + w2.length + ' items; yours has ' + mine2.length + '.' + (best.k ? ' The first ' + best.k + ' are right.' : '');
+      return best.k ? 'The first ' + (best.k > 1 ? best.k + ' are' : 'one is') + ' right; the ' + ordinal(best.k + 1) + ' isn\'t.' : 'It goes wrong from the first one.';
+    }
+    return '';
+  }
+  // A number as written: "16", "2^4", "2^4 = 16", "16 pieces", "three", "1,024".
+  var NUMW = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, sixteen: 16, twenty: 20 };
+  function arith(s) {
+    var i = 0;
+    function sp() { while (s[i] === ' ') i++; }
+    function atom() { sp(); if (s[i] === '(') { i++; var v = add(); sp(); i++; return v; } if (s[i] === '-') { i++; return -atom(); } var m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); }
+    function pow() { var b = atom(); sp(); if (s[i] === '^') { i++; return Math.pow(b, pow()); } return b; }
+    function mul() { var v = pow(); for (;;) { sp(); if (s[i] === '*') { i++; v *= pow(); } else if (s[i] === '/') { i++; v /= pow(); } else return v; } }
+    function add() { var v = mul(); for (;;) { sp(); if (s[i] === '+') { i++; v += mul(); } else if (s[i] === '-') { i++; v -= mul(); } else return v; } }
+    var v = add(); sp(); if (i < s.length) throw 0; return v;
+  }
+  function numberOf(input) {
+    var s = String(input == null ? '' : input).toLowerCase().split('=').pop().replace(/,(?=\d{3})/g, '').replace(/[×x]/g, '*').replace(/\*\*/g, '^').replace(/[₀-₉]/g, '').trim();
+    var w = /^[a-z]+/.exec(s); if (w && NUMW[w[0]] != null) return NUMW[w[0]];
+    var e = /^[\d\s.+\-*/^()]+/.exec(s);
+    if (e && /[+\-*/^]/.test(e[0].trim().slice(1))) { try { var v = arith(e[0].trim()); if (isFinite(v)) return v; } catch (er) { /* not a sum */ } }
+    var x = parseFloat(s.replace(/[^\d.\-eE]+/g, ' ').trim().split(/\s+/)[0]);
+    return isFinite(x) ? x : null;
   }
   function number(a, input) {
-    var s = String(input == null ? '' : input).replace(/,(?=\d{3})/g, '').replace(/[^\d.\-eE]+/g, ' ').trim().split(/\s+/)[0];
-    var x = parseFloat(s);
-    return isFinite(x) && Math.abs(x - a.value) <= (a.tol == null ? 1e-9 : a.tol) + 1e-9;
+    var x = numberOf(input);
+    return x != null && Math.abs(x - a.value) <= (a.tol == null ? 1e-9 : a.tol) + 1e-9;
+  }
+  // What a wrong number looks like it came from (the Maths desk has the same in maths-render.js).
+  function numWhy(v, want, tol, cs) {
+    function near(x) { return Math.abs(v - x) <= Math.max(tol || 0, 1e-9 * Math.max(1, Math.abs(x))); }
+    if (v == null) return 'Type it as a number.';
+    if (want && near(-want)) return 'Right size, wrong sign.';
+    if (cs && want && (near(want * 8) || near(want / 8))) return 'Check bits and bytes: 8 bits make 1 byte.';
+    if (cs && want && (near(want * 1.024) || near(want / 1.024) || near(want * 1024) || near(want / 1024))) return 'Check 1000 against 1024: a kilobyte here is 1024 bytes (or the other way round).';
+    if (want) for (var k = 1; k <= 6; k++) { var f = Math.pow(10, k); if (near(want * f) || near(want / f)) return 'The digits look right, but it\'s ' + f + ' times too ' + (Math.abs(v) > Math.abs(want) ? 'big' : 'small') + ': check the decimal point or the units.'; }
+    if (want && (near(want * 2) || near(want / 2))) return 'Yours is ' + (Math.abs(v) > Math.abs(want) ? 'double' : 'half') + ' the answer.';
+    if (Math.round(want) === want && Math.round(v) === v && Math.abs(v - want) === 1) return 'Off by one: check whether you count the first (or the last) one.';
+    if (cs && want > 2 && Math.log2(want) % 1 === 0 && v === Math.log2(want)) return 'That\'s the number of bits. The question wants how many values those bits give (2 to the power of the bits).';
+    if (cs && v > 2 && Math.log2(v) % 1 === 0 && Math.log2(v) === want) return 'That\'s how many values; the question wants how many bits.';
+    if (Math.abs(v - want) <= 0.02 * Math.abs(want)) return 'Very close: check your rounding (round only at the end).';
+    return 'Yours is too ' + (v > want ? 'big' : 'small') + '.';
   }
   function one(a, input, marks) {
     var t = a.type, m = marks || 1;
     if (t === 'keys') return keys(a, input, marks);
     if (t === 'code') return code(a, input, marks);
-    if (t === 'text') { var ok = exact(a, input); return { ok: ok, got: ok ? m : 0, max: m }; }
-    if (t === 'number') { var ok2 = number(a, input); return { ok: ok2, got: ok2 ? m : 0, max: m }; }
+    if (t === 'text') { var r = exact(a, input); return { ok: r.ok, got: r.ok ? m : 0, max: m, tip: r.tip || '', note: r.ok ? '' : textWhy(a, input) }; }
+    if (t === 'number') { var ok2 = number(a, input); return { ok: ok2, got: ok2 ? m : 0, max: m, note: ok2 ? '' : numWhy(numberOf(input), a.value, a.tol, true) }; }
     if (t === 'choice') { var ok3 = +input === a.value; return { ok: ok3, got: ok3 ? m : 0, max: m }; }
     if (t === 'fields') {
       // A field's own marks when it has them (a prompt like "Milestone:" can be worth 0); the rest share what's left.
@@ -179,17 +373,73 @@
       var each = marks ? Math.max(0, left) / Math.max(1, fs.length - set.length) : null, got = 0, max = 0, res = [];
       fs.forEach(function (f, i) {
         var fm = f.marks != null ? f.marks : each, r = one(f.answer || {}, (input || [])[i], fm || null);
-        if (fm === 0) r = { ok: r.ok, got: 0, max: 0, points: r.points };
+        if (fm === 0) r = { ok: r.ok, got: 0, max: 0, points: r.points, why: r.why, note: r.note, tip: r.tip };
         res.push(r); got += r.got || 0; max += r.max || 0;
       });
-      return { ok: res.every(function (r) { return r.ok; }), got: Math.round(got * 10) / 10, max: Math.round(max * 10) / 10, fields: res };
+      var fr = res.filter(function (r) { return r.ok; }).length;
+      return { ok: fr === res.length, got: Math.round(got * 10) / 10, max: Math.round(max * 10) / 10, fields: res,
+        note: fr === res.length ? '' : fr + ' of ' + res.length + ' boxes right.' + (res.some(function (r) { return !r.ok && r.note; }) ? ' What went wrong is under each ✗.' : '') };
     }
-    if (t === 'table') {
-      var bl = a.blank || [], cells = bl.map(function (rc, i) { return squash((input || [])[i]) === squash(a.rows[rc[0]][rc[1]]); });
-      var right = cells.filter(Boolean).length, mm = marks || bl.length;
-      return { ok: right === bl.length, got: Math.round(mm * right / Math.max(1, bl.length) * 10) / 10, max: mm, cells: cells };
-    }
+    if (t === 'table') return table(a, input, marks);
     return { ok: null, got: 0, max: m };
+  }
+  // ---------- tables ----------
+  // A cell is right as the scheme writes it, or: True/False as T/F, a number with or without a trailing .0 or leading
+  // 0, a list with any spacing or brackets, or the word with something after it ("Even (2)", "W - a win") when no other
+  // value of that column (or "not") is in it.
+  function cellText(s) { return String(s == null ? '' : s).trim().replace(/[.!]+$/, ''); }
+  function cellNum(s) { s = squash(cellText(s)); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; }
+  function column(a, c) { var out = {}; (a.rows || []).forEach(function (r) { var w = words(r[c]); if (w.length === 1) out[w[0]] = 1; }); return Object.keys(out); }
+  function cellOk(want, got, col) {
+    var w = squash(cellText(want)), g = squash(cellText(got)), bw = low(cellText(want)), bg = low(cellText(got));
+    if (!g) return false;
+    if (g === w) return true;
+    if (/^(true|false)$/.test(bw) && /^(true|false|t|f)$/.test(bg)) return BOOL[bw] === BOOL[bg];
+    var nw = cellNum(want), ng = cellNum(got);
+    if (nw != null && ng != null) return nw === ng;
+    if (sameItems(items(cellText(want)), items(cellText(got)))) return true;
+    var one = words(want), toks = words(got);
+    if (one.length === 1 && /[a-z]/.test(one[0]) && toks.length <= 6 && !hasNot(toks) && toks.indexOf(one[0]) >= 0 && /^[a-z]/.test(toks[0]) && toks[0] === one[0])
+      return !col.some(function (o) { return o !== one[0] && toks.indexOf(o) >= 0; });
+    return false;
+  }
+  function cellWhy(want, got) {
+    var bw = low(cellText(want)), bg = low(cellText(got));
+    if (bw in BOOL && bg in BOOL && /^(true|false)$/.test(bw)) return 'flip';
+    var nw = cellNum(want), ng = cellNum(got);
+    if (nw != null && ng != null) return Math.abs(nw - ng) === 1 && nw % 1 === 0 ? 'one' : nw === -ng ? 'sign' : ng > nw ? 'big' : 'small';
+    return '';
+  }
+  function table(a, input, marks) {
+    var bl = a.blank || [], got = input || [];
+    var cells = bl.map(function (rc, i) { return cellOk(a.rows[rc[0]][rc[1]], got[i], column(a, rc[1])); });
+    var why = bl.map(function (rc, i) { return cells[i] || !String(got[i] == null ? '' : got[i]).trim() ? '' : cellWhy(a.rows[rc[0]][rc[1]], got[i]); });
+    var right = cells.filter(Boolean).length, mm = marks || bl.length, note = '', isBlank = {}, groups = [], nWrong = 0;
+    bl.forEach(function (rc) { isBlank[rc[0] + ',' + rc[1]] = 1; });
+    // Which cells to look at, named the way the table names them: "A and C in Column D" (a row by its first cell, a
+    // column by its heading without the bracket), else by number.
+    function rowName(r) { var c = String((a.rows[r] || [])[0] == null ? '' : a.rows[r][0]).replace(/\$[^$]*\$/g, '').trim(); return !isBlank[r + ',0'] && /[a-z]/i.test(c) && c.length <= 14 ? c : 'row ' + (r + 1); }
+    function colName(c) { var h = a.head && a.head[c] != null ? String(a.head[c]).replace(/\(.*?\)/g, '').replace(/\$[^$]*\$/g, '').trim() : ''; return h && h.length <= 24 ? h : a.head ? 'column ' + (c + 1) : ''; }
+    function and(xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0]; }
+    bl.forEach(function (rc, i) {
+      if (cells[i]) return;
+      nWrong++;
+      var g = groups.filter(function (x) { return x.c === rc[1]; })[0];
+      if (!g) groups.push(g = { c: rc[1], rows: [] });
+      if (g.rows.indexOf(rowName(rc[0])) < 0) g.rows.push(rowName(rc[0]));
+    });
+    var wrong = groups.map(function (g) { return and(g.rows) + (colName(g.c) ? ' in ' + colName(g.c) : ''); });
+    if (right < bl.length) {
+      var miss = bl.filter(function (rc, i) { return !cells[i]; }).length, kinds = why.filter(function (w, i) { return !cells[i]; });
+      var empty = bl.filter(function (rc, i) { return !String(got[i] == null ? '' : got[i]).trim(); }).length;
+      note = right + ' of ' + bl.length + ' cells right' + (right && nWrong <= 4 ? ': check ' + wrong.join('; ') : '') + '.';
+      if (empty) note += ' ' + (empty > 1 ? empty + ' cells are' : '1 cell is') + ' empty.';
+      if (kinds.length && kinds.every(function (k) { return k === 'flip'; })) note += ' Each wrong cell is the opposite (True for False): work out the condition again for ' + (kinds.length > 1 ? 'those rows' : 'that row') + ', one part at a time.';
+      else if (kinds.length && kinds.every(function (k) { return k === 'one'; })) note += ' Each wrong cell is off by one: check where the counting starts.';
+      else if (kinds.indexOf('one') >= 0) note += ' Some are off by one.';
+    }
+    return { ok: right === bl.length, got: Math.round(mm * right / Math.max(1, bl.length) * 10) / 10, max: mm, cells: cells,
+      cellWhy: why.map(function (w) { return { flip: 'The opposite one.', one: 'Off by one.', sign: 'Wrong sign.', big: 'Too big.', small: 'Too small.' }[w] || ''; }), note: note };
   }
   // ---------- circuits ----------
   var OPS = { AND: function (a) { return a.every(Boolean) ? 1 : 0; }, OR: function (a) { return a.some(Boolean) ? 1 : 0; }, NOT: function (a) { return a[0] ? 0 : 1; },
@@ -249,6 +499,6 @@
     if (blank && answer.type !== 'choice') return { error: 'Type your answer first.' };
     return one(answer, input, marks);
   }
-  window.CsMark = { check: check, words: words, altIn: altIn, swapped: swapped };
+  window.CsMark = { check: check, words: words, altIn: altIn, swapped: swapped, numWhy: numWhy };
   if (typeof module !== 'undefined') module.exports = window.CsMark;
 })();

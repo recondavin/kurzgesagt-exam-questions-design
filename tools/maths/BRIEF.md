@@ -92,6 +92,10 @@ Do not touch any other file in the repository. Do not commit.
   — when the answer is one of a few words (increasing/decreasing, strong/weak, discrete/continuous, Yes/No...).
 - `{"type": "none", "show": "the model answer in one line"}` — explain/justify/draw/plot parts that can't be typed:
   the student compares with the model answer.
+The checker also takes a mixed number ("2 1/2"), a decimal comma ("2,5"), ≈ or "about" in front, a sum with its result
+("x = 2*25 = 50"), and 45% for 0.45; and it says why a wrong answer is wrong (sign, power of 10, π, a square, double or
+half, off by one, rounding; which of several numbers, x or y swapped; which term of an expression; the line's slope or
+place). Nothing to add to the data for either.
 Every numeric answer MUST equal the marking scheme's answer. Verify every number with Python (sympy is installed:
 differentiate, solve, evaluate volumes, probabilities with fractions.Fraction, etc.). Put your checks in
 `.../scratchpad/maths/work-chNN/check.py` and make it print OK for every part; run it before you finish.

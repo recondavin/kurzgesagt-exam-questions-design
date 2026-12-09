@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-11';
+  var V = 'cs-all-12';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -160,7 +160,7 @@
     if (a.type === 'none') return '';
     if (a.type === 'choice') body = '<div class="mx-try__choices">' + a.options.map(function (o, i) { return '<button type="button" class="mx-btn" data-mx-pick="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div>';
     else if (a.type === 'fields') body = '<div class="cs-fields">' + (a.fields || []).map(function (f, i) {
-      return '<label class="cs-field"><span class="cs-field__label">' + esc(f.label) + '</span>' + field(f.answer || {}, ' data-cs-field="' + i + '"', f.label) + '<span class="cs-field__mark" data-cs-fmark="' + i + '"></span></label>';
+      return '<label class="cs-field"><span class="cs-field__label">' + esc(f.label) + '</span>' + field(f.answer || {}, ' data-cs-field="' + i + '"', f.label) + '<span class="cs-field__mark" data-cs-fmark="' + i + '"></span><span class="cs-field__why" data-cs-fwhy="' + i + '" hidden></span></label>';
     }).join('') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
     else if (a.type === 'table') {
       var blanks = {}; (a.blank || []).forEach(function (rc, i) { blanks[rc[0] + ',' + rc[1]] = i; });
@@ -447,12 +447,13 @@
     });
     // What the marker found: the scheme's points made (or each box, each cell).
     var pts = box.querySelector('.cs-points'), html = '';
-    if (a.type === 'keys' || a.type === 'code') html = (a.points || []).map(function (pt, i) { return '<li class="' + (res.points[i] ? 'is-hit' : '') + '">' + (res.points[i] ? '✓ ' : '') + R().inline(pt.text || '') + '</li>'; }).join('');
+    // Under a point it missed, what went wrong (CsMark: said about the other one, said with a "not", nearly made).
+    if (a.type === 'keys' || a.type === 'code') html = (a.points || []).map(function (pt, i) { return '<li class="' + (res.points[i] ? 'is-hit' : '') + '">' + (res.points[i] ? '✓ ' : '') + R().inline(pt.text || '') + (!res.points[i] && res.why && res.why[i] ? '<span class="cs-why">' + esc(res.why[i]) + '</span>' : '') + '</li>'; }).join('');
     markBoxes(box, a, res);
     if (html) { pts.hidden = false; pts.innerHTML = '<p>The scheme\'s points' + ((a.need || 0) < (a.points || []).length ? ' (any ' + a.need + ')' : '') + ':</p><ul>' + html + '</ul>'; }
     say.hidden = false;
     var score = res.max ? ' <span class="cs-score">' + res.got + ' / ' + res.max + ' marks</span>' : '';
-    say.innerHTML = res.ok ? '<b class="is-right">' + (box._hints ? 'Right, with a hint!' : 'Right!') + '</b>' + score + (fixedNow ? ' <b class="is-right">✓ Fixed: you did it yourself.</b>' : '') + ' Press Next to see why, step by step.'
+    say.innerHTML = res.ok ? '<b class="is-right">' + (box._hints ? 'Right, with a hint!' : 'Right!') + '</b>' + score + (res.tip ? ' ' + esc(res.tip) : '') + (fixedNow ? ' <b class="is-right">✓ Fixed: you did it yourself.</b>' : '') + ' Press Next to see why, step by step.'
       : '<b class="is-wrong">Not quite.</b>' + score + ' ' + esc(res.note || '') + ' Press Next and follow it step by step.';
     if (window.ExamHyperFocus && window.ExamHyperFocus.follow) window.ExamHyperFocus.follow(say);
   }
@@ -462,8 +463,18 @@
     if (a.type === 'fields') (res.fields || []).forEach(function (r, i) {
       var m = box.querySelector('[data-cs-fmark="' + i + '"]');
       if (m) { m.textContent = r.ok ? '✓' : '✗'; m.className = 'cs-field__mark ' + (r.ok ? 'is-right' : 'is-wrong'); }
+      // Why a box is wrong (or a tip on a right one), under it. Only the counts for a written answer, so the fix box
+      // gives nothing of the scheme away.
+      var w = box.querySelector('[data-cs-fwhy="' + i + '"]'), say = r.ok ? r.tip : r.note;
+      if (w) { w.hidden = !say; w.textContent = say || ''; w.className = 'cs-field__why ' + (r.ok ? 'is-right' : 'is-wrong'); }
     });
-    if (a.type === 'table') (res.cells || []).forEach(function (ok, i) { var c = box.querySelector('[data-cs-cell="' + i + '"]'); if (c) { c.parentNode.classList.remove('is-right', 'is-wrong'); c.parentNode.classList.add(ok ? 'is-right' : 'is-wrong'); } });
+    if (a.type === 'table') (res.cells || []).forEach(function (ok, i) {
+      var c = box.querySelector('[data-cs-cell="' + i + '"]'), why = !ok && res.cellWhy && res.cellWhy[i];
+      if (!c) return;
+      c.parentNode.classList.remove('is-right', 'is-wrong');
+      c.parentNode.classList.add(ok ? 'is-right' : 'is-wrong');
+      if (why) { c.parentNode.setAttribute('data-cs-why', why); c.title = why; } else { c.parentNode.removeAttribute('data-cs-why'); c.removeAttribute('title'); }
+    });
   }
 
   // ---------- fix it before you move on ----------

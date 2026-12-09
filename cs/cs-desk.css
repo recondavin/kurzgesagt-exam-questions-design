@@ -8,6 +8,12 @@
 .cs-field .mx-try__in { width: 100%; box-sizing: border-box; }
 .cs-field__mark { padding-top: 12px; font: 800 18px Nunito, sans-serif; }
 .cs-field__mark.is-right { color: #A5ED6E; } .cs-field__mark.is-wrong { color: #FF9C9C; }
+/* Why a box is wrong (CsMark's note for it), under the box. */
+.cs-field__why { grid-column: 2 / -1; margin-top: -4px; color: #FFB4B4; font: 700 calc(13.5px * var(--hf-s, 1))/1.35 Nunito, system-ui, sans-serif; }
+.cs-field__why.is-right { color: #BFEA98; }
+.cs-points .cs-why { display: block; margin: 2px 0 4px; color: #FFB4B4; font-weight: 700; font-size: .92em; }
+.cs-table td.is-wrong[data-cs-why] { position: relative; }
+.cs-table td.is-wrong[data-cs-why]::after { content: attr(data-cs-why); display: block; margin-top: 2px; color: #FFB4B4; font: 700 11px/1.1 Nunito, system-ui, sans-serif; white-space: nowrap; }
 .cs-tablebox { overflow-x: auto; margin: 0 0 10px; }
 .cs-table { border-collapse: collapse; color: #F1F7FB; font: 700 calc(15px * var(--hf-s, 1)) Nunito, system-ui, sans-serif; }
 .cs-table th, .cs-table td { padding: 6px 10px; border: 2px solid #26353C; text-align: center; }

@@ -124,5 +124,43 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
     });
   }
 }
-console.log(parts + ' parts, ' + checked + ' answers checked, ' + swaps + ' comparisons swapped, ' + bad + ' problems');
+// The marker's other ways of writing a right answer, and its notes on a wrong one (the user's list "for ALL
+// questions": accept every valid answer, say why one is wrong). [answer, input, right?, a bit of the note or tip]
+const FORMS = [
+  [{ type: 'text', value: '01111001', accept: ['1111001'] }, 'The answer is 01111001.', true],
+  [{ type: 'text', value: '00111111' }, '111111', true, 'write all 8 bits'],
+  [{ type: 'text', value: '00111111' }, '0011 1111₂', true],
+  [{ type: 'text', value: '00111111' }, '63', false, 'in decimal'],
+  [{ type: 'text', value: '01111001' }, '10011110', false, 'reverse order'],
+  [{ type: 'text', value: '01111001' }, '01111011', false, '1 bit is wrong'],
+  [{ type: 'text', value: '4B', accept: ['0x4B'] }, '04b', true],
+  [{ type: 'text', value: '4B' }, '75', false, 'in decimal'],
+  [{ type: 'text', value: '4B' }, '4 11', false, 'A to F'],
+  [{ type: 'text', value: '4B' }, '1001011', false, "That's binary"],
+  [{ type: 'text', value: 'ABBA', accept: ['AAAA'] }, 'ABAB', false],
+  [{ type: 'text', value: 'A C B D A' }, 'A then C then B then D then A', true],
+  [{ type: 'text', value: 'A C B D A' }, 'A B C D A', false, 'wrong order'],
+  [{ type: 'text', value: '30, 40, 10' }, '[30,40]', false, 'has 3 items'],
+  [{ type: 'text', value: 'Linear search' }, "it's a linear search", true],
+  [{ type: 'text', value: 'Linear search' }, 'not a linear search', false, '“not”'],
+  [{ type: 'text', value: 'Boolean' }, 'Boolen', true, 'spelling'],
+  [{ type: 'text', value: '0', accept: ['False'] }, 'True', false, 'other one'],
+  [{ type: 'number', value: 16 }, '2^4', true],
+  [{ type: 'number', value: 201 }, 'C9 = 12*16 + 9 = 201', true],
+  [{ type: 'number', value: 3 }, 'three bits', true],
+  [{ type: 'number', value: 16 }, '4', false, 'number of bits'],
+  [{ type: 'number', value: 201 }, '2010', false, '10 times too big'],
+  [{ type: 'table', rows: [['1', 'Even'], ['2', 'Odd']], blank: [[0, 1], [1, 1]] }, ['Even (2)', 'odd'], true],
+  [{ type: 'table', rows: [['1', 'Even'], ['2', 'Odd']], blank: [[0, 1], [1, 1]] }, ['not odd', 'Odd'], false, 'check row 1'],
+  [{ type: 'table', rows: [['a', 'True'], ['b', 'False']], blank: [[0, 1], [1, 1]] }, ['F', 'T'], false, 'opposite'],
+  [{ type: 'table', rows: [['a', '2.5'], ['b', '7']], blank: [[0, 1], [1, 1]] }, ['2.50', '07'], true],
+  [{ type: 'keys', need: 2, subjects: { digital: 'digital', analogue: 'analog|analogue' }, points: [{ text: 'digital: discrete', alts: [['@digital', 'discrete|two']] }, { text: 'analogue: range', alts: [['@analogue', 'range|continuous']] }] },
+    'digital gives a continuous range, analogue gives only two values', false, 'belongs to'],
+];
+FORMS.forEach(([a, input, ok, bit]) => {
+  const r = CM.check(a, input);
+  if (!!r.ok !== ok) fail('marker', JSON.stringify(input) + ' should be marked ' + (ok ? 'right' : 'wrong'));
+  if (bit && ((r.note || '') + ' ' + (r.tip || '')).indexOf(bit) < 0) fail('marker', JSON.stringify(input) + ': the note should say "' + bit + '", not "' + (r.note || r.tip || '') + '"');
+});
+console.log(parts + ' parts, ' + checked + ' answers checked, ' + swaps + ' comparisons swapped, ' + FORMS.length + ' marker cases, ' + bad + ' problems');
 process.exit(bad ? 1 : 0);
