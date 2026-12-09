@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var BIO_PAGE = 'biology.html';
-  var V = 'bio-99';
+  var V = 'bio-100';
   var loaded = {}, current = null, started = false;
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
@@ -88,14 +88,17 @@
     if (guidePart !== k) { guidePart = k; if (guideHost && guideHost.box.classList.contains('is-helping')) help('idle', guideHost); }
     var v = current && current.P.parts && current.P.parts[k], img = document.querySelector('.geography-page-image');
     if (!v || !img) return;
+    current.at = k;
     if (img.getAttribute('src') !== v.img + '?v=' + V) img.src = v.img + '?v=' + V;
     document.querySelectorAll('.bio-shade').forEach(function (d) { d.classList.toggle('is-on', d.getAttribute('data-part') === String(k)); });
   }
   // The guide closed: back to the question's own page, nothing shaded.
   function rest() {
+    document.querySelectorAll('.bio-shade.is-on').forEach(function (d) { d.classList.remove('is-on'); });
+    // Back on the page of the part you were on, that part marked, the Focus button carrying on there (desk-parts.js).
+    if (current && window.DeskParts) { window.DeskParts.rest(current.at); return; }
     var img = document.querySelector('.geography-page-image');
     if (current && img && img.getAttribute('src') !== current.P.img + '?v=' + V) img.src = current.P.img + '?v=' + V;
-    document.querySelectorAll('.bio-shade.is-on').forEach(function (d) { d.classList.remove('is-on'); });
   }
   function place(node, b) {
     node.style.left = b[0] + '%';
@@ -249,7 +252,13 @@
     window.ExamHyperFocus.fit();
     addHelper();
     var start = document.querySelector('.geography-focus-start');
-    if (start) { start.setAttribute('data-hf-start', 'question-bio'); start.textContent = 'Focus on ' + P.label.replace(/^.*Question\s+/, 'Q'); }
+    if (start) { start.setAttribute('data-hf-start', 'question-bio'); start.textContent = 'Focus on ' + P.label.replace(/^.*Question\s+/, 'Q'); start.removeAttribute('aria-label'); }
+    // Each part's box on the paper lights up under the pointer and opens the walkthrough at that part.
+    if (window.DeskParts) {
+      window.DeskParts.attach({ shell: target.parentNode, parts: P.parts || [], first: P.img, ver: V, start: 'question-bio',
+        labels: (P.parts || []).map(function (v, k) { return (q.parts[k] && q.parts[k].l) || String(k + 1); }),
+        step: function (k) { return k ? 'question-bio-part-' + (k + 1) : 'question-bio-ask'; } });
+    }
     var acc = document.querySelector('.geography-page-accessible');
     if (acc) acc.innerHTML = '<h1>' + esc(P.label) + '</h1>' + (q.stem ? '<p>' + esc(q.stem) + '</p>' : '') + q.parts.map(function (p) { return '<p>' + esc(p.l + ' ' + p.q) + '</p>'; }).join('');
     window.ExamHyperFocus.use(guideSteps(ch, q));

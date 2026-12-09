@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-14';
+  var V = 'cs-all-15';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -113,6 +113,8 @@
   function rest() {
     unpaper();
     if (window.DeskRefs) window.DeskRefs.hide();
+    // Back on the page of the part you were on, that part marked, the Focus button carrying on there (desk-parts.js).
+    if (current && window.DeskParts) { window.DeskParts.rest(current.at); return; }
     var img = document.querySelector('.geography-page-image');
     if (current && img && img.getAttribute('src') !== current.P.img + '?v=' + V) img.src = current.P.img + '?v=' + V;
   }
@@ -686,7 +688,13 @@
     if (!fit.parentNode) img.parentNode.appendChild(fit);
     window.ExamHyperFocus.fit();
     var start = document.querySelector('.geography-focus-start');
-    if (start) { start.setAttribute('data-hf-start', 'question-maths'); start.textContent = 'Focus on Q' + q.q; }
+    if (start) { start.setAttribute('data-hf-start', 'question-maths'); start.textContent = 'Focus on Q' + q.q; start.removeAttribute('aria-label'); }
+    // Each part's box on the paper lights up under the pointer and opens the walkthrough at that part.
+    if (window.DeskParts) {
+      window.DeskParts.attach({ shell: target.parentNode, parts: P.parts || [], first: P.img, ver: V, start: 'question-maths',
+        labels: (P.parts || []).map(function (v, k) { return (q.parts[k] && q.parts[k].l) || 'Q' + q.q; }),
+        step: function (k) { return 'question-maths-' + k; } });
+    }
     var acc = document.querySelector('.geography-page-accessible');
     if (acc) acc.innerHTML = '<h1>' + esc(P.label) + '</h1>' + (q.stem ? '<p>' + esc(q.stem) + '</p>' : '') + q.parts.map(function (p) { return '<p>' + esc(p.l + ' ' + p.q) + '</p>'; }).join('');
     window.ExamHyperFocus.use(guideSteps(ch, q));
