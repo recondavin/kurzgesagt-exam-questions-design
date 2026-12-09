@@ -953,6 +953,9 @@
   body .hf-guide .hf-guide__step i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); transition: background .3s ease; }
   body .hf-guide .hf-guide__step i.is-done { background: #58CC02; }
   body .hf-guide .hf-guide__step i.is-current { background: #FFFFFF; }
+  /* The desks (CS, Maths, Biology) show no step markers between Back and Next; the user circled them: "get rid of this".
+     The span stays as the spacer that keeps Next on the right, and still says "Step n of m" to screen readers. */
+  body.maths-desk .hf-guide .hf-guide__step i, body.bio-desk .hf-guide .hf-guide__step i { display: none; }
   /* Next always says Next; what it opens is under it in small letters (hyper-focus.js nextWhat). */
   .hf-guide [data-hf-next] { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
   .hf-guide .hf-next__main { line-height: 1; }
