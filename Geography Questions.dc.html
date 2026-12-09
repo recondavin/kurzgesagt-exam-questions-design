@@ -7,15 +7,15 @@
 <meta name="theme-color" content="#BF7843">
 <link rel="icon" type="image/svg+xml" href="./assets/examiner/bro-icon.svg?v=1">
 <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png?v=2">
-<script src="./hyper-focus.js?v=pages-3"></script>
+<script src="./hyper-focus.js?v=pages-4"></script>
 <script src="./draw-it-diagrams.js?v=draw-2"></script>
 <script src="./mini-games-art.js?v=games-art-1"></script>
 <script src="./examiner-art.js?v=teacher-15"></script>
 <script src="./answer-mode.js?v=answer-mode-48"></script>
 <script src="./support.js"></script>
-<script src="./bio/bio-desk.js?v=bio-98"></script>
-<script src="./maths/maths-desk.js?v=maths-9"></script>
-<script src="./cs/cs-desk.js?v=cs-all-10"></script>
+<script src="./bio/bio-desk.js?v=bio-99"></script>
+<script src="./maths/maths-desk.js?v=maths-10"></script>
+<script src="./cs/cs-desk.js?v=cs-all-11"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="paper/paper.css?v=paper-3">
 </head>
@@ -951,6 +951,22 @@
   body .hf-guide .hf-guide__step i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); transition: background .3s ease; }
   body .hf-guide .hf-guide__step i.is-done { background: #58CC02; }
   body .hf-guide .hf-guide__step i.is-current { background: #FFFFFF; }
+  /* Next always says Next; what it opens is under it in small letters (hyper-focus.js nextWhat). */
+  .hf-guide [data-hf-next] { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .hf-guide .hf-next__main { line-height: 1; }
+  .hf-guide .hf-next__what { max-width: 11em; overflow: hidden; font-size: .6em; line-height: 1.1; letter-spacing: 0; white-space: nowrap; text-overflow: ellipsis; opacity: .92; }
+  /* The part's stages over the buttons (Have a go, How to do it, The answer): the one you're on lit, the ones before ticked. */
+  .hf-guide .hf-track { display: flex; flex-shrink: 0; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .hf-guide .hf-track[hidden] { display: none; }
+  .hf-guide .hf-track li { flex: 1; padding: 6px 4px 7px; border-bottom: 3px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.55); font: 700 calc(13px * var(--hf-s, 1))/1.15 'Nunito', sans-serif; text-align: center; }
+  .hf-guide .hf-track li.is-done { border-bottom-color: #58CC02; color: rgba(255,255,255,.85); }
+  .hf-guide .hf-track li.is-done::before { content: "\2713  "; color: #58CC02; }
+  .hf-guide .hf-track li.is-now { border-bottom-color: #FFFFFF; background: rgba(255,255,255,.16); color: #FFFFFF; }
+  .hf-guide .hf-track + .hf-guide__controls { margin-top: 10px; }
+  @media (max-width: 819px) {
+    .hf-guide .hf-track { gap: 4px; margin-top: 8px; }
+    .hf-guide .hf-track li { padding: 3px 2px 4px; border-bottom-width: 2px; border-radius: 7px; font-size: 11px; }
+  }
   @media (prefers-reduced-motion: reduce) { .hf-guide .hf-bullets > li.hf-reveal b { animation: none; } }
   .hf-squash { transform-box: fill-box; transform-origin: 50% 100%; animation: hf-squash 3.2s ease-in-out infinite; }
   @keyframes hf-squash { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.82); } }

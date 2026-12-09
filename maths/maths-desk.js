@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var PAGE = 'maths.html';
-  var V = 'maths-9';
+  var V = 'maths-10';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -134,10 +134,44 @@
     var lead = redo ? '<b>Your turn.</b> Work it out on paper from the start, then type your answer.'
       : again ? '<b>Do it yourself now.</b> You got this wrong before. Work it out, then type your answer.'
       : '<b>Have a go.</b> ' + (a.type === 'choice' ? 'Pick one.' : 'Type your answer.');
-    return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + '</p>' + body +
+    return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-hf-stage="Have a go" data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + (redo || !hintsOf(p).length ? '' : ' <button type="button" class="mx-hintbtn" data-mx-hint>Hint</button>') + '</p><div class="mx-hints" hidden></div>' + body +
       '<p class="mx-try__say" hidden></p></div>';
   }
   // The steps of one part: the idea (when the part needs one), then the method a step at a time.
+  // What Next opens on a part's card, under the word Next: the idea, a step, or the answer (one button that always
+  // says Next, the user's "keep navigation consistent").
+  function pageName(list, i) {
+    var first = list[0] && list[0].idea ? 1 : 0, m = list.length - first;
+    return list[i] && list[i].idea ? 'The idea' : 'Step ' + (i + 1 - first) + ' of ' + m;
+  }
+  // Hints before the walkthrough (the user: "give students a small hint before revealing the entire solution"): the
+  // idea to think about, then how to start (the first step, when there are three or more, so it isn't the answer).
+  function hintsOf(p) {
+    var out = [], st = p.steps || [];
+    if (p.hint) out.push(sayHtml(p.hint));
+    if (p.idea) out.push('<b>Key idea: ' + sayHtml(p.idea.title).replace(/[.:]\s*$/, '') + '.</b> ' + sayHtml(p.idea.text));
+    if ((st.length >= 3 || (!p.idea && st.length >= 2)) && !leaks(p, st[0].say)) out.push('<b>Start like this:</b> ' + sayHtml(st[0].say));
+    var a = p.answer || {};
+    if (!out.length && a.type === 'numbers' && (a.values || []).length) out.push('<b>What to find:</b> there ' + (a.values.length > 1 ? 'are ' + a.values.length + ' answers' : 'is one answer') + '. Write down what you know first, then the formula that links it to what you want.');
+    if (!out.length && a.type !== 'choice') out.push('<b>Where to start:</b> write down what you are given and what you want, then the formula that links them. The marks are for the working too.');
+    return out;
+  }
+  // A first step that already gives the answer (its value or what it shows) isn't a hint.
+  function leaks(p, s) {
+    var a = p.answer || {}, flat = String(s || '').toLowerCase().replace(/\s+|\$|\\/g, '');
+    return [a.show, a.value].concat(a.values || []).some(function (v) { v = String(v == null ? '' : v).toLowerCase().replace(/\s+|\$|\\/g, ''); return v.length && flat.indexOf(v) >= 0; }) || (a.type === 'choice' && flat.indexOf(String(a.options[a.value]).toLowerCase().replace(/\s+/g, '')) >= 0);
+  }
+  function hint(box) {
+    var k = +box.getAttribute('data-mx-try'), list = hintsOf(current.q.parts[k]), host = box.querySelector('.mx-hints'), btn = box.querySelector('[data-mx-hint]'), n = box._hints || 0;
+    if (!host || n >= list.length) return;
+    host.hidden = false;
+    var h = el('p', 'mx-hint', '<span class="mx-hint__n">Hint ' + (n + 1) + ' of ' + list.length + '</span> ' + list[n]);
+    host.appendChild(h);
+    box._hints = ++n;
+    if (n < list.length) btn.textContent = 'Another hint';
+    else { btn.remove(); host.appendChild(el('p', 'mx-hint__end', 'That\'s every hint. Have a go now, or press Next to see it step by step.')); }
+    follow(h);
+  }
   function stepsOf(p) {
     var list = [];
     if (p.idea) list.push({ say: '**' + p.idea.title + '.** ' + p.idea.text, math: [], vis: p.idea.vis, idea: true });
@@ -153,11 +187,11 @@
       var list = stepsOf(p), n = list.length, a = p.answer || {};
       var steps = '<ul class="hf-bullets hf-bullets--steps mx-steps">' + list.map(function (s, i) {
         var math = /\$/.test(s.say || '');
-        return '<li data-mx-step="' + i + '"' + (i ? ' data-hf-gate="Next"' : ' class="is-now"') + (math ? ' data-hf-still' : '') + '><span class="hf-bullet-dot"></span><span>' +
+        return '<li data-mx-step="' + i + '"' + (i ? ' data-hf-gate="' + pageName(list, i) + '"' : ' class="is-now"') + (math ? ' data-hf-still' : '') + '><span class="hf-bullet-dot"></span><span>' +
           (s.idea ? '' : '<b class="mx-n">' + (i + 1 - (list[0] && list[0].idea ? 1 : 0)) + '</b>') + sayHtml(s.say) + '</span></li>';
       }).join('') + '</ul>';
       var ans = a.show || (a.type === 'choice' ? a.options[a.value] : a.value != null ? String(a.value) : '');
-      var end = '<div class="mx-end" data-hf-still data-hf-gate="The answer" data-mx-end="' + k + '">' +
+      var end = '<div class="mx-end" data-hf-still data-hf-gate="The answer" data-hf-stage="The answer" data-mx-end="' + k + '">' +
         (p.marks ? '<span class="mx-end__marks">' + p.marks + ' marks</span>' : '') +
         '<p class="mx-end__ans">' + (ans ? 'Answer: ' + R().inline(ans) : 'Model answer') + '</p>' +
         (p.scheme ? '<p class="mx-end__scheme"><b>The marks go for:</b> ' + R().inline(p.scheme) + '</p>' : '') +
@@ -166,7 +200,7 @@
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
         // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
         enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); },
-        motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
+        motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, label: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
         visual: ''
       };
       // What you have to do, in one plain line (the question itself is on the paper beside it, lit up); a part
@@ -174,7 +208,7 @@
       function visual() {
         return (p.ask ? '<div class="mx-q mx-q--ask" data-hf-still>' + R().inline(p.ask) + (p.marks ? ' <span class="mx-q__marks">' + p.marks + ' marks</span>' : '') + '</div>'
           : '<div class="mx-q" data-hf-still>' + R().inline(p.q) + (p.marks ? ' <b>(' + p.marks + ')</b>' : '') + '</div>') + tryHtml(p, k) +
-          (n ? '<div class="mx-stage" data-hf-still data-hf-gate="Show me how" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
+          (n ? '<div class="mx-stage" data-hf-still data-hf-gate="' + pageName(list, 0) + '" data-hf-stage="How to do it" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
             return '<span class="mx-pace__seg' + (i ? '' : ' is-now') + '" data-mx-seg="' + i + '"></span>';
           }).join('') + '</div><div class="mx-visbox"></div><div class="mx-boardhost"></div></div>' + steps : '') + end;
       }
@@ -231,8 +265,8 @@
       b.classList.toggle('is-wrong', i === pick && i !== a.value);
     });
     say.hidden = false;
-    say.innerHTML = res.ok ? '<b class="is-right">Right!</b> ' + (res.show ? R().inline(res.show) + '. ' : '') + (fixedNow ? '<b class="is-right">✓ Fixed: you did it yourself.</b> ' : '') + 'Press Show me how to see the method the examiner wants.'
-      : '<b class="is-wrong">Not quite.</b> ' + esc(res.note || '') + ' Press Show me how and follow it step by step.';
+    say.innerHTML = res.ok ? '<b class="is-right">' + (box._hints ? 'Right, with a hint!' : 'Right!') + '</b> ' + (res.show ? R().inline(res.show) + '. ' : '') + (fixedNow ? '<b class="is-right">✓ Fixed: you did it yourself.</b> ' : '') + 'Press Next to see the method the examiner wants.'
+      : '<b class="is-wrong">Not quite.</b> ' + esc(res.note || '') + ' Press Next and follow it step by step.';
     if (window.ExamHyperFocus && window.ExamHyperFocus.follow) window.ExamHyperFocus.follow(say);
   }
 
@@ -300,7 +334,7 @@
     var box = fixBox(k), btn = document.querySelector('.hf-guide [data-hf-next]');
     if (!box) return false;
     current.nudged[k] = true;
-    if (btn) { current.nextWas = btn.textContent; btn.textContent = 'Move on anyway'; }
+    if (btn) current.nextWas = window.ExamHyperFocus.nextWhat('Move on anyway');
     box.hidden = false;
     var nudge = box.querySelector('.mx-fix__nudge') || el('p', 'mx-fix__nudge');
     nudge.textContent = 'Not so fast. Do part ' + current.q.parts[k].l + ' yourself first, or press Move on anyway.';
@@ -313,7 +347,7 @@
   }
   function unhold(k) {
     var btn = document.querySelector('.hf-guide [data-hf-next]');
-    if (current.nudged[k] && btn && current.nextWas && btn.textContent === 'Move on anyway') btn.textContent = current.nextWas;
+    if (current.nudged[k] && btn && current.nextWas != null && btn.getAttribute('data-hf-now') === 'Move on anyway') window.ExamHyperFocus.nextWhat(current.nextWas);
   }
 
   // The last part done: how it went, and the next question.
@@ -414,6 +448,8 @@
     }, true);
     document.addEventListener('click', function (e) {
       if (!current) return;
+      var hb = e.target.closest('[data-mx-hint]');
+      if (hb) hint(hb.closest('.mx-try'));
       var c = e.target.closest('[data-mx-check]');
       if (c) check(c.closest('.mx-try'));
       var pick = e.target.closest('[data-mx-pick]');

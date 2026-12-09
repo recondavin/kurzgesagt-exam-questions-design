@@ -87,7 +87,7 @@
     guide.setAttribute('role', 'dialog');
     guide.setAttribute('aria-modal', 'true');
     guide.setAttribute('aria-labelledby', 'hf-guide-title');
-    guide.innerHTML = '<p class="hf-sr" role="status" data-hf-status></p><div class="hf-guide__top"><div class="hf-guide__copy"><h3 class="hf-guide__title" id="hf-guide-title" tabindex="-1" data-hf-title></h3></div><button type="button" class="hf-guide__voice" data-hf-voice aria-pressed="true" aria-label="Narrator voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="hf-voice-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="hf-voice-mute" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="hf-guide__close" data-hf-exit aria-label="Exit hyper focus">×</button></div><p class="hf-guide__summary" data-hf-summary></p><p class="hf-guide__prose" data-hf-prose hidden></p><ul class="hf-guide__points" data-hf-points></ul><div class="hf-guide__controls"><button type="button" class="hf-guide__button hf-guide__button--ghost" data-hf-prev>Back</button><button type="button" class="hf-guide__button" data-hf-next>Next</button><span class="hf-guide__step" data-hf-count></span></div>';
+    guide.innerHTML = '<p class="hf-sr" role="status" data-hf-status></p><div class="hf-guide__top"><div class="hf-guide__copy"><h3 class="hf-guide__title" id="hf-guide-title" tabindex="-1" data-hf-title></h3></div><button type="button" class="hf-guide__voice" data-hf-voice aria-pressed="true" aria-label="Narrator voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="hf-voice-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="hf-voice-mute" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="hf-guide__close" data-hf-exit aria-label="Exit hyper focus">×</button></div><p class="hf-guide__summary" data-hf-summary></p><p class="hf-guide__prose" data-hf-prose hidden></p><ul class="hf-guide__points" data-hf-points></ul><ol class="hf-track" data-hf-track hidden></ol><div class="hf-guide__controls"><button type="button" class="hf-guide__button hf-guide__button--ghost" data-hf-prev>Back</button><button type="button" class="hf-guide__button" data-hf-next>Next</button><span class="hf-guide__step" data-hf-count></span></div>';
     var content = document.createElement('div');
     content.className = 'hf-guide__content';
     content.tabIndex = 0;
@@ -138,7 +138,10 @@
     prevButton.style.visibility = index === 0 ? 'hidden' : '';
     var nextButton = guide.querySelector('[data-hf-next]');
     var answerNext = (window.ExamAnswerMode && window.ExamAnswerMode.has(step.target)) || Boolean(group[group.length - 1].finish);
-    nextButton.textContent = index === group.length - 1 ? (answerNext ? 'Start writing' : 'Finish') : 'Next';
+    // The button always says Next (the user: the buttons "change between Next, Show me how and The answer"); a small
+    // line under it says what it opens: the next page of this part, the next part, or the end.
+    nextButton.setAttribute('data-hf-what', index === group.length - 1 ? (answerNext ? 'Start writing' : 'Finish') : group[index + 1].label || '');
+    nextWhat(nextButton.getAttribute('data-hf-what'));
     nextButton.disabled = false;
     nextButton.style.opacity = '1';
     nextButton.style.cursor = 'pointer';
@@ -150,6 +153,7 @@
       guide.querySelector('.hf-guide__content').appendChild(visual);
     }
     visual.hidden = !step.visual;
+    if (!step.visual) trackFor(null);
     if (step.visual) {
       title.textContent = step.title;
       summary.textContent = step.summary;
@@ -158,6 +162,7 @@
       prose.hidden = true;
       points.hidden = true;
       visual.innerHTML = step.visual;
+      trackFor(null);
       revealInOrder(summary, visual, step);
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         visual.querySelectorAll('svg').forEach(function (svgEl) { if (svgEl.pauseAnimations) svgEl.pauseAnimations(); });
@@ -184,6 +189,29 @@
         typePoint(pointIndex + 1);
       });
     }
+  }
+
+  // Next, and what it opens in small letters under it ("Step 2 of 3", "The answer", "Part (b)").
+  function nextWhat(what) {
+    var button = buildUI().guide.querySelector('[data-hf-next]');
+    var was = button.getAttribute('data-hf-now') || '';
+    button.setAttribute('data-hf-now', what || '');
+    button.innerHTML = '<span class="hf-next__main">Next</span>' + (what ? '<span class="hf-next__what">' + String(what).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' : '');
+    button.setAttribute('aria-label', what ? 'Next: ' + what : 'Next');
+    return was;
+  }
+  // Where you are in a part: its stages (items marked data-hf-stage: "Have a go", "How to do it", "The answer") in a row
+  // over the buttons, the one you're on lit and the ones before it ticked. at: the page just opened (null: the start).
+  function trackFor(at) {
+    var guide = buildUI().guide, track = guide.querySelector('[data-hf-track]'), visual = guide.querySelector('.hf-guide__visual');
+    var marks = visual && !visual.hidden ? Array.prototype.slice.call(visual.querySelectorAll('[data-hf-stage]')) : [];
+    if (!at) { if (marks.length) track.innerHTML = marks.map(function (m, i) { return '<li data-hf-track-i="' + i + '">' + m.getAttribute('data-hf-stage').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join(''); }
+    // One stage alone (a part that is only its quick check) needs no row.
+    track.hidden = marks.length < 2;
+    if (marks.length < 2) { track.innerHTML = ''; return; }
+    var now = 0;
+    if (at) marks.forEach(function (m, i) { if (m === at || m.contains(at) || (m.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING)) now = i; });
+    track.querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('is-done', i < now); li.classList.toggle('is-now', i === now); });
   }
 
   function setNextEnabled(enabled) {
@@ -330,11 +358,11 @@
     // Pages: an item marked data-hf-gate waits for Next before it types (Next is labelled with the gate's text), and
     // gets an 'hf-page' event when it opens, so the page can show it in place of what came before. Next pressed
     // while the page is still typing opens the next page at once.
-    var gates = [], passed = {}, waiting = -1, nextButton = ui.guide.querySelector('[data-hf-next]'), baseLabel = nextButton.textContent;
+    var gates = [], passed = {}, waiting = -1, nextButton = ui.guide.querySelector('[data-hf-next]'), baseWhat = nextButton.getAttribute('data-hf-what') || '';
     items.forEach(function (item, k) { if (k > 1 && item.hasAttribute('data-hf-gate')) gates.push(k); });
     function label() {
-      var g = gates.filter(function (k) { return !passed[k]; })[0];
-      nextButton.textContent = g === undefined ? baseLabel : items[g].getAttribute('data-hf-gate') || 'Next';
+      var g = gates.filter(function (k) { return !passed[k]; })[0], what = g === undefined ? baseWhat : items[g].getAttribute('data-hf-gate');
+      nextWhat(what === 'Next' ? '' : what);
     }
     if (gates.length) {
       pace = { forward: function () {
@@ -356,6 +384,7 @@
         // A page still to come takes no room (see .hf-pending in the page's styles), so it is laid out again before
         // the page draws its picture into it.
         items[g].classList.remove('hf-pending');
+        trackFor(items[g]);
         items[g].dispatchEvent(new CustomEvent('hf-page', { bubbles: true }));
         run(g);
         return true;
@@ -937,6 +966,6 @@
     installEvents();
     buildUI();
     fitSceneToViewport();
-    window.ExamHyperFocus = { follow: follow, start: startTour, focus: focus, next: function () { move(1); }, previous: function () { move(-1); }, exit: exit, pictures: pictures, use: use, fit: fitSceneToViewport };
+    window.ExamHyperFocus = { nextWhat: nextWhat, follow: follow, start: startTour, focus: focus, next: function () { move(1); }, previous: function () { move(-1); }, exit: exit, pictures: pictures, use: use, fit: fitSceneToViewport };
   };
 })();

@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-10';
+  var V = 'cs-all-11';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -174,7 +174,7 @@
       a.type === 'code' ? 'Write the code you would add or change.' : 'Type your answer.';
     lead = redo ? '<b>Your turn.</b> ' + (a.type === 'keys' ? 'Write the whole answer again from memory.' : a.type === 'code' ? 'Write the code again from memory.' : a.type === 'circuit' ? 'Build the circuit again from memory.' : 'Work it out from the start. ' + lead)
       : again ? '<b>Do it yourself now.</b> You didn\'t get full marks before. ' + lead : '<b>Have a go.</b> ' + lead;
-    return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + '</p>' + body +
+    return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-hf-stage="Have a go" data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + (redo || !hintsOf(p).length ? '' : ' <button type="button" class="mx-hintbtn" data-mx-hint>Hint</button>') + '</p><div class="mx-hints" hidden></div>' + body +
       '<div class="cs-points" hidden></div><p class="mx-try__say" hidden></p></div>';
   }
   // ---------- the circuit builder (answer type 'circuit') ----------
@@ -276,6 +276,58 @@
     circDraw(c);
   }
   // The steps of one part: the idea (when the part needs one), then the method a step at a time.
+  // What Next opens on a part's card, under the word Next: the idea, a step, or the answer (one button that always
+  // says Next, the user's "keep navigation consistent").
+  function pageName(list, i) {
+    var first = list[0] && list[0].idea ? 1 : 0, m = list.length - first;
+    return list[i] && list[i].idea ? 'The idea' : 'Step ' + (i + 1 - first) + ' of ' + m;
+  }
+  // Hints before the walkthrough (the user: "give students a small hint before revealing the entire solution"): the
+  // idea to think about, then how to start (the first step, when there are three or more, so it isn't the answer).
+  function hintsOf(p) {
+    var out = [], st = p.steps || [];
+    if (p.hint) out.push(sayHtml(p.hint));
+    if (p.idea) out.push('<b>Key idea: ' + sayHtml(p.idea.title).replace(/[.:]\s*$/, '') + '.</b> ' + sayHtml(p.idea.text));
+    if ((st.length >= 3 || (!p.idea && st.length >= 2)) && !leaks(p, st[0].say)) out.push('<b>Start like this:</b> ' + sayHtml(st[0].say));
+    if (out.length < 2) { var w = marksWant(p); if (w) out.push('<b>What the marks want:</b> ' + w); }
+    return out;
+  }
+  // A first step that already gives part of the answer isn't a hint: it would earn marks if typed in as the answer
+  // (cs-mark.js), or it names a value the answer is.
+  function leaks(p, s) {
+    var a = p.answer || {}, M = window.CsMark, flat = String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+    function has(v) { v = String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); return v && (' ' + flat + ' ').indexOf(' ' + v + ' ') >= 0; }
+    try {
+      if (a.type === 'keys' || a.type === 'code') return M.check(a, s).got > 0;
+      if (a.type === 'fields') return (a.fields || []).some(function (f) { var x = f.answer || {}; return x.type === 'keys' || x.type === 'code' ? M.check(x, s).got > 0 : has(x.value) || (x.accept || []).some(has); });
+      if (a.type === 'table') return (a.blank || []).some(function (rc) { return has(a.rows[rc[0]][rc[1]]); });
+      if (a.type === 'choice') return has(a.options[a.value]);
+      if (a.type === 'text' || a.type === 'number') return has(a.value) || (a.accept || []).some(has);
+    } catch (e) { return true; }
+    return false;
+  }
+  // What the scheme gives the marks for, without saying what the points are: how many, and for a comparison, that
+  // each one is said about the right thing.
+  function marksWant(p) {
+    var a = p.answer || {}, m = p.marks ? p.marks + ' marks for ' : '';
+    function keysWant(x) { var n = x.need || (x.points || []).length; return n ? n + ' separate point' + (n > 1 ? 's' : '') : ''; }
+    if (a.type === 'keys' && keysWant(a)) return m + keysWant(a) + '.' + (a.subjects ? ' Name the thing each point is about, so it is clear which one does what.' : '');
+    if (a.type === 'fields' && (a.fields || []).length) return 'one answer in each of the ' + a.fields.length + ' boxes' + (p.marks ? ', ' + p.marks + ' marks in all' : '') + '. Keep each one to what its label asks.';
+    if (a.type === 'code') return m + keysWant(a).replace('point', 'thing') + ' in the code. Write only the lines asked for.';
+    if (a.type === 'table') return m + 'filling in the ' + (a.blank || []).length + ' blank cells. Work them out one row at a time.';
+    return '';
+  }
+  function hint(box) {
+    var k = +box.getAttribute('data-mx-try'), list = hintsOf(current.q.parts[k]), host = box.querySelector('.mx-hints'), btn = box.querySelector('[data-mx-hint]'), n = box._hints || 0;
+    if (!host || n >= list.length) return;
+    host.hidden = false;
+    var h = el('p', 'mx-hint', '<span class="mx-hint__n">Hint ' + (n + 1) + ' of ' + list.length + '</span> ' + list[n]);
+    host.appendChild(h);
+    box._hints = ++n;
+    if (n < list.length) btn.textContent = 'Another hint';
+    else { btn.remove(); host.appendChild(el('p', 'mx-hint__end', 'That\'s every hint. Have a go now, or press Next to see it step by step.')); }
+    follow(h);
+  }
   function stepsOf(p) {
     var list = [];
     if (p.idea) list.push({ say: '**' + p.idea.title + '.** ' + p.idea.text, math: [], vis: p.idea.vis, idea: true });
@@ -291,13 +343,13 @@
       var list = stepsOf(p), n = list.length, a = p.answer || {};
       var steps = '<ul class="hf-bullets hf-bullets--steps mx-steps">' + list.map(function (s, i) {
         var math = /\$/.test(s.say || '');
-        return '<li data-mx-step="' + i + '"' + (i ? ' data-hf-gate="Next"' : ' class="is-now"') + (math ? ' data-hf-still' : '') + '><span class="hf-bullet-dot"></span><span>' +
+        return '<li data-mx-step="' + i + '"' + (i ? ' data-hf-gate="' + pageName(list, i) + '"' : ' class="is-now"') + (math ? ' data-hf-still' : '') + '><span class="hf-bullet-dot"></span><span>' +
           (s.idea ? '' : '<b class="mx-n">' + (i + 1 - (list[0] && list[0].idea ? 1 : 0)) + '</b>') + sayHtml(s.say) + '</span></li>';
       }).join('') + '</ul>';
       var ans = p.model || a.show || (a.type === 'choice' ? a.options[a.value] : a.value != null ? String(a.value) : '');
       // The sample paper has no marking scheme: its points follow the real schemes, and it says so.
       var schemeHead = q.official === false ? '<b>The marks would go for</b> (the sample paper has no official scheme; these follow the real ones):' : '<b>The marks go for:</b>';
-      var end = '<div class="mx-end" data-hf-still data-hf-gate="The answer" data-mx-end="' + k + '">' +
+      var end = '<div class="mx-end" data-hf-still data-hf-gate="The answer" data-hf-stage="The answer" data-mx-end="' + k + '">' +
         (p.marks ? '<span class="mx-end__marks">' + p.marks + ' marks</span>' : '') +
         (a.type === 'code' && ans ? '<div class="mx-end__ans cs-end__code"><span class="cs-end__label">A full-marks answer</span>' + codeHtml(ans) + '</div>'
           : '<p class="mx-end__ans">' + (ans ? '<span class="cs-end__label">A full-marks answer</span>' + R().inline(ans) : 'Model answer') + '</p>') +
@@ -307,7 +359,7 @@
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
         // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
         enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); },
-        motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
+        motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, label: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
         visual: ''
       };
       // What you have to do, in one plain line (the question itself is on the paper beside it, lit up); a part
@@ -315,7 +367,7 @@
       function visual() {
         return (p.ask ? '<div class="mx-q mx-q--ask" data-hf-still>' + R().inline(p.ask) + (p.marks ? ' <span class="mx-q__marks">' + p.marks + ' marks</span>' : '') + '</div>'
           : '<div class="mx-q" data-hf-still>' + R().inline(p.q) + (p.marks ? ' <b>(' + p.marks + ')</b>' : '') + '</div>') + programHtml(parts, k) + tryHtml(p, k) +
-          (n ? '<div class="mx-stage" data-hf-still data-hf-gate="Show me how" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
+          (n ? '<div class="mx-stage" data-hf-still data-hf-gate="' + pageName(list, 0) + '" data-hf-stage="How to do it" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
             return '<span class="mx-pace__seg' + (i ? '' : ' is-now') + '" data-mx-seg="' + i + '"></span>';
           }).join('') + '</div><div class="mx-visbox"></div><div class="mx-boardhost"></div></div>' + steps : '') + end;
       }
@@ -400,8 +452,8 @@
     if (html) { pts.hidden = false; pts.innerHTML = '<p>The scheme\'s points' + ((a.need || 0) < (a.points || []).length ? ' (any ' + a.need + ')' : '') + ':</p><ul>' + html + '</ul>'; }
     say.hidden = false;
     var score = res.max ? ' <span class="cs-score">' + res.got + ' / ' + res.max + ' marks</span>' : '';
-    say.innerHTML = res.ok ? '<b class="is-right">Right!</b>' + score + (fixedNow ? ' <b class="is-right">✓ Fixed: you did it yourself.</b>' : '') + ' Press Show me how to see why.'
-      : '<b class="is-wrong">Not quite.</b>' + score + ' ' + esc(res.note || '') + ' Press Show me how and follow it step by step.';
+    say.innerHTML = res.ok ? '<b class="is-right">' + (box._hints ? 'Right, with a hint!' : 'Right!') + '</b>' + score + (fixedNow ? ' <b class="is-right">✓ Fixed: you did it yourself.</b>' : '') + ' Press Next to see why, step by step.'
+      : '<b class="is-wrong">Not quite.</b>' + score + ' ' + esc(res.note || '') + ' Press Next and follow it step by step.';
     if (window.ExamHyperFocus && window.ExamHyperFocus.follow) window.ExamHyperFocus.follow(say);
   }
 
@@ -479,7 +531,7 @@
     var box = fixBox(k), btn = document.querySelector('.hf-guide [data-hf-next]');
     if (!box) return false;
     current.nudged[k] = true;
-    if (btn) { current.nextWas = btn.textContent; btn.textContent = 'Move on anyway'; }
+    if (btn) current.nextWas = window.ExamHyperFocus.nextWhat('Move on anyway');
     box.hidden = false;
     var nudge = box.querySelector('.mx-fix__nudge') || el('p', 'mx-fix__nudge');
     nudge.textContent = 'Not so fast. Do part ' + current.q.parts[k].l + ' yourself first, or press Move on anyway.';
@@ -492,7 +544,7 @@
   }
   function unhold(k) {
     var btn = document.querySelector('.hf-guide [data-hf-next]');
-    if (current.nudged[k] && btn && current.nextWas && btn.textContent === 'Move on anyway') btn.textContent = current.nextWas;
+    if (current.nudged[k] && btn && current.nextWas != null && btn.getAttribute('data-hf-now') === 'Move on anyway') window.ExamHyperFocus.nextWhat(current.nextWas);
   }
 
   // The last part done: how it went, and the next question.
@@ -593,6 +645,8 @@
     }, true);
     document.addEventListener('click', function (e) {
       if (!current) return;
+      var hb = e.target.closest('[data-mx-hint]');
+      if (hb) hint(hb.closest('.mx-try'));
       var c = e.target.closest('[data-mx-check]');
       if (c) check(c.closest('.mx-try'));
       var pick = e.target.closest('[data-mx-pick]');

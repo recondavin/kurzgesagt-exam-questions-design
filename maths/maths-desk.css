@@ -24,6 +24,14 @@ body.maths-desk .hf-guide .katex .delimsizing.size4:not(#hf-weight), body.maths-
 body.maths-desk .hf-guide .mx-svg text { font-family: Nunito, system-ui, sans-serif !important; }
 body.maths-desk .hf-guide .mx-try__lead { margin: 0 0 8px; color: #C9D6DD; font-size: calc(16px * var(--hf-s, 1)); }
 body.maths-desk .hf-guide .mx-try__lead b { color: #FFC800; }
+/* Hints before the walkthrough: a small button on the "Have a go" line, each hint under it, one at a time. */
+body.maths-desk .hf-guide .mx-hintbtn { margin-left: 6px; padding: 3px 12px 4px; border: 2px solid #FFC800; border-radius: 999px; background: transparent; color: #FFC800; cursor: pointer; font: 800 calc(14px * var(--hf-s, 1))/1.2 Nunito, sans-serif; vertical-align: 1px; }
+body.maths-desk .hf-guide .mx-hintbtn:hover { background: rgba(255, 200, 0, .14); }
+body.maths-desk .hf-guide .mx-hints { margin: 0 0 10px; }
+body.maths-desk .hf-guide .mx-hint { margin: 0 0 8px; padding: 9px 12px; border-left: 4px solid #FFC800; border-radius: 0 10px 10px 0; background: rgba(255, 200, 0, .08); color: #F1F7FB; font: 600 calc(15px * var(--hf-s, 1))/1.4 Nunito, sans-serif; }
+body.maths-desk .hf-guide .mx-hint b { color: #FFC800; }
+body.maths-desk .hf-guide .mx-hint__n { display: block; margin-bottom: 2px; color: #FFC800; font-size: .8em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+body.maths-desk .hf-guide .mx-hint__end { margin: 0 0 6px; color: #9FB2BD; font: 600 calc(14px * var(--hf-s, 1))/1.35 Nunito, sans-serif; }
 .mx-part-focus[data-hf-target] { pointer-events: none; }
 @media (max-width: 819px) {
   body.maths-desk .hf-guide { background: #050505; border-radius: 18px 18px 0 0; }

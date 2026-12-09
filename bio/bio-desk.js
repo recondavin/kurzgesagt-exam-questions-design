@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var BIO_PAGE = 'biology.html';
-  var V = 'bio-98';
+  var V = 'bio-99';
   var loaded = {}, current = null, started = false;
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
@@ -179,11 +179,11 @@
       }).join('') + (check ? '<button type="button" class="bio-pace__check" data-bio-seg="' + n + '" aria-label="Quick check">?</button>' : '') + '</div>';
       var step = {
         id: s.id, target: 'question-bio', focus: parts && parts[k] ? 'question-bio-p' + k : null, enter: function () { part(k); },
-        motion: '.geography-page-shell', kicker: '', title: s.title, summary: s.summary, summaryStill: true, spotlight: true, voice: s.voice, prose: '', points: [],
-        visual: bar + (s.pic ? ring(s.pic.base, s.pic.hi) : '') + '<ul class="hf-bullets hf-bullets--steps bio-facts">' + s.bullets.map(function (b, i) {
-          return '<li data-bio-page="' + i + '"' + (i ? ' data-hf-gate="Next"' : ' class="is-now"') + '><span class="hf-bullet-dot"></span><span><b>' + esc(b.b) + ':</b> ' +
+        motion: '.geography-page-shell', kicker: '', title: s.title, summary: s.summary, label: s.title, summaryStill: true, spotlight: true, voice: s.voice, prose: '', points: [],
+        visual: bar + (s.pic ? ring(s.pic.base, s.pic.hi) : '') + '<ul class="hf-bullets hf-bullets--steps bio-facts" data-hf-stage="Learn it">' + s.bullets.map(function (b, i) {
+          return '<li data-bio-page="' + i + '"' + (i ? ' data-hf-gate="Page ' + (i + 1) + ' of ' + n + '"' : ' class="is-now"') + '><span class="hf-bullet-dot"></span><span><b>' + esc(b.b) + ':</b> ' +
             esc(b.t) + '</span></li>';
-        }).join('') + '</ul>' + (check ? '<div class="bio-check-page' + (n ? '"' : ' is-now"') + ' data-hf-still data-bio-page="' + n + '"' + (n ? ' data-hf-gate="Quick check"' : '') + '>' +
+        }).join('') + '</ul>' + (check ? '<div class="bio-check-page' + (n ? '"' : ' is-now"') + ' data-hf-still data-hf-stage="Quick check" data-bio-page="' + n + '"' + (n ? ' data-hf-gate="Quick check"' : '') + '>' +
           checkHtml(check, k) + '</div>' : '')
       };
       if (k === list.length - 1) step.finish = function (rect, exit) { exit(); write(); };
