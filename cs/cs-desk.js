@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-12';
+  var V = 'cs-all-13';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -111,6 +111,7 @@
     if (img.getAttribute('src') !== v.img + '?v=' + V) img.src = v.img + '?v=' + V;
   }
   function rest() {
+    unpaper();
     var img = document.querySelector('.geography-page-image');
     if (current && img && img.getAttribute('src') !== current.P.img + '?v=' + V) img.src = current.P.img + '?v=' + V;
   }
@@ -123,6 +124,77 @@
       place(f, v.box);
       shell.appendChild(f);
     });
+  }
+
+  // ---------- typing into the table on the paper ----------
+  // The user's list "for ALL questions": "make tables interactive: fill in the actual table". A table part whose
+  // blank cells were found on its page (CsPapers parts[k].cells, from tools/cs/table_cells.py) gets a typing box over
+  // each printed blank, inside the part's spotlight (the veils leave it open to clicks). They and the card's cells are
+  // one answer: what's typed in either shows in the other, and Check marks both (right green, wrong red with why).
+  // The card's copy of the table folds away (a button opens it), so on a phone the card has room for Check and the
+  // feedback. A box's letters are 16px scaled to the cell, so a phone doesn't zoom in when one is tapped.
+  function onPaper(k) {
+    var v = current && current.P.parts && current.P.parts[k], p = current && current.q.parts[k];
+    return Boolean(v && v.cells && v.cells.length && p && p.answer && p.answer.type === 'table');
+  }
+  // The walkthrough makes the whole paper inert (its card is a modal), so the boxes can't be on it: an empty slot
+  // marks each blank on the paper, and its box sits in a layer over the page that follows the slot every frame
+  // (through the camera's moves and zoom), between the veils and the card, and out of the way under the card.
+  function paperCells(k) {
+    unpaper();
+    var host = document.querySelector('.geography-focus-target:not(.geography-focus-target--3b)');
+    if (!onPaper(k) || !host) return;
+    var cells = current.P.parts[k].cells, layer = el('div', 'cs-player');
+    layer.setAttribute('data-cs-player', k);
+    cells.forEach(function (b, i) {
+      var s = el('div', 'cs-pslot');
+      place(s, b);
+      s.setAttribute('data-cs-pslot', i);
+      host.parentNode.appendChild(s);
+      var w = el('div', 'cs-pcell');
+      w.innerHTML = '<input type="text" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" data-cs-pcell="' + i + '" aria-label="Blank cell ' + (i + 1) + ' of ' + cells.length + ' in the table on the paper">';
+      layer.appendChild(w);
+    });
+    document.body.appendChild(layer);
+    (function follow() {
+      if (!layer.isConnected) return;
+      var guide = document.querySelector('.hf-guide'), g = guide && guide.getBoundingClientRect(), pg = document.querySelector('.geography-page-image');
+      // no bigger than the paper's own print (its body text is about 2% of the page's width)
+      var most = pg ? pg.getBoundingClientRect().width * 0.024 : 99;
+      layer.querySelectorAll('.cs-pcell').forEach(function (w, i) {
+        var slot = document.querySelector('[data-cs-pslot="' + i + '"]'), r = slot && slot.getBoundingClientRect();
+        if (!r || !r.width) { w.style.visibility = 'hidden'; return; }
+        var key = [r.left, r.top, r.width, r.height].map(function (v) { return Math.round(v * 2) / 2; }).join(',');
+        var under = g && g.width && r.bottom > g.top + 2 && r.top < g.bottom && r.right > g.left && r.left < g.right;
+        w.style.visibility = under || document.body.classList.contains('hf-camera-moving') ? 'hidden' : '';
+        if (w._at === key) return;
+        w._at = key;
+        var sc = Math.max(0.2, Math.min(r.height * 0.5, r.width * 0.5, most) / 16), inp = w.firstChild;
+        w.style.cssText += ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+        inp.style.width = (r.width / sc) + 'px';
+        inp.style.height = (r.height / sc) + 'px';
+        inp.style.transform = 'scale(' + sc + ')';
+      });
+      (window.requestAnimationFrame || setTimeout)(follow, 16);
+    })();
+  }
+  function unpaper() {
+    document.querySelectorAll('.cs-player, .cs-pslot').forEach(function (n) { n.remove(); });
+  }
+  // The card box the paper feeds: the do-it-again box while it's open, else the "Have a go" box.
+  function cellBox(k) {
+    var r = document.querySelector('.hf-guide [data-mx-redo="' + k + '"]');
+    return r && r.offsetParent ? r : document.querySelector('.hf-guide [data-mx-try="' + k + '"]');
+  }
+  function paperMark(i, ok, why) {
+    var c = document.querySelector('[data-cs-pcell="' + i + '"]');
+    if (!c) return;
+    c.parentNode.classList.remove('is-right', 'is-wrong');
+    if (ok != null) c.parentNode.classList.add(ok ? 'is-right' : 'is-wrong');
+    if (why) { c.parentNode.setAttribute('data-cs-why', why); c.title = why; } else { c.parentNode.removeAttribute('data-cs-why'); c.removeAttribute('title'); }
+  }
+  function paperClear() {
+    document.querySelectorAll('[data-cs-pcell]').forEach(function (c) { c.value = ''; paperMark(+c.getAttribute('data-cs-pcell'), null, ''); });
   }
 
   // The answer box for one part: one value, an explanation, one box per printed prompt, a table's blank cells, or
@@ -164,13 +236,15 @@
     }).join('') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
     else if (a.type === 'table') {
       var blanks = {}; (a.blank || []).forEach(function (rc, i) { blanks[rc[0] + ',' + rc[1]] = i; });
-      body = '<div class="cs-tablebox"><table class="cs-table">' + (a.head ? '<thead><tr>' + a.head.map(function (h) { return '<th>' + R().inline(h) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' +
+      var folded = onPaper(k);
+      body = (folded ? '<p class="cs-onpaper">The table is on the paper above: tap a blank cell there and type. <button type="button" class="mx-hintbtn" data-cs-tabletoggle aria-expanded="false">Type here instead</button></p>' : '') +
+        '<div class="cs-tablebox"' + (folded ? ' hidden' : '') + '><table class="cs-table">' + (a.head ? '<thead><tr>' + a.head.map(function (h) { return '<th>' + R().inline(h) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' +
         (a.rows || []).map(function (r, ri) { return '<tr>' + r.map(function (c, ci) { var b = blanks[ri + ',' + ci]; return b == null ? '<td>' + R().inline(String(c)) + '</td>' : '<td class="is-blank"><input class="cs-cell" type="text" autocomplete="off" spellcheck="false" data-cs-cell="' + b + '" aria-label="Row ' + (ri + 1) + ', column ' + (ci + 1) + '"></td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table></div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
     } else if (a.type === 'circuit') body = circHtml(a);
     else if (a.type === 'keys' || a.type === 'code') body = '<div class="cs-long">' + field(a, '', a.type === 'code' ? 'Your code' : 'Your answer') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
     else body = '<div class="mx-try__row">' + field(a, '', 'Your answer') + '<button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
-    var lead = a.type === 'circuit' ? 'Build the circuit: add gates, then pick what goes into each one.' : a.type === 'choice' ? 'Pick one.' : a.type === 'table' ? 'Fill in the blank cells.' : a.type === 'fields' ? 'Fill in each box.' : a.type === 'keys' ? 'Write it as you would in the exam.' :
+    var lead = a.type === 'circuit' ? 'Build the circuit: add gates, then pick what goes into each one.' : a.type === 'choice' ? 'Pick one.' : a.type === 'table' ? (onPaper(k) ? 'Fill in the table.' : 'Fill in the blank cells.') : a.type === 'fields' ? 'Fill in each box.' : a.type === 'keys' ? 'Write it as you would in the exam.' :
       a.type === 'code' ? 'Write the code you would add or change.' : 'Type your answer.';
     lead = redo ? '<b>Your turn.</b> ' + (a.type === 'keys' ? 'Write the whole answer again from memory.' : a.type === 'code' ? 'Write the code again from memory.' : a.type === 'circuit' ? 'Build the circuit again from memory.' : 'Work it out from the start. ' + lead)
       : again ? '<b>Do it yourself now.</b> You didn\'t get full marks before. ' + lead : '<b>Have a go.</b> ' + lead;
@@ -358,7 +432,7 @@
       var step = {
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
         // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
-        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); },
+        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); paperCells(k); },
         motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, label: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
         visual: ''
       };
@@ -474,6 +548,7 @@
       c.parentNode.classList.remove('is-right', 'is-wrong');
       c.parentNode.classList.add(ok ? 'is-right' : 'is-wrong');
       if (why) { c.parentNode.setAttribute('data-cs-why', why); c.title = why; } else { c.parentNode.removeAttribute('data-cs-why'); c.removeAttribute('title'); }
+      if (onPaper(current.at) && cellBox(current.at) === box) paperMark(i, ok, why);
     });
   }
 
@@ -506,6 +581,7 @@
     box.hidden = false;
     box.classList.remove('is-nudged');
     box.innerHTML = tryHtml(current.q.parts[k], k, true);
+    if (onPaper(k)) paperClear();
     var content = card.closest('.hf-guide__content');
     if (content) content.scrollTop = 0;
     var first = box.querySelector('input, textarea');
@@ -684,6 +760,40 @@
     new MutationObserver(function () {
       document.querySelectorAll('.hf-guide [data-cs-circ]:not([data-circ-ready])').forEach(circSetup);
     }).observe(document.body, { childList: true, subtree: true });
+    // The table on the paper and the card's table are one answer (paperCells).
+    document.addEventListener('input', function (e) {
+      if (!current || !e.target.getAttribute) return;
+      var i = e.target.getAttribute('data-cs-pcell'), box;
+      if (i != null) {
+        box = cellBox(current.at);
+        var c = box && box.querySelector('[data-cs-cell="' + i + '"]');
+        if (c) c.value = e.target.value;
+        return;
+      }
+      var j = e.target.getAttribute('data-cs-cell');
+      if (j != null && onPaper(current.at) && e.target.closest('.mx-try') === cellBox(current.at)) {
+        var pc = document.querySelector('[data-cs-pcell="' + j + '"]');
+        if (pc) pc.value = e.target.value;
+      }
+    });
+    // On the paper: Enter (or Tab) goes to the next cell; Enter in the last one checks. No key reaches the guide.
+    document.addEventListener('keydown', function (e) {
+      var i = e.target.getAttribute && e.target.getAttribute('data-cs-pcell');
+      if (i == null || !current) return;
+      e.stopPropagation();
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      var next = document.querySelector('[data-cs-pcell="' + (+i + 1) + '"]');
+      if (next) next.focus({ preventScroll: true }); else { var box = cellBox(current.at); if (box) check(box); }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var tg = e.target.closest && e.target.closest('[data-cs-tabletoggle]');
+      if (!tg) return;
+      var tb = tg.closest('.mx-try').querySelector('.cs-tablebox'), open = tb.hidden;
+      tb.hidden = !open;
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tg.textContent = open ? 'Hide this copy' : 'Type here instead';
+    });
     // Typing an answer: Enter checks it, and no key reaches the guide's own shortcuts (nor from a dropdown).
     document.addEventListener('keydown', function (e) {
       if (e.target.closest && e.target.closest('.hf-guide .mx-try select')) { e.stopPropagation(); return; }

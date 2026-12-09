@@ -9,7 +9,9 @@ tools/cs/questions/ch<N>.json.
 The PDFs are not in the repository; their folder has <year>-hl-qp.pdf, sample-hl-qp.pdf and sample-hlc-qp.pdf (a
 question names its file with "pdf" when it isn't <year>-hl-qp.pdf; the sample paper's pages are sample-p<page>.webp,
 its Section C's samplec-p<page>.webp). Part boxes come from the PDF's text layer,
-the same way as Maths (tools/maths/build_maths.py): "Question 8" at the margin, "(a)", then "(i)".
+the same way as Maths (tools/maths/build_maths.py): "Question 8" at the margin, "(a)", then "(i)". A table part
+also gets where its blank cells are printed (tools/cs/table_cells.py), as `cells` on its part, when they are on the
+part's own page: the desk puts a typing box over each one.
 """
 import glob, io, json, os, subprocess, sys
 from PIL import Image
@@ -18,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'maths'))
 import build_maths as B  # noqa: E402
+import table_cells as T  # noqa: E402
 
 B.FOOT = 775  # CS pages' footer starts at about 779 pt
 OUT = os.path.join(ROOT, 'assets', 'cs', 'papers')
@@ -106,7 +109,7 @@ def main():
     redo = '--render' in sys.argv
     pdf_dir = args[0] if args else None
     os.makedirs(OUT, exist_ok=True)
-    papers, problems, cache = {}, [], {}
+    papers, problems, cache, tcache, tables_off = {}, [], {}, {}, []
     # The hub loads every chapter's file: one with no questions yet is written empty (the hub leaves it out).
     for ch in TITLES:
         if not os.path.exists(os.path.join(HERE, 'questions', 'ch%d.json' % ch)):
@@ -135,15 +138,25 @@ def main():
                     problems.append('%d/%s %s: label not found (uses the whole question)' % (ch, q['id'], q['parts'][k]['l']))
             label = ('Sample paper, Computer Science Higher Level, Question %d' % q['q'] if q.get('sample') else
                      'Leaving Certificate %d, Computer Science Higher Level, Question %d' % (q['year'], q['q']))
+            entries = [{'img': render(pdf, tag, p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]
+            for k, part in enumerate(q['parts']):
+                if (part.get('answer') or {}).get('type') != 'table':
+                    continue
+                cells = T.cells_for(pdf, sorted(set(q['pages']) | {max(q['pages']) + 1}), part['answer'], tcache)
+                if cells and cells['page'] == entries[k]['page']:
+                    entries[k]['cells'] = cells['cells']
+                else:
+                    tables_off.append('%d/%s %s' % (ch, q['id'], part['l'] or '(whole)') + (': on page %d, not the part\'s page %d' % (cells['page'], entries[k]['page']) if cells else ''))
             papers['%d/%s' % (ch, q['id'])] = {
-                'img': render(pdf, tag, q['pages'][0], redo), 'page': q['pages'][0], 'box': qbox, 'label': label,
-                'parts': [{'img': render(pdf, tag, p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]}
+                'img': render(pdf, tag, q['pages'][0], redo), 'page': q['pages'][0], 'box': qbox, 'label': label, 'parts': entries}
     if pdf_dir:
         with open(os.path.join(ROOT, 'cs', 'papers.js'), 'w', encoding='utf-8') as f:
             f.write("// Built by tools/cs/build_cs.py: each question's real paper page and where it and its parts are.\n")
             f.write('window.CsPapers = %s;\n' % json.dumps(papers, separators=(',', ':')))
     for p in problems:
         print(p)
+    if tables_off:
+        print('tables typed in the card only (not placed on the paper): ' + '; '.join(tables_off))
     print('%d questions on the desk, %d problems' % (len(papers), len(problems)))
 
 

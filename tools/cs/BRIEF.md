@@ -86,6 +86,9 @@ The site checks a typed answer against the marking scheme. Use the type that fit
 - `{"type": "number", "value": 4096, "tol": 0.5, "unit": "bytes"}`: a numeric answer (file sizes, counts). Taken as
   written with units, as a sum ("2^12", "C9 = 12*16 + 9 = 201": the part after the last "="), or as a word (one to
   twelve, sixteen, twenty).
+- A table part should copy the printed table as it is (the same rows and columns, printed cells as printed, `head`
+  as the heading row): the build (tools/cs/table_cells.py) matches it to the paper to put a typing box over each
+  blank, and a table that doesn't match stays typed in the card only.
 - A table's blank cells take True/False as T/F, a number with a trailing .0 or a leading 0, a list with any spacing or
   brackets, and the word with something after it ("Even (2)") when no other word of that column is in it.
 - A wrong answer gets a note on why, worked out by the marker, not written in the data: the other number base, bits
