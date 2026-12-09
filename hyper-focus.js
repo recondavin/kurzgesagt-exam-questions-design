@@ -893,8 +893,8 @@
       }
       if (event.key === 'Escape') exit();
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || event.defaultPrevented) return;
-      if (!/INPUT|TEXTAREA/.test(event.target.tagName) && event.key === 'ArrowRight') move(1);
-      if (!/INPUT|TEXTAREA/.test(event.target.tagName) && event.key === 'ArrowLeft') move(-1);
+      if (!/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) && event.key === 'ArrowRight') move(1);
+      if (!/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) && event.key === 'ArrowLeft') move(-1);
     });
     window.addEventListener('resize', function () {
       if (activeId) moveCameraTo(targetFor(activeId));

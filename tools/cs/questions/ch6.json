@@ -3309,7 +3309,113 @@
           "marks": 4,
           "chapter": 6,
           "answer": {
-            "type": "none"
+            "type": "circuit",
+            "inputs": [
+              "A",
+              "B"
+            ],
+            "gates": [
+              {
+                "id": "nb",
+                "type": "NOT",
+                "in": [
+                  "B"
+                ]
+              },
+              {
+                "id": "g1",
+                "type": "AND",
+                "in": [
+                  "A",
+                  "nb"
+                ]
+              },
+              {
+                "id": "na",
+                "type": "NOT",
+                "in": [
+                  "A"
+                ]
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "in": [
+                  "na",
+                  "B"
+                ]
+              },
+              {
+                "id": "s",
+                "type": "OR",
+                "in": [
+                  "g1",
+                  "g2"
+                ]
+              },
+              {
+                "id": "c",
+                "type": "AND",
+                "in": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "out": [
+              "s",
+              "c"
+            ],
+            "outName": [
+              "SUM",
+              "CARRY"
+            ],
+            "start": {
+              "gates": [
+                {
+                  "id": "nb",
+                  "type": "NOT",
+                  "in": [
+                    "B"
+                  ]
+                },
+                {
+                  "id": "g1",
+                  "type": "AND",
+                  "in": [
+                    "A",
+                    "nb"
+                  ]
+                },
+                {
+                  "id": "na",
+                  "type": "NOT",
+                  "in": [
+                    ""
+                  ]
+                },
+                {
+                  "id": "g2",
+                  "type": "AND",
+                  "in": [
+                    "",
+                    ""
+                  ]
+                },
+                {
+                  "id": "s",
+                  "type": "OR",
+                  "in": [
+                    "g1",
+                    ""
+                  ]
+                }
+              ],
+              "out": [
+                "s",
+                ""
+              ]
+            }
           },
           "scheme": "Input A connected to the second NOT gate (giving NOT A) 1 mark; NOT A and input B connected to the second AND gate 1 mark; that AND gate's output connected to the second input of the OR gate 1 mark; an AND gate drawn with inputs A and B and its output to CARRY 1 mark.",
           "model": "Wire A into the unconnected NOT gate to make NOT A. Feed NOT A and B into the unconnected AND gate and take its output to the OR gate's second input, so the OR gate gives (A AND NOT B) OR (NOT A AND B) = SUM. Then draw a new AND gate where the A and B lines end, with its output joined to the CARRY line.",
@@ -3345,7 +3451,7 @@
           },
           "steps": [
             {
-              "say": "Match the circuit to SUM = (A AND NOT B) OR (NOT A AND B). The top AND gate already makes A AND NOT B, using the first NOT gate on B.",
+              "say": "SUM = (A AND NOT B) OR (NOT A AND B). The top AND gate already makes the first bracket, A AND NOT B.",
               "math": [],
               "code": "",
               "vis": {
@@ -3377,11 +3483,11 @@
                 "outName": [
                   "A AND NOT B"
                 ],
-                "cap": "Already drawn: A AND NOT B, with a NOT gate on B"
+                "cap": "Already drawn: A AND NOT B"
               }
             },
             {
-              "say": "The second bracket needs NOT A: join input A to the unconnected NOT gate.",
+              "say": "The second bracket needs NOT A: wire A into the empty NOT gate.",
               "math": [],
               "code": "",
               "vis": {
@@ -3405,11 +3511,11 @@
                 "outName": [
                   "NOT A"
                 ],
-                "cap": "Join A to the second NOT gate: NOT A"
+                "cap": "A into the NOT gate: NOT A"
               }
             },
             {
-              "say": "Join NOT A and input B to the unconnected AND gate: it now makes NOT A AND B.",
+              "say": "Wire NOT A and B into the empty AND gate: that makes NOT A AND B.",
               "math": [],
               "code": "",
               "vis": {
@@ -3441,11 +3547,11 @@
                 "outName": [
                   "NOT A AND B"
                 ],
-                "cap": "NOT A and B into the second AND gate"
+                "cap": "NOT A and B into the AND gate"
               }
             },
             {
-              "say": "Take that AND gate's output to the OR gate's second input, so SUM is one bracket OR the other.",
+              "say": "Wire that AND gate into the OR gate's free input: SUM is one bracket OR the other.",
               "math": [],
               "code": "",
               "vis": {
@@ -3470,11 +3576,11 @@
                 "outName": [
                   "SUM"
                 ],
-                "cap": "Both AND outputs into the OR gate: SUM"
+                "cap": "Both brackets into the OR gate: SUM"
               }
             },
             {
-              "say": "CARRY = A AND B: draw an AND gate where the A and B lines end and join its output to CARRY.",
+              "say": "CARRY = A AND B: add a new AND gate on A and B and wire it to CARRY.",
               "math": [],
               "code": "",
               "vis": {
@@ -3499,7 +3605,7 @@
                 "outName": [
                   "CARRY"
                 ],
-                "cap": "A new AND gate on the A and B lines: CARRY"
+                "cap": "A new AND gate: CARRY"
               }
             }
           ],
@@ -13217,7 +13323,36 @@
           "marks": 3,
           "chapter": 6,
           "answer": {
-            "type": "none"
+            "type": "circuit",
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "gates": [
+              {
+                "id": "o",
+                "type": "OR",
+                "in": [
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "id": "q",
+                "type": "AND",
+                "in": [
+                  "A",
+                  "o"
+                ]
+              }
+            ],
+            "out": [
+              "q"
+            ],
+            "outName": [
+              "Door opens"
+            ]
           },
           "scheme": "Gates combined correctly (B and C into an OR gate giving B + C; its output and A into an AND gate giving A.(B + C)) 3 marks; use of AND and OR gates with either input correctly labelled 2 marks; use of AND or OR gates with either inputs correctly labelled 1 mark.",
           "model": "Inputs B and C go into an OR gate, whose output is B OR C. That output and input A go into a two-input AND gate, whose output, A AND (B OR C), triggers the door.",
@@ -13263,7 +13398,7 @@
           },
           "steps": [
             {
-              "say": "The bracket is worked out first, so start with an OR gate whose two inputs are B and C.",
+              "say": "The bracket comes first: B and C go into an OR gate.",
               "math": [],
               "code": "",
               "vis": {
@@ -13284,11 +13419,11 @@
                 ],
                 "out": "o",
                 "outName": "B OR C",
-                "cap": "The bracket first: an OR gate with inputs B and C"
+                "cap": "The bracket first: B OR C"
               }
             },
             {
-              "say": "Draw an AND gate. Its two inputs are A and the output wire from the OR gate.",
+              "say": "Then A and the OR gate's output go into an AND gate.",
               "math": [],
               "code": "",
               "vis": {
@@ -13317,12 +13452,12 @@
                   }
                 ],
                 "out": "q",
-                "outName": "?",
-                "cap": "An AND gate: inputs A and the OR gate's output"
+                "outName": "Door opens",
+                "cap": "Then A AND that"
               }
             },
             {
-              "say": "Label the inputs A, B and C, and label the AND gate's output A AND (B OR C).",
+              "say": "Label A, B and C, and the output: the door opens when it is 1.",
               "math": [],
               "code": "",
               "vis": {
@@ -13351,8 +13486,8 @@
                   }
                 ],
                 "out": "q",
-                "outName": "Q",
-                "cap": "Inputs A, B, C labelled; output Q = A AND (B OR C)"
+                "outName": "Door opens",
+                "cap": "A AND (B OR C)"
               }
             }
           ],
@@ -17330,7 +17465,7 @@
                       "marks": 3,
                       "alts": [
                         [
-                          "anywhere|any device|any computer|any location|any place|24/7|any time|anytime|wherever|remote"
+                          "anywhere|any device|any computer|any location|any place|24/7|any time|anytime|wherever|remote|multiple device|many device|different device|other device|several device|all device|more than one device|other computer|different computer|multiple computer|many computer|any phone|any laptop|accessed from|access from|access it from|access them from|access the data from|access the files from|access the records from|over the internet|via the internet|through the internet|online|outside school|outside of school|out of school|at home|on the go"
                         ]
                       ]
                     },
@@ -20050,13 +20185,42 @@
           "marks": 6,
           "chapter": 6,
           "answer": {
-            "type": "none"
+            "type": "circuit",
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "gates": [
+              {
+                "id": "and",
+                "type": "AND",
+                "in": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "id": "or",
+                "type": "OR",
+                "in": [
+                  "and",
+                  "C"
+                ]
+              }
+            ],
+            "out": [
+              "or"
+            ],
+            "outName": [
+              "Grant access"
+            ]
           },
           "scheme": "1 mark each: correct AND gate; correct OR gate; A connected to AND; B connected to AND; output of AND connected to OR; C connected to OR (its output: grant access).",
-          "model": "A and B are the two inputs of an AND gate. The output of the AND gate and C are the two inputs of an OR gate, whose output is Grant access: (A AND B) OR C.",
+          "model": "A and B go into an AND gate. The AND gate's output and C go into an OR gate. The OR gate's output is Grant access: (A AND B) OR C.",
           "idea": {
             "title": "Words to gates",
-            "text": "\"Both ... and ...\" means an AND gate: its output is 1 only when both inputs are 1. \"Or\" means an OR gate: its output is 1 when at least one input is 1. Turn the sentence into a logic expression first, then draw one gate for each operator.",
+            "text": "\"Both\" means AND: it gives 1 only when both inputs are 1. \"Or\" means OR: it gives 1 when either input is 1.",
             "vis": {
               "t": "gates",
               "inputs": {
@@ -20089,15 +20253,13 @@
                 "both 1?",
                 "at least one 1?"
               ],
-              "cap": "\"both … and\" → AND;  \"or\" → OR"
+              "cap": "both → AND,   or → OR"
             }
           },
           "steps": [
             {
-              "say": "Write the rule as logic: access is granted when (A AND B) is true, or C is.",
-              "math": [
-                "\\text{Grant access} = (A \\text{ AND } B) \\text{ OR } C"
-              ],
+              "say": "Read the rule: you get in if the username AND the password are right, OR if the override is on.",
+              "math": [],
               "code": "",
               "vis": {
                 "t": "table",
@@ -20131,7 +20293,7 @@
               }
             },
             {
-              "say": "Username and password must both be correct, so A and B are the two inputs of an AND gate (flat back, rounded front).",
+              "say": "Username and password must both be right, so A and B go into an AND gate.",
               "math": [],
               "code": "",
               "vis": {
@@ -20152,45 +20314,11 @@
                 ],
                 "out": "and",
                 "outName": "A AND B",
-                "cap": "Both must be correct: an AND gate"
+                "cap": "Both right: AND"
               }
             },
             {
-              "say": "The override works on its own, so the AND gate's output and C are the two inputs of an OR gate (curved back, pointed front).",
-              "math": [],
-              "code": "",
-              "vis": {
-                "t": "gates",
-                "inputs": [
-                  "A",
-                  "B",
-                  "C"
-                ],
-                "gates": [
-                  {
-                    "id": "and",
-                    "type": "AND",
-                    "in": [
-                      "A",
-                      "B"
-                    ]
-                  },
-                  {
-                    "id": "or",
-                    "type": "OR",
-                    "in": [
-                      "and",
-                      "C"
-                    ]
-                  }
-                ],
-                "out": "or",
-                "outName": "(A AND B) OR C",
-                "cap": "The override works on its own: an OR gate"
-              }
-            },
-            {
-              "say": "The OR gate's output is the result: 1 grants access, 0 blocks it. Label A, B, C and the output.",
+              "say": "The override lets you in on its own, so the AND gate and C go into an OR gate.",
               "math": [],
               "code": "",
               "vis": {
@@ -20220,14 +20348,46 @@
                 ],
                 "out": "or",
                 "outName": "Grant access",
-                "cap": "1 grants access, 0 blocks it"
+                "cap": "Either one: OR"
               }
             },
             {
-              "say": "Check a case: correct username, wrong password, override on. The AND gives 0, but the OR still gives 1, so access is granted.",
-              "math": [
-                "1 \\text{ AND } 0 = 0,\\quad 0 \\text{ OR } 1 = 1"
-              ],
+              "say": "Label A, B and C, and the OR gate's output: Grant access. 1 lets you in, 0 keeps you out.",
+              "math": [],
+              "code": "",
+              "vis": {
+                "t": "gates",
+                "inputs": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "gates": [
+                  {
+                    "id": "and",
+                    "type": "AND",
+                    "in": [
+                      "A",
+                      "B"
+                    ]
+                  },
+                  {
+                    "id": "or",
+                    "type": "OR",
+                    "in": [
+                      "and",
+                      "C"
+                    ]
+                  }
+                ],
+                "out": "or",
+                "outName": "Grant access",
+                "cap": "Label every input and the output"
+              }
+            },
+            {
+              "say": "Test it: right username, wrong password, override on. The AND gives 0, but the OR gives 1, so you get in.",
+              "math": [],
               "code": "",
               "vis": {
                 "t": "gates",
@@ -20256,7 +20416,7 @@
                 ],
                 "out": "or",
                 "outName": "Grant access",
-                "cap": "1 AND 0 = 0, then 0 OR 1 = 1: access granted"
+                "cap": "1 AND 0 = 0, then 0 OR 1 = 1"
               }
             }
           ],
@@ -20293,7 +20453,7 @@
                 "marks": 3,
                 "alts": [
                   [
-                    "anywhere|everywhere|any location|any device|any place|remote|from home|any time|anytime"
+                    "anywhere|everywhere|any location|any device|any place|remote|from home|any time|anytime|multiple device|many device|different device|other device|several device|all device|more than one device|any computer|other computer|different computer|multiple computer|many computer|any phone|any laptop|accessed from|access from|access it from|access them from|access the data from|access the files from|access the records from|over the internet|via the internet|through the internet|online|wherever|outside school|outside of school|out of school|at home|on the go"
                   ]
                 ]
               },
@@ -20327,6 +20487,9 @@
                   ],
                   [
                     "cheap|cost|money|sav|afford"
+                  ],
+                  [
+                    "share|sharing|collaborat|work together|same time|real time|real-time"
                   ]
                 ]
               }

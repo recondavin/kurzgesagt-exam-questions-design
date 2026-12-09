@@ -80,9 +80,9 @@
   var OPS = { AND: function (a) { return a.every(Boolean) ? 1 : 0; }, OR: function (a) { return a.some(Boolean) ? 1 : 0; }, NOT: function (a) { return a[0] ? 0 : 1; },
     NAND: function (a) { return a.every(Boolean) ? 0 : 1; }, NOR: function (a) { return a.some(Boolean) ? 0 : 1; }, XOR: function (a) { return a.filter(Boolean).length % 2; },
     XNOR: function (a) { return a.filter(Boolean).length % 2 ? 0 : 1; } };
-  function gatePath(type, x, y, w, h) {
+  function gatePath(type, x, y, w, h, k) {
     var t = type.replace(/^N(?!OT)/, '').replace(/^X/, ''), my = y + h / 2;
-    if (type === 'NOT') return 'M' + x + ' ' + y + 'L' + (x + w - 10) + ' ' + my + 'L' + x + ' ' + (y + h) + 'Z';
+    if (type === 'NOT') return 'M' + x + ' ' + y + 'L' + (x + w - 10 * (k || 1)) + ' ' + my + 'L' + x + ' ' + (y + h) + 'Z';
     if (t === 'AND') return 'M' + x + ' ' + y + 'H' + (x + w * .5) + 'A' + (w * .5) + ' ' + (h / 2) + ' 0 0 1 ' + (x + w * .5) + ' ' + (y + h) + 'H' + x + 'Z';
     return 'M' + x + ' ' + y + 'Q' + (x + w * .65) + ' ' + y + ' ' + (x + w) + ' ' + my + 'Q' + (x + w * .65) + ' ' + (y + h) + ' ' + x + ' ' + (y + h) + 'Q' + (x + w * .3) + ' ' + my + ' ' + x + ' ' + y + 'Z';
   }
@@ -97,9 +97,15 @@
     }
     var depth = Math.max.apply(null, G.map(function (g) { return col[g.id] || 1; }).concat([1])), tableW = v.table ? 170 : 0;
     // Room for the names: inputs on the left (their value lights after them), outputs on the right.
-    var CH = 9.6, inW = Math.max(10, Math.max.apply(null, ins.map(function (p) { return String(p[0]).length; }).concat([1])) * CH), ledX = 14 + inW + 14, shift = ledX - 38;
-    var outNames = list(v.outName || 'Q').map(String), outW = Math.max.apply(null, outNames.map(function (t) { return t.length * CH; }).concat([10])), extra = Math.max(0, outW - 40);
-    var W = 520, cw = (W - tableW - 90 - shift - extra) / (depth + .3), H = Math.max(180, Math.max(ins.length, G.length) * 52 + 40);
+    var CH = 10.8, inW = Math.max(10, Math.max.apply(null, ins.map(function (p) { return String(p[0]).length; }).concat([1])) * CH), ledX = 14 + inW + 14, shift = ledX - 38;
+    var outNames = list(v.outName || 'Q').map(String), outW = Math.max.apply(null, outNames.map(function (t) { return t.length * CH; }).concat([10]));
+    // The gates take the room there is (the user: "the gates are too small"): a column's width, less the wires between,
+    // from 46 to 110 wide, then the output's light and name. k scales every part of a gate drawn at 58 wide.
+    // Gates stacked in one column share the height too (the picture stays about 300 high), not below the old 40.
+    var W = 520, cw = (W - tableW - 100 - shift - outW) / (depth + .17), gw = Math.max(46, Math.min(110, cw * .62)), gh = gw * .69;
+    var most = Math.max.apply(null, [1].concat(G.map(function (g) { return G.filter(function (o) { return col[o.id] === col[g.id]; }).length; })));
+    gh = Math.max(Math.min(40, gh), Math.min(gh, 250 / most - 14)); gw = gh / .69;
+    var k = gw / 58, H = Math.max(190, ins.length * 58 + 40, most * (gh + 14) + 50);
     var s = svgBox(W, H, 'mx-gates'), KK = 'gates' + G.map(function (g) { return g.type + g.in.join(''); }).join(',') + ':';
     var pos = {}, perCol = {};
     ins.forEach(function (p, i) { pos[p[0]] = { x: ledX - 2, y: 30 + (i + .5) * ((H - 60) / ins.length), out: [ledX + 8, 30 + (i + .5) * ((H - 60) / ins.length)] }; });
@@ -109,9 +115,9 @@
         // A gate sits level with the middle of its inputs where it can.
         var ys = g.in.map(function (x) { return pos[x] ? pos[x].y : H / 2; }), y = ys.reduce(function (a, b) { return a + b; }, 0) / ys.length;
         if (perCol[c].length > 1) y = 30 + (i + .5) * ((H - 60) / perCol[c].length);
-        var x = 60 + shift + c * cw - cw * .45;
-        var bub = g.type === 'NOT' ? x + 53 : /^N|^XN/.test(g.type) ? x + 63 + (/^X/.test(g.type) ? 6 : 0) : null;
-        pos[g.id] = { x: x, y: y, bub: bub, out: [bub != null ? bub + 5 : x + 58 + (/^X/.test(g.type) ? 6 : 0), y] };
+        var x = 60 + shift + c * cw - cw * .45, xo = /^X/.test(g.type) ? 6 * k : 0;
+        var bub = g.type === 'NOT' ? x + gw - 5 * k : /^N|^XN/.test(g.type) ? x + gw + 5 * k + xo : null;
+        pos[g.id] = { x: x, y: y, bub: bub, out: [bub != null ? bub + 5 * k : x + gw + xo, y] };
       });
     });
     var wires = el('g', {}, s), parts = el('g', {}, s);
@@ -123,16 +129,19 @@
       q.fade(g, KK + 'in' + p[0] + val[p[0]], 60);
     });
     G.forEach(function (g) {
-      var P = pos[g.id], h = 40, gx = P.x, gy = P.y - h / 2, grp = el('g', { class: 'cs-gate' + (val[g.id] ? ' is-on' : '') }, parts);
-      el('path', { d: gatePath(g.type, gx + (/^X/.test(g.type) ? 6 : 0), gy, 58, h), class: 'cs-gatebody' }, grp);
-      if (/^X/.test(g.type)) el('path', { d: 'M' + gx + ' ' + gy + 'Q' + (gx + 17) + ' ' + P.y + ' ' + gx + ' ' + (gy + h), class: 'cs-gateline' }, grp);
-      if (P.bub != null) el('circle', { cx: P.bub, cy: P.y, r: 5, class: 'cs-gatebody' }, grp);
-      txt(grp, gx + (g.type === 'NOT' ? 18 : 26) + (/^X/.test(g.type) ? 6 : 0), P.y + 4, g.type, 'cs-gatename');
+      var P = pos[g.id], h = gh, gx = P.x, gy = P.y - h / 2, xo = /^X/.test(g.type) ? 6 * k : 0, grp = el('g', { class: 'cs-gate' + (val[g.id] ? ' is-on' : '') }, parts);
+      el('path', { d: gatePath(g.type, gx + xo, gy, gw, h, k), class: 'cs-gatebody' }, grp);
+      if (xo) el('path', { d: 'M' + gx + ' ' + gy + 'Q' + (gx + 17 * k) + ' ' + P.y + ' ' + gx + ' ' + (gy + h), class: 'cs-gateline' }, grp);
+      if (P.bub != null) el('circle', { cx: P.bub, cy: P.y, r: 5 * k, class: 'cs-gatebody' }, grp);
+      var gn = txt(grp, gx + (g.type === 'NOT' ? 18 * k : 26 * k) + xo, P.y + 4 * k, g.type, 'cs-gatename');
+      gn.style.fontSize = Math.min(20, 11 * k).toFixed(1) + 'px';
+      // A gate's number (the circuit builder lists its gates by number).
+      if (g.n != null) txt(grp, gx + xo + 2, gy - 6, g.n, 'cs-gaten', 'start');
       q.pop(grp, KK + 'g' + g.id, 140, 400);
       // Wires in: from each input's output, across and up/down to this gate's input pins.
       g.in.forEach(function (src, k) {
         var S = pos[src], pinY = g.in.length === 1 ? P.y : gy + h * (k + 1) / (g.in.length + 1), mx = (S.out[0] + gx) / 2 + k * 6;
-        var w = el('path', { d: 'M' + S.out[0] + ' ' + S.out[1] + 'H' + mx + 'V' + pinY + 'H' + (gx + (/^X/.test(g.type) ? 6 : 0) + 4), class: 'cs-wire' + (val[src] ? ' is-on' : val[src] === 0 ? ' is-off' : '') }, wires);
+        var w = el('path', { d: 'M' + S.out[0] + ' ' + S.out[1] + 'H' + mx + 'V' + pinY + 'H' + (gx + xo + 4 * k), class: 'cs-wire' + (val[src] ? ' is-on' : val[src] === 0 ? ' is-off' : '') }, wires);
         q.draw(w, KK + 'w' + src + '>' + g.id + val[src], 420, 120);
       });
     });

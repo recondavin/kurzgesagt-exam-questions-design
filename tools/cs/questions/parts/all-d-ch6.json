@@ -151,47 +151,72 @@
           "marks": 6,
           "chapter": 6,
           "answer": {
-            "type": "none"
+            "type": "circuit",
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "gates": [
+              {
+                "id": "and",
+                "type": "AND",
+                "in": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "id": "or",
+                "type": "OR",
+                "in": [
+                  "and",
+                  "C"
+                ]
+              }
+            ],
+            "out": [
+              "or"
+            ],
+            "outName": [
+              "Grant access"
+            ]
           },
           "scheme": "1 mark each: correct AND gate; correct OR gate; A connected to AND; B connected to AND; output of AND connected to OR; C connected to OR (its output: grant access).",
-          "model": "A and B are the two inputs of an AND gate. The output of the AND gate and C are the two inputs of an OR gate, whose output is Grant access: (A AND B) OR C.",
+          "model": "A and B go into an AND gate. The AND gate's output and C go into an OR gate. The OR gate's output is Grant access: (A AND B) OR C.",
           "idea": {
             "title": "Words to gates",
-            "text": "\"Both ... and ...\" means an AND gate: its output is 1 only when both inputs are 1. \"Or\" means an OR gate: its output is 1 when at least one input is 1. Turn the sentence into a logic expression first, then draw one gate for each operator.",
+            "text": "\"Both\" means AND: it gives 1 only when both inputs are 1. \"Or\" means OR: it gives 1 when either input is 1.",
             "vis": null
           },
           "steps": [
             {
-              "say": "Write the rule as logic: access is granted when (A AND B) is true, or C is.",
-              "math": [
-                "\\text{Grant access} = (A \\text{ AND } B) \\text{ OR } C"
-              ],
-              "code": "",
-              "vis": null
-            },
-            {
-              "say": "Username and password must both be correct, so A and B are the two inputs of an AND gate (flat back, rounded front).",
+              "say": "Read the rule: you get in if the username AND the password are right, OR if the override is on.",
               "math": [],
               "code": "",
               "vis": null
             },
             {
-              "say": "The override works on its own, so the AND gate's output and C are the two inputs of an OR gate (curved back, pointed front).",
+              "say": "Username and password must both be right, so A and B go into an AND gate.",
               "math": [],
               "code": "",
               "vis": null
             },
             {
-              "say": "The OR gate's output is the result: 1 grants access, 0 blocks it. Label A, B, C and the output.",
+              "say": "The override lets you in on its own, so the AND gate and C go into an OR gate.",
               "math": [],
               "code": "",
               "vis": null
             },
             {
-              "say": "Check a case: correct username, wrong password, override on. The AND gives 0, but the OR still gives 1, so access is granted.",
-              "math": [
-                "1 \\text{ AND } 0 = 0,\\quad 0 \\text{ OR } 1 = 1"
-              ],
+              "say": "Label A, B and C, and the OR gate's output: Grant access. 1 lets you in, 0 keeps you out.",
+              "math": [],
+              "code": "",
+              "vis": null
+            },
+            {
+              "say": "Test it: right username, wrong password, override on. The AND gives 0, but the OR gives 1, so you get in.",
+              "math": [],
               "code": "",
               "vis": null
             }
@@ -229,7 +254,7 @@
                 "marks": 3,
                 "alts": [
                   [
-                    "anywhere|everywhere|any location|any device|any place|remote|from home|any time|anytime"
+                    "anywhere|everywhere|any location|any device|any place|remote|from home|any time|anytime|multiple device|many device|different device|other device|several device|all device|more than one device|any computer|other computer|different computer|multiple computer|many computer|any phone|any laptop|accessed from|access from|access it from|access them from|access the data from|access the files from|access the records from|over the internet|via the internet|through the internet|online|wherever|outside school|outside of school|out of school|at home|on the go"
                   ]
                 ]
               },
@@ -263,6 +288,9 @@
                   ],
                   [
                     "cheap|cost|money|sav|afford"
+                  ],
+                  [
+                    "share|sharing|collaborat|work together|same time|real time|real-time"
                   ]
                 ]
               }

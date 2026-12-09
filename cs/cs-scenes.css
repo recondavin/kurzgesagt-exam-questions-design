@@ -15,6 +15,7 @@
 .cs-gateline { fill: none; stroke: #8FD8FB; stroke-width: 2.5; }
 .cs-gate.is-on .cs-gatebody { fill: #3A2F05; stroke: #FFC800; }
 .mx-svg .cs-gatename { fill: #C9D6DD; font: 800 11px Nunito, sans-serif; }
+.mx-svg .cs-gaten { fill: #FFC800; font: 800 13px Nunito, sans-serif; }
 .cs-wire { fill: none; stroke: #6B7F88; stroke-width: 3; stroke-linejoin: round; }
 .cs-wire.is-on { stroke: #FFC800; }
 .cs-wire.is-off { stroke: #47555C; }

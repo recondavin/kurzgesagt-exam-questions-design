@@ -510,7 +510,36 @@
           "marks": 3,
           "chapter": 6,
           "answer": {
-            "type": "none"
+            "type": "circuit",
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "gates": [
+              {
+                "id": "o",
+                "type": "OR",
+                "in": [
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "id": "q",
+                "type": "AND",
+                "in": [
+                  "A",
+                  "o"
+                ]
+              }
+            ],
+            "out": [
+              "q"
+            ],
+            "outName": [
+              "Door opens"
+            ]
           },
           "scheme": "Gates combined correctly (B and C into an OR gate giving B + C; its output and A into an AND gate giving A.(B + C)) 3 marks; use of AND and OR gates with either input correctly labelled 2 marks; use of AND or OR gates with either inputs correctly labelled 1 mark.",
           "model": "Inputs B and C go into an OR gate, whose output is B OR C. That output and input A go into a two-input AND gate, whose output, A AND (B OR C), triggers the door.",
@@ -521,19 +550,19 @@
           },
           "steps": [
             {
-              "say": "The bracket is worked out first, so start with an OR gate whose two inputs are B and C.",
+              "say": "The bracket comes first: B and C go into an OR gate.",
               "math": [],
               "code": "",
               "vis": null
             },
             {
-              "say": "Draw an AND gate. Its two inputs are A and the output wire from the OR gate.",
+              "say": "Then A and the OR gate's output go into an AND gate.",
               "math": [],
               "code": "",
               "vis": null
             },
             {
-              "say": "Label the inputs A, B and C, and label the AND gate's output A AND (B OR C).",
+              "say": "Label A, B and C, and the output: the door opens when it is 1.",
               "math": [],
               "code": "",
               "vis": null
@@ -2335,7 +2364,7 @@
                       "marks": 3,
                       "alts": [
                         [
-                          "anywhere|any device|any computer|any location|any place|24/7|any time|anytime|wherever|remote"
+                          "anywhere|any device|any computer|any location|any place|24/7|any time|anytime|wherever|remote|multiple device|many device|different device|other device|several device|all device|more than one device|other computer|different computer|multiple computer|many computer|any phone|any laptop|accessed from|access from|access it from|access them from|access the data from|access the files from|access the records from|over the internet|via the internet|through the internet|online|outside school|outside of school|out of school|at home|on the go"
                         ]
                       ]
                     },

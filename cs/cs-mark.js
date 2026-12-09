@@ -10,6 +10,10 @@
 //   table   the blank cells of a table; input is an array, one per blank, in order
 //   code    code the student writes, marked by the scheme's points like keys, but each group is a fragment of code
 //           that must appear in it (spaces, case and the kind of quotes don't matter; "a|b" either fragment)
+//   circuit a logic circuit built on the desk's circuit builder: input is {gates: [{id, type, in: [ids]}], out: [an id per
+//           output]}; full marks when each output (`outName`) gives what the scheme's circuit (`gates`, `out`) gives for
+//           every combination of `inputs` (any circuit that works, not only the scheme's), else a share for the
+//           scheme's gates and wires it has, and a note with one case it gets wrong
 // `max` is the part's marks when given (check(answer, input, marks)), else the points' or fields' count.
 (function () {
   'use strict';
@@ -103,8 +107,60 @@
     }
     return { ok: null, got: 0, max: m };
   }
+  // ---------- circuits ----------
+  var OPS = { AND: function (a) { return a.every(Boolean) ? 1 : 0; }, OR: function (a) { return a.some(Boolean) ? 1 : 0; }, NOT: function (a) { return a[0] ? 0 : 1; },
+    NAND: function (a) { return a.every(Boolean) ? 0 : 1; }, NOR: function (a) { return a.some(Boolean) ? 0 : 1; }, XOR: function (a) { return a.filter(Boolean).length % 2; },
+    XNOR: function (a) { return a.filter(Boolean).length % 2 ? 0 : 1; } };
+  function arr(x) { return x == null ? [] : Array.isArray(x) ? x : [x]; }
+  // Each output's value (null when it isn't wired) for one set of input values.
+  function run(gates, outs, names, vals) {
+    var v = {}, byId = {};
+    names.forEach(function (n, i) { v[n] = vals[i]; });
+    gates.forEach(function (g) { byId[g.id] = g; });
+    function get(id, depth) {
+      if (Object.prototype.hasOwnProperty.call(v, id)) return v[id];
+      var g = byId[id];
+      if (!g || !OPS[g.type] || depth > 60) return null;
+      var xs = arr(g.in).map(function (x) { return get(x, depth + 1); });
+      if (!xs.length || xs.some(function (x) { return x == null; })) return null;
+      return (v[id] = OPS[g.type](xs));
+    }
+    return outs.map(function (o) { return o ? get(o, 0) : null; });
+  }
+  // What a marker looks for: each gate, each wire (what feeds which kind of gate) and what gives each output.
+  function parts(gates, outs, outNames) {
+    var byId = {}, list = [];
+    gates.forEach(function (g) { byId[g.id] = g; });
+    gates.forEach(function (g) {
+      list.push('gate ' + g.type);
+      arr(g.in).forEach(function (x) { if (x) list.push((byId[x] ? byId[x].type : String(x)) + '>' + g.type); });
+    });
+    outs.forEach(function (o, i) { if (byId[o]) list.push(byId[o].type + '>' + outNames[i]); });
+    return list;
+  }
+  function shared(a, b) { var left = b.slice(), n = 0; a.forEach(function (x) { var i = left.indexOf(x); if (i >= 0) { left.splice(i, 1); n++; } }); return n; }
+  function circuit(a, input, marks) {
+    var ins = arr(a.inputs), want = arr(a.out), names = arr(a.outName), b = input || {}, G = arr(b.gates), outs = arr(b.out), max = marks || 1;
+    if (!G.length) return { error: 'Add a gate first.' };
+    for (var i = 0; i < G.length; i++) {
+      var miss = arr(G[i].in).filter(function (x) { return !x; }).length;
+      if (miss) return { error: 'Gate ' + (i + 1) + ' still needs ' + (miss > 1 ? 'its inputs' : 'an input') + '.' };
+    }
+    for (var j = 0; j < want.length; j++) if (!outs[j]) return { error: 'Pick which gate gives ' + (names[j] || 'the output') + '.' };
+    var wrong = null;
+    for (var r = 0; r < Math.pow(2, ins.length) && !wrong; r++) {
+      var vals = ins.map(function (n, x) { return (r >> (ins.length - 1 - x)) & 1; }), mine = run(G, outs, ins, vals), ref = run(arr(a.gates), want, ins, vals);
+      for (var o = 0; o < want.length; o++) if (mine[o] !== ref[o]) { wrong = { vals: vals, o: o, got: mine[o], want: ref[o] }; break; }
+    }
+    if (!wrong) return { ok: true, got: max, max: max };
+    var refParts = parts(arr(a.gates), want, names), got = Math.min(max - 1, Math.round(max * shared(refParts, parts(G, outs, names)) / Math.max(1, refParts.length)));
+    var nm = names[wrong.o] || 'the output';
+    return { ok: false, got: Math.max(0, got), max: max,
+      note: 'Try ' + ins.map(function (n, x) { return n + ' = ' + wrong.vals[x]; }).join(', ') + ': your circuit gives ' + nm + ' = ' + wrong.got + ', but it should be ' + wrong.want + '.' };
+  }
   function check(answer, input, marks) {
     if (!answer || answer.type === 'none') return { ok: null };
+    if (answer.type === 'circuit') return circuit(answer, input, marks);
     var blank = Array.isArray(input) ? input.every(function (v) { return !String(v == null ? '' : v).trim(); }) : !String(input == null ? '' : input).trim();
     if (blank && answer.type !== 'choice') return { error: 'Type your answer first.' };
     return one(answer, input, marks);

@@ -47,6 +47,24 @@ function answerOk(P, a, model, marks) {
     if (nothing.got > 0) fail(P, '"I do not know" earns marks');
     return;
   }
+  if (t === 'circuit') {
+    // The builder's answer: its own circuit earns full marks; every gate is a known kind wired from an input or an
+    // earlier gate; a circuit with nothing built earns nothing.
+    const ins = a.inputs || [], outs = [].concat(a.out || []), names = [].concat(a.outName || []), seen = new Set(ins);
+    if (!ins.length) fail(P, 'circuit has no inputs');
+    if (!outs.length || outs.length !== names.length) fail(P, 'circuit: out and outName must name the same outputs');
+    (a.gates || []).forEach((g, i) => {
+      if (!['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'].includes(g.type)) fail(P, 'gate ' + (i + 1) + ' is an unknown kind ' + g.type);
+      (g.in || []).forEach(x => { if (!seen.has(x)) fail(P, 'gate ' + (i + 1) + ' takes ' + x + ', not an input or an earlier gate'); });
+      seen.add(g.id);
+    });
+    outs.forEach(o => { if (!seen.has(o)) fail(P, 'output from ' + o + ', not a gate'); });
+    checked++;
+    const r = CM.check(a, { gates: a.gates, out: outs }, marks);
+    if (!r.ok) fail(P, 'its own circuit is marked wrong: ' + (r.note || r.error));
+    if (!CM.check(a, { gates: [], out: [] }, marks).error) fail(P, 'an empty circuit is not stopped');
+    return;
+  }
   if (t === 'text') { checked++; if (!CM.check(a, a.value, marks).ok) fail(P, 'its own value is marked wrong'); return; }
   if (t === 'number') { checked++; if (!CM.check(a, String(a.value), marks).ok) fail(P, 'its own value is marked wrong'); return; }
   if (t === 'choice') { if (!(a.options && a.options[a.value] != null)) fail(P, 'choice value is not an option'); return; }

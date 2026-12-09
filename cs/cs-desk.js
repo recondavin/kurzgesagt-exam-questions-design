@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-8';
+  var V = 'cs-all-9';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -167,14 +167,113 @@
       body = '<div class="cs-tablebox"><table class="cs-table">' + (a.head ? '<thead><tr>' + a.head.map(function (h) { return '<th>' + R().inline(h) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' +
         (a.rows || []).map(function (r, ri) { return '<tr>' + r.map(function (c, ci) { var b = blanks[ri + ',' + ci]; return b == null ? '<td>' + R().inline(String(c)) + '</td>' : '<td class="is-blank"><input class="cs-cell" type="text" autocomplete="off" spellcheck="false" data-cs-cell="' + b + '" aria-label="Row ' + (ri + 1) + ', column ' + (ci + 1) + '"></td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table></div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
-    } else if (a.type === 'keys' || a.type === 'code') body = '<div class="cs-long">' + field(a, '', a.type === 'code' ? 'Your code' : 'Your answer') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
+    } else if (a.type === 'circuit') body = circHtml(a);
+    else if (a.type === 'keys' || a.type === 'code') body = '<div class="cs-long">' + field(a, '', a.type === 'code' ? 'Your code' : 'Your answer') + '</div><div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
     else body = '<div class="mx-try__row">' + field(a, '', 'Your answer') + '<button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
-    var lead = a.type === 'choice' ? 'Pick one.' : a.type === 'table' ? 'Fill in the blank cells.' : a.type === 'fields' ? 'Fill in each box.' : a.type === 'keys' ? 'Write it as you would in the exam.' :
+    var lead = a.type === 'circuit' ? 'Build the circuit: add gates, then pick what goes into each one.' : a.type === 'choice' ? 'Pick one.' : a.type === 'table' ? 'Fill in the blank cells.' : a.type === 'fields' ? 'Fill in each box.' : a.type === 'keys' ? 'Write it as you would in the exam.' :
       a.type === 'code' ? 'Write the code you would add or change.' : 'Type your answer.';
-    lead = redo ? '<b>Your turn.</b> ' + (a.type === 'keys' ? 'Write the whole answer again from memory.' : a.type === 'code' ? 'Write the code again from memory.' : 'Work it out from the start. ' + lead)
+    lead = redo ? '<b>Your turn.</b> ' + (a.type === 'keys' ? 'Write the whole answer again from memory.' : a.type === 'code' ? 'Write the code again from memory.' : a.type === 'circuit' ? 'Build the circuit again from memory.' : 'Work it out from the start. ' + lead)
       : again ? '<b>Do it yourself now.</b> You didn\'t get full marks before. ' + lead : '<b>Have a go.</b> ' + lead;
     return '<div class="mx-try' + (redo ? ' mx-redo' : '') + '"' + (redo ? ' data-mx-redo="' : ' data-hf-still data-mx-try="') + k + '"' + (again ? ' data-mx-again-go' : '') + '><p class="mx-try__lead">' + lead + '</p>' + body +
       '<div class="cs-points" hidden></div><p class="mx-try__say" hidden></p></div>';
+  }
+  // ---------- the circuit builder (answer type 'circuit') ----------
+  // A part that asks you to draw a logic circuit (the user: "i cant draw or put parts together"): add gates, pick what
+  // goes into each one and which gate gives each output. The circuit draws itself as you build it (the same picture
+  // as the walkthrough, each gate numbered), and switching the inputs lights what it gives. A part that starts from a
+  // half-drawn circuit (the sample paper's half adder) starts with its gates (answer.start). Check marks it by what it
+  // does (CsMark 'circuit'). The state lives on the builder's element; a box built again starts again.
+  var CIRC_TYPES = ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR'];
+  function arr(x) { return x == null ? [] : Array.isArray(x) ? x : [x]; }
+  function circHtml(a) {
+    var add = (a.palette || ['AND', 'OR', 'NOT']).map(function (t) { return '<button type="button" class="mx-btn cs-circ__add" data-circ-add="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join('');
+    return '<div class="cs-circ" data-cs-circ><div class="cs-circ__pic"></div><div class="cs-circ__test"></div><ol class="cs-circ__gates"></ol>' +
+      '<div class="cs-circ__adds"><span class="cs-circ__hint">Add a gate:</span>' + add + '</div><div class="cs-circ__outs"></div></div>' +
+      '<div class="mx-try__row"><button type="button" class="mx-btn mx-btn--go" data-mx-check>Check</button></div>';
+  }
+  function circPart(c) {
+    var t = c.closest('.mx-try'), k = t ? t.getAttribute('data-mx-try') || t.getAttribute('data-mx-redo') : null;
+    return current && k != null ? current.q.parts[+k] : null;
+  }
+  function circSetup(c) {
+    var p = circPart(c);
+    if (!p || !p.answer) return;
+    var a = p.answer, s = a.start || {};
+    c._st = { gates: arr(s.gates).map(function (g) { return { id: String(g.id), type: g.type, in: arr(g.in).map(function (x) { return x || ''; }) }; }),
+      out: arr(a.outName).map(function (nm, j) { return arr(s.out)[j] || ''; }), vals: {}, seen: {}, seq: 0 };
+    // One output, not given: it follows the last gate added till you pick it yourself.
+    c._st.auto = c._st.out.length === 1 && !c._st.out[0];
+    arr(a.inputs).forEach(function (x) { c._st.vals[x] = 0; });
+    c.setAttribute('data-circ-ready', '');
+    circDraw(c);
+  }
+  function circDraw(c) {
+    var p = circPart(c);
+    if (!p || !c._st) return;
+    var a = p.answer, st = c._st, ins = arr(a.inputs), names = arr(a.outName), ids = st.gates.map(function (g) { return g.id; });
+    function name(id) { var i = ids.indexOf(id); return ins.indexOf(id) >= 0 ? id : i < 0 ? '' : 'gate ' + (i + 1) + ' (' + st.gates[i].type + ')'; }
+    function pick(attr, list, val, label, empty) {
+      return '<select ' + attr + ' aria-label="' + esc(label) + '"' + (val ? '' : ' class="is-empty"') + '><option value="">' + esc(empty) + '</option>' +
+        list.map(function (o) { return '<option value="' + esc(o) + '"' + (o === val ? ' selected' : '') + '>' + esc(name(o)) + '</option>'; }).join('') + '</select>';
+    }
+    c.querySelector('.cs-circ__gates').innerHTML = st.gates.map(function (g, i) {
+      var from = ins.concat(ids.slice(0, i));
+      return '<li class="cs-circ__gate"><span class="cs-circ__n">' + (i + 1) + '</span>' +
+        '<select data-circ-type="' + i + '" aria-label="Gate ' + (i + 1) + ': which gate">' + CIRC_TYPES.map(function (t) { return '<option' + (t === g.type ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+        '<span class="cs-circ__word">takes</span>' +
+        g.in.map(function (x, j) { return pick('data-circ-in="' + i + ',' + j + '"', from, x, 'Gate ' + (i + 1) + ', input ' + (j + 1), 'pick…'); }).join('<span class="cs-circ__word">and</span>') +
+        '<button type="button" class="cs-circ__del" data-circ-del="' + i + '" aria-label="Remove gate ' + (i + 1) + '">✕</button></li>';
+    }).join('') || '<li class="cs-circ__none">No gates yet: add one below.</li>';
+    c.querySelector('.cs-circ__outs').innerHTML = names.map(function (nm, j) {
+      return '<label class="cs-circ__out"><span><b>' + esc(nm) + '</b> comes from</span>' + pick('data-circ-out="' + j + '"', ids, st.out[j], nm + ' comes from', 'pick a gate…') + '</label>';
+    }).join('');
+    c.querySelector('.cs-circ__test').innerHTML = '<span class="cs-circ__hint">Test it, tap to switch:</span>' + ins.map(function (x) {
+      return '<button type="button" class="cs-circ__bit' + (st.vals[x] ? ' is-on' : '') + '" data-circ-flip="' + esc(x) + '" aria-pressed="' + (st.vals[x] ? 'true' : 'false') + '">' + esc(x) + ' = ' + st.vals[x] + '</button>';
+    }).join('');
+    // The picture: the gates wired up so far (each numbered as in the list), and the outputs picked.
+    var ok = {}, pg = [], po = [], pn = [];
+    ins.forEach(function (x) { ok[x] = 1; });
+    st.gates.forEach(function (g, i) { if (g.in.every(function (x) { return x && ok[x]; })) { ok[g.id] = 1; pg.push({ id: g.id, type: g.type, in: g.in.slice(), n: i + 1 }); } });
+    st.out.forEach(function (o, j) { if (o && ok[o] && ins.indexOf(o) < 0) { po.push(o); pn.push(names[j]); } });
+    var pic = c.querySelector('.cs-circ__pic');
+    pic.innerHTML = '';
+    c.querySelector('.cs-circ__test').hidden = !pg.length;  // nothing to test till a gate is wired
+    if (!pg.length) { pic.innerHTML = '<p class="cs-circ__empty">Your circuit draws itself here as you build it.</p>'; return; }
+    var vals = {};
+    ins.forEach(function (x) { vals[x] = st.vals[x]; });
+    var v = R().vis({ t: 'gates', inputs: vals, gates: pg, out: po, outName: pn }, st.seen);
+    if (v) { pic.appendChild(v); if (v.play) v.play(); st.seen = v.keys || {}; }
+  }
+  function circInput(box) {
+    var c = box.querySelector('[data-cs-circ]'), st = c && c._st;
+    return st ? { gates: st.gates.map(function (g) { return { id: g.id, type: g.type, in: g.in.slice() }; }), out: st.out.slice() } : null;
+  }
+  function circEdit(e) {
+    var c = e.target.closest && e.target.closest('.hf-guide [data-cs-circ]');
+    if (!c || !c._st) return;
+    var st = c._st, b = e.target, last = function () { if (st.auto) st.out[0] = st.gates.length ? st.gates[st.gates.length - 1].id : ''; };
+    if (e.type === 'click') {
+      if ((b = e.target.closest('[data-circ-add]'))) {
+        var t = b.getAttribute('data-circ-add');
+        st.gates.push({ id: 'u' + (++st.seq), type: t, in: t === 'NOT' ? [''] : ['', ''] });
+        last();
+      } else if ((b = e.target.closest('[data-circ-del]'))) {
+        var gone = st.gates.splice(+b.getAttribute('data-circ-del'), 1)[0].id;
+        st.gates.forEach(function (g) { g.in = g.in.map(function (x) { return x === gone ? '' : x; }); });
+        st.out = st.out.map(function (o) { return o === gone ? '' : o; });
+        last();
+      } else if ((b = e.target.closest('[data-circ-flip]'))) {
+        var x = b.getAttribute('data-circ-flip');
+        st.vals[x] = st.vals[x] ? 0 : 1;
+      } else return;
+    } else {
+      var v = b.value;
+      if (b.hasAttribute('data-circ-type')) { var g = st.gates[+b.getAttribute('data-circ-type')]; g.type = v; g.in = v === 'NOT' ? [g.in[0] || ''] : [g.in[0] || '', g.in[1] || '']; }
+      else if (b.hasAttribute('data-circ-in')) { var ij = b.getAttribute('data-circ-in').split(','); st.gates[+ij[0]].in[+ij[1]] = v; }
+      else if (b.hasAttribute('data-circ-out')) { st.out[+b.getAttribute('data-circ-out')] = v; st.auto = false; }
+      else return;
+    }
+    circDraw(c);
   }
   // The steps of one part: the idea (when the part needs one), then the method a step at a time.
   function stepsOf(p) {
@@ -274,6 +373,7 @@
     if (pick != null) input = pick;
     else if (a.type === 'fields') input = Array.prototype.map.call(box.querySelectorAll('[data-cs-field]'), function (n) { return n.value; });
     else if (a.type === 'table') { input = []; box.querySelectorAll('[data-cs-cell]').forEach(function (n) { input[+n.getAttribute('data-cs-cell')] = n.value; }); }
+    else if (a.type === 'circuit') input = circInput(box);
     else { var inp = box.querySelector('.mx-try__in'); input = inp && inp.value; }
     var res = window.CsMark.check(a, input, p.marks);
     if (res.error) { say.hidden = false; say.innerHTML = esc(res.error); return; }
@@ -489,7 +589,7 @@
       if (current && e.target.closest('.hf-guide [data-hf-next]') && hold()) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
     document.addEventListener('keydown', function (e) {
-      if (current && e.key === 'ArrowRight' && !/INPUT|TEXTAREA/.test(e.target.tagName) && !e.altKey && !e.ctrlKey && !e.metaKey && hold()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      if (current && e.key === 'ArrowRight' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !e.altKey && !e.ctrlKey && !e.metaKey && hold()) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
     document.addEventListener('click', function (e) {
       if (!current) return;
@@ -512,8 +612,16 @@
         window.ExamHyperFocus.start('question-maths-0');
       }
     });
-    // Typing an answer: Enter checks it, and no key reaches the guide's own shortcuts.
+    // The circuit builder: its buttons and dropdowns, and each builder set up when its box appears (a part opens, or
+    // its box comes back to do again).
+    document.addEventListener('click', circEdit);
+    document.addEventListener('change', circEdit);
+    new MutationObserver(function () {
+      document.querySelectorAll('.hf-guide [data-cs-circ]:not([data-circ-ready])').forEach(circSetup);
+    }).observe(document.body, { childList: true, subtree: true });
+    // Typing an answer: Enter checks it, and no key reaches the guide's own shortcuts (nor from a dropdown).
     document.addEventListener('keydown', function (e) {
+      if (e.target.closest && e.target.closest('.hf-guide .mx-try select')) { e.stopPropagation(); return; }
       var input = e.target.closest && e.target.closest('.mx-try__in');
       if (!input) return;
       e.stopPropagation();

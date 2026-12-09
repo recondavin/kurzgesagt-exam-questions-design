@@ -25,7 +25,9 @@ first) to ring.
 {"t": "gates", "inputs": {"A": 1, "B": 0}, "gates": [{"id": "x", "type": "AND", "in": ["A", "B"]}, {"id": "y", "type": "NOT", "in": ["x"]}], "out": "y", "outName": "Q", "table": true}
 ```
 `inputs`: names with values (0/1), or a list of names for no values. `gates`: `{id, type, in}` with types AND, OR,
-NOT, NAND, NOR, XOR, XNOR; `in` names inputs or earlier gates. `out`: the output gate(s); `outName` their labels.
+NOT, NAND, NOR, XOR, XNOR; `in` names inputs or earlier gates; `n`, a number shown over the gate (the circuit
+builder numbers its gates). `out`: the output gate(s); `outName` their labels. The gates take the room there is
+(46 to 110 wide; long output names leave less), and gates stacked in one column share the height.
 The 1s light yellow along the wires; `table: true` adds the truth table with the current row lit (for the first
 output). Input and output names can be a few characters (`A·B̄`, `carry`): the picture makes room; outputs line up
 on the right. Keep a circuit to about 6 inputs.

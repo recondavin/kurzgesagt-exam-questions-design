@@ -91,6 +91,12 @@ The site checks a typed answer against the marking scheme. Use the type that fit
   the box has printed prompts; each gets its own answer (any of the types above).
 - `{"type": "table", "head": [...], "rows": [[...]], "blank": [[r, c], ...]}`: fill in a table (the given rows with
   the answer in the blank cells, e.g. a truth table or logic-gate outputs); each blank is marked exactly.
+- `{"type": "circuit", "inputs": ["A", "B", "C"], "gates": [{"id": "x", "type": "AND", "in": ["A", "B"]}, ...], "out": ["x"],
+  "outName": ["Grant access"]}`: draw a logic circuit. The desk gives a circuit builder (add gates, pick what goes into
+  each, pick which gate gives each output; it draws itself and the inputs can be switched to test it). Marked by what
+  it does: full marks when every output matches the scheme's circuit for every input combination (any working
+  circuit), else a share for the scheme's gates and wires it has, with one case it gets wrong. `start` ({gates, out},
+  "" for a wire not drawn yet) is a half-drawn circuit to finish; `palette` the add buttons (default AND, OR, NOT).
 - `{"type": "none"}`: a drawing or a long design answer that can't be checked; the model answer and scheme show.
 
 Check every value (conversions, file sizes, gate outputs, algorithm traces) with python. Keep the scheme's marks.
