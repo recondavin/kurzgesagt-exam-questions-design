@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-13';
+  var V = 'cs-all-14';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -112,6 +112,7 @@
   }
   function rest() {
     unpaper();
+    if (window.DeskRefs) window.DeskRefs.hide();
     var img = document.querySelector('.geography-page-image');
     if (current && img && img.getAttribute('src') !== current.P.img + '?v=' + V) img.src = current.P.img + '?v=' + V;
   }
@@ -180,6 +181,13 @@
   }
   function unpaper() {
     document.querySelectorAll('.cs-player, .cs-pslot').forEach(function (n) { n.remove(); });
+  }
+  // What the part leans on that is printed outside its box (CsPapers parts[k].refs, from tools/cs/figures.py: the
+  // figures it names, code from earlier in its group): desk-refs.js keeps it lit where it is, or puts a copy in the
+  // dark beside the spotlight, or in the card on a phone.
+  function keepRefs(k) {
+    var v = current && current.P.parts && current.P.parts[k], host = document.querySelector('.geography-focus-target:not(.geography-focus-target--3b)');
+    if (window.DeskRefs) window.DeskRefs.show(v && v.refs, v && v.img, host && host.parentNode, V);
   }
   // The card box the paper feeds: the do-it-again box while it's open, else the "Have a go" box.
   function cellBox(k) {
@@ -432,7 +440,7 @@
       var step = {
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
         // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
-        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); paperCells(k); },
+        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); paperCells(k); keepRefs(k); },
         motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, label: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
         visual: ''
       };

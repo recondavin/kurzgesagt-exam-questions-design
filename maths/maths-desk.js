@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var PAGE = 'maths.html';
-  var V = 'maths-11';
+  var V = 'maths-12';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -106,7 +106,15 @@
     if (!v || !img) return;
     if (img.getAttribute('src') !== v.img + '?v=' + V) img.src = v.img + '?v=' + V;
   }
+  // The diagram the part points at that is printed outside its box (MathsPapers parts[k].refs, from
+  // tools/cs/figures.py): desk-refs.js keeps it lit where it is, or puts a copy in the dark beside the spotlight, or
+  // in the card on a phone.
+  function keepRefs(k) {
+    var v = current && current.P.parts && current.P.parts[k], host = document.querySelector('.geography-focus-target:not(.geography-focus-target--3b)');
+    if (window.DeskRefs) window.DeskRefs.show(v && v.refs, v && v.img, host && host.parentNode, V);
+  }
   function rest() {
+    if (window.DeskRefs) window.DeskRefs.hide();
     var img = document.querySelector('.geography-page-image');
     if (current && img && img.getAttribute('src') !== current.P.img + '?v=' + V) img.src = current.P.img + '?v=' + V;
   }
@@ -199,7 +207,7 @@
       var step = {
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
         // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
-        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); },
+        enter: function () { part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); keepRefs(k); },
         motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, label: 'Part ' + p.l, summaryStill: true, spotlight: true, voice: [], prose: '', points: [],
         visual: ''
       };

@@ -3,9 +3,11 @@ Ordinary Level papers 2015-2025 and their marking schemes).
 
 Writes:
   maths/q<N>.js        window.MathsQuestions[N] = {chapter, title, questions: [...]} (the JSON, as is)
-  maths/papers.js      window.MathsPapers['<N>/<question id>'] = {img, page, box, label, parts: [{img, page, box}]}
+  maths/papers.js      window.MathsPapers['<N>/<question id>'] = {img, page, box, label, parts: [{img, page, box, refs?}]}
                        (box = [left, top, width, height] in % of the page: the whole question on its first page, and
-                       each part from its label to the next label)
+                       each part from its label to the next label; refs: the diagram a part points at, "the cone",
+                       "shown in the diagram", printed outside its own box, from tools/cs/figures.py maths_refs: the
+                       desk keeps it in sight)
   assets/maths/papers/<year>-p<paper>-p<page>.webp   the paper pages, 2055 px wide (sharp when the desk zooms in)
 
 The boxes come from the PDF's text layer: "Question 4" at the left margin starts a question, "(a)" at the left margin
@@ -19,6 +21,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(HERE, '..', 'cs'))
+import figures as F  # noqa: E402  (the diagrams a part points at: tools/cs/figures.py)
 OUT_DIR = os.path.join(ROOT, 'assets', 'maths', 'papers')
 WIDTH = 2055
 TOP = re.compile(r'^\(([a-h])\)(?=\s|$)')
@@ -181,7 +185,7 @@ def main():
     redo, check = '--render' in argv, '--check' in argv
     pdf_dir = args[0] if args else None
     os.makedirs(OUT_DIR, exist_ok=True)
-    papers, problems, cache = {}, [], {}
+    papers, problems, cache, plumb, n_refs = {}, [], {}, {}, 0
     for path in sorted(glob.glob(os.path.join(qdir, 'ch*.json'))):
         data = json.load(open(path, encoding='utf-8'))
         ch = data['chapter']
@@ -204,17 +208,28 @@ def main():
             if check:
                 continue
             img = render(pdf, q['year'], q['paper'], q['pages'][0], redo)
+            entries = [{'img': render(pdf, q['year'], q['paper'], p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]
+            # the diagram a part points at that is printed outside its own box (tools/cs/figures.py): kept in sight
+            if pdf not in plumb:
+                plumb[pdf] = F.pdfplumber.open(pdf)
+            blks = F.blocks(plumb[pdf], q['pages'], qbox[1], drawings=True)
+            for k in range(len(parts)):
+                rs = F.maths_refs(q, k, parts, blks)
+                if rs:
+                    entries[k]['refs'] = [{'label': r['label'], 'kind': r['kind'], 'img': render(pdf, q['year'], q['paper'], r['page'], redo), 'page': r['page'],
+                                           'box': [round(v, 2) for v in r['box']], 'ar': r['ar']} for r in rs]
+                    n_refs += len(rs)
             papers['%d/%s' % (ch, q['id'])] = {
                 'img': img, 'page': q['pages'][0], 'box': qbox,
                 'label': 'Leaving Certificate %d, Mathematics Ordinary Level, Paper %d, Question %d' % (q['year'], q['paper'], q['q']),
-                'parts': [{'img': render(pdf, q['year'], q['paper'], p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]}
+                'parts': entries}
     if pdf_dir and not check:
         with open(os.path.join(ROOT, 'maths', 'papers.js'), 'w', encoding='utf-8') as f:
             f.write('// Built by tools/maths/build_maths.py: each question\'s real paper page and where it and its parts are.\n')
             f.write('window.MathsPapers = %s;\n' % json.dumps(papers, separators=(',', ':')))
     for p in problems:
         print(p)
-    print('%d questions on the desk, %d problems' % (len(papers), len(problems)))
+    print('%d questions on the desk, %d problems, %d diagrams kept in sight' % (len(papers), len(problems), n_refs))
 
 
 if __name__ == '__main__':

@@ -11,7 +11,9 @@ question names its file with "pdf" when it isn't <year>-hl-qp.pdf; the sample pa
 its Section C's samplec-p<page>.webp). Part boxes come from the PDF's text layer,
 the same way as Maths (tools/maths/build_maths.py): "Question 8" at the margin, "(a)", then "(i)". A table part
 also gets where its blank cells are printed (tools/cs/table_cells.py), as `cells` on its part, when they are on the
-part's own page: the desk puts a typing box over each one.
+part's own page: the desk puts a typing box over each one. And each part gets `refs`, what it leans on that is
+printed outside its own box (tools/cs/figures.py): the figures it names, code printed in an earlier part of its group,
+a picture "above". The desk keeps them in sight: lit where they are, or a copy in the dark beside the spotlight.
 """
 import glob, io, json, os, subprocess, sys
 from PIL import Image
@@ -21,6 +23,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'maths'))
 import build_maths as B  # noqa: E402
 import table_cells as T  # noqa: E402
+import figures as F  # noqa: E402
 
 B.FOOT = 775  # CS pages' footer starts at about 779 pt
 OUT = os.path.join(ROOT, 'assets', 'cs', 'papers')
@@ -109,7 +112,7 @@ def main():
     redo = '--render' in sys.argv
     pdf_dir = args[0] if args else None
     os.makedirs(OUT, exist_ok=True)
-    papers, problems, cache, tcache, tables_off = {}, [], {}, {}, []
+    papers, problems, cache, tcache, tables_off, plumb, n_refs = {}, [], {}, {}, [], {}, 0
     # The hub loads every chapter's file: one with no questions yet is written empty (the hub leaves it out).
     for ch in TITLES:
         if not os.path.exists(os.path.join(HERE, 'questions', 'ch%d.json' % ch)):
@@ -147,6 +150,18 @@ def main():
                     entries[k]['cells'] = cells['cells']
                 else:
                     tables_off.append('%d/%s %s' % (ch, q['id'], part['l'] or '(whole)') + (': on page %d, not the part\'s page %d' % (cells['page'], entries[k]['page']) if cells else ''))
+            # what each part leans on that is printed outside its box (figures.py): kept in sight on the desk
+            if pdf not in plumb:
+                plumb[pdf] = F.pdfplumber.open(pdf)
+            blks = F.blocks(plumb[pdf], q['pages'], qbox[1])
+            for k, part in enumerate(q['parts']):
+                rs = F.refs_for(q, k, parts, blks)
+                if any(q['parts'][j].get('program') for j in range(k + 1)):
+                    rs = [r for r in rs if r['kind'] != 'code']  # the card holds the program already
+                if rs:
+                    entries[k]['refs'] = [{'label': r['label'], 'kind': r['kind'], 'img': render(pdf, tag, r['page'], redo), 'page': r['page'],
+                                           'box': [round(v, 2) for v in r['box']], 'ar': r['ar']} for r in rs]
+                    n_refs += len(rs)
             papers['%d/%s' % (ch, q['id'])] = {
                 'img': render(pdf, tag, q['pages'][0], redo), 'page': q['pages'][0], 'box': qbox, 'label': label, 'parts': entries}
     if pdf_dir:
@@ -157,7 +172,7 @@ def main():
         print(p)
     if tables_off:
         print('tables typed in the card only (not placed on the paper): ' + '; '.join(tables_off))
-    print('%d questions on the desk, %d problems' % (len(papers), len(problems)))
+    print('%d questions on the desk, %d problems, %d figures and code kept in sight' % (len(papers), len(problems), n_refs))
 
 
 if __name__ == '__main__':

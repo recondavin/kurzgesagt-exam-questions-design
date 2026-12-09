@@ -89,6 +89,9 @@ The site checks a typed answer against the marking scheme. Use the type that fit
 - A table part should copy the printed table as it is (the same rows and columns, printed cells as printed, `head`
   as the heading row): the build (tools/cs/table_cells.py) matches it to the paper to put a typing box over each
   blank, and a table that doesn't match stays typed in the card only.
+- Keep a part's words about figures as printed ("Figure 3", "Figures 4 and 5", "the three figures above", "the
+  code in part (b)", "line 16"): the build (tools/cs/figures.py) reads them to find what the part leans on outside
+  its own box, and the desk keeps that in sight while the part is spotlit.
 - A table's blank cells take True/False as T/F, a number with a trailing .0 or a leading 0, a list with any spacing or
   brackets, and the word with something after it ("Even (2)") when no other word of that column is in it.
 - A wrong answer gets a note on why, worked out by the marker, not written in the data: the other number base, bits
