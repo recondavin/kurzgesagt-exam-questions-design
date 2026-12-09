@@ -391,7 +391,7 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "digital",
+                    "@digital",
                     "on/off|on or off|on and off|true/false|true or false|two|2|1 or 0|0 or 1|1/0|0/1|fixed|discrete|binary|yes or no|yes/no|set value|separate"
                   ]
                 ]
@@ -401,12 +401,16 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "analog",
+                    "@analogue",
                     "range|continu|smooth|any value|vary|varies|infinite|many value|detail|any number"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "digital": "digital",
+              "analogue": "analog|analogue"
+            }
           },
           "scheme": "Very good description 4 marks, fair 2. Digital sensors produce fixed outputs such as on/off or true/false values. Analogue sensors produce a range of values that change smoothly, such as temperature or humidity levels, so analogue sensors can give more detailed information than digital sensors. (The scheme also sketches an analogue signal as a smooth wave and a digital signal as a square wave.)",
           "model": "A digital sensor gives one of a fixed set of values, usually just two, such as on/off or true/false: the door is either open or closed. An analogue sensor gives a value from a continuous range that changes smoothly, such as a temperature of 23.7 °C, so it gives more detailed information.",

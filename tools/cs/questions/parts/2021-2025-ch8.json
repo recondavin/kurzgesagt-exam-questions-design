@@ -7781,7 +7781,7 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "unit",
+                    "@unit",
                     "individual|single|each|component|module|function|part|small|separate|isolat|piece"
                   ]
                 ]
@@ -7791,12 +7791,16 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "functional",
+                    "@functional",
                     "whole|overall|all|together|system|user|feature|requirement|expect|complete"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "unit": "unit test|unit",
+              "functional": "functional test|functional"
+            }
           },
           "scheme": "Unit testing focuses on testing individual components of a program, carried out by developers as they write their code. Functional testing tests the overall functionality of the software, ensuring all features work together as expected from the user's perspective; it is usually done later. Very good distinction 5 marks; good 3; fair 1.",
           "model": "Unit testing tests individual components (such as the function that works out a deposit) on their own, done by the developers as they write the code. Functional testing tests the whole system from the user's point of view, checking all the features work together as expected, and is done later.",

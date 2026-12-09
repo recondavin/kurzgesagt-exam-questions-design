@@ -1733,7 +1733,9 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "web|browser|online|internet|website|mobile|tablet|phone",
+                    "@ui2",
                     "desktop|windows|laptop|pc|installed|offline|traditional"
                   ]
                 ]
@@ -1743,6 +1745,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "social|twitter|facebook|share|sharing|post"
                   ]
                 ]
@@ -1752,6 +1755,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "level|veteran|difficult|novice|harder"
                   ]
                 ]
@@ -1761,7 +1765,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "history|log|previous|past|record|earlier|every round|each round|rounds"
+                  ],
+                  [
+                    "@ui2",
+                    "only the latest|only the last|only the most recent|only shows the last|only shows the latest|latest result|last result|most recent|one result|current result|no history"
                   ]
                 ]
               },
@@ -1770,6 +1779,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "draws|ties|tie count|draw count|number of draw|number of tie"
                   ]
                 ]
@@ -1779,7 +1789,12 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "click|button|radio|one step|two step|fewer step"
+                    "@ui1",
+                    "one click|single click|one step|fewer step|fewer click|less click|just click|only click|one tap"
+                  ],
+                  [
+                    "@ui2",
+                    "radio|two step|two click|more step|extra step|more click|then click|play button|then press|choose a move"
                   ]
                 ]
               },
@@ -1798,6 +1813,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "thinking|predict|explain"
                   ]
                 ]
@@ -1807,14 +1823,19 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "restart|reset|new game"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ui1": "ui1|ui 1|ui one|interface 1|user interface 1|screen 1|game screen 1|first screen|first one|first game",
+              "ui2": "ui2|ui 2|ui two|interface 2|user interface 2|screen 2|game screen 2|second screen|second one|second game"
+            }
           },
           "scheme": "Type of application (2 marks: good comparison 2, fair 1): UI1 looks like a web application, probably in a browser but possibly on a mobile device such as a tablet; UI2 looks a lot more traditional, most likely a Windows application on a desktop or laptop. Functionality (the 2 best points, each good comparison 2, fair 1): both offer a game of RPS against the computer/bot; UI1 adds social media integration (Facebook and Twitter), playing at different levels (veteran), a log of the result history (UI2 shows only the most recent game), a display of the number of draws (ties), and it is more user friendly, needing one click to play where UI2 needs a move chosen and then the Play button.",
-          "model": "Type: UI1 looks like a web application running in a browser (or on a tablet), while UI2 looks like a traditional Windows desktop application. Functionality: both let one player play against the computer, but UI1 offers more. It keeps a history of every round, where UI2 shows only the latest result, and it lets you share results on Twitter and Facebook. UI1 also needs only one click per move, while in UI2 you choose a move and then click Play.",
+          "model": "Type: UI1 looks like a web application running in a browser (or on a tablet), while UI2 looks like a traditional Windows desktop application. Functionality: both let one player play against the computer, but UI1 offers more. UI1 keeps a history of every round, where UI2 shows only the latest result. UI1 also lets you share results on Twitter and Facebook, and needs only one click per move, while in UI2 you choose a move and then click Play.",
           "idea": {
             "title": "Comparing interfaces",
             "text": "To compare, say what each one does on the same point: \"UI1 does this, while UI2 does that\". Describing one interface on its own is not a comparison.",
@@ -5090,10 +5111,12 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@prototype",
                     "work|interact|click|engage|try|demonstrat"
                   ],
                   [
-                    "sketch|drawing|drawn|hand-drawn|static"
+                    "@wireframe",
+                    "sketch|drawing|drawn|hand-drawn|static|diagram|outline|blueprint"
                   ]
                 ]
               },
@@ -5102,7 +5125,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "stage|phase|implement|earlier|later"
+                    "@wireframe",
+                    "design stage|design phase|planning stage|planning phase|earlier|early|before"
+                  ],
+                  [
+                    "@prototype",
+                    "implement|later|after|develop|create stage|creation|build stage"
                   ]
                 ]
               },
@@ -5111,7 +5139,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "fidelity|detail|colour|color|content|brand|look and feel|realistic"
+                    "@wireframe",
+                    "low fidelity|low-fidelity|no real content|no content|no colour|no color|basic|simple|plain|black and white|placeholder|grey|gray"
+                  ],
+                  [
+                    "@prototype",
+                    "high fidelity|high-fidelity|mid fidelity|mid-fidelity|higher fidelity|detail|colour|color|content|brand|look and feel|realistic"
                   ]
                 ]
               },
@@ -5120,11 +5153,20 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "quick|cheap|cost|expens|time|easy to change|longer"
+                    "@wireframe",
+                    "quick|cheap|easy to change|less time|fast|cost less|costs less|inexpens|easy to make"
+                  ],
+                  [
+                    "@prototype",
+                    "cost|expens|longer|more time|time consuming|time-consuming|slow"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "wireframe": "wireframe|wire frame|wire-frame",
+              "prototype": "prototype"
+            }
           },
           "scheme": "1 mark for each difference. Wireframe: a sketch or diagram of a webpage showing its overall structure (navigation, headings, images, content area, footer); drawn during the design stage; a low-fidelity representation; no real content; relatively quick to develop and change; relatively cheap. Prototype: a 'trimmed down' working version of the system used for demonstration and evaluation; developed in the implementation (create) stage; it is software, so relatively costly to develop; mid to high fidelity, taking colours, content and branding into account and letting users engage with the system (button clicks etc.).",
           "model": "1. A wireframe is a low-fidelity sketch of the layout with no real content, whereas a prototype is high-fidelity, with real colours, content and branding. 2. A wireframe is quick and cheap to draw, whereas a prototype is working software that users can click through, so it costs more to build.",
@@ -5839,9 +5881,11 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@functional",
                     "requirement|specification|expected output|expected result|correct output|correct result"
                   ],
                   [
+                    "@functional",
                     "what",
                     "should do|supposed to|meant to|designed to"
                   ]
@@ -5852,6 +5896,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@nonfunctional",
                     "how well|performance|speed|usab|reliab|scalab|security|load|stress|compatib|easy to use|ease of use|efficien|response time|installation|penetration"
                   ]
                 ]
@@ -5861,6 +5906,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@functional",
                     "unit|integration|smoke|white box|white-box|black box|black-box|acceptance|regression"
                   ]
                 ]
@@ -5870,11 +5916,20 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@functional",
                     "before|first|prior"
+                  ],
+                  [
+                    "@nonfunctional",
+                    "after|later|second|last"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "functional": "functional",
+              "nonfunctional": "non-functional|non functional|nonfunctional"
+            }
           },
           "scheme": "Functional testing tests whether the system meets its requirements, whereas non-functional testing tests how well those requirements are met, e.g. performance, usability, reliability, scalability. Functional testing should be carried out before non-functional testing. Functional: unit, smoke, integration, white box, black box, user acceptance and regression testing. Non-functional: performance, stress, installation, usability, security, penetration and compatibility testing. Very good distinction 4 marks; fair distinction 2 marks.",
           "model": "Functional testing checks whether the system does what it is supposed to do: each feature meets its requirements, e.g. a unit test that clicking 'Book' creates a booking. Non-functional testing checks how well it does it: its performance, usability, reliability and security, e.g. a stress test of how fast it responds when a thousand users log in at once.",
@@ -9339,7 +9394,7 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "app",
+                          "@app",
                           "smooth|fast|quick|responsive|notif|touch|offline|camera|gps|feature|interactive|design"
                         ]
                       ]
@@ -9349,13 +9404,22 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "website|site|browser|web",
+                          "@website",
                           "install|download|instant|adjust|adapt|any device|screen size|resiz|fit|less interactive|not as"
+                        ],
+                        [
+                          "@website",
+                          "no install|not install|without install|nothing to install|no download|not download|without download|doesnt need|dont need|not need|no need|doesnt have to|dont have to|not have to"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "app": "app|mobile app|mobile application|native app|application",
+                    "website": "website|web site|responsive website|responsive site|responsive web design|site|web page|webpage|web app|web application"
+                  }
+                },
+                "model": "A mobile app is built for the phone, so it can feel faster and smoother and can send notifications and use touch gestures, e.g. a reminder on the day of the draw. A responsive website can't do all of that, but it opens straight away in any browser with nothing to install, and its layout adjusts to the screen."
               },
               {
                 "label": "Accessibility:",
@@ -9369,7 +9433,7 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "website|site|web|browser",
+                          "@website",
                           "any|all|every|phone|tablet|laptop|desktop|device|computer"
                         ]
                       ]
@@ -9379,17 +9443,22 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "app",
+                          "@app",
                           "compatib|storage|space|install|download|android|ios|iphone|operating system|specific"
                         ],
                         [
-                          "app",
+                          "@app",
                           "voice|screen reader|larger text|large text|text size|accessibility feature|accessibility setting"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "app": "app|mobile app|mobile application|native app|application",
+                    "website": "website|web site|responsive website|responsive site|responsive web design|site|web page|webpage|web app|web application"
+                  }
+                },
+                "model": "A responsive website reaches more people, since it works on any phone, tablet, laptop or desktop with a browser, whereas an app only works on compatible devices and needs storage space, although it can use the phone's built-in accessibility features such as voice input and screen readers."
               }
             ]
           },

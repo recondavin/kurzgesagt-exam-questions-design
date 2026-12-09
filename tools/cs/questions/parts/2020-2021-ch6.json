@@ -822,7 +822,12 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@ram",
                     "write|writ|chang|edit|modif|alter|overwrit|updat"
+                  ],
+                  [
+                    "@rom",
+                    "read only|read-only|only be read|only read|cannot be chang|cant be chang|can not be chang|cannot be writ|cant be writ|can not be writ|cannot be edit|cant be edit|cannot be modif|cant be modif|not be chang|not be writ|not be edit|not be modif"
                   ]
                 ]
               },
@@ -831,11 +836,22 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@ram",
                     "volatil"
                   ],
                   [
+                    "@rom",
+                    "non-volatil|nonvolatil|non volatil|not volatil"
+                  ],
+                  [
+                    "@ram",
                     "power|switch|turn",
-                    "lost|lose|wipe|eras|clear|keep|retain|disappear"
+                    "lost|lose|wipe|eras|clear|disappear"
+                  ],
+                  [
+                    "@rom",
+                    "power|switch|turn",
+                    "keep|retain|stay|remain"
                   ]
                 ]
               },
@@ -844,7 +860,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "temporar|permanent"
+                    "@ram",
+                    "temporar"
+                  ],
+                  [
+                    "@rom",
+                    "permanent|fixed"
                   ]
                 ]
               },
@@ -853,6 +874,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@rom",
                     "boot|start|bios|firmware"
                   ]
                 ]
@@ -862,7 +884,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "fast|quick|speed|slow"
+                    "@ram",
+                    "fast|quick"
+                  ],
+                  [
+                    "@rom",
+                    "slow"
                   ]
                 ]
               },
@@ -871,7 +898,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "capacit|gb|mb|gigabyte|megabyte|more data|more storage|hold more|store more"
+                    "@ram",
+                    "capacit|gb|gigabyte|more data|more storage|hold more|store more|bigger|larger"
+                  ],
+                  [
+                    "@rom",
+                    "mb|megabyte|less data|less storage|hold less|store less|smaller|small capacit|few"
                   ]
                 ]
               },
@@ -880,11 +912,20 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "cost|expens|cheap|price|physical"
+                    "@ram",
+                    "cost|expens|price|physical"
+                  ],
+                  [
+                    "@rom",
+                    "cheap|cost less|costs less|less expens"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ram": "ram|random access memory",
+              "rom": "rom|read only memory|read-only memory"
+            }
           },
           "scheme": "Any two, 1 mark each: RAM can be written, ROM is read-only; RAM read faster; ROM non-volatile, RAM volatile; ROM permanent, RAM temporary; CPU cannot use ROM data directly; ROM used in start-up, RAM in normal operation; RAM larger capacity (GB vs MB); RAM chips physically bigger; RAM costs more.",
           "model": "1. RAM is volatile, so it loses its contents when the power is turned off, whereas ROM is non-volatile and keeps its contents. 2. RAM can be read from and written to, whereas ROM can only be read (it holds fixed start-up instructions).",
@@ -1027,7 +1068,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@https",
                     "secur|encrypt|ssl|tls|safe"
+                  ],
+                  [
+                    "@http",
+                    "unsecur|insecur|not secur|unencrypt|not encrypt|no encrypt|plain text|plaintext|unsafe|not safe"
                   ]
                 ]
               },
@@ -1036,9 +1082,11 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@http",
                     "80"
                   ],
                   [
+                    "@https",
                     "443"
                   ]
                 ]
@@ -1048,6 +1096,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@https",
                     "certificat"
                   ]
                 ]
@@ -1057,14 +1106,23 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "layer"
+                    "@https",
+                    "transport"
+                  ],
+                  [
+                    "@http",
+                    "application layer"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "http": "http",
+              "https": "https"
+            }
           },
           "scheme": "Good description 2: HTTP is unsecured while HTTPS is secured; HTTP uses port 80, HTTPS port 443; HTTP at application layer, HTTPS at transport layer; HTTPS requires an SSL certificate signed by a CA.",
-          "model": "HTTP sends data unencrypted, so it is not secure. HTTPS is HTTP with a security layer (SSL/TLS): data is encrypted between browser and server, and the site needs an SSL certificate signed by a certificate authority. HTTP uses port 80, HTTPS port 443.",
+          "model": "HTTP sends data as plain text, unencrypted, so it is not secure: anyone who intercepts it can read it. HTTPS encrypts the data between browser and server using SSL/TLS, and the site needs an SSL certificate signed by a certificate authority. HTTP uses port 80, HTTPS port 443.",
           "idea": {
             "title": "The S in HTTPS",
             "text": "HTTPS stands for HyperText Transfer Protocol Secure. It wraps normal HTTP in an encrypted SSL/TLS connection, so anyone who intercepts the data sees only scrambled bytes.",
@@ -1726,10 +1784,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@unit",
                     "individual|single|specific|each|small|separate|one|isolat",
                     "function|module|part|piece|component|section|unit"
                   ],
                   [
+                    "@unit",
                     "white box|white-box|programmer|developer"
                   ]
                 ]
@@ -1739,15 +1799,21 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@system",
                     "whole|entire|complete|full|overall|all",
                     "system|program|software|application|together"
                   ],
                   [
+                    "@system",
                     "requirement|specification|black box|black-box"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "unit": "unit test|unit",
+              "system": "system test"
+            }
           },
           "scheme": "Good explanation of each, 2 marks each. Unit testing: usually by the programmer; tests specific units of code; test cases trigger all execution paths; typically automated; white box. System testing: usually by testers (proxies for end-users); checks the system meets the user requirements; includes abnormal conditions (power cut, no internet, stress); black box.",
           "model": "Unit testing tests individual units of code, such as the is_valid_eircode function, on their own; it is usually done by the programmer, often automatically, as white-box testing. System testing tests the whole finished system to check it meets the user requirements, including under abnormal conditions; it is usually done by testers as black-box testing.",
@@ -2504,13 +2570,20 @@
                       "marks": 1,
                       "alts": [
                         [
+                          "@digital",
                           "two|discrete|binary|on/off|on or off|on and off|0 and 1|1 and 0|1/0|0/1|0 or 1|1 or 0",
+                          "@analogue",
                           "any|continu|range|infinite|vary|varies|smooth"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "digital": "digital",
+                    "analogue": "analog|analogue"
+                  }
+                },
+                "model": "A digital input has only two discrete values, on or off (1 or 0, e.g. 5V or 0V), like a button. An analogue input can be any value within a range and varies continuously, like temperature."
               },
               {
                 "label": "Diagram:",
@@ -2780,6 +2853,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@ui",
                     "touch|swipe|gesture|keyboard|voice|button|icon|menu|screen|interact|control"
                   ]
                 ]
@@ -2789,11 +2863,16 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "everyone|anyone|everybody|all people|all users|wide|divers|accessib|disabilit|abilit|adaptive|universally"
+                    "@universal",
+                    "everyone|anyone|everybody|all people|all users|wide|divers|accessib|disabilit|abilit|adaptive|universally recognis|universally recogniz|universally understood"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ui": "user interface|interface|ui",
+              "universal": "universal design|universal"
+            }
           },
           "scheme": "Each of UI and UD, good description 1 mark. UI on mobile devices: often touchscreen, responding to swipes and gestures, a virtual keyboard and voice. Universal design: design principles that are universally recognised and understood; also accessibility, adaptive technology and overall user experience.",
           "model": "The user interface is how the user interacts with the device: on a phone, the touchscreen, swipes, gestures, a virtual keyboard and voice input. Universal design means designing the device so it can be used by as many people as possible, whatever their age or ability, for example with accessibility features such as a screen reader or adjustable text size.",

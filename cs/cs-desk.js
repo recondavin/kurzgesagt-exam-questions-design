@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var PAGE = 'computer-science.html';
-  var V = 'cs-all-9';
+  var V = 'cs-all-10';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 

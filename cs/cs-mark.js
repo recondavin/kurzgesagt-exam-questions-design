@@ -5,7 +5,9 @@
 //   choice  the option picked (input is its index)
 //   keys    an explanation marked by the scheme's points: a point is earned when the answer has every word group of
 //           one of its `alts` ("a|b" = either; words match at the start of the student's words, so "process" takes
-//           "processes" and "processing"); full marks at `need` points
+//           "processes" and "processing"); full marks at `need` points. A part comparing two things names them in
+//           `subjects` ({"digital": "digital", "analogue": "analog|analogue"}); in an alt, the groups after "@analogue"
+//           count only when they are said about that one (see `about`), and not after a "not" (see `denied`)
 //   fields  one answer per printed prompt ("Data in RAM:"); input is an array, one per field
 //   table   the blank cells of a table; input is an array, one per blank, in order
 //   code    code the student writes, marked by the scheme's points like keys, but each group is a fragment of code
@@ -42,11 +44,93 @@
     return false;
   }
   function groupIn(group, toks) { return String(group).split('|').some(function (alt) { return phraseIn(alt, toks); }); }
-  function altIn(alt, toks) { return (Array.isArray(alt) ? alt : [alt]).every(function (g) { return groupIn(g, toks); }); }
+  // Where a phrase starts in the student's words (every place).
+  function phraseAt(phrase, toks) {
+    var p = words(phrase), at = [];
+    for (var i = 0; p.length && i + p.length <= toks.length; i++) {
+      var ok = true;
+      for (var j = 0; j < p.length; j++) if (!wordHit(p[j], toks[i + j])) { ok = false; break; }
+      if (ok) at.push(i);
+    }
+    return at;
+  }
+  // Comparisons (the user, of "digital sensors measure ... a range of values while an analogue sensor ... can only
+  // output two results" given 4/4: "this is wrong"): each place a compared thing is named, the longest name first
+  // (so "non-functional" isn't also "functional"). A name matches a word as it is or with a plural or -ing ending, not
+  // as any start of a word ("app" isn't "appears", "http" isn't "https"). A name straight after "than", "unlike",
+  // "with", "as", "to", "from" or "of" ("faster than RAM", "compatible with ASCII", "differs from HTTP", "a use of IP")
+  // is the thing compared against, not the one being described, unless a "which" follows it.
+  function nameHit(sw, tw) {
+    return tw === sw || tw === sw + 's' || tw === sw + 'es' || tw === sw + 'ing' || (/e$/.test(sw) && tw === sw.slice(0, -1) + 'ing');
+  }
+  var AGAINST = { than: 1, unlike: 1, 'with': 1, as: 1, to: 1, from: 1, of: 1, versus: 1, vs: 1 }, REL = { which: 1, that: 1, who: 1, whose: 1 };
+  function named(subjects, toks) {
+    var names = [], marks = [];
+    Object.keys(subjects || {}).forEach(function (key) {
+      String(subjects[key]).split('|').forEach(function (ph) { var w = words(ph); if (w.length) names.push({ key: key, w: w }); });
+    });
+    names.sort(function (x, y) { return y.w.length - x.w.length || y.w.join(' ').length - x.w.join(' ').length; });
+    for (var i = 0; i < toks.length; i++) {
+      for (var s = 0; s < names.length; s++) {
+        var w = names[s].w, ok = i + w.length <= toks.length;
+        for (var j = 0; ok && j < w.length; j++) if (!nameHit(w[j], toks[i + j])) ok = false;
+        if (ok) {
+          marks.push({ i: i, key: names[s].key, against: !!AGAINST[toks[i - 1]] && !REL[toks[i + w.length]] });
+          i += w.length - 1;
+          break;
+        }
+      }
+    }
+    return marks;
+  }
+  // What words at a place are said about: the thing named nearest before them ("analogue gives a range"; "unlike ROM,
+  // RAM can be changed"; "RAM is faster than ROM"), or, with nothing named before, the next one named.
+  function about(marks, pos) {
+    var before = null, after = null, any = null;
+    marks.forEach(function (m) {
+      if (m.i <= pos) { any = m; if (!m.against) before = m; } else if (!after && !m.against) after = m;
+    });
+    return (before || after || any || {}).key;
+  }
+  // "HTTPS is not secure" says nothing for HTTPS being secure: a word with not, no, never, can't, isn't, doesn't,
+  // without... one or two words before it doesn't count for a side. (A point that is itself a "not" says it in its
+  // own words: "cannot be changed".)
+  var NOT = { not: 1, no: 1, never: 1, cannot: 1, cant: 1, isnt: 1, arent: 1, doesnt: 1, dont: 1, wont: 1, wasnt: 1, without: 1, nor: 1, neither: 1, non: 1 };
+  function denied(toks, i) { return !!(NOT[toks[i - 1]] || NOT[toks[i - 2]]); }
+  // An alt's groups after "@digital" are said about digital, up to the next "@..." group; groups before any "@" can be
+  // anywhere in the answer.
+  function altIn(alt, toks, marks) {
+    var gs = Array.isArray(alt) ? alt : [alt], who = null;
+    return gs.every(function (g) {
+      if (/^@/.test(g)) { who = String(g).slice(1); return true; }
+      if (who == null || !marks) return groupIn(g, toks);
+      return String(g).split('|').some(function (ph) {
+        return phraseAt(ph, toks).some(function (i) { return about(marks, i) === who && !denied(toks, i); });
+      });
+    });
+  }
+  // The same answer with the compared things swapped (two of them): the checker's test that a point is tied to its side.
+  function swapped(a, text) {
+    var keys = Object.keys(a.subjects || {});
+    if (keys.length !== 2) return null;
+    var toks = words(text), marks = named(a.subjects, toks), first = keys.map(function (k) { return words(String(a.subjects[k]).split('|')[0]).join(' '); });
+    var out = [], m = 0;
+    for (var i = 0; i < toks.length; i++) {
+      if (m < marks.length && marks[m].i === i) {
+        var names = String(a.subjects[marks[m].key]).split('|').map(words).filter(function (w) {
+          return w.every(function (x, j) { return nameHit(x, toks[i + j] || ''); });
+        }).sort(function (x, y) { return y.length - x.length; });
+        out.push(first[1 - keys.indexOf(marks[m].key)]);
+        i += (names[0] || [1]).length - 1;
+        m++;
+      } else out.push(toks[i]);
+    }
+    return out.join(' ');
+  }
 
   function keys(a, input, marks) {
-    var toks = words(input), pts = a.points || [];
-    var hits = pts.map(function (p) { return (p.alts || []).some(function (alt) { return altIn(alt, toks); }); });
+    var toks = words(input), pts = a.points || [], said = a.subjects ? named(a.subjects, toks) : null;
+    var hits = pts.map(function (p) { return (p.alts || []).some(function (alt) { return altIn(alt, toks, said); }); });
     var need = a.need || pts.length, earned = pts.map(function (p, i) { return hits[i] ? (p.marks || 1) : 0; }).sort(function (x, y) { return y - x; });
     var per = pts.length ? pts.map(function (p) { return p.marks || 1; }).sort(function (x, y) { return y - x; }) : [];
     // Marks for the best `need` points earned, scaled to the part's marks when they're given.
@@ -165,6 +249,6 @@
     if (blank && answer.type !== 'choice') return { error: 'Type your answer first.' };
     return one(answer, input, marks);
   }
-  window.CsMark = { check: check, words: words, altIn: altIn };
+  window.CsMark = { check: check, words: words, altIn: altIn, swapped: swapped };
   if (typeof module !== 'undefined') module.exports = window.CsMark;
 })();

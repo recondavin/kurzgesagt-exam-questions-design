@@ -2222,7 +2222,9 @@
                       "marks": 2,
                       "alts": [
                         [
+                          "@b",
                           "string|str",
+                          "@c",
                           "int|integer|number"
                         ]
                       ]
@@ -2232,7 +2234,12 @@
                       "marks": 2,
                       "alts": [
                         [
-                          "left|right|front|back|revers|backward"
+                          "@b",
+                          "left to right|from the left|front to back|start to end|forward|first digit"
+                        ],
+                        [
+                          "@c",
+                          "right to left|from the right|back to front|end to start|revers|backward|last digit"
                         ]
                       ]
                     },
@@ -2241,8 +2248,14 @@
                       "marks": 2,
                       "alts": [
                         [
-                          "down|up|increas|decreas|ascend|descend|backward",
-                          "count|range|10|loop|from 2|to 10"
+                          "@b",
+                          "down|decreas|descend|10 to 2|from 10",
+                          "count|range|10|loop"
+                        ],
+                        [
+                          "@c",
+                          "up|increas|ascend|2 to 10|from 2",
+                          "count|range|10|loop"
                         ]
                       ]
                     },
@@ -2251,12 +2264,22 @@
                       "marks": 2,
                       "alts": [
                         [
+                          "@c",
                           "isbn1|original|chang|modif|destroy|copy"
+                        ],
+                        [
+                          "@b",
+                          "not chang|not modif|doesnt chang|doesnt modif|unchanged|keeps the original|keep the original"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "b": "program b|b|first program|first one",
+                    "c": "program c|c|second program|second one"
+                  }
+                },
+                "model": "Program (b) stores the ISBN as a string and picks out each digit by indexing, whereas program (c) stores it as an integer and takes digits off with % 10 and // 10."
               },
               {
                 "label": "Difference 2:",
@@ -2270,7 +2293,9 @@
                       "marks": 2,
                       "alts": [
                         [
+                          "@b",
                           "string|str",
+                          "@c",
                           "int|integer|number"
                         ]
                       ]
@@ -2280,7 +2305,12 @@
                       "marks": 2,
                       "alts": [
                         [
-                          "left|right|front|back|revers|backward"
+                          "@b",
+                          "left to right|from the left|front to back|start to end|forward|first digit"
+                        ],
+                        [
+                          "@c",
+                          "right to left|from the right|back to front|end to start|revers|backward|last digit"
                         ]
                       ]
                     },
@@ -2289,8 +2319,14 @@
                       "marks": 2,
                       "alts": [
                         [
-                          "down|up|increas|decreas|ascend|descend|backward",
-                          "count|range|10|loop|from 2|to 10"
+                          "@b",
+                          "down|decreas|descend|10 to 2|from 10",
+                          "count|range|10|loop"
+                        ],
+                        [
+                          "@c",
+                          "up|increas|ascend|2 to 10|from 2",
+                          "count|range|10|loop"
                         ]
                       ]
                     },
@@ -2299,12 +2335,22 @@
                       "marks": 2,
                       "alts": [
                         [
+                          "@c",
                           "isbn1|original|chang|modif|destroy|copy"
+                        ],
+                        [
+                          "@b",
+                          "not chang|not modif|doesnt chang|doesnt modif|unchanged|keeps the original|keep the original"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "b": "program b|b|first program|first one",
+                    "c": "program c|c|second program|second one"
+                  }
+                },
+                "model": "Program (b) goes through the digits from left to right with i counting down from 10 to 2, whereas program (c) takes them from right to left with i counting up from 2 to 10."
               }
             ]
           },

@@ -87,6 +87,17 @@ The site checks a typed answer against the marking scheme. Use the type that fit
   "process" matches "processes" and "processing"). `need` is how many points make full marks. Write the alts from
   the scheme's accepted answers and alternatives, as tight as the scheme: the words that carry its meaning, not
   every word, and never a word that is in the question itself unless the scheme needs it.
+  A part that compares two things ("how digital and analogue sensors differ", RAM vs ROM, HTTP vs HTTPS) names them
+  in `subjects`, `{"digital": "digital", "analogue": "analog|analogue"}` (a name matches as written or with a plural
+  or -ing ending, so list "analog" and "analogue"), and each alt says which one its words are about: in
+  `["@analogue", "range|continu"]` the groups after `"@analogue"` count only when they are said about analogue (the
+  thing named nearest before them, not one after "than", "unlike", "with", "as", "to", "from" or "of"), and not
+  straight after a "not" ("HTTPS is not secure"). Groups before any `"@..."` can be anywhere; one alt can hold both
+  sides, `["@digital", "two|on/off", "@analogue", "range"]`. Give a point that can be said from either side an alt
+  for each ("RAM can be written to" or "ROM is read-only"). A point that is itself a "not" says it in its words
+  ("cant be transfer"). The checker swaps the two things in the model answer and fails the part if that still earns
+  full marks, so write the model answer with each thing named before what is said about it (not "HTTPS is HTTP with
+  a security layer").
 - `{"type": "fields", "fields": [{"label": "Data in RAM:", "answer": {...}}, {"label": "Data in ROM:", "answer": {...}}]}`:
   the box has printed prompts; each gets its own answer (any of the types above).
 - `{"type": "table", "head": [...], "rows": [[...]], "blank": [[r, c], ...]}`: fill in a table (the given rows with

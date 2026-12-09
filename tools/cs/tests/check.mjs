@@ -19,7 +19,7 @@ require(path.join(ROOT, 'cs/cs-mark.js'));
 const M = window.MathsRender, CM = window.CsMark, katex = window.katex;
 const only = process.argv.find(a => /^\d+$/.test(a)), verbose = process.argv.includes('-v');
 const QDIR = process.env.CS_Q || path.join(ROOT, 'tools/cs/questions');
-let bad = 0, parts = 0, checked = 0;
+let bad = 0, parts = 0, checked = 0, swaps = 0;
 function fail(where, msg) { bad++; console.log('FAIL', where + ':', msg); }
 function texOk(where, s) {
   try { katex.renderToString(s, { throwOnError: true, strict: false, macros: { '\\hl': '\\htmlClass{mx-hl}{#1}', '\\mv': '\\htmlData{mv=#1}{#2}' }, trust: () => true }); }
@@ -42,7 +42,19 @@ function answerOk(P, a, model, marks) {
       const r = CM.check(a, model, marks);
       checked++;
       if (!r.ok) fail(P, 'the model answer does not earn full marks (' + r.got + '/' + r.max + '; points ' + JSON.stringify(r.points) + '): ' + JSON.stringify(model).slice(0, 140));
+      // A comparison: the model answer with its two sides swapped ("analogue gives two values, digital a range") is
+      // wrong, so it must not earn full marks.
+      const sw = t === 'keys' && CM.swapped(a, model);
+      if (sw) {
+        swaps++;
+        const w = CM.check(a, sw, marks);
+        if (w.ok) fail(P, 'the model answer with its sides swapped still earns full marks (' + w.got + '/' + w.max + '; points ' + JSON.stringify(w.points) + '): ' + sw.slice(0, 160));
+      }
     }
+    // Every "@side" group names one of the part's `subjects`.
+    (a.points || []).forEach((p, i) => (p.alts || []).forEach(alt => [].concat(alt).forEach(g => {
+      if (/^@/.test(g) && !(a.subjects && Object.prototype.hasOwnProperty.call(a.subjects, g.slice(1)))) fail(P, 'point ' + (i + 1) + ' says ' + g + ', not one of its subjects');
+    })));
     const nothing = CM.check(a, 'I do not know', marks);
     if (nothing.got > 0) fail(P, '"I do not know" earns marks');
     return;
@@ -112,5 +124,5 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
     });
   }
 }
-console.log(parts + ' parts, ' + checked + ' answers checked, ' + bad + ' problems');
+console.log(parts + ' parts, ' + checked + ' answers checked, ' + swaps + ' comparisons swapped, ' + bad + ' problems');
 process.exit(bad ? 1 : 0);

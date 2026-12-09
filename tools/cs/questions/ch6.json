@@ -381,9 +381,11 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@internet",
                     "network"
                   ],
                   [
+                    "@internet",
                     "infrastructur|hardware|cable|router|interconnect|connected computers|connected devices"
                   ]
                 ]
@@ -393,14 +395,20 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@web",
                     "page|hyperlink|hypertext|html|website|document|resource"
                   ],
                   [
+                    "@web",
                     "service|application|subset|on top of|runs on|run on|one of|part of"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "internet": "internet|the net",
+              "web": "web|www|world wide web|world-wide web|worldwide web"
+            }
           },
           "scheme": "The internet is the global network of interconnected computer networks (the hardware and connections: cables, routers, servers, linked using TCP/IP); the World Wide Web is a service that runs on the internet: a collection of web pages and other resources linked by hyperlinks, identified by URLs and viewed in browsers using HTTP. The web is one of many services that use the internet (others: email, VoIP, FTP, online games). For each: good description 2 marks; fair 1 mark.",
           "model": "The internet is the global network of interconnected computer networks: the physical infrastructure of cables, routers and servers that lets any connected device send data to any other using TCP/IP. The World Wide Web is a service that runs on top of the internet: a huge collection of web pages linked to each other by hyperlinks, each with its own URL, which we view in a web browser using HTTP. The web is only one use of the internet; email and VoIP calls also use the internet but are not part of the web.",
@@ -2562,7 +2570,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "volatil|power|permanent|temporar|switched off|turned off|lost|lose|retain"
+                          "@primary",
+                          "volatil|temporar|lost|lose|switched off|turned off|power|wipe"
+                        ],
+                        [
+                          "@secondary",
+                          "non-volatil|nonvolatil|non volatil|not volatil|permanent|retain|keep|stay"
                         ]
                       ]
                     },
@@ -2571,7 +2584,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "fast|quick|slow|speed"
+                          "@primary",
+                          "fast|quick"
+                        ],
+                        [
+                          "@secondary",
+                          "slow"
                         ]
                       ]
                     },
@@ -2580,7 +2598,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "capacit|size|bigger|larger|smaller|more space|more storage|store more|gb|tb"
+                          "@secondary",
+                          "large capacit|larger capacit|bigger capacit|higher capacit|more capacit|greater capacit|huge capacit|high capacit|bigger|larger|more space|more storage|store more|hold more|tb|terabyte"
+                        ],
+                        [
+                          "@primary",
+                          "smaller|less space|less storage|store less|hold less|small capacit|lower capacit|less capacit"
                         ]
                       ]
                     },
@@ -2589,7 +2612,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "cost|expens|cheap|price"
+                          "@primary",
+                          "expens|cost more|costs more|dearer|price"
+                        ],
+                        [
+                          "@secondary",
+                          "cheap|cost less|costs less|less expens"
                         ]
                       ]
                     },
@@ -2598,7 +2626,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "direct|cpu|processor|loaded|load"
+                          "@primary",
+                          "direct|cpu|processor"
+                        ],
+                        [
+                          "@secondary",
+                          "loaded|load|indirect|not directly|not be accessed|cant be accessed|cannot be accessed"
                         ]
                       ]
                     },
@@ -2607,7 +2640,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "currently|in use|being used|running|long term|long-term|files"
+                          "@primary",
+                          "currently|in use|being used|running"
+                        ],
+                        [
+                          "@secondary",
+                          "long term|long-term|files"
                         ]
                       ]
                     },
@@ -2616,11 +2654,20 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "remov|external|portab|motherboard|internal"
+                          "@secondary",
+                          "remov|external|portab"
+                        ],
+                        [
+                          "@primary",
+                          "motherboard|internal"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "primary": "primary storage|primary memory|primary|ram|main memory|main storage",
+                    "secondary": "secondary storage|secondary|backing storage|backing store|hard drive|hard disk|ssd|hdd"
+                  }
                 },
                 "model": "Primary storage (RAM) is volatile: it loses its contents when the power is switched off, whereas secondary storage is non-volatile and keeps data permanently."
               },
@@ -2636,7 +2683,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "volatil|power|permanent|temporar|switched off|turned off|lost|lose|retain"
+                          "@primary",
+                          "volatil|temporar|lost|lose|switched off|turned off|power|wipe"
+                        ],
+                        [
+                          "@secondary",
+                          "non-volatil|nonvolatil|non volatil|not volatil|permanent|retain|keep|stay"
                         ]
                       ]
                     },
@@ -2645,7 +2697,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "fast|quick|slow|speed"
+                          "@primary",
+                          "fast|quick"
+                        ],
+                        [
+                          "@secondary",
+                          "slow"
                         ]
                       ]
                     },
@@ -2654,7 +2711,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "capacit|size|bigger|larger|smaller|more space|more storage|store more|gb|tb"
+                          "@secondary",
+                          "large capacit|larger capacit|bigger capacit|higher capacit|more capacit|greater capacit|huge capacit|high capacit|bigger|larger|more space|more storage|store more|hold more|tb|terabyte"
+                        ],
+                        [
+                          "@primary",
+                          "smaller|less space|less storage|store less|hold less|small capacit|lower capacit|less capacit"
                         ]
                       ]
                     },
@@ -2663,7 +2725,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "cost|expens|cheap|price"
+                          "@primary",
+                          "expens|cost more|costs more|dearer|price"
+                        ],
+                        [
+                          "@secondary",
+                          "cheap|cost less|costs less|less expens"
                         ]
                       ]
                     },
@@ -2672,7 +2739,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "direct|cpu|processor|loaded|load"
+                          "@primary",
+                          "direct|cpu|processor"
+                        ],
+                        [
+                          "@secondary",
+                          "loaded|load|indirect|not directly|not be accessed|cant be accessed|cannot be accessed"
                         ]
                       ]
                     },
@@ -2681,7 +2753,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "currently|in use|being used|running|long term|long-term|files"
+                          "@primary",
+                          "currently|in use|being used|running"
+                        ],
+                        [
+                          "@secondary",
+                          "long term|long-term|files"
                         ]
                       ]
                     },
@@ -2690,11 +2767,20 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "remov|external|portab|motherboard|internal"
+                          "@secondary",
+                          "remov|external|portab"
+                        ],
+                        [
+                          "@primary",
+                          "motherboard|internal"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "primary": "primary storage|primary memory|primary|ram|main memory|main storage",
+                    "secondary": "secondary storage|secondary|backing storage|backing store|hard drive|hard disk|ssd|hdd"
+                  }
                 },
                 "model": "Primary storage is much faster to access than secondary storage, but secondary storage has a much bigger capacity."
               }
@@ -6362,7 +6448,12 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@ram",
                     "write|writ|chang|edit|modif|alter|overwrit|updat"
+                  ],
+                  [
+                    "@rom",
+                    "read only|read-only|only be read|only read|cannot be chang|cant be chang|can not be chang|cannot be writ|cant be writ|can not be writ|cannot be edit|cant be edit|cannot be modif|cant be modif|not be chang|not be writ|not be edit|not be modif"
                   ]
                 ]
               },
@@ -6371,11 +6462,22 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@ram",
                     "volatil"
                   ],
                   [
+                    "@rom",
+                    "non-volatil|nonvolatil|non volatil|not volatil"
+                  ],
+                  [
+                    "@ram",
                     "power|switch|turn",
-                    "lost|lose|wipe|eras|clear|keep|retain|disappear"
+                    "lost|lose|wipe|eras|clear|disappear"
+                  ],
+                  [
+                    "@rom",
+                    "power|switch|turn",
+                    "keep|retain|stay|remain"
                   ]
                 ]
               },
@@ -6384,7 +6486,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "temporar|permanent"
+                    "@ram",
+                    "temporar"
+                  ],
+                  [
+                    "@rom",
+                    "permanent|fixed"
                   ]
                 ]
               },
@@ -6393,6 +6500,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@rom",
                     "boot|start|bios|firmware"
                   ]
                 ]
@@ -6402,7 +6510,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "fast|quick|speed|slow"
+                    "@ram",
+                    "fast|quick"
+                  ],
+                  [
+                    "@rom",
+                    "slow"
                   ]
                 ]
               },
@@ -6411,7 +6524,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "capacit|gb|mb|gigabyte|megabyte|more data|more storage|hold more|store more"
+                    "@ram",
+                    "capacit|gb|gigabyte|more data|more storage|hold more|store more|bigger|larger"
+                  ],
+                  [
+                    "@rom",
+                    "mb|megabyte|less data|less storage|hold less|store less|smaller|small capacit|few"
                   ]
                 ]
               },
@@ -6420,11 +6538,20 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "cost|expens|cheap|price|physical"
+                    "@ram",
+                    "cost|expens|price|physical"
+                  ],
+                  [
+                    "@rom",
+                    "cheap|cost less|costs less|less expens"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ram": "ram|random access memory",
+              "rom": "rom|read only memory|read-only memory"
+            }
           },
           "scheme": "Any two, 1 mark each: RAM can be written, ROM is read-only; RAM read faster; ROM non-volatile, RAM volatile; ROM permanent, RAM temporary; CPU cannot use ROM data directly; ROM used in start-up, RAM in normal operation; RAM larger capacity (GB vs MB); RAM chips physically bigger; RAM costs more.",
           "model": "1. RAM is volatile, so it loses its contents when the power is turned off, whereas ROM is non-volatile and keeps its contents. 2. RAM can be read from and written to, whereas ROM can only be read (it holds fixed start-up instructions).",
@@ -6953,7 +7080,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@https",
                     "secur|encrypt|ssl|tls|safe"
+                  ],
+                  [
+                    "@http",
+                    "unsecur|insecur|not secur|unencrypt|not encrypt|no encrypt|plain text|plaintext|unsafe|not safe"
                   ]
                 ]
               },
@@ -6962,9 +7094,11 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@http",
                     "80"
                   ],
                   [
+                    "@https",
                     "443"
                   ]
                 ]
@@ -6974,6 +7108,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@https",
                     "certificat"
                   ]
                 ]
@@ -6983,14 +7118,23 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "layer"
+                    "@https",
+                    "transport"
+                  ],
+                  [
+                    "@http",
+                    "application layer"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "http": "http",
+              "https": "https"
+            }
           },
           "scheme": "Good description 2: HTTP is unsecured while HTTPS is secured; HTTP uses port 80, HTTPS port 443; HTTP at application layer, HTTPS at transport layer; HTTPS requires an SSL certificate signed by a CA.",
-          "model": "HTTP sends data unencrypted, so it is not secure. HTTPS is HTTP with a security layer (SSL/TLS): data is encrypted between browser and server, and the site needs an SSL certificate signed by a certificate authority. HTTP uses port 80, HTTPS port 443.",
+          "model": "HTTP sends data as plain text, unencrypted, so it is not secure: anyone who intercepts it can read it. HTTPS encrypts the data between browser and server using SSL/TLS, and the site needs an SSL certificate signed by a certificate authority. HTTP uses port 80, HTTPS port 443.",
           "idea": {
             "title": "The S in HTTPS",
             "text": "HTTPS stands for HyperText Transfer Protocol Secure. It wraps normal HTTP in an encrypted SSL/TLS connection, so anyone who intercepts the data sees only scrambled bytes.",
@@ -8894,10 +9038,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@unit",
                     "individual|single|specific|each|small|separate|one|isolat",
                     "function|module|part|piece|component|section|unit"
                   ],
                   [
+                    "@unit",
                     "white box|white-box|programmer|developer"
                   ]
                 ]
@@ -8907,15 +9053,21 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@system",
                     "whole|entire|complete|full|overall|all",
                     "system|program|software|application|together"
                   ],
                   [
+                    "@system",
                     "requirement|specification|black box|black-box"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "unit": "unit test|unit",
+              "system": "system test"
+            }
           },
           "scheme": "Good explanation of each, 2 marks each. Unit testing: usually by the programmer; tests specific units of code; test cases trigger all execution paths; typically automated; white box. System testing: usually by testers (proxies for end-users); checks the system meets the user requirements; includes abnormal conditions (power cut, no internet, stress); black box.",
           "model": "Unit testing tests individual units of code, such as the is_valid_eircode function, on their own; it is usually done by the programmer, often automatically, as white-box testing. System testing tests the whole finished system to check it meets the user requirements, including under abnormal conditions; it is usually done by testers as black-box testing.",
@@ -10845,13 +10997,20 @@
                       "marks": 1,
                       "alts": [
                         [
+                          "@digital",
                           "two|discrete|binary|on/off|on or off|on and off|0 and 1|1 and 0|1/0|0/1|0 or 1|1 or 0",
+                          "@analogue",
                           "any|continu|range|infinite|vary|varies|smooth"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "digital": "digital",
+                    "analogue": "analog|analogue"
+                  }
+                },
+                "model": "A digital input has only two discrete values, on or off (1 or 0, e.g. 5V or 0V), like a button. An analogue input can be any value within a range and varies continuously, like temperature."
               },
               {
                 "label": "Diagram:",
@@ -11460,6 +11619,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@ui",
                     "touch|swipe|gesture|keyboard|voice|button|icon|menu|screen|interact|control"
                   ]
                 ]
@@ -11469,11 +11629,16 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "everyone|anyone|everybody|all people|all users|wide|divers|accessib|disabilit|abilit|adaptive|universally"
+                    "@universal",
+                    "everyone|anyone|everybody|all people|all users|wide|divers|accessib|disabilit|abilit|adaptive|universally recognis|universally recogniz|universally understood"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ui": "user interface|interface|ui",
+              "universal": "universal design|universal"
+            }
           },
           "scheme": "Each of UI and UD, good description 1 mark. UI on mobile devices: often touchscreen, responding to swipes and gestures, a virtual keyboard and voice. Universal design: design principles that are universally recognised and understood; also accessibility, adaptive technology and overall user experience.",
           "model": "The user interface is how the user interacts with the device: on a phone, the touchscreen, swipes, gestures, a virtual keyboard and voice input. Universal design means designing the device so it can be used by as many people as possible, whatever their age or ability, for example with accessibility features such as a screen reader or adjustable text size.",
@@ -12246,10 +12411,12 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@register",
                     "inside|within|part of|located in|built into|on the",
                     "cpu|processor"
                   ],
                   [
+                    "@ram",
                     "outside|separate|not in|away from|motherboard|further",
                     "cpu|processor"
                   ]
@@ -12260,7 +12427,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "fast|quick|speed|slow"
+                    "@register",
+                    "fast|quick"
+                  ],
+                  [
+                    "@ram",
+                    "slow"
                   ]
                 ]
               },
@@ -12269,7 +12441,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "expens|cost|cheap|price|dear"
+                    "@register",
+                    "expens|cost more|costs more|dearer|price"
+                  ],
+                  [
+                    "@ram",
+                    "cheap|cost less|costs less|less expens"
                   ]
                 ]
               },
@@ -12278,7 +12455,12 @@
                 "marks": 1,
                 "alts": [
                   [
-                    "capacit|size|smaller|larger|bigger|hold less|hold more|store less|store more|much less|much more|few|gigabyte|gb"
+                    "@register",
+                    "few|smaller|small|hold less|store less|much less|less data|less storage|less space|not as big|not as large"
+                  ],
+                  [
+                    "@ram",
+                    "larger|bigger|hold more|store more|much more|gigabyte|gb|more data|more storage|more space"
                   ]
                 ]
               },
@@ -12291,7 +12473,11 @@
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "register": "register|cpu register",
+              "ram": "ram|main memory|random access memory"
+            }
           },
           "scheme": "1 mark for each difference clearly described: physical location (registers are inside the CPU, RAM is not as close); access time (registers can be accessed much faster); cost (registers are more expensive per byte); capacity (registers hold less, because of cost); material (made from different materials); any other valid difference.",
           "model": "1. Registers are located inside the CPU itself, whereas RAM is on separate chips connected to the CPU by buses. 2. The CPU can access its registers much faster than RAM, but registers hold only a few bytes while RAM holds gigabytes.",
@@ -15630,7 +15816,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "specific|dedicated|single|one task|one job|one function|particular|limited|only do"
+                  ],
+                  [
+                    "@general",
+                    "many task|many thing|many program|any program|any task|different task|different program|variety|range of task|multiple task|lots of task|install|anything|wide range"
                   ]
                 ]
               },
@@ -15639,7 +15830,12 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "cheap|low cost|low-cost|inexpens|cost"
+                    "@embedded",
+                    "cheap|low cost|low-cost|inexpens|cost less|costs less|less expens"
+                  ],
+                  [
+                    "@general",
+                    "expens|cost more|costs more|dearer"
                   ]
                 ]
               },
@@ -15648,6 +15844,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "real time|real-time|time frame|time limit|instant"
                   ]
                 ]
@@ -15657,7 +15854,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "power|energy|battery"
+                  ],
+                  [
+                    "@general",
+                    "more power|more energy|lot of power|lots of power|high power|much power"
                   ]
                 ]
               },
@@ -15666,6 +15868,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "interface|screen|button|display"
                   ]
                 ]
@@ -15675,6 +15878,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "human|intervention|automatic|autonomous|on its own|by itself"
                   ]
                 ]
@@ -15684,6 +15888,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "stable|rarely|seldom|not change|don't change|doesn't change|maintain"
                   ]
                 ]
@@ -15693,6 +15898,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "reliab|consistent"
                   ]
                 ]
@@ -15702,11 +15908,16 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@embedded",
                     "microcontroller|microprocessor|limited memory|little memory|small memory"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "embedded": "embedded system|embedded",
+              "general": "general computer|general purpose computer|general-purpose computer|general purpose|general-purpose|general|pc|laptop|desktop|personal computer|normal computer|regular computer|ordinary computer"
+            }
           },
           "scheme": "For each characteristic: clear distinction from general computer systems 2 marks, limited distinction 1 mark. Specific function (cannot be programmed beyond what they were designed for); low cost; time specific (real time); low power; minimal user interface; less human intervention; highly stable; high reliability; use microprocessors or microcontrollers with limited memory.",
           "model": "1. An embedded system is designed to do one specific task, such as controlling a washing machine, whereas a general computer can run any program the user installs. 2. An embedded system uses very little power and is cheap to make, while a PC or laptop needs much more power and costs far more.",
@@ -16332,9 +16543,11 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@pc",
                     "address|location|next instruction"
                   ],
                   [
+                    "@pc",
                     "control unit"
                   ]
                 ]
@@ -16344,14 +16557,20 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@acc",
                     "result|data|value|calculat|arithmetic|operand|answer|interim|intermediate|operated"
                   ],
                   [
+                    "@acc",
                     "alu|arithmetic logic"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "pc": "program counter|pc",
+              "acc": "accumulator|acc"
+            }
           },
           "scheme": "The Program Counter contains the address of the next instruction to be executed whereas the Accumulator is used to store data to be operated on; or the PC is typically part of the control unit whereas the ACC is typically found in the ALU; any valid difference. Very good explanation 2 marks, fair 1 mark.",
           "model": "The Program Counter holds the memory address of the next instruction to be fetched, whereas the Accumulator holds the data being worked on, such as the result of the last calculation done by the ALU.",
@@ -19045,13 +19264,16 @@
                 "marks": 3,
                 "alts": [
                   [
+                    "@ip",
                     "packet"
                   ],
                   [
+                    "@ip",
                     "all|any|every|general",
                     "data|type"
                   ],
                   [
+                    "@ip",
                     "address",
                     "rout|send|deliver"
                   ]
@@ -19062,15 +19284,21 @@
                 "marks": 3,
                 "alts": [
                   [
+                    "@voip",
                     "voice|phone|telephon"
                   ],
                   [
+                    "@voip",
                     "video",
                     "call|chat|communicat|conferenc"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ip": "ip|internet protocol",
+              "voip": "voip|voice over ip|voice over internet protocol"
+            }
           },
           "scheme": "Very good distinction 6, good 4, fair 2 (1 mark each for just naming a protocol correctly). IP (Internet Protocol) is the general protocol for sending all types of data in packets over the internet (browsing websites, sending emails); VoIP (Voice over Internet Protocol) is a specific application of IP used for voice and video communication (Zoom, WhatsApp).",
           "model": "IP (Internet Protocol) is the general protocol that addresses and sends all types of data across the internet in packets, e.g. web pages and emails. VoIP (Voice over Internet Protocol) is one specific use of IP: it turns voice (and video) into packets so calls can be made over the internet, e.g. WhatsApp or Zoom calls.",
@@ -19868,11 +20096,11 @@
                       "marks": 2,
                       "alts": [
                         [
-                          "cache",
+                          "@cache",
                           "frequent|often|most used|commonly|common|repeated|regular|recent"
                         ],
                         [
-                          "cache",
+                          "@cache",
                           "close|closer|near|beside|next to|inside|on the cpu|built into|access time|wait"
                         ]
                       ]
@@ -19882,12 +20110,16 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "RAM",
+                          "@ram",
                           "current|in use|running|open|program|applicat|operating system|larger|bigger|working"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "cache": "cache|cache memory",
+                    "ram": "ram|main memory|random access memory"
+                  }
                 },
                 "model": "Both are volatile memory holding data and instructions for the CPU. Cache holds the most frequently used data close to the CPU to cut access times, while RAM holds the larger set of programs and data currently in use."
               },
@@ -19903,16 +20135,20 @@
                       "marks": 3,
                       "alts": [
                         [
-                          "cache",
-                          "fast|quick|speed|rapid"
+                          "@cache",
+                          "fast|quick|rapid|higher speed|high speed|greater speed|less time|shorter"
                         ],
                         [
-                          "RAM",
-                          "slow"
+                          "@ram",
+                          "slow|lower speed|more time|longer"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "cache": "cache|cache memory",
+                    "ram": "ram|main memory|random access memory"
+                  }
                 },
                 "model": "Cache is much faster than RAM, so the CPU gets frequently used data quickly from cache, while RAM gives slower access to a larger amount of working memory."
               }
@@ -21777,7 +22013,7 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "digital",
+                    "@digital",
                     "on/off|on or off|on and off|true/false|true or false|two|2|1 or 0|0 or 1|1/0|0/1|fixed|discrete|binary|yes or no|yes/no|set value|separate"
                   ]
                 ]
@@ -21787,12 +22023,16 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "analog",
+                    "@analogue",
                     "range|continu|smooth|any value|vary|varies|infinite|many value|detail|any number"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "digital": "digital",
+              "analogue": "analog|analogue"
+            }
           },
           "scheme": "Very good description 4 marks, fair 2. Digital sensors produce fixed outputs such as on/off or true/false values. Analogue sensors produce a range of values that change smoothly, such as temperature or humidity levels, so analogue sensors can give more detailed information than digital sensors. (The scheme also sketches an analogue signal as a smooth wave and a digital signal as a square wave.)",
           "model": "A digital sensor gives one of a fixed set of values, usually just two, such as on/off or true/false: the door is either open or closed. An analogue sensor gives a value from a continuous range that changes smoothly, such as a temperature of 23.7 °C, so it gives more detailed information.",

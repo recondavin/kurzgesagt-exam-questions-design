@@ -652,7 +652,9 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "web|browser|online|internet|website|mobile|tablet|phone",
+                    "@ui2",
                     "desktop|windows|laptop|pc|installed|offline|traditional"
                   ]
                 ]
@@ -662,6 +664,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "social|twitter|facebook|share|sharing|post"
                   ]
                 ]
@@ -671,6 +674,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "level|veteran|difficult|novice|harder"
                   ]
                 ]
@@ -680,7 +684,12 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "history|log|previous|past|record|earlier|every round|each round|rounds"
+                  ],
+                  [
+                    "@ui2",
+                    "only the latest|only the last|only the most recent|only shows the last|only shows the latest|latest result|last result|most recent|one result|current result|no history"
                   ]
                 ]
               },
@@ -689,6 +698,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "draws|ties|tie count|draw count|number of draw|number of tie"
                   ]
                 ]
@@ -698,7 +708,12 @@
                 "marks": 2,
                 "alts": [
                   [
-                    "click|button|radio|one step|two step|fewer step"
+                    "@ui1",
+                    "one click|single click|one step|fewer step|fewer click|less click|just click|only click|one tap"
+                  ],
+                  [
+                    "@ui2",
+                    "radio|two step|two click|more step|extra step|more click|then click|play button|then press|choose a move"
                   ]
                 ]
               },
@@ -717,6 +732,7 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "thinking|predict|explain"
                   ]
                 ]
@@ -726,14 +742,19 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@ui1",
                     "restart|reset|new game"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ui1": "ui1|ui 1|ui one|interface 1|user interface 1|screen 1|game screen 1|first screen|first one|first game",
+              "ui2": "ui2|ui 2|ui two|interface 2|user interface 2|screen 2|game screen 2|second screen|second one|second game"
+            }
           },
           "scheme": "Type of application (2 marks: good comparison 2, fair 1): UI1 looks like a web application, probably in a browser but possibly on a mobile device such as a tablet; UI2 looks a lot more traditional, most likely a Windows application on a desktop or laptop. Functionality (the 2 best points, each good comparison 2, fair 1): both offer a game of RPS against the computer/bot; UI1 adds social media integration (Facebook and Twitter), playing at different levels (veteran), a log of the result history (UI2 shows only the most recent game), a display of the number of draws (ties), and it is more user friendly, needing one click to play where UI2 needs a move chosen and then the Play button.",
-          "model": "Type: UI1 looks like a web application running in a browser (or on a tablet), while UI2 looks like a traditional Windows desktop application. Functionality: both let one player play against the computer, but UI1 offers more. It keeps a history of every round, where UI2 shows only the latest result, and it lets you share results on Twitter and Facebook. UI1 also needs only one click per move, while in UI2 you choose a move and then click Play.",
+          "model": "Type: UI1 looks like a web application running in a browser (or on a tablet), while UI2 looks like a traditional Windows desktop application. Functionality: both let one player play against the computer, but UI1 offers more. UI1 keeps a history of every round, where UI2 shows only the latest result. UI1 also lets you share results on Twitter and Facebook, and needs only one click per move, while in UI2 you choose a move and then click Play.",
           "idea": {
             "title": "Comparing interfaces",
             "text": "To compare, say what each one does on the same point: \"UI1 does this, while UI2 does that\". Describing one interface on its own is not a comparison.",

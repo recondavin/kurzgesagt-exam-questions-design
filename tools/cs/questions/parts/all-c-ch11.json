@@ -801,6 +801,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@narrow",
                     "single task|one task|specific task|particular task|one thing|single thing|one job|specific job|specific purpose|single purpose|limited task|limited range|specialised|specialized|one specific|single specific|one area|one domain|single domain|specific domain|specific area"
                   ]
                 ]
@@ -810,6 +811,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@agi",
                     "variety|range|many|any|multiple|different|wide|general|several|all kinds",
                     "domain|task|problem|area|field|thing|job"
                   ]
@@ -820,20 +822,32 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@narrow",
+                    "cant be transfer|cannot be transfer|can not be transfer|not be transfer|cant transfer|cannot transfer|not transfer|unable to transfer|no transfer|non-transfer"
+                  ],
+                  [
+                    "@agi",
                     "transfer"
                   ],
                   [
+                    "@agi",
                     "adapt"
                   ],
                   [
+                    "@agi",
                     "autonom|on its own|by itself"
                   ],
                   [
+                    "@agi",
                     "human"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "narrow": "narrow ai|narrow|weak ai",
+              "agi": "agi|artificial general intelligence|general artificial intelligence|general intelligence|general ai|strong ai"
+            }
           },
           "scheme": "Narrow AI: AI systems built to perform a single task, without skills that can be transferred to other tasks. AGI: AI systems that can autonomously solve a variety of complex problems in many different domains, and learn and adapt autonomously. Very good distinction 3 marks, fair 2.",
           "model": "Narrow AI is built to do one specific task, like recognising faces or playing chess, and its skills can't be transferred to anything else. AGI would be able to solve many different kinds of complex problems in any area, learning and adapting by itself the way a human can.",

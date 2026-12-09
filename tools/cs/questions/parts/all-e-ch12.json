@@ -1439,7 +1439,7 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "app",
+                          "@app",
                           "smooth|fast|quick|responsive|notif|touch|offline|camera|gps|feature|interactive|design"
                         ]
                       ]
@@ -1449,13 +1449,22 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "website|site|browser|web",
+                          "@website",
                           "install|download|instant|adjust|adapt|any device|screen size|resiz|fit|less interactive|not as"
+                        ],
+                        [
+                          "@website",
+                          "no install|not install|without install|nothing to install|no download|not download|without download|doesnt need|dont need|not need|no need|doesnt have to|dont have to|not have to"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "app": "app|mobile app|mobile application|native app|application",
+                    "website": "website|web site|responsive website|responsive site|responsive web design|site|web page|webpage|web app|web application"
+                  }
+                },
+                "model": "A mobile app is built for the phone, so it can feel faster and smoother and can send notifications and use touch gestures, e.g. a reminder on the day of the draw. A responsive website can't do all of that, but it opens straight away in any browser with nothing to install, and its layout adjusts to the screen."
               },
               {
                 "label": "Accessibility:",
@@ -1469,7 +1478,7 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "website|site|web|browser",
+                          "@website",
                           "any|all|every|phone|tablet|laptop|desktop|device|computer"
                         ]
                       ]
@@ -1479,17 +1488,22 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "app",
+                          "@app",
                           "compatib|storage|space|install|download|android|ios|iphone|operating system|specific"
                         ],
                         [
-                          "app",
+                          "@app",
                           "voice|screen reader|larger text|large text|text size|accessibility feature|accessibility setting"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "app": "app|mobile app|mobile application|native app|application",
+                    "website": "website|web site|responsive website|responsive site|responsive web design|site|web page|webpage|web app|web application"
+                  }
+                },
+                "model": "A responsive website reaches more people, since it works on any phone, tablet, laptop or desktop with a browser, whereas an app only works on compatible devices and needs storage space, although it can use the phone's built-in accessibility features such as voice input and screen readers."
               }
             ]
           },

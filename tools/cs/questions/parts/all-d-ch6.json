@@ -37,11 +37,11 @@
                       "marks": 2,
                       "alts": [
                         [
-                          "cache",
+                          "@cache",
                           "frequent|often|most used|commonly|common|repeated|regular|recent"
                         ],
                         [
-                          "cache",
+                          "@cache",
                           "close|closer|near|beside|next to|inside|on the cpu|built into|access time|wait"
                         ]
                       ]
@@ -51,12 +51,16 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "RAM",
+                          "@ram",
                           "current|in use|running|open|program|applicat|operating system|larger|bigger|working"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "cache": "cache|cache memory",
+                    "ram": "ram|main memory|random access memory"
+                  }
                 },
                 "model": "Both are volatile memory holding data and instructions for the CPU. Cache holds the most frequently used data close to the CPU to cut access times, while RAM holds the larger set of programs and data currently in use."
               },
@@ -72,16 +76,20 @@
                       "marks": 3,
                       "alts": [
                         [
-                          "cache",
-                          "fast|quick|speed|rapid"
+                          "@cache",
+                          "fast|quick|rapid|higher speed|high speed|greater speed|less time|shorter"
                         ],
                         [
-                          "RAM",
-                          "slow"
+                          "@ram",
+                          "slow|lower speed|more time|longer"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "cache": "cache|cache memory",
+                    "ram": "ram|main memory|random access memory"
+                  }
                 },
                 "model": "Cache is much faster than RAM, so the CPU gets frequently used data quickly from cache, while RAM gives slower access to a larger amount of working memory."
               }

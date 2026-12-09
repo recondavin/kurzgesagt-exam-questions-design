@@ -157,9 +157,11 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@internet",
                     "network"
                   ],
                   [
+                    "@internet",
                     "infrastructur|hardware|cable|router|interconnect|connected computers|connected devices"
                   ]
                 ]
@@ -169,14 +171,20 @@
                 "marks": 2,
                 "alts": [
                   [
+                    "@web",
                     "page|hyperlink|hypertext|html|website|document|resource"
                   ],
                   [
+                    "@web",
                     "service|application|subset|on top of|runs on|run on|one of|part of"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "internet": "internet|the net",
+              "web": "web|www|world wide web|world-wide web|worldwide web"
+            }
           },
           "scheme": "The internet is the global network of interconnected computer networks (the hardware and connections: cables, routers, servers, linked using TCP/IP); the World Wide Web is a service that runs on the internet: a collection of web pages and other resources linked by hyperlinks, identified by URLs and viewed in browsers using HTTP. The web is one of many services that use the internet (others: email, VoIP, FTP, online games). For each: good description 2 marks; fair 1 mark.",
           "model": "The internet is the global network of interconnected computer networks: the physical infrastructure of cables, routers and servers that lets any connected device send data to any other using TCP/IP. The World Wide Web is a service that runs on top of the internet: a huge collection of web pages linked to each other by hyperlinks, each with its own URL, which we view in a web browser using HTTP. The web is only one use of the internet; email and VoIP calls also use the internet but are not part of the web.",
@@ -1015,7 +1023,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "volatil|power|permanent|temporar|switched off|turned off|lost|lose|retain"
+                          "@primary",
+                          "volatil|temporar|lost|lose|switched off|turned off|power|wipe"
+                        ],
+                        [
+                          "@secondary",
+                          "non-volatil|nonvolatil|non volatil|not volatil|permanent|retain|keep|stay"
                         ]
                       ]
                     },
@@ -1024,7 +1037,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "fast|quick|slow|speed"
+                          "@primary",
+                          "fast|quick"
+                        ],
+                        [
+                          "@secondary",
+                          "slow"
                         ]
                       ]
                     },
@@ -1033,7 +1051,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "capacit|size|bigger|larger|smaller|more space|more storage|store more|gb|tb"
+                          "@secondary",
+                          "large capacit|larger capacit|bigger capacit|higher capacit|more capacit|greater capacit|huge capacit|high capacit|bigger|larger|more space|more storage|store more|hold more|tb|terabyte"
+                        ],
+                        [
+                          "@primary",
+                          "smaller|less space|less storage|store less|hold less|small capacit|lower capacit|less capacit"
                         ]
                       ]
                     },
@@ -1042,7 +1065,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "cost|expens|cheap|price"
+                          "@primary",
+                          "expens|cost more|costs more|dearer|price"
+                        ],
+                        [
+                          "@secondary",
+                          "cheap|cost less|costs less|less expens"
                         ]
                       ]
                     },
@@ -1051,7 +1079,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "direct|cpu|processor|loaded|load"
+                          "@primary",
+                          "direct|cpu|processor"
+                        ],
+                        [
+                          "@secondary",
+                          "loaded|load|indirect|not directly|not be accessed|cant be accessed|cannot be accessed"
                         ]
                       ]
                     },
@@ -1060,7 +1093,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "currently|in use|being used|running|long term|long-term|files"
+                          "@primary",
+                          "currently|in use|being used|running"
+                        ],
+                        [
+                          "@secondary",
+                          "long term|long-term|files"
                         ]
                       ]
                     },
@@ -1069,11 +1107,20 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "remov|external|portab|motherboard|internal"
+                          "@secondary",
+                          "remov|external|portab"
+                        ],
+                        [
+                          "@primary",
+                          "motherboard|internal"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "primary": "primary storage|primary memory|primary|ram|main memory|main storage",
+                    "secondary": "secondary storage|secondary|backing storage|backing store|hard drive|hard disk|ssd|hdd"
+                  }
                 },
                 "model": "Primary storage (RAM) is volatile: it loses its contents when the power is switched off, whereas secondary storage is non-volatile and keeps data permanently."
               },
@@ -1089,7 +1136,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "volatil|power|permanent|temporar|switched off|turned off|lost|lose|retain"
+                          "@primary",
+                          "volatil|temporar|lost|lose|switched off|turned off|power|wipe"
+                        ],
+                        [
+                          "@secondary",
+                          "non-volatil|nonvolatil|non volatil|not volatil|permanent|retain|keep|stay"
                         ]
                       ]
                     },
@@ -1098,7 +1150,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "fast|quick|slow|speed"
+                          "@primary",
+                          "fast|quick"
+                        ],
+                        [
+                          "@secondary",
+                          "slow"
                         ]
                       ]
                     },
@@ -1107,7 +1164,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "capacit|size|bigger|larger|smaller|more space|more storage|store more|gb|tb"
+                          "@secondary",
+                          "large capacit|larger capacit|bigger capacit|higher capacit|more capacit|greater capacit|huge capacit|high capacit|bigger|larger|more space|more storage|store more|hold more|tb|terabyte"
+                        ],
+                        [
+                          "@primary",
+                          "smaller|less space|less storage|store less|hold less|small capacit|lower capacit|less capacit"
                         ]
                       ]
                     },
@@ -1116,7 +1178,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "cost|expens|cheap|price"
+                          "@primary",
+                          "expens|cost more|costs more|dearer|price"
+                        ],
+                        [
+                          "@secondary",
+                          "cheap|cost less|costs less|less expens"
                         ]
                       ]
                     },
@@ -1125,7 +1192,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "direct|cpu|processor|loaded|load"
+                          "@primary",
+                          "direct|cpu|processor"
+                        ],
+                        [
+                          "@secondary",
+                          "loaded|load|indirect|not directly|not be accessed|cant be accessed|cannot be accessed"
                         ]
                       ]
                     },
@@ -1134,7 +1206,12 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "currently|in use|being used|running|long term|long-term|files"
+                          "@primary",
+                          "currently|in use|being used|running"
+                        ],
+                        [
+                          "@secondary",
+                          "long term|long-term|files"
                         ]
                       ]
                     },
@@ -1143,11 +1220,20 @@
                       "marks": 1,
                       "alts": [
                         [
-                          "remov|external|portab|motherboard|internal"
+                          "@secondary",
+                          "remov|external|portab"
+                        ],
+                        [
+                          "@primary",
+                          "motherboard|internal"
                         ]
                       ]
                     }
-                  ]
+                  ],
+                  "subjects": {
+                    "primary": "primary storage|primary memory|primary|ram|main memory|main storage",
+                    "secondary": "secondary storage|secondary|backing storage|backing store|hard drive|hard disk|ssd|hdd"
+                  }
                 },
                 "model": "Primary storage is much faster to access than secondary storage, but secondary storage has a much bigger capacity."
               }

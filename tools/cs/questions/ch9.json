@@ -4083,6 +4083,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@low",
                     "machine code|machine language|binary|1s and 0s|ones and zeros|0s and 1s|1 and 0|0 and 1|assembly|assembler|mnemonic"
                   ]
                 ]
@@ -4092,6 +4093,7 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@low",
                     "specific|particular|instruction set|architecture|hardware|processor|cpu|register"
                   ]
                 ]
@@ -4101,7 +4103,12 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@high",
                     "english|human|readable|easier|easy to read|natural language|words|keyword"
+                  ],
+                  [
+                    "@low",
+                    "hard to read|harder to read|difficult to read|hard to understand|harder to understand|not readable|unreadable"
                   ]
                 ]
               },
@@ -4110,11 +4117,20 @@
                 "marks": 1,
                 "alts": [
                   [
+                    "@high",
                     "compil|interpret|translat|independen|portab|any machine|any computer|different computer|different machine"
+                  ],
+                  [
+                    "@low",
+                    "runs directly|run directly|executed directly|without translat|no translat|no need to translat|no compil"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "low": "low-level|low level|lowlevel",
+              "high": "high-level|high level|highlevel"
+            }
           },
           "scheme": "High-level languages such as Python and JavaScript use English-like words (e.g. while, if); their programs are translated into machine code using a compiler or interpreter; they are machine independent. Low-level languages are used to write code for a specific processor architecture; the instructions are constrained by the processor's instruction set; examples are assembly languages and machine code (code written only using 1s and 0s). Very good description, clear understanding 3 marks; fair description, limited understanding 1 mark.",
           "model": "A low-level program is written in machine code (1s and 0s) or assembly language, using the instruction set of one specific processor, so it is close to the hardware. A high-level program uses English-like words such as while and if, which makes it easier for people to read and write, and it is translated into machine code by a compiler or interpreter, so the same program can run on different machines.",

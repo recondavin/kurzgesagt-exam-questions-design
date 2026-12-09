@@ -448,13 +448,16 @@
                 "marks": 3,
                 "alts": [
                   [
+                    "@ip",
                     "packet"
                   ],
                   [
+                    "@ip",
                     "all|any|every|general",
                     "data|type"
                   ],
                   [
+                    "@ip",
                     "address",
                     "rout|send|deliver"
                   ]
@@ -465,15 +468,21 @@
                 "marks": 3,
                 "alts": [
                   [
+                    "@voip",
                     "voice|phone|telephon"
                   ],
                   [
+                    "@voip",
                     "video",
                     "call|chat|communicat|conferenc"
                   ]
                 ]
               }
-            ]
+            ],
+            "subjects": {
+              "ip": "ip|internet protocol",
+              "voip": "voip|voice over ip|voice over internet protocol"
+            }
           },
           "scheme": "Very good distinction 6, good 4, fair 2 (1 mark each for just naming a protocol correctly). IP (Internet Protocol) is the general protocol for sending all types of data in packets over the internet (browsing websites, sending emails); VoIP (Voice over Internet Protocol) is a specific application of IP used for voice and video communication (Zoom, WhatsApp).",
           "model": "IP (Internet Protocol) is the general protocol that addresses and sends all types of data across the internet in packets, e.g. web pages and emails. VoIP (Voice over Internet Protocol) is one specific use of IP: it turns voice (and video) into packets so calls can be made over the internet, e.g. WhatsApp or Zoom calls.",

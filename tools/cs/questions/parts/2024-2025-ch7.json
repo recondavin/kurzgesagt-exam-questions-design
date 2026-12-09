@@ -1509,7 +1509,7 @@
                       "marks": 3,
                       "alts": [
                         [
-                          "ASCII",
+                          "@ascii",
                           "7|seven|8|eight|128|256|fixed|less|fewer|smaller|efficien|one byte|1 byte"
                         ]
                       ]
@@ -1519,13 +1519,18 @@
                       "marks": 3,
                       "alts": [
                         [
-                          "Unicode",
+                          "@unicode",
                           "bytes|more|million|larger|bigger|16|32|four|4"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "ascii": "ascii|extended ascii",
+                    "unicode": "unicode|utf-8|utf-16|utf-32|utf8|utf16|utf32|utf"
+                  }
+                },
+                "model": "ASCII uses 7 bits (stored in 1 byte) per character, so it uses little memory but has only 128 characters; Unicode uses 1 to 4 bytes per character, so it can use more memory but can represent over a million characters."
               },
               {
                 "label": "Compatibility:",
@@ -1538,18 +1543,22 @@
                       "marks": 3,
                       "alts": [
                         [
+                          "@unicode",
                           "backward"
                         ],
                         [
+                          "@unicode",
                           "128",
                           "same|identical"
                         ],
                         [
+                          "@unicode",
                           "superset"
                         ],
                         [
-                          "includ",
-                          "ASCII"
+                          "ascii",
+                          "@unicode",
+                          "includ|contain"
                         ]
                       ]
                     },
@@ -1558,17 +1567,23 @@
                       "marks": 3,
                       "alts": [
                         [
+                          "@unicode",
                           "language|alphabet|countr|international|worldwide|global|emoji"
                         ]
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "subjects": {
+                    "ascii": "ascii|extended ascii",
+                    "unicode": "unicode|utf-8|utf-16|utf-32|utf8|utf16|utf32|utf"
+                  }
+                },
+                "model": "Unicode is backward compatible with ASCII: its first 128 characters have the same codes as ASCII. Unicode also covers every language, so text works on systems in any country."
               }
             ]
           },
           "scheme": "3 marks for each heading (very good 3, fair 2). Memory usage: ASCII is fixed width, 7 bits for 128 characters (extended ASCII 8 bits, 256), so very memory-efficient for English; Unicode may use 1 to 4 bytes per character, more memory but over 1.1 million characters (other scripts, symbols, emojis). Compatibility: Unicode is backward compatible with ASCII (its first 128 characters are the same); Unicode supports all languages, so applications in different countries can communicate.",
-          "model": "Memory usage: ASCII uses 7 bits (stored in 1 byte) per character, so it uses little memory but has only 128 characters; Unicode uses 1 to 4 bytes per character, so it can use more memory but can represent over a million characters. Compatibility: Unicode is backward compatible with ASCII, since its first 128 codes are the ASCII codes, and it covers every language, so text works on systems in any country.",
+          "model": "Memory usage: ASCII uses 7 bits (stored in 1 byte) per character, so it uses little memory but has only 128 characters; Unicode uses 1 to 4 bytes per character, so it can use more memory but can represent over a million characters. Compatibility: Unicode is backward compatible with ASCII: its first 128 characters have the same codes as ASCII. Unicode also covers every language, so text works on systems in any country.",
           "idea": {
             "title": "Codes for characters",
             "text": "A character encoding gives every character a number that is stored in binary. ASCII's small 7-bit code only covers English letters, digits and symbols; Unicode's bigger codes cover every writing system, emojis included.",
