@@ -75,3 +75,115 @@ body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-end > :not(.mx-fix) { di
 body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-end { padding: 0; background: none; box-shadow: none; }
 body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-fix { margin: 0; }
 .mx-donecard__fix { margin: -4px 0 12px; color: #FFC800; font: 700 16px/1.4 Nunito, sans-serif !important; }
+
+/* The answer box, typed (T) or written and drawn (the pen): maths-desk.js tryHtml, setMode and the pen. */
+body.maths-desk .hf-guide .mx-try__top { display: flex; align-items: flex-start; gap: 10px; }
+body.maths-desk .hf-guide .mx-try__top .mx-try__lead { flex: 1; min-width: 0; }
+body.maths-desk .hf-guide .mx-modes { display: inline-flex; flex: none; gap: 3px; padding: 3px; border-radius: 12px; background: #0B1418; box-shadow: inset 0 0 0 2px #26353C; }
+body.maths-desk .hf-guide .mx-mode { display: grid; place-items: center; width: 42px; height: 36px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: #9EB0B9; cursor: pointer; }
+body.maths-desk .hf-guide .mx-mode:not(#hf-weight) { font: 700 20px/1 Georgia, 'Times New Roman', serif !important; }
+body.maths-desk .hf-guide .mx-mode svg { width: 21px; height: 21px; }
+body.maths-desk .hf-guide .mx-mode:hover:not(:disabled) { background: #1A272D; color: #FFFFFF; }
+body.maths-desk .hf-guide .mx-mode[aria-pressed="true"] { background: #FFC800; color: #131F24; }
+body.maths-desk .hf-guide .mx-mode[aria-pressed="true"] svg path + path { fill: #FFFFFF; }
+body.maths-desk .hf-guide .mx-mode:disabled { opacity: .3; cursor: not-allowed; }
+body.maths-desk .hf-guide .mx-mode:focus-visible { outline: 3px solid #FFE14D; outline-offset: 1px; }
+body.maths-desk .hf-guide .mx-try__typed[hidden], body.maths-desk .hf-guide .mx-pad[hidden] { display: none; }
+/* The pen's sheet: white paper and blue ink, squared, or the paper's own axes for a graph. */
+body.maths-desk .hf-guide .mx-pad__paper { position: relative; overflow: hidden; border-radius: 12px; background: #FCFCF8; box-shadow: inset 0 0 0 2px #C9D3DA; }
+body.maths-desk .hf-guide .mx-pad__paper.is-squared { background-color: #FCFCF8; background-image: linear-gradient(#DCE6F2 1px, transparent 1px), linear-gradient(90deg, #DCE6F2 1px, transparent 1px);
+  background-size: calc(100% / 26) calc(100% / 12.5); }
+body.maths-desk .hf-guide .mx-pad__paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-vis { margin: 0; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-vis > svg { width: 100%; max-width: none; max-height: none; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-grid line { stroke: #D3DEE8; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-axes line { stroke: #26343B; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-svg text { fill: #33454F; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-curve { stroke: #3A4A53; stroke-width: 2.5; }
+body.maths-desk .hf-guide .mx-pad__paper .mx-svg .mx-flabel { fill: #3A4A53; }
+body.maths-desk .hf-guide .mx-pad__row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+body.maths-desk .hf-guide .mx-pad__row [data-mx-pendone] { margin-left: auto; }
+body.maths-desk .hf-guide .mx-btn--small { min-height: 40px; padding: 5px 14px; }
+body.maths-desk .hf-guide .mx-pad__out { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #0B1418; color: #F1F7FB; font-size: calc(15px * var(--hf-s, 1)); line-height: 1.45; }
+body.maths-desk .hf-guide .mx-pad__out[hidden] { display: none; }
+body.maths-desk .hf-guide .mx-pad__out p { margin: 0 0 6px; }
+body.maths-desk .hf-guide .mx-gr__score b { color: #FFFFFF; }
+body.maths-desk .hf-guide .mx-pad__out b.is-right { color: #A5ED6E; } body.maths-desk .hf-guide .mx-pad__out b.is-wrong { color: #FF9C9C; }
+body.maths-desk .hf-guide .mx-gr__sep { color: #5D707A; }
+body.maths-desk .hf-guide .mx-gr__notes { margin: 0 0 6px; padding: 0 0 0 18px; color: #FFC9C9; }
+body.maths-desk .hf-guide .mx-gr__notes li { margin: 0 0 3px; }
+body.maths-desk .hf-guide .mx-gr__key { display: flex; align-items: center; gap: 8px; color: #9EB0B9; font-size: .9em; }
+body.maths-desk .hf-guide .mx-gr__key i { width: 34px; border-top: 3px dashed #58CC02; }
+body.maths-desk .hf-guide .mx-cmp__key { padding: 8px 10px; border-radius: 10px; background: #10261A; color: #A5ED6E; }
+body.maths-desk .hf-guide .mx-cmp__key b { color: #FFFFFF; }
+body.maths-desk .hf-guide .mx-btn.is-picked { border-color: #FFC800; }
+body.maths-desk .hf-guide .mx-btn:disabled { opacity: .6; cursor: default; }
+body.maths-desk .hf-guide :is(.mx-pad__out, .mx-pad__out *, .mx-sub, .mx-ask, .mx-meter, .mx-ladder):not(.katex):not(.katex *) { font-family: Nunito, system-ui, sans-serif !important; }
+
+/* The teacher's words as a subtitle, while the line's clip isn't made yet or the voice is off. */
+body.maths-desk .hf-guide .mx-sub { position: relative; margin: 8px 0 10px; padding: 8px 12px 8px 38px; border-radius: 12px; background: rgba(28, 176, 246, .1); color: #D7E6EE; font-size: calc(14px * var(--hf-s, 1)); line-height: 1.45; }
+body.maths-desk .hf-guide .mx-sub[hidden] { display: none; }
+/* Until the voice is made, its words are a subtitle: three lines (the picture stays in view), tap to read the rest. */
+body.maths-desk .hf-guide .mx-sub { cursor: pointer; }
+body.maths-desk .hf-guide .mx-sub:not(.is-open) .mx-sub__t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+body.maths-desk .hf-guide .mx-sub__who { position: absolute; left: 11px; top: 9px; width: 18px; height: 18px; color: #1CB0F6; }
+body.maths-desk .hf-guide .mx-sub__who svg { display: block; width: 100%; height: 100%; }
+body.maths-desk .hf-guide .mx-q .mx-sub { margin: 8px 0 0; font-size: calc(14px * var(--hf-s, 1)); }
+
+/* A step that asks first: its question, a few answers to tap, and Show me. */
+body.maths-desk .hf-guide .mx-ask { display: block; margin: 0 0 4px; }
+body.maths-desk .hf-guide .mx-ask__q { display: block; margin: 0 0 8px; color: #FFE14D; }
+body.maths-desk .hf-guide .mx-ask__opts { display: flex; flex-wrap: wrap; gap: 8px; }
+body.maths-desk .hf-guide .mx-opt { min-height: 42px; padding: 6px 16px; border: 2px solid #37464F; border-radius: 999px; background: #202F36; box-shadow: 0 3px 0 #37464F; color: #F1F7FB; cursor: pointer; font-size: calc(16px * var(--hf-s, 1)); }
+body.maths-desk .hf-guide .mx-opt:hover:not(:disabled) { background: #2B3B42; }
+body.maths-desk .hf-guide .mx-opt:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+body.maths-desk .hf-guide .mx-opt--skip { border-style: dashed; background: transparent; box-shadow: none; color: #9EB0B9; }
+body.maths-desk .hf-guide .mx-opt.is-right { border-color: #58CC02; background: #1E3A12; box-shadow: 0 3px 0 #58A700; color: #A5ED6E; }
+body.maths-desk .hf-guide .mx-opt.is-wrong { border-color: #FF4B4B; background: #3A1C1F; box-shadow: 0 3px 0 #EA2B2B; color: #FF9C9C; }
+body.maths-desk .hf-guide .mx-opt.is-off { opacity: .35; }
+body.maths-desk .hf-guide .mx-opt:disabled { cursor: default; }
+body.maths-desk .hf-guide .mx-steps > li.is-shown .mx-ask { margin-bottom: 8px; }
+body.maths-desk .hf-guide .mx-steps > li.is-shown .mx-ask__q { color: #9EB0B9; }
+body.maths-desk .hf-guide .mx-say { display: block; }
+body.maths-desk .hf-guide .mx-say[hidden] { display: none; }
+
+/* Where the marks are: the bar the marks build up on, with the scheme's levels marked, and a red-pen tick for each. */
+body.maths-desk .hf-guide .mx-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0 12px; color: #9EB0B9; font-size: calc(14px * var(--hf-s, 1)); }
+body.maths-desk .hf-guide .mx-meter__lab small { color: #6F848E; font-size: .9em; }
+body.maths-desk .hf-guide .mx-meter__bar { position: relative; flex: 1 1 120px; height: 12px; overflow: hidden; border-radius: 6px; background: #26353C; }
+body.maths-desk .hf-guide .mx-meter__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: #58CC02; transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+body.maths-desk .hf-guide .mx-meter__notch { position: absolute; z-index: 1; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(11, 20, 24, .75); }
+body.maths-desk .hf-guide .mx-meter__n { color: #FFFFFF; font-size: 1.15em; }
+body.maths-desk .hf-guide .mx-meter__n small { color: #9EB0B9; font-size: .8em; }
+body.maths-desk .hf-guide .mx-meter__why { flex: 1 0 100%; min-height: 0; color: #FF6B5E; }
+body.maths-desk .hf-guide .mx-meter__why:not(#hf-weight), body.maths-desk .hf-guide .mx-meter__why *:not(.katex):not(.katex *) { font-family: Caveat, 'Comic Sans MS', cursive !important; font-weight: 700 !important; }
+body.maths-desk .hf-guide .mx-meter__why { font-size: calc(23px * var(--hf-s, 1)); line-height: 1.1; }
+body.maths-desk .hf-guide .mx-meter__why .katex { font-size: .72em; color: #FF6B5E; }
+body.maths-desk .hf-guide .mx-meter__why.is-new { animation: mx-stamp .55s cubic-bezier(.2, 1.4, .3, 1) both; transform-origin: left center; }
+body.maths-desk .hf-guide .mx-redtick { display: inline-block; transform: rotate(-8deg) scale(1.2); }
+@keyframes mx-stamp { from { opacity: 0; transform: scale(1.6) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { body.maths-desk .hf-guide .mx-meter__why.is-new { animation: none; } body.maths-desk .hf-guide .mx-meter__fill { transition: none; } }
+/* The answer card: the whole ladder of the scale, top (full marks) first, and what loses a mark. */
+body.maths-desk .hf-guide .mx-ladder { margin: 10px 0 0; }
+body.maths-desk .hf-guide .mx-ladder__t { margin: 0 0 6px; color: #FFFFFF; font-size: calc(15px * var(--hf-s, 1)); }
+body.maths-desk .hf-guide .mx-ladder__t small { color: #9EB0B9; font-size: .85em; }
+body.maths-desk .hf-guide .mx-ladder__r { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; color: #C9D6DD; font-size: calc(14px * var(--hf-s, 1)); line-height: 1.4; }
+body.maths-desk .hf-guide .mx-ladder__r b { flex: none; min-width: 30px; padding: 1px 0; border-radius: 999px; background: #1E4A2A; color: #A5ED6E; text-align: center; }
+body.maths-desk .hf-guide .mx-ladder__r.is-full { color: #FFFFFF; }
+body.maths-desk .hf-guide .mx-ladder__r.is-full b { background: #58CC02; color: #10261A; }
+body.maths-desk .hf-guide .mx-ladder__r.is-lose b { background: #4A1E22; color: #FF9C9C; }
+body.maths-desk .hf-guide .mx-end .mx-sub { margin: 10px 0 0; }
+/* On a phone the sheet opens full screen (maths-desk.js openPad): "Tap to draw" on it in the card. */
+body.maths-desk .hf-guide .mx-pad__close, body.maths-desk .hf-guide .mx-pad__tap { display: none; }
+@media (max-width: 819px) {
+  body.maths-desk .hf-guide .mx-pad:not(.is-open) .mx-pad__tap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(11, 20, 24, .45); color: #FFFFFF; font-size: 18px; pointer-events: none; }
+  body.maths-desk .hf-guide .mx-pad__tap svg { width: 24px; height: 24px; color: #FFC800; }
+}
+body.maths-desk .hf-guide .mx-pad.is-open { position: fixed; z-index: 1000; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); background: #0B1418; overflow-y: auto; }
+body.maths-desk .hf-guide .mx-pad.is-open .mx-pad__paper { flex: none; margin: 0 auto; }
+body.maths-desk .hf-guide .mx-pad.is-open .mx-pad__row { flex: none; }
+body.maths-desk .hf-guide .mx-pad.is-open .mx-pad__close { display: inline-flex; align-items: center; }
+body.maths-desk .hf-guide .mx-pad.is-open .mx-pad__out { flex: none; }
+/* A step's question answered: a tick on the right answer, a cross on a wrong pick (not just the colours). */
+body.maths-desk .hf-guide .mx-opt.is-right::before { content: '✓ '; }
+body.maths-desk .hf-guide .mx-opt.is-wrong::before { content: '✗ '; }

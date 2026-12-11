@@ -18453,7 +18453,7 @@
           "idea": null,
           "steps": [
             {
-              "say": "Put x = 0 into P(x).",
+              "say": "Put $x=0$ into $P(x)$.",
               "math": [
                 "P(0)=-1.5(0)^2+10.5(0)-4=\\hl{-4}"
               ],
@@ -18484,10 +18484,45 @@
                   }
                 ],
                 "cap": "$P(0)=-4$: the curve starts at $-4$"
+              },
+              "voice": "Zero in for x. Anything times zero is zero, so the first two terms vanish, and you're left with minus four. Writing P of zero equals minus four already gets you three of the five marks.",
+              "try": {
+                "q": "What is $P(0)$?",
+                "options": [
+                  "$6.5$",
+                  "$-4$",
+                  "$0$"
+                ],
+                "a": 1,
+                "say": "Before I show you. Put zero in for x. What do you get?",
+                "vis": {
+                  "t": "graph",
+                  "x": [
+                    0,
+                    7.2
+                  ],
+                  "y": [
+                    -5,
+                    16
+                  ],
+                  "xlab": "x",
+                  "ylab": "€ million",
+                  "fns": [
+                    {
+                      "f": "-1.5x^2+10.5x-4",
+                      "from": 0,
+                      "to": 7
+                    }
+                  ]
+                }
+              },
+              "mark": {
+                "at": 3,
+                "why": "$P(0)$ found"
               }
             },
             {
-              "say": "x = 0 means no phones are made, and P is in millions of euro. A negative profit is a loss.",
+              "say": "$x=0$: no phones. $-4$ million: a loss.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -18516,16 +18551,46 @@
                   }
                 ],
                 "cap": "0 phones: $-4$ is below 0, a loss of €4 million"
+              },
+              "voice": "x is the number of phones, so x equals zero means no phones are made. P is the profit in millions of euro, and it's negative, so it's a loss. If the company makes no phones, it loses four million euro. That sentence is the other two marks.",
+              "try": {
+                "q": "So what does $P(0)=-4$ mean?",
+                "options": [
+                  "A loss of €4 million if no phones are made",
+                  "A profit of €4 million",
+                  "4 phones are made"
+                ],
+                "a": 0,
+                "say": "Now, what does minus four actually mean for the company?"
+              },
+              "mark": {
+                "at": 5,
+                "why": "Said what it means"
               }
-            },
-            {
-              "say": "So P(0) = −4 means: if the company produces no phones, it loses €4 million in the first year.",
-              "math": [],
-              "vis": null
             }
           ],
           "tip": "Explain in context: say what x = 0 means AND what −4 means, with units.",
-          "ask": "Find P(0) and explain what it means for the company."
+          "ask": "Find P(0) and explain what it means for the company.",
+          "voice": "Part a one, for five marks. Find P of zero, then say what it means for the company. Have a go first.",
+          "marking": {
+            "scale": "5C",
+            "of": 5,
+            "levels": [
+              {
+                "m": 2,
+                "for": "Work of merit: $x=0$ written, some substitution, or something right in the explanation"
+              },
+              {
+                "m": 3,
+                "for": "$P(0)$ found"
+              },
+              {
+                "m": 5,
+                "for": "$P(0)=-4$, and what it means: no phones made, a loss of €4 million"
+              }
+            ],
+            "voice": "That's five marks: three for finding minus four, and two more for saying what it means. Don't stop at the number."
+          }
         },
         {
           "l": "(a)(ii)",
@@ -18550,7 +18615,7 @@
           "idea": null,
           "steps": [
             {
-              "say": "Put each x into P(x). For x = 2: −1.5 × 4 + 21 − 4.",
+              "say": "Put each $x$ into $P(x)$. Start with $x=2$.",
               "math": [
                 "P(2)=-1.5(2)^2+10.5(2)-4=-6+21-4=\\hl{11}"
               ],
@@ -18586,11 +18651,60 @@
                     3
                   ]
                 ]
+              },
+              "voice": "Take x equals two. Square it first: four. Times minus one and a half is minus six. Ten and a half times two is twenty one. Minus six, plus twenty one, minus four, is eleven. Square before you multiply: that's where most slips happen.",
+              "try": {
+                "q": "What is $P(2)$?",
+                "options": [
+                  "$26$",
+                  "$14$",
+                  "$11$"
+                ],
+                "a": 2,
+                "say": "Try one yourself first. What's P of two?",
+                "vis": {
+                  "t": "table",
+                  "head": [
+                    "x",
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7"
+                  ],
+                  "rows": [
+                    [
+                      "P(x)",
+                      "?",
+                      "5",
+                      "?",
+                      "?",
+                      "?",
+                      "11",
+                      "?",
+                      "?"
+                    ]
+                  ],
+                  "hl": [
+                    [
+                      0,
+                      3
+                    ]
+                  ]
+                }
+              },
+              "mark": {
+                "at": 3,
+                "why": "1 item: $P(2)=11$"
               }
             },
             {
-              "say": "Do the same for x = 3, 4, 6 and 7.",
+              "say": "Same for $x=0,\\ 3,\\ 4,\\ 6,\\ 7$.",
               "math": [
+                "P(0)=-4",
                 "P(3)=-13.5+31.5-4=14",
                 "P(4)=-24+42-4=14",
                 "P(6)=-54+63-4=5",
@@ -18640,10 +18754,25 @@
                     8
                   ]
                 ]
+              },
+              "voice": "Zero gives minus four. Three gives fourteen, and four gives fourteen too. Six gives five, and seven gives minus four. That fills the table: six numbers, six of the fifteen items.",
+              "try": {
+                "q": "What is $P(3)$?",
+                "options": [
+                  "$18.5$",
+                  "$14$",
+                  "$47.75$"
+                ],
+                "a": 1,
+                "say": "Your turn again. What is P of three?"
+              },
+              "mark": {
+                "at": 5,
+                "why": "All 6 values: 6 items"
               }
             },
             {
-              "say": "The completed table. Notice the values go up and come back down in the same order — a quadratic is symmetric.",
+              "say": "Check: up, then back down the same way.",
               "math": [],
               "vis": {
                 "t": "table",
@@ -18697,11 +18826,41 @@
                     8
                   ]
                 ]
-              }
+              },
+              "voice": "Quick check before you move on. The values go up and come back down in the same pattern: minus four, five, eleven, fourteen, then fourteen, eleven, five, minus four. A quadratic is symmetric, so if one number breaks the pattern, work it out again."
             }
           ],
           "tip": null,
-          "ask": "Complete the table of profit P(x) for x = 0 to 7."
+          "ask": "Complete the table of profit P(x) for x = 0 to 7.",
+          "voice": "Part a two. Fill in the table. This part and the graph after it share ten marks, and the examiner counts items: six numbers in the table, eight points on the graph, and the curve. Fifteen items in all.",
+          "marking": {
+            "scale": "10D",
+            "of": 10,
+            "shared": "(a)(ii) and (a)(iii)",
+            "levels": [
+              {
+                "m": 3,
+                "for": "1 to 3 items right"
+              },
+              {
+                "m": 5,
+                "for": "4 to 8 items right"
+              },
+              {
+                "m": 7,
+                "for": "9 to 13 items right"
+              },
+              {
+                "m": 9,
+                "for": "14 items right"
+              },
+              {
+                "m": 10,
+                "for": "All 15 items: the 6 table values, the 8 points, and the curve"
+              }
+            ],
+            "voice": "Six values in the table: six items, five marks so far. The graph in the next part brings the rest."
+          }
         },
         {
           "l": "(a)(iii)",
@@ -18715,7 +18874,7 @@
           "scheme": "8 points plotted and joined with a smooth curve.",
           "idea": {
             "title": "For 0 ≤ x ≤ 7, x ∈ ℝ",
-            "text": "$0\\le x\\le 7$ is the domain: the graph starts at $x=0$ and stops at $x=7$, and ≤ means both ends are included, so the points at $x=0$ and $x=7$ are plotted too. $x\\in\\mathbb{R}$ means x can be any real number, decimals like 3.5 too, so the eight points are joined by one smooth unbroken curve, not left as dots.",
+            "text": "Start at $x=0$, stop at $x=7$. Every $x$ in between counts, so the points are joined by one smooth curve.",
             "vis": {
               "t": "graph",
               "x": [
@@ -18737,11 +18896,12 @@
                 7
               ],
               "cap": "Draw only between the dashed lines: from $x=0$ to $x=7$"
-            }
+            },
+            "voice": "Look at the end of the question. Zero is less than or equal to x, which is less than or equal to seven. That is where the graph starts and stops, both ends included. And x is any real number, decimals too, so the points get joined with one smooth curve, not left as dots."
           },
           "steps": [
             {
-              "say": "First read the axes the paper gives you. Across is x, the number of phones (in tens of thousands): each line is 1, from 0 to 7. Up is P(x), the profit in millions of euro: the numbers go up in 2s, so each line is 2, from −4 to 16. The x-axis is the line through 0, so a negative profit goes below it.",
+              "say": "Read the scale: 1 per line across, 2 per line up.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -18760,10 +18920,21 @@
                 "xlab": "x",
                 "ylab": "P(x) (€ m)",
                 "cap": "Across: 1 per line. Up: 2 per line, from $-4$ to $16$"
+              },
+              "voice": "Across, each line is one, from zero to seven. Up the side, the numbers go up in twos, so each line is worth two, from minus four to sixteen. Get the scale wrong and every point is wrong.",
+              "try": {
+                "q": "Going up the side, what is each line worth?",
+                "options": [
+                  "$1$",
+                  "$2$",
+                  "$4$"
+                ],
+                "a": 1,
+                "say": "First, look at the numbers up the side. What's each line worth?"
               }
             },
             {
-              "say": "The points come from the table you completed in part (a)(ii). Each column is one point (x, P(x)): the top number says how far across, the bottom number how far up (or down). Eight columns, eight points.",
+              "say": "Each column of the table is a point.",
               "math": [
                 "(0,\\ -4),\\ (1,\\ 5),\\ (2,\\ 11),\\ (3,\\ 14)",
                 "(4,\\ 14),\\ (5,\\ 11),\\ (6,\\ 5),\\ (7,\\ -4)"
@@ -18829,10 +19000,11 @@
                   ]
                 ],
                 "cap": "Each column is a point: $(0,\\ -4),\\ (1,\\ 5),\\ \\ldots$"
-              }
+              },
+              "voice": "Your points come straight from the table. Each column is one point: the top number is how far across, the bottom number is how far up, or down. Eight columns, eight points."
             },
             {
-              "say": "Plot the first point, (0, −4): x = 0 means you don't move across at all, so stay on the P(x) axis and go down to −4, the bottom line. Then a tricky one, (1, 5): across to 1, then up to 5, which is halfway between the 4 and 6 lines, because each line is 2. Put a small dot exactly there.",
+              "say": "Plot $(0,\\ -4)$, then $(1,\\ 5)$.",
               "math": [
                 "(0,\\ {-4}):\\ \\text{0 across, down to }{-4}",
                 "(1,\\ 5):\\ \\text{1 across, up to 5 (between 4 and 6)}"
@@ -18865,10 +19037,21 @@
                 ],
                 "guides": true,
                 "plotLabels": true
+              },
+              "voice": "Start with zero, minus four. Zero across means you stay on the side axis, then go down to minus four. Now one, five. Across to one. Five isn't on a line, because the lines go up in twos, so it's halfway between four and six. A small, neat dot.",
+              "try": {
+                "q": "Where does $(1,\\ 5)$ go?",
+                "options": [
+                  "On the line marked 4",
+                  "Halfway between the 4 and 6 lines",
+                  "On the fifth line up"
+                ],
+                "a": 1,
+                "say": "Where does the point one, five go? Careful with the scale."
               }
             },
             {
-              "say": "Plot the other six the same way: across to x first, then up or down to P(x), then the dot. (2, 11), (5, 11) and (6, 5) also sit halfway between lines; (7, −4) is on the bottom line again.",
+              "say": "Plot the other six the same way.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -18921,10 +19104,15 @@
                   ]
                 ],
                 "guides": true
+              },
+              "voice": "Do the other six the same way: across first, then up or down, then the dot. Two, eleven, and five, eleven, and six, five, sit halfway between lines too. That is eight points, and with the table, fourteen items.",
+              "mark": {
+                "at": 9,
+                "why": "8 points: 14 items so far"
               }
             },
             {
-              "say": "Join the dots with one smooth curve, drawn freehand: not with a ruler, and not with straight lines from dot to dot. Start exactly at (0, −4) and stop exactly at (7, −4), not past either end. Expect an upside-down U, because the x² term, −1.5x², is negative. The table is symmetric (14 and 14 in the middle), so the top is halfway between x = 3 and x = 4, a little above 14.",
+              "say": "Join them: one smooth curve, $x=0$ to $x=7$.",
               "math": [
                 "P(3.5)=-1.5(3.5)^2+10.5(3.5)-4=14.375"
               ],
@@ -18996,85 +19184,115 @@
                     "label": "top ≈ 14.4"
                   }
                 ]
-              }
-            },
-            {
-              "say": "Check it the way the marker will: the curve goes through all eight dots, it is smooth with a rounded top (not a point), it starts at x = 0 and stops at x = 7, and each dot is on the paper's scale (5 halfway between 4 and 6). Part (a)(iv) reads values off this curve, so care here pays off there.",
-              "math": [],
-              "vis": {
-                "t": "graph",
-                "x": [
-                  0,
-                  7.5
+              },
+              "voice": "Freehand, one smooth curve. No ruler, and no straight lines from dot to dot. Start exactly at zero and stop exactly at seven. It's an upside-down U, because the x squared term is negative, and the top is just above fourteen, halfway between three and four. That curve is the fifteenth item, and the full ten marks.",
+              "try": {
+                "q": "How do you join the dots?",
+                "options": [
+                  "Straight lines with a ruler",
+                  "One smooth curve, freehand",
+                  "Leave them as dots"
                 ],
-                "y": [
-                  -4,
-                  16.5
-                ],
-                "ticks": {
-                  "x": 1,
-                  "y": 2
-                },
-                "xlab": "x",
-                "ylab": "P(x) (€ m)",
-                "domain": [
-                  0,
-                  7
-                ],
-                "plot": [
-                  [
-                    0,
-                    -4
-                  ],
-                  [
-                    1,
-                    5
-                  ],
-                  [
-                    2,
-                    11
-                  ],
-                  [
-                    3,
-                    14
-                  ],
-                  [
-                    4,
-                    14
-                  ],
-                  [
-                    5,
-                    11
-                  ],
-                  [
-                    6,
-                    5
-                  ],
-                  [
-                    7,
-                    -4
-                  ]
-                ],
-                "fns": [
-                  {
-                    "f": "-1.5x^2+10.5x-4",
-                    "from": 0,
-                    "to": 7
-                  }
-                ],
-                "pts": [
-                  {
-                    "x": 3.5,
-                    "y": 14.375,
-                    "label": "top ≈ 14.4"
-                  }
-                ],
-                "cap": "8 points, one smooth curve, from $x=0$ to $x=7$"
+                "a": 1,
+                "say": "Last thing. How do you join the dots?"
+              },
+              "mark": {
+                "at": 10,
+                "why": "The curve: all 15 items"
               }
             }
           ],
-          "tip": "The marks are for all 8 points plotted correctly and joined with one smooth curve.",
-          "ask": "Draw the graph of P(x) for 0 ≤ x ≤ 7."
+          "tip": null,
+          "ask": "Draw the graph of P(x) for 0 ≤ x ≤ 7.",
+          "voice": "Part a three. Draw the graph. The pen's ready, on the same axes as the paper. Plot your eight points from the table, join them with one smooth curve, then check it.",
+          "marking": {
+            "scale": "10D",
+            "of": 10,
+            "shared": "(a)(ii) and (a)(iii)",
+            "levels": [
+              {
+                "m": 3,
+                "for": "1 to 3 items right"
+              },
+              {
+                "m": 5,
+                "for": "4 to 8 items right"
+              },
+              {
+                "m": 7,
+                "for": "9 to 13 items right"
+              },
+              {
+                "m": 9,
+                "for": "14 items right"
+              },
+              {
+                "m": 10,
+                "for": "All 15 items: the 6 table values, the 8 points, and the curve"
+              }
+            ],
+            "from": 5,
+            "lose": "One item wrong (14 of 15) gets 9, not 10",
+            "voice": "All fifteen items: ten marks. One dot wrong and it's nine, so check every dot against the table before you join them."
+          },
+          "pad": {
+            "vis": {
+              "t": "graph",
+              "x": [
+                0,
+                7.5
+              ],
+              "y": [
+                -4,
+                16.5
+              ],
+              "ticks": {
+                "x": 1,
+                "y": 2
+              },
+              "xlab": "x",
+              "ylab": "P(x)"
+            },
+            "check": {
+              "f": "-1.5x^2+10.5x-4",
+              "from": 0,
+              "to": 7,
+              "pts": [
+                [
+                  0,
+                  -4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  11
+                ],
+                [
+                  3,
+                  14
+                ],
+                [
+                  4,
+                  14
+                ],
+                [
+                  5,
+                  11
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  7,
+                  -4
+                ]
+              ]
+            }
+          }
         },
         {
           "l": "(a)(iv)",
@@ -19094,7 +19312,7 @@
           "idea": null,
           "steps": [
             {
-              "say": "Draw a line straight across at a profit of 6. It cuts the curve twice.",
+              "say": "Draw a line across at 6.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -19126,10 +19344,49 @@
                   "x": 1,
                   "y": 2
                 }
+              },
+              "voice": "Profit goes up the side, so find six on that axis and draw a line straight across. It cuts the curve in two places. That line is work on the graph, and it's already worth marks.",
+              "try": {
+                "q": "A profit of €6 million: where does your line go?",
+                "options": [
+                  "Up from 6 on the x-axis",
+                  "Across from 6 on the profit axis",
+                  "Across at 0"
+                ],
+                "a": 1,
+                "say": "Profit of six million. Where do you draw your line?",
+                "vis": {
+                  "t": "graph",
+                  "x": [
+                    0,
+                    7.5
+                  ],
+                  "y": [
+                    -4,
+                    16.5
+                  ],
+                  "ticks": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "xlab": "x",
+                  "ylab": "€ million",
+                  "fns": [
+                    {
+                      "f": "-1.5x^2+10.5x-4",
+                      "from": 0,
+                      "to": 7
+                    }
+                  ]
+                }
+              },
+              "mark": {
+                "at": 2,
+                "why": "Work on the graph"
               }
             },
             {
-              "say": "Drop down from each crossing point and read x: about 1.2 and about 5.8.",
+              "say": "Drop down from both crossings: about $1.2$ and $5.8$.",
               "math": [
                 "x\\approx1.2\\quad\\text{and}\\quad x\\approx5.8"
               ],
@@ -19161,26 +19418,41 @@
                 ],
                 "reads": [
                   {
-                    "x": 1.137,
+                    "x": 1.14,
                     "y": 6,
                     "from": "y",
-                    "label": "≈ 1.2"
+                    "label": "x ≈ 1.2"
                   },
                   {
-                    "x": 5.863,
+                    "x": 5.86,
                     "y": 6,
                     "from": "y",
-                    "label": "≈ 5.8"
+                    "label": "x ≈ 5.8"
                   }
                 ],
                 "ticks": {
                   "x": 1,
                   "y": 2
                 }
+              },
+              "voice": "From each crossing, drop a line straight down to the x axis and read it: about one point two, and about five point eight. Close estimates are fine: the question says estimate.",
+              "try": {
+                "q": "Reading down from the crossings, $x$ is about…",
+                "options": [
+                  "$1.2$ and $5.8$",
+                  "$2$ and $5$",
+                  "$6$ and $6$"
+                ],
+                "a": 0,
+                "say": "Drop down from each crossing. What do you read?"
+              },
+              "mark": {
+                "at": 3,
+                "why": "$1.2$ and $5.8$ written"
               }
             },
             {
-              "say": "Between them the curve is above 6, so the profit is at least €6 million for 1.2 ≤ x ≤ 5.8.",
+              "say": "At least 6 is on or above the line: between them.",
               "math": [
                 "1.2\\le x\\le5.8"
               ],
@@ -19234,11 +19506,72 @@
                   "x": 1,
                   "y": 2
                 }
+              },
+              "voice": "At least six means six or more: on the line, or above it. The curve is above the line between the two crossings. So x is between one point two and five point eight. With your lines on the graph, that is all five marks.",
+              "try": {
+                "q": "'At least €6 million' means $x$ is…",
+                "options": [
+                  "Below $1.2$ or above $5.8$",
+                  "Only $1.2$ or $5.8$",
+                  "Between them: $1.2\\le x\\le 5.8$"
+                ],
+                "a": 2,
+                "say": "At least six million. Is that between the crossings, or outside them?"
+              },
+              "mark": {
+                "at": 5,
+                "why": "The range, with work on the graph"
               }
             }
           ],
-          "tip": "'At least 6' means on or above the line, so the answer is the range BETWEEN the two crossings.",
-          "ask": "From your graph, find the x range for a profit of at least €6 million."
+          "tip": null,
+          "ask": "From your graph, find the x range for a profit of at least €6 million.",
+          "voice": "Part a four, five marks. Use your graph to find where the profit is at least six million. Show your work on the graph: the lines you draw are worth marks.",
+          "marking": {
+            "scale": "5C",
+            "of": 5,
+            "levels": [
+              {
+                "m": 2,
+                "for": "Some correct work on the graph, or $1.2$ or $5.8$ written"
+              },
+              {
+                "m": 3,
+                "for": "$1.2$ and $5.8$ both written, or $1.2\\le x\\le 5.8$ with no work on the graph"
+              },
+              {
+                "m": 5,
+                "for": "$1.2\\le x\\le 5.8$, with the lines drawn on the graph"
+              }
+            ],
+            "voice": "The right answer with no lines on the graph only gets three of the five. Always show the work on the graph."
+          },
+          "pad": {
+            "vis": {
+              "t": "graph",
+              "x": [
+                0,
+                7.5
+              ],
+              "y": [
+                -4,
+                16.5
+              ],
+              "ticks": {
+                "x": 1,
+                "y": 2
+              },
+              "xlab": "x",
+              "ylab": "P(x)",
+              "fns": [
+                {
+                  "f": "-1.5x^2+10.5x-4",
+                  "from": 0,
+                  "to": 7
+                }
+              ]
+            }
+          }
         },
         {
           "l": "(b)(i)",
@@ -19255,7 +19588,7 @@
           "scheme": "$Q'(x)=-3x+9.6$; $-3x+9.6=0\\Rightarrow x=3.2$. Four steps: differentiate, set equal to zero, solve for $x$, find the maximum value.",
           "idea": {
             "title": "Maximum means slope zero",
-            "text": "At the top of the profit curve the tangent is flat, so Q′(x) = 0. Solve that for x; then put x into Q(x) for the maximum profit.",
+            "text": "At the top the curve is flat, so the slope is zero: $Q'(x)=0$.",
             "vis": {
               "t": "graph",
               "x": [
@@ -19280,11 +19613,12 @@
                 "from": 0.5,
                 "to": 3.2
               }
-            }
+            },
+            "voice": "Here's the idea. At the very top of the curve, it's flat for an instant. The slope there is zero, and the slope is the derivative. So the top is where Q dash of x equals zero."
           },
           "steps": [
             {
-              "say": "Differentiate: −1.5x² becomes −3x (2 × −1.5), 9.6x becomes 9.6, and −3.5 disappears.",
+              "say": "Differentiate: bring the power down.",
               "math": [
                 "Q(x)=-1.5x^{\\mv{p}{2}}+9.6x-3.5",
                 "Q'(x)=\\mv{p}{2}(-1.5)x+9.6=-3x+9.6"
@@ -19314,10 +19648,25 @@
                   }
                 ],
                 "cap": "The straight line is $Q'(x)=-3x+9.6$"
+              },
+              "voice": "Step one, differentiate. Bring the power down and take one off. Two times minus one and a half is minus three, so minus three x. Nine point six x becomes nine point six. The number on its own, minus three and a half, disappears. Q dash of x is minus three x plus nine point six.",
+              "try": {
+                "q": "Differentiate $-1.5x^2$:",
+                "options": [
+                  "$-1.5x$",
+                  "$-3x^2$",
+                  "$-3x$"
+                ],
+                "a": 2,
+                "say": "Step one. What's the derivative of minus one and a half x squared?"
+              },
+              "mark": {
+                "at": 4,
+                "why": "Step 1: $Q'(x)=-3x+9.6$"
               }
             },
             {
-              "say": "At the maximum the slope is zero.",
+              "say": "Set it equal to zero.",
               "math": [
                 "-3x+9.6=0"
               ],
@@ -19349,10 +19698,25 @@
                   "from": 0.5,
                   "to": 3.2
                 }
+              },
+              "voice": "Step two. The top is where the slope is zero, so set Q dash of x equal to zero. Not Q of x: that would find where the profit is zero, a different question.",
+              "try": {
+                "q": "To find the top, set…",
+                "options": [
+                  "$Q'(x)=0$",
+                  "$Q(x)=0$",
+                  "$x=0$"
+                ],
+                "a": 0,
+                "say": "Step two. To find the top, what do you set equal to zero?"
+              },
+              "mark": {
+                "at": 8,
+                "why": "Step 2: $Q'(x)=0$"
               }
             },
             {
-              "say": "Solve for x.",
+              "say": "Solve for $x$.",
               "math": [
                 "9.6=3x",
                 "x=\\frac{9.6}{3}=\\hl{3.2}"
@@ -19388,43 +19752,7 @@
                 "roots": [
                   3.2
                 ],
-                "cap": "$-3x+9.6=0$ at $x=3.2$"
-              }
-            },
-            {
-              "say": "So producing 3.2 (tens of thousands of) phones — 32 000 phones — gives the maximum profit in year two.",
-              "math": [],
-              "vis": {
-                "t": "graph",
-                "x": [
-                  0,
-                  7.2
-                ],
-                "y": [
-                  -5,
-                  16
-                ],
-                "xlab": "x",
-                "ylab": "€ million",
-                "fns": [
-                  {
-                    "f": "-1.5x^2+9.6x-3.5",
-                    "from": 0,
-                    "to": 7,
-                    "label": "Q(x)"
-                  },
-                  {
-                    "f": "-3x+9.6",
-                    "to": 4.5
-                  }
-                ],
-                "ride": {
-                  "from": 0.5,
-                  "to": 3.2
-                },
-                "roots": [
-                  3.2
-                ],
+                "cap": "$-3x+9.6=0$ at $x=3.2$",
                 "pts": [
                   {
                     "x": 3.2,
@@ -19433,11 +19761,51 @@
                     "hl": true
                   }
                 ]
+              },
+              "voice": "Step three. Add three x to both sides: nine point six equals three x. Divide by three: x equals three point two. That's thirty two thousand phones.",
+              "try": {
+                "q": "$-3x+9.6=0$, so $x=$",
+                "options": [
+                  "$-3.2$",
+                  "$3.2$",
+                  "$6.6$"
+                ],
+                "a": 1,
+                "say": "Step three. Solve it. What's x?"
+              },
+              "mark": {
+                "at": 10,
+                "why": "Step 3: $x=3.2$"
               }
             }
           ],
           "tip": null,
-          "ask": "Find Q′(x), then the x that gives the maximum second-year profit."
+          "ask": "Find Q′(x), then the x that gives the maximum second-year profit.",
+          "voice": "Part b. Fifteen marks across b one and b two, and the scheme spells out four steps: differentiate, set it equal to zero, solve for x, then find the maximum value. Each step you get right moves you up.",
+          "marking": {
+            "scale": "15D",
+            "of": 15,
+            "shared": "(b)(i) and (b)(ii)",
+            "levels": [
+              {
+                "m": 4,
+                "for": "1 step right (or some correct differentiation, or $Q'(x)=0$ written)"
+              },
+              {
+                "m": 8,
+                "for": "2 steps right"
+              },
+              {
+                "m": 10,
+                "for": "3 steps right"
+              },
+              {
+                "m": 15,
+                "for": "All 4: differentiate, set it to zero, solve for $x$, find the maximum value"
+              }
+            ],
+            "voice": "Three steps of four: ten marks. The fourth step, the maximum value, is the next part."
+          }
         },
         {
           "l": "(b)(ii)",
@@ -19455,7 +19823,7 @@
           "idea": null,
           "steps": [
             {
-              "say": "Put x = 3.2 into Q(x) itself (not Q′(x)).",
+              "say": "Put $x=3.2$ into $Q(x)$, not $Q'(x)$.",
               "math": [
                 "Q(3.2)=-1.5(3.2)^2+9.6(3.2)-3.5"
               ],
@@ -19487,10 +19855,41 @@
                     "hl": true
                   }
                 ]
+              },
+              "voice": "Put three point two back into Q of x, the profit itself. Not into Q dash: that just gives you zero, the slope at the top.",
+              "try": {
+                "q": "Put $3.2$ into which one?",
+                "options": [
+                  "$Q'(x)$",
+                  "$Q(x)$"
+                ],
+                "a": 1,
+                "say": "You've got x. Which one do you put it into?",
+                "vis": {
+                  "t": "graph",
+                  "x": [
+                    0,
+                    7.2
+                  ],
+                  "y": [
+                    -5,
+                    16
+                  ],
+                  "xlab": "x",
+                  "ylab": "€ million",
+                  "fns": [
+                    {
+                      "f": "-1.5x^2+9.6x-3.5",
+                      "from": 0,
+                      "to": 7,
+                      "label": "Q(x)"
+                    }
+                  ]
+                }
               }
             },
             {
-              "say": "3.2² = 10.24, so −1.5 × 10.24 = −15.36, and 9.6 × 3.2 = 30.72.",
+              "say": "Work it out: $11.86$.",
               "math": [
                 "=-15.36+30.72-3.5=\\hl{11.86}"
               ],
@@ -19529,16 +19928,52 @@
                     "label": "€11.86 m"
                   }
                 ]
+              },
+              "voice": "Three point two squared is ten point two four. Times minus one and a half: minus fifteen point three six. Nine point six times three point two is thirty point seven two. Take away three and a half, and you get eleven point eight six. The maximum profit is eleven point eight six million euro.",
+              "try": {
+                "q": "$Q(3.2)=$",
+                "options": [
+                  "$11.86$",
+                  "$42.58$",
+                  "$0$"
+                ],
+                "a": 0,
+                "say": "Work it out. What is Q of three point two?"
+              },
+              "mark": {
+                "at": 15,
+                "why": "Step 4: the maximum, €11.86 million"
               }
-            },
-            {
-              "say": "So the maximum profit in the second year is €11.86 million.",
-              "math": [],
-              "vis": null
             }
           ],
           "tip": null,
-          "ask": "Find the maximum value of Q(x)."
+          "ask": "Find the maximum value of Q(x).",
+          "voice": "Part b two. Step four: the maximum profit itself.",
+          "marking": {
+            "scale": "15D",
+            "of": 15,
+            "shared": "(b)(i) and (b)(ii)",
+            "levels": [
+              {
+                "m": 4,
+                "for": "1 step right (or some correct differentiation, or $Q'(x)=0$ written)"
+              },
+              {
+                "m": 8,
+                "for": "2 steps right"
+              },
+              {
+                "m": 10,
+                "for": "3 steps right"
+              },
+              {
+                "m": 15,
+                "for": "All 4: differentiate, set it to zero, solve for $x$, find the maximum value"
+              }
+            ],
+            "from": 10,
+            "voice": "All four steps: fifteen marks. See how the marks were spread over the steps: even if you can't finish, every step you write down counts."
+          }
         },
         {
           "l": "(c)(i)",
@@ -19556,7 +19991,7 @@
           "idea": null,
           "steps": [
             {
-              "say": "R(2) is the height of the graph of R when x = 2. Go up from 2 to the curve and across: it reads 8.",
+              "say": "Up from 2 to the curve, then across: $R(2)=8$.",
               "math": [
                 "R(2)=8"
               ],
@@ -19591,10 +20026,50 @@
                   "x": 1,
                   "y": 1
                 }
+              },
+              "voice": "R of two is the height of the curve when x is two. Go up from two on the x axis until you hit the curve, then across to the side. It reads eight.",
+              "try": {
+                "q": "From the graph, $R(2)$ is…",
+                "options": [
+                  "$2$",
+                  "$8$",
+                  "$11$"
+                ],
+                "a": 1,
+                "say": "Read it off the graph. What is R of two?",
+                "vis": {
+                  "t": "graph",
+                  "x": [
+                    0,
+                    6.4
+                  ],
+                  "y": [
+                    -4,
+                    14.5
+                  ],
+                  "xlab": "x",
+                  "ylab": "€ million",
+                  "fns": [
+                    {
+                      "f": "-1.5x^2+9x-4",
+                      "from": 0,
+                      "to": 6,
+                      "label": "R(x)"
+                    }
+                  ],
+                  "ticks": {
+                    "x": 1,
+                    "y": 1
+                  }
+                }
+              },
+              "mark": {
+                "at": 4,
+                "why": "$R(2)$ read off the graph"
               }
             },
             {
-              "say": "Add the extra €3 million.",
+              "say": "Add the €3 million: $8+3=11$.",
               "math": [
                 "R(2)+3=8+3=\\hl{11}"
               ],
@@ -19637,11 +20112,52 @@
                   "x": 1,
                   "y": 1
                 }
+              },
+              "voice": "Add the extra funding: eight plus three is eleven. With the extra three million, making twenty thousand phones gives a profit of eleven million euro.",
+              "try": {
+                "q": "$R(2)+3=$",
+                "options": [
+                  "$11$",
+                  "$8$",
+                  "$5$"
+                ],
+                "a": 0,
+                "say": "Now add the funding. What is R of two, plus three?"
+              },
+              "mark": {
+                "at": 8,
+                "why": "(c)(i) right"
               }
             }
           ],
           "tip": null,
-          "ask": "Estimate R(2) from the graph, then work out R(2) + 3."
+          "ask": "Estimate R(2) from the graph, then work out R(2) + 3.",
+          "voice": "Part c, fifteen marks shared with the next part. Read R of two off the graph, then add the extra three million.",
+          "marking": {
+            "scale": "15D",
+            "of": 15,
+            "shared": "(c)(i) and (c)(ii)",
+            "levels": [
+              {
+                "m": 4,
+                "for": "Work of merit in one part: $R(2)$ read off, or one point plotted right"
+              },
+              {
+                "m": 8,
+                "for": "One part right, or work of merit in both"
+              },
+              {
+                "m": 10,
+                "for": "One part right, and work of merit in the other"
+              },
+              {
+                "m": 15,
+                "for": "Both right: $R(2)+3=11$, and the new graph drawn"
+              }
+            ],
+            "lose": "One point plotted wrong, or a poor join",
+            "voice": "This part right is eight of the fifteen. Drawing the new graph gets the rest."
+          }
         },
         {
           "l": "(c)(ii)",
@@ -19654,8 +20170,8 @@
           },
           "scheme": "Graph of $R(x)$ moved up by 3 units, for $0\\le x\\le6$.",
           "idea": {
-            "title": "R(x) + 3, for 0 ≤ x ≤ 6",
-            "text": "Adding 3 to R(x) adds 3 to every height, so every point of the printed graph moves straight up 3: the same shape, 3 higher, and nothing moves sideways. The domain works as in (a)(iii): start at $x=0$, stop at $x=6$, both ends included, and $x\\in\\mathbb{R}$ means one smooth curve.",
+            "title": "R(x) + 3: every point moves up 3",
+            "text": "Same shape, 3 higher. Nothing moves sideways. Start at $x=0$, stop at $x=6$.",
             "vis": {
               "t": "graph",
               "x": [
@@ -19684,11 +20200,12 @@
                 6
               ],
               "cap": "Draw on these axes, from $x=0$ to $x=6$"
-            }
+            },
+            "voice": "Adding three to R of x adds three to every height. The whole curve lifts straight up by three: the same shape, and nothing moves sideways. It runs from zero to six, both ends included, as one smooth curve."
           },
           "steps": [
             {
-              "say": "'The same axes and scales' means you draw on the graph of R(x) the paper already has. Across is x, each line is 1, from 0 to 6. Up is the profit in millions of euro, and here each line is 1, not 2 as in part (a): the numbers go up in 1s to 14, and down to −4.",
+              "say": "Here each line up is 1, not 2.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -19715,10 +20232,21 @@
                   }
                 ],
                 "cap": "Across: 1 per line. Up: 1 per line, from $-4$ to $14$"
+              },
+              "voice": "Careful: this graph's scale isn't the same as part a. Up the side, the lines go in ones, from minus four to fourteen. Across is one per line, from zero to six.",
+              "try": {
+                "q": "On this graph, each line up the side is worth…",
+                "options": [
+                  "$2$",
+                  "$3$",
+                  "$1$"
+                ],
+                "a": 2,
+                "say": "Careful. On this graph, what's each line up the side worth?"
               }
             },
             {
-              "say": "There is no table this time: the points come from the printed graph of R(x). Read its height at each whole number x (R(2) = 8 is the one you read in part (c)(i)), then add 3 to each height.",
+              "say": "Read $R$ at each whole $x$, then add 3.",
               "math": [
                 "R(0)=-4,\\ R(1)=3.5,\\ R(2)=8,\\ R(3)=9.5",
                 "R(4)=8,\\ R(5)=3.5,\\ R(6)=-4",
@@ -19780,84 +20308,25 @@
                   }
                 ],
                 "cap": "Read R(x) at $x=0,\\ 1,\\ 2,\\ \\ldots,\\ 6$"
+              },
+              "voice": "There's no table this time, so make one from the printed graph. Read R at zero, one, two, up to six, then add three to each. Minus four becomes minus one. Nine and a half at the top becomes twelve and a half.",
+              "try": {
+                "q": "$R(3)=9.5$, so the new point is…",
+                "options": [
+                  "$(6,\\ 9.5)$",
+                  "$(3,\\ 12.5)$",
+                  "$(3,\\ 9.5)$"
+                ],
+                "a": 1,
+                "say": "R of three is nine and a half. So where does the new point go?"
+              },
+              "mark": {
+                "at": 10,
+                "why": "Work of merit in (c)(ii): the new points"
               }
             },
             {
-              "say": "Plot (0, −1) first: x = 0, so stay on the y-axis and go to −1, one line below 0 and exactly 3 lines above where R(x) starts. Then the new top, (3, 12.5): across to 3, then up to halfway between the 12 and 13 lines, 3 above the old top at 9.5. Put a small dot exactly there.",
-              "math": [
-                "(0,\\ {-4})\\to(0,\\ {-1})",
-                "(3,\\ 9.5)\\to(3,\\ 12.5)"
-              ],
-              "vis": {
-                "t": "graph",
-                "x": [
-                  0,
-                  6.4
-                ],
-                "y": [
-                  -4,
-                  14.5
-                ],
-                "ticks": {
-                  "x": 1,
-                  "y": 1
-                },
-                "xlab": "x",
-                "ylab": "€ million",
-                "fns": [
-                  {
-                    "f": "-1.5x^2+9x-4",
-                    "from": 0,
-                    "to": 6,
-                    "label": "R(x)"
-                  }
-                ],
-                "pts": [
-                  {
-                    "x": 0,
-                    "y": -4
-                  },
-                  {
-                    "x": 1,
-                    "y": 3.5
-                  },
-                  {
-                    "x": 2,
-                    "y": 8
-                  },
-                  {
-                    "x": 3,
-                    "y": 9.5
-                  },
-                  {
-                    "x": 4,
-                    "y": 8
-                  },
-                  {
-                    "x": 5,
-                    "y": 3.5
-                  },
-                  {
-                    "x": 6,
-                    "y": -4
-                  }
-                ],
-                "plot": [
-                  [
-                    0,
-                    -1
-                  ],
-                  [
-                    3,
-                    12.5
-                  ]
-                ],
-                "guides": true,
-                "plotLabels": true
-              }
-            },
-            {
-              "say": "Plot the other five the same way, each one 3 lines straight above the point of R(x) under it: (1, 6.5), (2, 11), (4, 11), (5, 6.5) and (6, −1).",
+              "say": "Plot each new point 3 lines above the old one.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -19944,10 +20413,11 @@
                   ]
                 ],
                 "guides": true
-              }
+              },
+              "voice": "Plot each new point exactly three lines straight above the old one. Zero, minus one. One, six and a half. Two, eleven. Three, twelve and a half, at the top. Then four, five and six, the same way. Seven points."
             },
             {
-              "say": "Join the dots with one smooth curve, drawn freehand: not with a ruler, and not with straight lines from dot to dot. Start at (0, −1) and stop at (6, −1), because the domain is 0 ≤ x ≤ 6. It is the same upside-down U as R(x), with its top at (3, 12.5), and the two curves stay exactly 3 apart all the way along.",
+              "say": "Join them: one smooth curve, $x=0$ to $x=6$.",
               "math": [],
               "vis": {
                 "t": "graph",
@@ -20042,11 +20512,115 @@
                   }
                 ],
                 "cap": "Blue: $R(x)$. Pink: $R(x)+3$, exactly 3 higher"
+              },
+              "voice": "Join them freehand: one smooth curve, from zero to six. The same upside-down U as R, three higher all the way along. Both parts right: fifteen marks.",
+              "try": {
+                "q": "How do you join the new dots?",
+                "options": [
+                  "One smooth curve, freehand",
+                  "Straight lines with a ruler",
+                  "Copy R(x) without moving it"
+                ],
+                "a": 0,
+                "say": "Last step. How do you join them?"
+              },
+              "mark": {
+                "at": 15,
+                "why": "The new graph: full marks"
               }
             }
           ],
           "tip": "The marks are for the graph of R(x) moved straight up 3, drawn only from x = 0 to x = 6.",
-          "ask": "Draw the graph of y = R(x) + 3 for 0 ≤ x ≤ 6 on the same axes."
+          "ask": "Draw the graph of y = R(x) + 3 for 0 ≤ x ≤ 6 on the same axes.",
+          "voice": "Part c two. Draw y equals R of x plus three, on the same axes. Use the pen: the graph of R is already there.",
+          "marking": {
+            "scale": "15D",
+            "of": 15,
+            "shared": "(c)(i) and (c)(ii)",
+            "levels": [
+              {
+                "m": 4,
+                "for": "Work of merit in one part: $R(2)$ read off, or one point plotted right"
+              },
+              {
+                "m": 8,
+                "for": "One part right, or work of merit in both"
+              },
+              {
+                "m": 10,
+                "for": "One part right, and work of merit in the other"
+              },
+              {
+                "m": 15,
+                "for": "Both right: $R(2)+3=11$, and the new graph drawn"
+              }
+            ],
+            "lose": "One point plotted wrong, or a poor join",
+            "from": 8,
+            "voice": "Both parts right: fifteen marks. One dot off, or a wobbly join, costs one, so check each dot is exactly three above the old one."
+          },
+          "pad": {
+            "vis": {
+              "t": "graph",
+              "x": [
+                0,
+                6.4
+              ],
+              "y": [
+                -4,
+                14.5
+              ],
+              "ticks": {
+                "x": 1,
+                "y": 1
+              },
+              "xlab": "x",
+              "ylab": "y",
+              "fns": [
+                {
+                  "f": "-1.5x^2+9x-4",
+                  "from": 0,
+                  "to": 6,
+                  "label": "R(x)"
+                }
+              ]
+            },
+            "check": {
+              "f": "-1.5x^2+9x-1",
+              "from": 0,
+              "to": 6,
+              "pts": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  1,
+                  6.5
+                ],
+                [
+                  2,
+                  11
+                ],
+                [
+                  3,
+                  12.5
+                ],
+                [
+                  4,
+                  11
+                ],
+                [
+                  5,
+                  6.5
+                ],
+                [
+                  6,
+                  -1
+                ]
+              ]
+            }
+          }
         }
       ]
     }

@@ -967,6 +967,82 @@ html.paper .mx-end__ans { color: #1E7A34; }
 html.paper .mx-end__scheme, html.paper .mx-end__tip { color: #515D6E; }
 html.paper .mx-end__scheme b, html.paper .mx-end__tip b { color: #13233A; }
 html.paper .mx-end__marks { border-radius: 4px; background: #ECE5D1; color: #1E7A34; font-family: Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-weight: 700; }
+html.paper .mx-svg .mx-ahead { fill: #ECE5D1; }
+html.paper .mx-svg .mx-ahead.is-hl { fill: #13233A; }
+html.paper .mx-svg .mx-ahead.mx-c0 { fill: #13233A; }
+html.paper .mx-svg .mx-ahead.mx-c1 { fill: #ECE5D1; }
+html.paper .mx-svg .mx-ahead.is-axis { fill: #ECE5D1; }
+html.paper .mx-svg .mx-ahead.is-range { fill: #13233A; }
+html.paper .mx-figpoly { fill: #13233A; stroke: #13233A; }
+html.paper .mx-figpoly.is-hl { fill: #13233A; stroke: #13233A; }
+html.paper .mx-figpoly.is-faint { fill: rgba(19, 35, 58, 0.1); stroke: #D6CDB5; }
+html.paper .mx-pcircle { fill: none; stroke: #D6CDB5; }
+html.paper .mx-pcircle.is-hl { stroke: #13233A; }
+html.paper .mx-pline { fill: none; }
+html.paper .mx-pline.mx-c0 { stroke: #13233A; }
+html.paper .mx-pline.mx-c1 { stroke: #D6CDB5; }
+html.paper .mx-pline.mx-c2 { stroke: #D6CDB5; }
+html.paper .mx-pline.is-hl { stroke: #13233A; }
+html.paper .mx-seg, html.paper .mx-zvec { fill: none; stroke: #D6CDB5; }
+html.paper .mx-seg.is-hl, html.paper .mx-zvec.is-hl { stroke: #13233A; }
+html.paper .mx-seg.is-dash { stroke: #D6CDB5; }
+html.paper .mx-zvec.mx-c0 { stroke: #13233A; }
+html.paper .mx-zvec.mx-c1 { stroke: #D6CDB5; }
+html.paper .mx-run, html.paper .mx-up { fill: none; stroke: #1E7A34; }
+html.paper .mx-svg .mx-runt, html.paper .mx-svg .mx-upt { fill: #1E7A34; }
+html.paper .mx-svg .mx-seglabel { fill: #ECE5D1; }
+html.paper .mx-svg .mx-seglabel.is-hl, html.paper .mx-svg .mx-anglabel.is-hl { fill: #13233A; }
+html.paper .mx-turn { fill: none; stroke: #13233A; }
+html.paper .mx-ground { fill: none; stroke: #D6CDB5; }
+html.paper .mx-compass { fill: none; stroke: #D6CDB5; }
+html.paper .mx-angarc { fill: #ECE5D1; stroke: #D6CDB5; }
+html.paper .mx-angle.is-hl .mx-angarc { fill: #13233A; stroke: #13233A; }
+html.paper .mx-rightang { fill: none; stroke: #D6CDB5; }
+html.paper .mx-svg .mx-anglabel { fill: #ECE5D1; }
+html.paper .mx-svg .mx-pname { fill: #ECE5D1; }
+html.paper .mx-pt.mx-figpt { fill: #ECE5D1; }
+html.paper .mx-svg .mx-tlabel, html.paper .mx-svg .mx-seglabel, html.paper .mx-svg .mx-anglabel, html.paper .mx-svg .mx-pname, html.paper .mx-svg .mx-runt, html.paper .mx-svg .mx-upt { stroke: #13233A; }
+html.paper .mx-termbox { fill: #13233A; stroke: #D6CDB5; }
+html.paper .mx-term.is-hl .mx-termbox { fill: #D6CDB5; stroke: #13233A; }
+html.paper .mx-term.is-ask .mx-termbox { fill: none; stroke: #13233A; }
+html.paper .mx-svg .mx-term.is-ask .mx-termt { fill: #13233A; }
+html.paper .mx-svg .mx-termname { fill: #ECE5D1; }
+html.paper .mx-pdot { fill: #13233A; }
+html.paper .mx-ptile { fill: #ECE5D1; }
+html.paper .mx-diffarc { fill: none; stroke: #1E7A34; }
+html.paper .mx-svg .mx-difft { fill: #1E7A34; }
+html.paper .mx-svg .mx-difft.is-2 { fill: #ECE5D1; }
+html.paper .mx-nlaxis { fill: none; stroke: #D6CDB5; }
+html.paper .mx-nlticks line { stroke: #D6CDB5; }
+html.paper .mx-nlbar { fill: none; stroke: #13233A; }
+html.paper .mx-range.is-hl .mx-nlbar { stroke: #13233A; }
+html.paper .mx-nlend { fill: #13233A; stroke: #13233A; }
+html.paper .mx-nlend.is-open { fill: #13233A; stroke: #13233A; }
+html.paper .mx-nldrop { stroke: #D6CDB5; }
+html.paper .mx-nldot { fill: #13233A; stroke: #13233A; }
+html.paper .mx-range.is-hl .mx-nldot { fill: #13233A; }
+html.paper .mx-bmrect { stroke: #13233A; }
+html.paper .mx-bmpart.mx-s0 .mx-bmrect { fill: #13233A; }
+html.paper .mx-bmpart.mx-s1 .mx-bmrect { fill: #ECE5D1; }
+html.paper .mx-bmpart.mx-s2 .mx-bmrect { fill: #ECE5D1; }
+html.paper .mx-bmpart.mx-s3 .mx-bmrect { fill: #1E7A34; }
+html.paper .mx-bmpart.mx-s4 .mx-bmrect { fill: #13233A; }
+html.paper .mx-bmpart.mx-s5 .mx-bmrect { fill: #13233A; }
+html.paper .mx-bmpart.is-hl .mx-bmrect { fill: #13233A; stroke: #13233A; }
+html.paper .mx-svg .mx-bmt.is-out { fill: #ECE5D1; }
+html.paper .mx-svg .mx-bmlabel { fill: #ECE5D1; }
+html.paper .mx-nestbox { fill: #13233A; }
+html.paper .mx-nestset.mx-s0 .mx-nestbox { stroke: #13233A; }
+html.paper .mx-nestset.mx-s1 .mx-nestbox { stroke: #D6CDB5; }
+html.paper .mx-nestset.mx-s2 .mx-nestbox { stroke: #D6CDB5; }
+html.paper .mx-nestset.mx-s3 .mx-nestbox { stroke: #1E7A34; }
+html.paper .mx-svg .mx-nestname { fill: #ECE5D1; }
+html.paper .mx-nchip { fill: #13233A; stroke: #D6CDB5; }
+html.paper .mx-nchip.is-hl, html.paper .mx-nestitem.is-hl .mx-nchip { fill: #D6CDB5; stroke: #13233A; }
+html.paper .mx-svg .mx-nestitem.is-hl .mx-nchipt, html.paper .mx-svg .mx-mio.is-out .mx-nchipt { fill: #13233A; }
+html.paper .mx-mbody { fill: #13233A; stroke: #13233A; }
+html.paper .mx-mstepbox { fill: #13233A; stroke: #D6CDB5; }
+html.paper .mx-marrow { fill: none; stroke: #D6CDB5; }
 html.paper .mx-level { color: #6B7480; font-family: Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; }
 html.paper .sh-canvas .mx-q-tile { border-top: 4px solid var(--c); }
 html.paper .mx-q-tile__topic { color: #515D6E; font-family: Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 500; }

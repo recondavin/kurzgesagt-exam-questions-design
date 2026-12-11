@@ -12,7 +12,7 @@ Writes:
 
 The boxes come from the PDF's text layer: "Question 4" at the left margin starts a question, "(a)" at the left margin
 starts a part, "(i)" a little further in starts a sub-part.
-The PDFs are not in the repository; pass their folder (files named <year>-p<paper>-qp.pdf):
+The PDFs are not in the repository; pass their folder (files named <year>-p<paper>-qp.pdf; a sample paper <year>s-p<paper>-qp.pdf):
 Run: python3 tools/maths/build_maths.py <pdf dir> [--render: redraw pages already there] [--check: no writing]
 """
 import glob, io, json, os, re, subprocess, sys
@@ -166,8 +166,21 @@ def boxes(q, pages, sizes):
     return qbox, parts
 
 
+def src(q):
+    """The paper's file stem: 2019 (June), 2014s (the SEC's sample paper); the first schools' papers (pilot) are June ones."""
+    return '%d%s' % (q['year'], 's' if q.get('sitting') == 'sample' else '')
+
+
+def paper_name(q):
+    if q.get('sitting') == 'sample':
+        return 'Leaving Certificate sample paper (%d), Mathematics Ordinary Level, Paper %d, Question %d' % (q['year'], q['paper'], q['q'])
+    if q.get('sitting') == 'pilot':
+        return 'Leaving Certificate %d (Project Maths, the first schools), Mathematics Ordinary Level, Paper %d, Question %d' % (q['year'], q['paper'], q['q'])
+    return 'Leaving Certificate %d, Mathematics Ordinary Level, Paper %d, Question %d' % (q['year'], q['paper'], q['q'])
+
+
 def render(pdf, year, paper, pg, redo):
-    name = '%d-p%d-p%02d.webp' % (year, paper, pg)
+    name = '%s-p%d-p%02d.webp' % (year, paper, pg)
     out = os.path.join(OUT_DIR, name)
     if redo or not os.path.exists(out):
         png = subprocess.run(['pdftoppm', '-f', str(pg), '-l', str(pg), '-scale-to-x', str(WIDTH), '-scale-to-y', '-1', '-png', pdf],
@@ -197,7 +210,7 @@ def main():
         if not pdf_dir:
             continue
         for q in data['questions']:
-            pdf = os.path.join(pdf_dir, '%d-p%d-qp.pdf' % (q['year'], q['paper']))
+            pdf = os.path.join(pdf_dir, '%s-p%d-qp.pdf' % (src(q), q['paper']))
             if pdf not in cache:
                 cache[pdf] = lines_of(pdf)
             pages, sizes = cache[pdf]
@@ -207,8 +220,8 @@ def main():
                     problems.append('%d/%s %s: label not found on the paper (uses the whole question)' % (ch, q['id'], q['parts'][k]['l']))
             if check:
                 continue
-            img = render(pdf, q['year'], q['paper'], q['pages'][0], redo)
-            entries = [{'img': render(pdf, q['year'], q['paper'], p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]
+            img = render(pdf, src(q), q['paper'], q['pages'][0], redo)
+            entries = [{'img': render(pdf, src(q), q['paper'], p['page'], redo), 'page': p['page'], 'box': p['box']} for p in parts]
             # the diagram a part points at that is printed outside its own box (tools/cs/figures.py): kept in sight
             if pdf not in plumb:
                 plumb[pdf] = F.pdfplumber.open(pdf)
@@ -216,12 +229,12 @@ def main():
             for k in range(len(parts)):
                 rs = F.maths_refs(q, k, parts, blks)
                 if rs:
-                    entries[k]['refs'] = [{'label': r['label'], 'kind': r['kind'], 'img': render(pdf, q['year'], q['paper'], r['page'], redo), 'page': r['page'],
+                    entries[k]['refs'] = [{'label': r['label'], 'kind': r['kind'], 'img': render(pdf, src(q), q['paper'], r['page'], redo), 'page': r['page'],
                                            'box': [round(v, 2) for v in r['box']], 'ar': r['ar']} for r in rs]
                     n_refs += len(rs)
             papers['%d/%s' % (ch, q['id'])] = {
                 'img': img, 'page': q['pages'][0], 'box': qbox,
-                'label': 'Leaving Certificate %d, Mathematics Ordinary Level, Paper %d, Question %d' % (q['year'], q['paper'], q['q']),
+                'label': paper_name(q),
                 'parts': entries}
     if pdf_dir and not check:
         with open(os.path.join(ROOT, 'maths', 'papers.js'), 'w', encoding='utf-8') as f:

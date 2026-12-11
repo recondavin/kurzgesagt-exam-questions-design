@@ -260,3 +260,67 @@
   .mx-svg .mx-axlab, .mx-svg .mx-shadet, .mx-svg .mx-signt, .mx-svg .mx-bp, .mx-svg .mx-cellt { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .mx-dim.is-hl, .mx-ring { animation: none; } .mx-btn { transition: none; } }
+
+/* The rest of the course (2026-12-11): the coordinate plane, the Argand diagram, geometry figures, patterns, the
+   number line, bar models, the number systems and function machines (maths/maths-scenes.js; tools/maths/SCENES.md). */
+.mx-svg .mx-ahead { fill: #C9D6DC; } .mx-svg .mx-ahead.is-hl { fill: var(--mx-yellow); } .mx-svg .mx-ahead.mx-c0 { fill: var(--mx-blue); }
+.mx-svg .mx-ahead.mx-c1 { fill: var(--mx-pink); } .mx-svg .mx-ahead.is-axis { fill: #6B7F88; } .mx-svg .mx-ahead.is-range { fill: var(--mx-blue); }
+.mx-figpoly { fill: rgba(28, 176, 246, .14); stroke: var(--mx-blue); stroke-width: 3; stroke-linejoin: round; }
+.mx-figpoly.is-hl { fill: rgba(255, 200, 0, .16); stroke: var(--mx-yellow); }
+.mx-figpoly.is-faint { fill: rgba(158, 176, 185, .1); stroke: #6B7F88; stroke-dasharray: 6 5; }
+.mx-pcircle { fill: none; stroke: var(--mx-purple); stroke-width: 3; }
+.mx-pcircle.is-hl { stroke: var(--mx-yellow); }
+.mx-pline { fill: none; stroke-width: 3; stroke-linecap: round; }
+.mx-pline.mx-c0 { stroke: var(--mx-blue); } .mx-pline.mx-c1 { stroke: var(--mx-pink); } .mx-pline.mx-c2 { stroke: var(--mx-purple); }
+.mx-pline.is-hl { stroke: var(--mx-yellow); }
+.mx-seg, .mx-zvec { fill: none; stroke: #C9D6DC; stroke-width: 3; stroke-linecap: round; }
+.mx-seg.is-hl, .mx-zvec.is-hl { stroke: var(--mx-yellow); }
+.mx-seg.is-dash { stroke: #9EB0B9; stroke-width: 2; stroke-dasharray: 6 5; }
+.mx-zvec.mx-c0 { stroke: var(--mx-blue); } .mx-zvec.mx-c1 { stroke: var(--mx-pink); }
+.mx-run, .mx-up { fill: none; stroke: var(--mx-green); stroke-width: 3; stroke-dasharray: 2 5; stroke-linecap: round; }
+.mx-svg .mx-runt, .mx-svg .mx-upt { fill: var(--mx-green); font-size: 14px; }
+.mx-svg .mx-seglabel { fill: var(--mx-ink); font-size: 15px; }
+.mx-svg .mx-seglabel.is-hl, .mx-svg .mx-anglabel.is-hl { fill: var(--mx-yellow); }
+.mx-turn { fill: none; stroke: var(--mx-yellow); stroke-width: 2.5; }
+.mx-ground { fill: none; stroke: #6B7F88; stroke-width: 3; }
+.mx-compass { fill: none; stroke: var(--mx-purple); stroke-width: 2; }
+.mx-angarc { fill: rgba(206, 130, 255, .22); stroke: var(--mx-purple); stroke-width: 2; }
+.mx-angle.is-hl .mx-angarc { fill: rgba(255, 200, 0, .25); stroke: var(--mx-yellow); }
+.mx-rightang { fill: none; stroke: #C9D6DC; stroke-width: 2; }
+.mx-svg .mx-anglabel { fill: var(--mx-purple); font-size: 14px; }
+.mx-svg .mx-pname { fill: var(--mx-soft); font-size: 15px; font-style: italic; }
+.mx-pt.mx-figpt { fill: #C9D6DC; stroke-width: 2; }
+.mx-svg .mx-tlabel, .mx-svg .mx-seglabel, .mx-svg .mx-anglabel, .mx-svg .mx-pname, .mx-svg .mx-runt, .mx-svg .mx-upt { paint-order: stroke; stroke: #0B1418; stroke-width: 4px; stroke-linejoin: round; }
+.mx-termbox { fill: #202F36; stroke: #4B5E67; stroke-width: 2; }
+.mx-term.is-hl .mx-termbox { fill: #3A2F05; stroke: var(--mx-yellow); stroke-width: 3; }
+.mx-term.is-ask .mx-termbox { fill: none; stroke: var(--mx-yellow); stroke-dasharray: 6 5; }
+.mx-svg .mx-termt { font-size: 20px; } .mx-svg .mx-term.is-ask .mx-termt { fill: var(--mx-yellow); }
+.mx-svg .mx-termn { font-size: 15px; } .mx-svg .mx-termname { fill: var(--mx-soft); font-size: 13px; }
+.mx-pdot { fill: var(--mx-blue); } .mx-ptile { fill: var(--mx-pink); }
+.mx-diffarc { fill: none; stroke: var(--mx-green); stroke-width: 2; }
+.mx-svg .mx-difft { fill: var(--mx-green); font-size: 14px; } .mx-svg .mx-difft.is-2 { fill: var(--mx-purple); }
+.mx-nlaxis { fill: none; stroke: #6B7F88; stroke-width: 2.5; }
+.mx-nlticks line { stroke: #6B7F88; stroke-width: 2; }
+.mx-nlbar { fill: none; stroke: var(--mx-blue); stroke-width: 6; stroke-linecap: butt; }
+.mx-range.is-hl .mx-nlbar { stroke: var(--mx-yellow); }
+.mx-nlend { fill: var(--mx-blue); stroke: #0B1418; stroke-width: 2; } .mx-nlend.is-open { fill: #0B1418; stroke: var(--mx-blue); stroke-width: 3; }
+.mx-nldrop { stroke: #4B5E67; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.mx-nldot { fill: var(--mx-blue); stroke: #0B1418; stroke-width: 2; } .mx-range.is-hl .mx-nldot { fill: var(--mx-yellow); }
+.mx-bmrect { stroke: #0B1418; stroke-width: 2; }
+.mx-bmpart.mx-s0 .mx-bmrect { fill: rgba(28, 176, 246, .5); } .mx-bmpart.mx-s1 .mx-bmrect { fill: rgba(255, 134, 208, .5); }
+.mx-bmpart.mx-s2 .mx-bmrect { fill: rgba(206, 130, 255, .5); } .mx-bmpart.mx-s3 .mx-bmrect { fill: rgba(88, 204, 2, .45); }
+.mx-bmpart.mx-s4 .mx-bmrect { fill: rgba(255, 150, 0, .5); } .mx-bmpart.mx-s5 .mx-bmrect { fill: rgba(43, 217, 196, .45); }
+.mx-bmpart.is-hl .mx-bmrect { fill: rgba(255, 200, 0, .55); stroke: var(--mx-yellow); stroke-width: 3; }
+.mx-svg .mx-bmt { font-size: 14px; } .mx-svg .mx-bmt.is-out { fill: var(--mx-soft); font-size: 12px; }
+.mx-svg .mx-bmlabel { fill: var(--mx-soft); font-size: 14px; }
+.mx-nestbox { fill: rgba(28, 176, 246, .06); stroke-width: 2.5; }
+.mx-nestset.mx-s0 .mx-nestbox { stroke: var(--mx-blue); } .mx-nestset.mx-s1 .mx-nestbox { stroke: var(--mx-pink); }
+.mx-nestset.mx-s2 .mx-nestbox { stroke: var(--mx-purple); } .mx-nestset.mx-s3 .mx-nestbox { stroke: var(--mx-green); }
+.mx-svg .mx-nestname { fill: var(--mx-soft); font-size: 14px; }
+.mx-nchip { fill: #202F36; stroke: #4B5E67; stroke-width: 2; }
+.mx-nchip.is-hl, .mx-nestitem.is-hl .mx-nchip { fill: #3A2F05; stroke: var(--mx-yellow); stroke-width: 3; }
+.mx-svg .mx-nchipt { font-size: 16px; } .mx-svg .mx-nestitem.is-hl .mx-nchipt, .mx-svg .mx-mio.is-out .mx-nchipt { fill: var(--mx-yellow); }
+.mx-mbody { fill: #16242B; stroke: var(--mx-blue); stroke-width: 3; }
+.mx-mstepbox { fill: #202F36; stroke: #4B5E67; stroke-width: 2; }
+.mx-svg .mx-mstept { font-size: 16px; }
+.mx-marrow { fill: none; stroke: #C9D6DC; stroke-width: 2.5; }

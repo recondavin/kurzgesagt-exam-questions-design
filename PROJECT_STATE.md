@@ -519,6 +519,28 @@ The user: "do one for how a student can build an essay for a comparative higher 
 - Bigger maths on the desk (the user: "the formulas is a bit small"): the working lines and captions scale with the guide (`--hf-s`) like the question (27px on a laptop, was 18px); on phones the pictures' words are drawn bigger.
 - The hub (`maths.html`, `maths/maths-hub.js`, `maths/maths-hub.css`): Biology's shell and cards (bio/bio.css, bio/bio-shell.css): Home has the five chapters with "% right first time" and questions tried; a chapter has its questions as tiles (year, paper and question, topic, marks or your score), newest first, each opening the desk, and "Start the next question". Maths is in every subject switch (biology, geography, english, the desk).
 - Tests: `node tools/maths/tests/check.mjs [chapter]` (every bit of maths renders in KaTeX, every picture passes `MathsRender.validate`, `\mv` keys are unique per line, the answer as shown is marked right when typed and a wrong one isn't; `MATHS_Q=<dir>` checks another folder). The desk loads React from unpkg.com, which this environment blocks: browser tests serve React and Babel from local npm copies (`page.route('https://unpkg.com/**')`).
+- The model question (2026-12-11; the user: "we need to build one question really well first and then apply that to the other and when i say build one question i mean how its explained and how you awnser"): 2025 P1 Q8 (Maximum profit, chapter 10) is the standard, written down field by field in `tools/maths/MODEL.md`. The user's choices:
+  - "when you fill in the box there should be a T for text and a pen symnol for draw so you can draw it";
+  - their Qwen "Steve Taylor" narration;
+  - "Shorter, more picture";
+  - "Teacher talking you through";
+  - "Show where the marks are";
+  - "Try first, then explain".
+
+  What it has:
+  - **T and pen in every answer box.** A graph part is marked on the drawing: points hit, an unbroken curve over the domain, and the right curve dashed under yours. Other drawn answers are marked by you against the full-marks answer. On a phone the pen opens full screen.
+  - **Try first.** Each step asks its question before it shows.
+  - **Where the marks are.** A marks bar fills step by step, with a red tick and what the mark is for. The end card shows the scheme's ladder (5C, 10D, 15D levels).
+  - **The teacher's voice.** It has a line for every intro, step, question and end, and the words show as subtitles until the audio exists.
+
+  How it was done:
+  - `hyper-focus.js` exports `say`, `hasVoice` and `voiceOn` for the desks.
+  - `graph()` in maths-scenes.js puts its layout on the svg (`mxFrame`), so the ink can be read as x and y.
+  - check.mjs checks the new fields.
+  - `tools/maths/build_maths_narration.mjs` writes `tools/narration/maths_lines.json`, which `generate_narration.py` reads.
+  - The audio still has to be made: run `tools\narration\update_voice_windows.bat` on the user's Windows machine after this is pushed.
+
+  The other questions are brought up to the same standard next. The every-Ordinary-Level-question job (`tools/maths/BRIEF-ALL.md`: sample/pilot papers, chapters 15-25 in the hub) is paused with 207 drafts outside the repo, to be redone to this standard.
 
 ## Desk walkthrough improvements (2026-12-09, all subjects)
 

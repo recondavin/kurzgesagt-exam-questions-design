@@ -35,7 +35,61 @@ function wrongOf(a) {
   if (a.type === 'point') return '(' + (a.value[0] + 5) + ', ' + (a.value[1] - 3) + ')';
   if (a.type === 'expr') return a.value + '+1';
   if (a.type === 'equation') return a.value.replace('=', '=1+');
+  if (a.type === 'complex') return (a.value[0] + 5) + '+' + (a.value[1] - 3) + 'i';
+  if (a.type === 'ineq') return a.value.replace(/[<>]/g, c => c === '<' ? '>' : '<');
   return null;
+}
+// The model question's fields (maths-desk.js; tools/maths/MODEL.md): the teacher's lines (voice: plain speech), a
+// step's question before it shows (try), where the marks are (marking: the scheme's scale; mark: what the part is
+// worth after a step), and the pen (pad: the sheet to draw on, and check: the curve a drawing is marked against).
+const SPEECH = /[$\\≤≥−€^=]/;
+function speechOk(where, s) { if (s != null && (typeof s !== 'string' || SPEECH.test(s))) fail(where, 'spoken line has maths markup or a symbol the voice reads wrong: ' + JSON.stringify(String(s).slice(0, 80))); }
+function modelOk(P, p) {
+  speechOk(P + ' voice', p.voice);
+  if (p.idea) speechOk(P + ' idea voice', p.idea.voice);
+  const m = p.marking;
+  if (m) {
+    if (!(m.of > 0) || !Array.isArray(m.levels) || !m.levels.length) fail(P, 'marking needs of and levels');
+    else {
+      m.levels.forEach((l, i) => { inlineOk(P + ' marking level', l.for); if (!(l.m > 0) || (i && l.m <= m.levels[i - 1].m)) fail(P, 'marking levels go up: ' + l.m); });
+      if (m.levels[m.levels.length - 1].m !== m.of) fail(P, 'the top marking level is full marks (' + m.of + ')');
+      if (m.from != null && !(m.from >= 0 && m.from < m.of)) fail(P, 'marking from is below full marks');
+    }
+    inlineOk(P + ' marking lose', m.lose);
+    speechOk(P + ' marking voice', m.voice);
+  }
+  let at = (m && m.from) || 0;
+  (p.steps || []).forEach((s, i) => {
+    const W = P + ' step ' + (i + 1);
+    speechOk(W + ' voice', s.voice);
+    if (s.try) {
+      const t = s.try;
+      inlineOk(W + ' try', t.q);
+      if (!Array.isArray(t.options) || t.options.length < 2 || t.options.length > 4) fail(W, 'try has 2 to 4 options');
+      else t.options.forEach(o => inlineOk(W + ' try option', o));
+      if (!Number.isInteger(t.a) || !t.options || t.options[t.a] == null) fail(W, 'try a is the index of the right option');
+      speechOk(W + ' try say', t.say);
+      visOk(W + ' try', t.vis);
+    }
+    if (s.mark) {
+      if (!m) fail(W, 'a step mark needs the part\'s marking');
+      else if (!(s.mark.at > at && s.mark.at <= m.of)) fail(W, 'mark at goes up, to at most ' + m.of + ' (it was ' + at + ')');
+      at = s.mark.at;
+      inlineOk(W + ' mark', s.mark.why);
+    }
+  });
+  if (p.pad) {
+    visOk(P + ' pad', p.pad.vis);
+    const c = p.pad.check;
+    if (c) {
+      if (!p.pad.vis || p.pad.vis.t !== 'graph') fail(P, 'a pad that marks a drawing needs a graph to draw on');
+      let f = null;
+      try { f = M.compile(c.f); } catch (e) { fail(P, 'pad check f does not compile: ' + c.f); }
+      if (!(c.to > c.from)) fail(P, 'pad check needs from < to');
+      if (f) (c.pts || []).forEach(q => { if (Math.abs(f({ x: q[0] }) - q[1]) > 1e-6) fail(P, 'pad check point (' + q + ') is not on ' + c.f); });
+      if (!(c.pts || []).length) fail(P, 'pad check needs the points the examiner looks for');
+    }
+  }
 }
 for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
   const m = /^ch(\d+)\.json$/.exec(f);
@@ -48,7 +102,10 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
     const W = 'ch' + m[1] + ' ' + q.id;
     if (ids.has(q.id)) fail(W, 'duplicate id');
     ids.add(q.id);
-    if (q.id !== q.year + '-P' + q.paper + '-Q' + q.q) fail(W, 'id should be year-Ppaper-Qnumber');
+    // June papers: 2019-P1-Q7; the SEC's sample papers: 2014S-P1-Q3 ("sitting": "sample"); the first schools' Project Maths papers
+    // (2011-2013, "sitting": "pilot") keep the plain form.
+    if (q.id !== q.year + (q.sitting === 'sample' ? 'S' : '') + '-P' + q.paper + '-Q' + q.q) fail(W, 'id should be year-Ppaper-Qnumber (year + S for a sample paper)');
+    if (q.sitting != null && q.sitting !== 'sample' && q.sitting !== 'pilot') fail(W, 'sitting is sample or pilot');
     if (!Array.isArray(q.pages) || !q.pages.length) fail(W, 'no pages');
     inlineOk(W + ' stem', q.stem);
     (q.parts || []).forEach((p, k) => {
@@ -67,6 +124,7 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
         });
         visOk(P + ' step ' + (i + 1), s.vis);
       });
+      modelOk(P, p);
       const a = p.answer;
       if (!a) { fail(P, 'no answer'); return; }
       if (a.show) inlineOk(P + ' answer', a.show);
@@ -76,7 +134,7 @@ for (const f of (fs.existsSync(QDIR) ? fs.readdirSync(QDIR) : []).sort()) {
       }
       // The answer as the student is shown it should be marked right when typed (maths markup taken out).
       const typed = String(a.show || (a.values ? a.values.join(', ') : a.value)).replace(/\$/g, '').replace(/\\(text|mathrm)\{([^}]*)\}/g, '$2')
-        .replace(/\\pi/g, 'π').replace(/\\times/g, '×').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^}]*)\}/g, 'sqrt($1)').replace(/\\[,;! ]/g, '').replace(/[{}]/g, '')
+        .replace(/\\le(q)?(?![a-z])/g, '≤').replace(/\\ge(q)?(?![a-z])/g, '≥').replace(/\\pi/g, 'π').replace(/\\times/g, '×').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^}]*)\}/g, 'sqrt($1)').replace(/\\[,;! ]/g, '').replace(/[{}]/g, '')
         .replace(/^[^=]*?(?:≈|\\approx)/, '');
       const r = M.check(a, a.type === 'number' && /=/.test(typed) && !/^[a-z]+\s*=/i.test(typed) ? typed.split('=').pop() : typed);
       checked++;

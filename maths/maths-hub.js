@@ -1,7 +1,9 @@
-// maths.html: Leaving Cert Maths, Ordinary Level, chapters 10-14 of the student's book (Active Maths 3). The same shell as
-// Biology (a sidebar of chapters, a top bar, the canvas): Home shows the chapters with how you're doing, a chapter shows
-// its real exam questions (2015-2025) as tiles, and a tile opens that question on the desk (maths/maths-desk.js), where
-// it is explained part by part with animated working.
+// maths.html: Leaving Cert Maths, Ordinary Level: every exam question on the current course (June 2014-2026, the first
+// schools' Project Maths papers 2011-2013, the SEC's sample papers). Chapters 10-15 are the student's book's (Active
+// Maths 3); 16-25 are ours, named by topic (their numbers are not the book's). The same shell as Biology (a sidebar of
+// chapters, a top bar, the canvas): Home shows the chapters with how you're doing, a chapter shows its real exam
+// questions as tiles, and a tile opens that question on the desk (maths/maths-desk.js), where it is explained part by
+// part with animated working.
 (function () {
   'use strict';
   var DESK = 'Geography Questions.dc.html';
@@ -10,8 +12,25 @@
     { n: 11, title: 'Applied Measure', c: '#FF9600' },
     { n: 12, title: 'Counting and Arrangements', c: '#CE82FF' },
     { n: 13, title: 'Probability', c: '#FF86D0' },
-    { n: 14, title: 'Statistics I', c: '#2BD9C4' }
+    { n: 14, title: 'Statistics I', c: '#2BD9C4' },
+    { n: 15, title: 'Statistics II', c: '#7C83FD' },
+    { n: 16, title: 'Number', c: '#58CC02' },
+    { n: 17, title: 'Arithmetic and Financial Maths', c: '#FFC800' },
+    { n: 18, title: 'Algebra', c: '#FF4B4B' },
+    { n: 19, title: 'Complex Numbers', c: '#B57BFF' },
+    { n: 20, title: 'Patterns, Sequences and Series', c: '#FF9600' },
+    { n: 21, title: 'Functions and Graphs', c: '#1CB0F6' },
+    { n: 22, title: 'Coordinate Geometry: the Line', c: '#2BD9C4' },
+    { n: 23, title: 'Coordinate Geometry: the Circle', c: '#FF86D0' },
+    { n: 24, title: 'Trigonometry', c: '#CE82FF' },
+    { n: 25, title: 'Geometry', c: '#58CC02' }
   ];
+  // Only the chapters that have questions (a chapter file not loaded, or empty, isn't shown).
+  CHAPTERS = CHAPTERS.filter(function (c) { var d = (window.MathsQuestions || {})[c.n]; return d && d.questions && d.questions.length; });
+  // Where a question comes from: a June paper (2019), the first schools' Project Maths paper (2012, "pilot") or the
+  // SEC's sample paper ("sample").
+  function src(q) { return q.sitting === 'sample' ? 'Sample ' + q.year : String(q.year); }
+  function srcRank(q) { return q.sitting === 'sample' ? 2 : q.sitting === 'pilot' ? 1 : 0; }
   var side = document.getElementById('mx-side'), bar = document.getElementById('mx-top'), app = document.getElementById('mx-app');
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function qs(n) { var d = (window.MathsQuestions || {})[n]; return d ? d.questions.slice() : []; }
@@ -80,14 +99,14 @@
     if (!c) { home(); return; }
     document.title = c.title + ' | Leaving Cert Maths';
     shell(n, c.title);
-    var list = qs(n).sort(function (a, b) { return b.year - a.year || a.paper - b.paper || a.q - b.q; });
+    var list = qs(n).sort(function (a, b) { return b.year - a.year || srcRank(a) - srcRank(b) || a.paper - b.paper || a.q - b.q; });
     var next = list.filter(function (q) { return !result(n, q); })[0] || list[0];
     app.innerHTML = '<div class="cv-title rise" style="--i:0"><h1 class="cv-h1">' + esc(c.title) + '</h1>' +
       (next ? '<a class="btn-primary" href="' + deskLink(n, next) + '">' + (result(n, next) ? 'Go again' : 'Start the next question') + '</a>' : '') + '</div>' +
       (list.length ? '<ul class="bio-qlist mx-qlist rise" style="--i:1">' + list.map(function (q) {
         var r = result(n, q), done = 0, right = 0, total = (q.parts || []).length;
         if (r && r.parts) Object.keys(r.parts).forEach(function (k) { done++; if (r.parts[k].first) right++; });
-        return '<li><a class="bio-q mx-q-tile" href="' + deskLink(n, q) + '" style="--c:' + c.c + '"><span class="bio-q__src">' + q.year + '<em>Paper ' + q.paper + ' · Q' + q.q + '</em></span>' +
+        return '<li><a class="bio-q mx-q-tile" href="' + deskLink(n, q) + '" style="--c:' + c.c + '"><span class="bio-q__src">' + src(q) + '<em>Paper ' + q.paper + ' · Q' + q.q + (q.sitting === 'pilot' ? ' · first schools' : '') + '</em></span>' +
           '<span class="mx-q-tile__topic">' + esc(q.topic || '') + '</span>' +
           '<span class="bio-q__meta">' + (done ? '<b class="bio-q__score num">' + right + '<span class="of">/' + total + '</span></b>' : '<span>' + (q.total ? q.total + ' marks' : total + ' parts') + '</span>') + '</span></a></li>';
       }).join('') + '</ul>' : '<p class="bio-empty">The exam questions for this chapter are on their way.</p>');

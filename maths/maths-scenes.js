@@ -171,6 +171,8 @@
     var X = function (x) { return L + (x - x0) / (x1 - x0) * (W - L - Rm); }, Y = function (y) { return T + (y1 - y) / (y1 - y0) * (H - T - B); };
     var cy = function (y) { return clamp(y, T + 12, H - B - 6); };
     var s = svgBox(W, H, 'mx-graph'), K = 'g' + [x0, x1, y0, y1].join(',') + ':';
+    // Where the plot sits in the picture, so a pen drawing over it (maths-desk.js, the pen) reads as x and y.
+    s.mxFrame = { W: W, H: H, L: L, Rm: Rm, T: T, B: B, x0: x0, x1: x1, y0: y0, y1: y1, tx: +(v.ticks || {}).x || 0, ty: +(v.ticks || {}).y || 0 };
     var AX = X(x0 <= 0 && x1 >= 0 ? 0 : x0), AY = Y(y0 <= 0 && y1 >= 0 ? 0 : y0);
     var grid = el('g', { class: 'mx-grid' }, s), TK = v.ticks || {};
     // ticks: {x: 1, y: 2} draws the paper's own scale (a line every 1 across, every 2 up), so it can be copied.
@@ -1328,11 +1330,374 @@
   }
 
   // ---------- the kinds, what each needs, and the entry point ----------
+  // ================= The rest of the course =================
+  // (number, money, algebra, complex numbers, patterns, functions, the line and the circle, trigonometry, geometry;
+  // added with every Ordinary Level question, 2026-12-11; the specs are in tools/maths/SCENES.md)
+  function arrowHead(s, cls) {
+    var id = uid('mxa'), m = el('marker', { id: id, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 13, markerHeight: 13, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' }, defs(s));
+    el('path', { d: 'M0 0L10 5L0 10z', class: 'mx-ahead ' + (cls || '') }, m);
+    return 'url(#' + id + ')';
+  }
+  // Axes on squared paper, one unit the same across and up (circles stay round): the plane and the Argand diagram.
+  function squared(v, cls, opt, q) {
+    var x0 = +v.x[0], x1 = +v.x[1], y0 = +v.y[0], y1 = +v.y[1], L = 40, Rm = 18, T = 16, B = 28;
+    var u = Math.min(480 / (x1 - x0), 380 / (y1 - y0)), W = Math.max(L + Rm + u * (x1 - x0), 260), H = T + B + u * (y1 - y0);
+    var ox = L + (W - L - Rm - u * (x1 - x0)) / 2;
+    var X = function (x) { return ox + (x - x0) * u; }, Y = function (y) { return T + (y1 - y) * u; };
+    var s = svgBox(W, H, 'mx-graph ' + cls), K = cls + [x0, x1, y0, y1].join(',') + ':';
+    var AX = X(x0 <= 0 && x1 >= 0 ? 0 : x0), AY = Y(y0 <= 0 && y1 >= 0 ? 0 : y0);
+    var TK = v.ticks || {}, grid = el('g', { class: 'mx-grid' }, s);
+    var steps = function (a, b, st) { if (!(st > 0)) return ticks(a, b); var out = []; for (var t = Math.ceil(a / st - 1e-9) * st; t <= b + 1e-9; t += st) out.push(+t.toFixed(10)); return out; };
+    var xs = steps(x0, x1, TK.x), ys = steps(y0, y1, TK.y), every = function (arr) { return arr.length > 14 ? Math.ceil(arr.length / 12) : 1; }, ex = every(xs), ey = every(ys);
+    xs.forEach(function (t, i) { el('line', { x1: X(t), x2: X(t), y1: T, y2: H - B }, grid); if (Math.abs(X(t) - AX) > 2 && !(i % ex)) txt(grid, X(t), Math.min(H - B, AY) + 17, nice(t), 'mx-tick'); });
+    ys.forEach(function (t, i) { el('line', { x1: ox, x2: X(x1), y1: Y(t), y2: Y(t) }, grid); if (Math.abs(Y(t) - AY) > 2 && !(i % ey)) txt(grid, Math.max(ox, AX) - 6, Y(t) + 4, opt && opt.im ? (t === 1 ? 'i' : t === -1 ? '−i' : nice(t) + 'i') : nice(t), 'mx-tick', 'end'); });
+    q.fade(grid, K + 'grid', 0, 500);
+    var ax = el('g', { class: 'mx-axes' }, s);
+    q.draw(el('line', { x1: ox, x2: X(x1), y1: AY, y2: AY }, ax), K + 'xa', 600, 0);
+    q.draw(el('line', { x1: AX, x2: AX, y1: T, y2: H - B }, ax), K + 'ya', 600, 300);
+    txt(s, X(x1) - 2, AY - 8, opt && opt.xlab || v.xlab || 'x', 'mx-axlab', 'end');
+    txt(s, AX + 8, T + 12, opt && opt.ylab || v.ylab || 'y', 'mx-axlab', 'start');
+    var cid = uid('mxc');
+    el('rect', { x: ox - 2, y: T - 2, width: u * (x1 - x0) + 4, height: u * (y1 - y0) + 4 }, el('clipPath', { id: cid }, defs(s)));
+    var plot = el('g', { 'clip-path': 'url(#' + cid + ')' }, s), top = el('g', {}, s);
+    return { s: s, X: X, Y: Y, u: u, W: W, H: H, T: T, B: B, L: ox, Rr: X(x1), plot: plot, top: top, K: K, x0: x0, x1: x1, y0: y0, y1: y1, AX: AX, AY: AY };
+  }
+  // A label beside a point, pushed away from the middle of the picture and kept inside it.
+  function sideLabel(g, top, x, y, text, cls, cx, cy) {
+    var dx = x >= cx ? 10 : -10, dy = y <= cy ? -10 : 20, anchor = dx > 0 ? 'start' : 'end';
+    if (x + dx + text.length * 8 > g.W - 4) { anchor = 'end'; dx = -10; }
+    if (x + dx - text.length * 8 < 4) { anchor = 'start'; dx = 10; }
+    return txt(top, x + dx, clamp(y + dy, g.T + 12, g.H - g.B - 4), text, cls || 'mx-plabel', anchor);
+  }
+  function plane(v, q) {
+    var g = squared(v, 'mx-plane', null, q), X = g.X, Y = g.Y, K = g.K, s = g.s, cx = (g.L + g.Rr) / 2, cy = (g.T + g.H - g.B) / 2;
+    (v.polys || []).forEach(function (p, i) {
+      var poly = el('polygon', { points: p.pts.map(function (a) { return X(a[0]) + ',' + Y(a[1]); }).join(' '), class: 'mx-figpoly' + (p.hl ? ' is-hl' : '') }, g.plot);
+      q.draw(poly, K + 'poly' + JSON.stringify(p.pts), 900);
+      if (p.label) { var mx = sum(p.pts.map(function (a) { return X(a[0]); })) / p.pts.length, my = sum(p.pts.map(function (a) { return Y(a[1]); })) / p.pts.length; q.fade(txt(g.top, mx, my + 5, p.label, 'mx-plabel'), K + 'polyl' + i + p.label, 0); }
+    });
+    (v.circles || []).forEach(function (c) {
+      var ci = el('circle', { cx: X(c.c[0]), cy: Y(c.c[1]), r: c.r * g.u, class: 'mx-pcircle' + (c.hl ? ' is-hl' : '') }, g.plot);
+      q.draw(ci, K + 'circ' + c.c + ',' + c.r, 1100);
+      var cc = el('circle', { cx: X(c.c[0]), cy: Y(c.c[1]), r: 4, class: 'mx-pt' }, g.top);
+      q.pop(cc, K + 'cc' + c.c, 0);
+      if (c.label) { var ang = Math.PI / 4, lx = X(c.c[0] + c.r * Math.cos(ang)), ly = Y(c.c[1] + c.r * Math.sin(ang)); q.fade(txt(g.top, clamp(lx + 8, 4, g.W - 4), clamp(ly - 6, g.T + 12, g.H - g.B - 4), c.label, 'mx-flabel mx-c2', lx + 8 > g.W - 90 ? 'end' : 'start'), K + 'circl' + c.label, 0); }
+    });
+    (v.lines || []).forEach(function (ln, i) {
+      var d, lx, ly;
+      if (ln.x != null) { d = 'M' + X(ln.x) + ' ' + g.T + 'V' + (g.H - g.B); lx = X(ln.x) + 6; ly = g.T + 14; }
+      else { d = 'M' + X(g.x0) + ' ' + Y(ln.m * g.x0 + ln.c) + 'L' + X(g.x1) + ' ' + Y(ln.m * g.x1 + ln.c); var xe = g.x1; if (ln.m * xe + ln.c > g.y1) xe = (g.y1 - ln.c) / ln.m; if (ln.m * xe + ln.c < g.y0) xe = (g.y0 - ln.c) / ln.m; lx = X(xe) - 6; ly = clamp(Y(ln.m * xe + ln.c) + (ln.m > 0 ? 18 : -8), g.T + 12, g.H - g.B - 6); }
+      var p = el('path', { d: d, class: 'mx-pline mx-c' + (i % 3) + (ln.hl ? ' is-hl' : '') }, g.plot);
+      q.draw(p, K + 'line' + (ln.x != null ? 'x' + ln.x : ln.m + ',' + ln.c), 900);
+      if (ln.label) q.fade(txt(g.top, lx, ly, ln.label, 'mx-flabel mx-c' + (i % 3), ln.x != null ? 'start' : 'end'), K + 'linel' + ln.label, 0);
+    });
+    if (v.rise) {
+      var a = v.rise.a, b = v.rise.b, rg = el('g', { class: 'mx-rise' }, g.top);
+      var run = el('path', { d: 'M' + X(a[0]) + ' ' + Y(a[1]) + 'H' + X(b[0]), class: 'mx-run' }, rg), up = el('path', { d: 'M' + X(b[0]) + ' ' + Y(a[1]) + 'V' + Y(b[1]), class: 'mx-up' }, rg);
+      q.draw(run, K + 'run' + a + b, 700); q.draw(up, K + 'up' + a + b, 700);
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      q.fade(txt(rg, (X(a[0]) + X(b[0])) / 2, Y(a[1]) + (dy >= 0 ? 18 : -8), 'across ' + nice(dx), 'mx-runt'), K + 'runt' + a + b, 0);
+      q.fade(txt(rg, X(b[0]) + (dx >= 0 ? 8 : -8), (Y(a[1]) + Y(b[1])) / 2 + 5, (dy >= 0 ? 'up ' : 'down ') + nice(Math.abs(dy)), 'mx-upt', dx >= 0 ? 'start' : 'end'), K + 'upt' + a + b, 0);
+      if (v.rise.label) q.fade(txt(rg, clamp((X(a[0]) + X(b[0])) / 2, 60, g.W - 60), g.H - 4, v.rise.label, 'mx-tlabel'), K + 'risel' + v.rise.label, 100);
+    }
+    (v.segs || []).forEach(function (sg) {
+      var p = el('path', { d: 'M' + X(sg.a[0]) + ' ' + Y(sg.a[1]) + 'L' + X(sg.b[0]) + ' ' + Y(sg.b[1]), class: 'mx-seg' + (sg.hl ? ' is-hl' : '') + (sg.dash ? ' is-dash' : '') }, g.top);
+      if (sg.arrow) p.setAttribute('marker-end', arrowHead(s, sg.hl ? 'is-hl' : ''));
+      q.draw(p, K + 'seg' + sg.a + sg.b, 700);
+      if (sg.label) {
+        var mx = (X(sg.a[0]) + X(sg.b[0])) / 2, my = (Y(sg.a[1]) + Y(sg.b[1])) / 2, nx = -(Y(sg.b[1]) - Y(sg.a[1])), ny = X(sg.b[0]) - X(sg.a[0]), nl = Math.hypot(nx, ny) || 1;
+        if ((mx + nx / nl - cx) * nx + (my + ny / nl - cy) * ny < 0) { nx = -nx; ny = -ny; }
+        var lt = txt(g.top, clamp(mx + nx / nl * 16, 30, g.W - 30), clamp(my + ny / nl * 16 + 5, g.T + 12, g.H - g.B - 4), sg.label, 'mx-seglabel' + (sg.hl ? ' is-hl' : ''));
+        q.fade(lt, K + 'segl' + sg.label, 0);
+      }
+    });
+    (v.pts || []).forEach(function (pt) {
+      var c = el('circle', { cx: X(pt.x), cy: Y(pt.y), r: 6, class: 'mx-pt' + (pt.hl ? ' is-hl' : '') }, g.top);
+      q.pop(c, K + 'pt' + pt.x + ',' + pt.y, 140);
+      if (pt.label) q.fade(sideLabel(g, g.top, X(pt.x), Y(pt.y), pt.label, 'mx-plabel' + (pt.hl ? ' is-hl' : ''), cx, cy), K + 'ptl' + pt.label, 60);
+    });
+    return s;
+  }
+  function argand(v, q) {
+    var g = squared(v, 'mx-argand', { xlab: 'Re', ylab: 'Im', im: true }, q), X = g.X, Y = g.Y, K = g.K, s = g.s, cx = g.AX, cy = g.AY;
+    var vec = function (z, cls, key, hl) {
+      var p = el('path', { d: 'M' + X(0) + ' ' + Y(0) + 'L' + X(z[0]) + ' ' + Y(z[1]), class: 'mx-zvec ' + (cls || '') + (hl ? ' is-hl' : '') }, g.top);
+      p.setAttribute('marker-end', arrowHead(s, hl ? 'is-hl' : cls)); q.draw(p, key, 700); return p;
+    };
+    if (v.add) {
+      var a = v.add.a, b = v.add.b, z = [a[0] + b[0], a[1] + b[1]];
+      vec(a, 'mx-c0', K + 'va' + a); vec(b, 'mx-c1', K + 'vb' + b);
+      [[a, z], [b, z]].forEach(function (e, i) { q.draw(el('path', { d: 'M' + X(e[0][0]) + ' ' + Y(e[0][1]) + 'L' + X(e[1][0]) + ' ' + Y(e[1][1]), class: 'mx-seg is-dash' }, g.top), K + 'pg' + i + z, 600); });
+      vec(z, '', K + 'vsum' + z, true);
+    }
+    if (v.mod) {
+      var m = v.mod.z;
+      q.draw(el('path', { d: 'M' + X(0) + ' ' + Y(0) + 'H' + X(m[0]) + 'V' + Y(m[1]), class: 'mx-seg is-dash' }, g.top), K + 'modtri' + m, 800);
+      q.fade(txt(g.top, (X(0) + X(m[0])) / 2, Y(0) + (m[1] >= 0 ? 18 : -8), nice(Math.abs(m[0])), 'mx-runt'), K + 'modr' + m, 0);
+      q.fade(txt(g.top, X(m[0]) + (m[0] >= 0 ? 8 : -8), (Y(0) + Y(m[1])) / 2 + 5, nice(Math.abs(m[1])), 'mx-upt', m[0] >= 0 ? 'start' : 'end'), K + 'modi' + m, 0);
+      vec(m, '', K + 'modv' + m, true);
+      if (v.mod.label) {
+        // under the arrow, inside its triangle (clear of a turn's arc, which sits on the other side)
+        var mx = (X(0) + 2 * X(m[0])) / 3, my = (2 * Y(0) + Y(m[1])) / 3 + (m[1] >= 0 ? 12 : -4);
+        q.fade(txt(g.top, clamp(mx, 50, g.W - 50), my, v.mod.label, 'mx-tlabel'), K + 'modl' + v.mod.label, 100);
+      }
+    }
+    if (v.turn) {
+      var f = v.turn.from, t = v.turn.to, a0 = Math.atan2(f[1], f[0]), a1 = Math.atan2(t[1], t[0]), r = Math.min(Math.hypot(f[0], f[1]), Math.hypot(t[0], t[1])) * .5 * g.u;
+      var da = a1 - a0; while (da <= -Math.PI) da += 2 * Math.PI; while (da > Math.PI) da -= 2 * Math.PI;
+      var arc = el('path', { d: 'M' + (X(0) + r * Math.cos(a0)) + ' ' + (Y(0) - r * Math.sin(a0)) + 'A' + r + ' ' + r + ' 0 0 ' + (da > 0 ? 0 : 1) + ' ' + (X(0) + r * Math.cos(a1)) + ' ' + (Y(0) - r * Math.sin(a1)), class: 'mx-turn' }, g.top);
+      arc.setAttribute('marker-end', arrowHead(s, 'is-hl'));
+      q.draw(arc, K + 'turn' + f + t, 900);
+      if (v.turn.label) { var am = a0 + da / 2; q.fade(txt(g.top, clamp(X(0) + (r + 18) * Math.cos(am), 60, g.W - 60), clamp(Y(0) - (r + 18) * Math.sin(am), g.T + 14, g.H - g.B - 6), v.turn.label, 'mx-tlabel'), K + 'turnl' + v.turn.label, 0); }
+    }
+    if (v.conj) {
+      var c = v.conj;
+      q.draw(el('path', { d: 'M' + X(c[0]) + ' ' + Y(c[1]) + 'V' + Y(-c[1]), class: 'mx-seg is-dash' }, g.top), K + 'conj' + c, 700);
+      var cp = el('circle', { cx: X(c[0]), cy: Y(-c[1]), r: 6, class: 'mx-pt is-hl' }, g.top); q.pop(cp, K + 'conjp' + c, 120);
+      q.fade(sideLabel(g, g.top, X(c[0]), Y(-c[1]), nice(c[0]) + (c[1] > 0 ? ' − ' : ' + ') + (Math.abs(c[1]) === 1 ? '' : nice(Math.abs(c[1]))) + 'i', 'mx-plabel is-hl', cx, cy), K + 'conjl' + c, 0);
+    }
+    (v.pts || []).forEach(function (pt) {
+      if (pt.vec) vec(pt.z, '', K + 'pv' + pt.z, pt.hl);
+      var c2 = el('circle', { cx: X(pt.z[0]), cy: Y(pt.z[1]), r: 6, class: 'mx-pt' + (pt.hl ? ' is-hl' : '') }, g.top);
+      q.pop(c2, K + 'pt' + pt.z, 140);
+      if (pt.label) q.fade(sideLabel(g, g.top, X(pt.z[0]), Y(pt.z[1]), pt.label, 'mx-plabel' + (pt.hl ? ' is-hl' : ''), cx, cy), K + 'ptl' + pt.label, 60);
+    });
+    return s;
+  }
+  // A geometry figure from named points, fitted to the picture with one scale (angles stay true).
+  function fig(v, q) {
+    var P = v.P, names = Object.keys(P), xs = [], ys = [];
+    names.forEach(function (n) { xs.push(P[n][0]); ys.push(P[n][1]); });
+    (v.circles || []).concat(v.arcs || []).forEach(function (c) { var o = P[c.c]; if (o) { xs.push(o[0] - c.r, o[0] + c.r); ys.push(o[1] - c.r, o[1] + c.r); } });
+    var mnx = Math.min.apply(null, xs), mxx = Math.max.apply(null, xs), mny = Math.min.apply(null, ys), mxy = Math.max.apply(null, ys);
+    var w = Math.max(mxx - mnx, 1e-6), h = Math.max(mxy - mny, 1e-6), pad = 44, u = Math.min(460 / w, 300 / h);
+    var W = Math.max(w * u + 2 * pad, 300), H = h * u + 2 * pad + (v.ground ? 10 : 0);
+    var ox = (W - w * u) / 2, X = function (x) { return ox + (x - mnx) * u; }, Y = function (y) { return pad + (mxy - y) * u; };
+    var s = svgBox(W, H, 'mx-fig'), K = 'fg' + names.join('') + ':', top = el('g', {}, s);
+    var cx = X((mnx + mxx) / 2), cy = Y((mny + mxy) / 2), pn = function (n) { return [X(P[n][0]), Y(P[n][1])]; };
+    if (names.length) { cx = sum(names.map(function (n) { return pn(n)[0]; })) / names.length; cy = sum(names.map(function (n) { return pn(n)[1]; })) / names.length; }
+    if (v.grid > 0) {
+      var gg = el('g', { class: 'mx-grid' }, s), st = +v.grid;
+      for (var gx = Math.floor((mnx - pad / u) / st) * st; X(gx) <= W; gx += st) if (X(gx) >= 0) el('line', { x1: X(gx), x2: X(gx), y1: 0, y2: H }, gg);
+      for (var gy = Math.floor((mny - pad / u) / st) * st; Y(gy) >= 0; gy += st) if (Y(gy) <= H) el('line', { x1: 0, x2: W, y1: Y(gy), y2: Y(gy) }, gg);
+      q.fade(gg, K + 'grid', 0, 400);
+      s.insertBefore(gg, top);
+    }
+    if (v.ground) { var gl = el('path', { d: 'M8 ' + Y(mny) + 'H' + (W - 8), class: 'mx-ground' }, s); q.draw(gl, K + 'ground', 600); s.insertBefore(gl, top); }
+    var under = el('g', {}, s); s.insertBefore(under, top);
+    (v.polys || []).forEach(function (p) {
+      var poly = el('polygon', { points: p.pts.map(function (n) { return pn(n).join(','); }).join(' '), class: 'mx-figpoly' + (p.hl ? ' is-hl' : '') + (p.faint ? ' is-faint' : '') }, under);
+      q.draw(poly, K + 'poly' + p.pts.join(''), 900);
+    });
+    (v.circles || []).forEach(function (c) {
+      var o = pn(c.c), ci = el('circle', { cx: o[0], cy: o[1], r: c.r * u, class: 'mx-pcircle' + (c.hl ? ' is-hl' : '') }, under);
+      q.draw(ci, K + 'circ' + c.c + c.r, 1000);
+      if (c.label) q.fade(txt(top, o[0] + c.r * u * .72 + 6, o[1] - c.r * u * .72 - 4, c.label, 'mx-flabel mx-c1', 'start'), K + 'circl' + c.label, 0);
+    });
+    (v.arcs || []).forEach(function (a) {
+      var o = pn(a.c), r = a.r * u, f = a.from * Math.PI / 180, t = a.to * Math.PI / 180, big = Math.abs(a.to - a.from) > 180 ? 1 : 0;
+      var arc = el('path', { d: 'M' + (o[0] + r * Math.cos(f)) + ' ' + (o[1] - r * Math.sin(f)) + 'A' + r + ' ' + r + ' 0 ' + big + ' ' + (a.to > a.from ? 0 : 1) + ' ' + (o[0] + r * Math.cos(t)) + ' ' + (o[1] - r * Math.sin(t)), class: 'mx-compass' }, under);
+      q.draw(arc, K + 'arc' + a.c + a.r + ',' + a.from + ',' + a.to, 800);
+    });
+    (v.segs || []).forEach(function (sg) {
+      var a = pn(sg.a), b = pn(sg.b), d;
+      if (sg.ext) { var dx = b[0] - a[0], dy = b[1] - a[1], k = (W + H) / (Math.hypot(dx, dy) || 1); d = 'M' + (a[0] - dx * k) + ' ' + (a[1] - dy * k) + 'L' + (b[0] + dx * k) + ' ' + (b[1] + dy * k); }
+      else d = 'M' + a[0] + ' ' + a[1] + 'L' + b[0] + ' ' + b[1];
+      var p = el('path', { d: d, class: 'mx-seg' + (sg.hl ? ' is-hl' : '') + (sg.dash ? ' is-dash' : '') }, under);
+      if (sg.arrow) p.setAttribute('marker-end', arrowHead(s, sg.hl ? 'is-hl' : ''));
+      q.draw(p, K + 'seg' + sg.a + '|' + sg.b + (sg.ext ? 'e' : ''), 650);
+      if (sg.label) {
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = -(b[1] - a[1]), ny = b[0] - a[0], nl = Math.hypot(nx, ny) || 1;
+        if ((nx * (mx - cx) + ny * (my - cy)) < 0) { nx = -nx; ny = -ny; }
+        var lx = mx + nx / nl * 16, anchor = Math.abs(nx / nl) < .35 ? 'middle' : nx > 0 ? 'start' : 'end';
+        q.fade(txt(top, clamp(lx, 6, W - 6), clamp(my + ny / nl * 16 + 5, 14, H - 4), sg.label, 'mx-seglabel' + (sg.hl ? ' is-hl' : ''), anchor), K + 'segl' + sg.a + sg.b + sg.label, 0);
+      }
+    });
+    (v.angles || []).forEach(function (an) {
+      var o = pn(an.at), a = pn(an.from), b = pn(an.to), t1 = Math.atan2(-(a[1] - o[1]), a[0] - o[0]), t2 = Math.atan2(-(b[1] - o[1]), b[0] - o[0]);
+      var d = t2 - t1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+      var key = K + 'ang' + an.at + an.from + an.to, g2 = el('g', { class: 'mx-angle' + (an.hl ? ' is-hl' : '') }, top);
+      if (an.right) {
+        var e = 13, ux = Math.cos(t1), uy = -Math.sin(t1), vx = Math.cos(t2), vy = -Math.sin(t2);
+        el('path', { d: 'M' + (o[0] + ux * e) + ' ' + (o[1] + uy * e) + 'L' + (o[0] + (ux + vx) * e) + ' ' + (o[1] + (uy + vy) * e) + 'L' + (o[0] + vx * e) + ' ' + (o[1] + vy * e), class: 'mx-rightang' }, g2);
+        q.fade(g2, key, 80);
+      } else {
+        var r = Math.abs(d) < .5 ? 34 : 24, p1 = [o[0] + r * Math.cos(t1), o[1] - r * Math.sin(t1)], p2 = [o[0] + r * Math.cos(t1 + d), o[1] - r * Math.sin(t1 + d)];
+        var arcP = el('path', { d: 'M' + o[0] + ' ' + o[1] + 'L' + p1[0] + ' ' + p1[1] + 'A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 0 : 1) + ' ' + p2[0] + ' ' + p2[1] + 'Z', class: 'mx-angarc' }, g2);
+        q.draw(arcP, key, 600);
+      }
+      if (an.label) {
+        var mid = t1 + d / 2, lr = an.right ? 30 : (Math.abs(d) < .5 ? 52 : 40) + an.label.length * 2;
+        q.fade(txt(top, clamp(o[0] + lr * Math.cos(mid), 14, W - 14), clamp(o[1] - lr * Math.sin(mid) + 5, 14, H - 4), an.label, 'mx-anglabel' + (an.hl ? ' is-hl' : '')), key + 'l' + an.label, 0);
+      }
+    });
+    names.forEach(function (n) {
+      var o = pn(n), c = el('circle', { cx: o[0], cy: o[1], r: 4.5, class: 'mx-pt mx-figpt' }, top);
+      q.pop(c, K + 'p' + n + P[n], 40);
+      if (n.charAt(0) === '_') return;
+      var dx = o[0] - cx, dy = o[1] - cy, dl = Math.hypot(dx, dy) || 1, lx = o[0] + dx / dl * 16, ly = o[1] + dy / dl * 16 + 5;
+      q.fade(txt(top, clamp(lx, 10, W - 10), clamp(ly, 14, H - 4), n, 'mx-pname'), K + 'pn' + n + P[n], 0);
+    });
+    return s;
+  }
+  // A pattern or sequence: the terms (as numbers, dots or tiles), the differences, the ones still to find.
+  function pattern(v, q) {
+    var terms = v.terms, n = terms.length, kind = v.kind || 'num', W = 560, gap = 14, bw = Math.min(92, (W - 32 - gap * (n - 1)) / n);
+    var big = kind !== 'num', bh = big ? Math.min(96, bw) : 46, dTop = v.diffs ? (v.diffs > 1 ? 70 : 40) : 6, H = dTop + bh + 30 + (v.names ? 18 : 0) + (v.rule ? 30 : 0);
+    var s = svgBox(W, H, 'mx-pattern'), K = 'pt' + kind + n + ':', x0 = (W - (n * bw + (n - 1) * gap)) / 2, ask = list(v.ask), hl = list(v.hl);
+    var bx = function (i) { return x0 + i * (bw + gap); };
+    terms.forEach(function (t, i) {
+      var g = el('g', { class: 'mx-term' + (hl.indexOf(i) >= 0 ? ' is-hl' : '') + (ask.indexOf(i) >= 0 ? ' is-ask' : '') }, s), x = bx(i), y = dTop;
+      el('rect', { x: x, y: y, width: bw, height: bh, rx: 8, class: 'mx-termbox' }, g);
+      var isAsk = ask.indexOf(i) >= 0, num = typeof t === 'number' && isFinite(t);
+      if (big && num && !isAsk && t > 0) {
+        var cols = Math.ceil(Math.sqrt(t)), rows = Math.ceil(t / cols), cell = Math.min((bw - 12) / cols, (bh - 12) / rows), sx = x + (bw - cols * cell) / 2, sy = y + (bh - rows * cell) / 2;
+        for (var k = 0; k < t; k++) {
+          var c = k % cols, r = Math.floor(k / cols);
+          if (kind === 'dots') el('circle', { cx: sx + (c + .5) * cell, cy: sy + (r + .5) * cell, r: Math.max(2, cell * .34), class: 'mx-pdot' }, g);
+          else el('rect', { x: sx + c * cell + 1, y: sy + r * cell + 1, width: cell - 2, height: cell - 2, rx: 2, class: 'mx-ptile' }, g);
+        }
+        txt(g, x + bw / 2, y + bh + 18, nice(t), 'mx-termn');
+      } else txt(g, x + bw / 2, y + bh / 2 + 7, isAsk ? '?' : nice(t), 'mx-termt');
+      if (v.names && v.names[i]) txt(g, x + bw / 2, y + bh + (big ? 36 : 20), v.names[i], 'mx-termname');
+      q.rise(g, K + 'term' + i + ':' + t + (isAsk ? '?' : ''), 140);
+    });
+    var diffRow = function (vals, y, key) {
+      vals.forEach(function (d, i) {
+        var a = bx(i) + bw / 2, b = bx(i + 1) + bw / 2, g = el('g', { class: 'mx-diff' }, s);
+        el('path', { d: 'M' + a + ' ' + (y + 14) + 'Q' + (a + b) / 2 + ' ' + (y - 4) + ' ' + b + ' ' + (y + 14), class: 'mx-diffarc' }, g);
+        txt(g, (a + b) / 2, y + 2, (d >= 0 ? '+' : '−') + nice(Math.abs(d)), 'mx-difft');
+        q.fade(g, key + i + ':' + d, 120);
+      });
+    };
+    var nums = terms.map(function (t, i) { return ask.indexOf(i) < 0 && typeof t === 'number' ? t : null; });
+    var d1 = []; for (var i = 0; i + 1 < n; i++) if (nums[i] != null && nums[i + 1] != null) d1.push(nums[i + 1] - nums[i]); else break;
+    if (v.diffs && d1.length) diffRow(d1, dTop - 26, K + 'd1');
+    if (v.diffs > 1 && d1.length > 1) {
+      var d2 = []; for (var j = 0; j + 1 < d1.length; j++) d2.push(d1[j + 1] - d1[j]);
+      d2.forEach(function (d, j) { var t = txt(s, (bx(j) + bx(j + 2)) / 2 + bw / 2, dTop - 50, (d >= 0 ? '+' : '−') + nice(Math.abs(d)), 'mx-difft is-2'); q.fade(t, K + 'd2' + j + ':' + d, 120); });
+    }
+    if (v.rule) q.rise(txt(s, W / 2, H - 8, v.rule, 'mx-tlabel'), K + 'rule' + v.rule, 100);
+    return s;
+  }
+  // A number line: points, intervals (open or closed ends, or on for ever) and whole-number answers.
+  function numline(v, q) {
+    var x0 = +v.x[0], x1 = +v.x[1], W = 560, L = 30, Rm = 30, H = 120, AY = 78, X = function (x) { return L + (x - x0) / (x1 - x0) * (W - L - Rm); };
+    var s = svgBox(W, H, 'mx-numline'), K = 'nl' + x0 + ',' + x1 + ':';
+    var axis = el('path', { d: 'M' + (L - 18) + ' ' + AY + 'H' + (W - Rm + 18), class: 'mx-nlaxis' }, s);
+    axis.setAttribute('marker-end', arrowHead(s, 'is-axis')); axis.setAttribute('marker-start', arrowHead(s, 'is-axis'));
+    q.draw(axis, K + 'axis', 600);
+    var st = v.ticks > 0 ? +v.ticks : ticks(x0, x1)[1] - ticks(x0, x1)[0] || 1, tg = el('g', { class: 'mx-nlticks' }, s), every = Math.ceil(((x1 - x0) / st + 1) / 14);
+    for (var t = Math.ceil(x0 / st - 1e-9) * st, k = 0; t <= x1 + 1e-9; t += st, k++) { el('line', { x1: X(t), x2: X(t), y1: AY - 6, y2: AY + 6 }, tg); if (!(k % every)) txt(tg, X(t), AY + 24, nice(+t.toFixed(10)), 'mx-tick'); }
+    q.fade(tg, K + 'ticks', 0, 400);
+    (v.ranges || []).forEach(function (r, i) {
+      var a = r.from == null ? x0 - (x1 - x0) * .05 : +r.from, b = r.to == null ? x1 + (x1 - x0) * .05 : +r.to, op = r.open || [false, false], key = K + 'rg' + r.from + ',' + r.to + op + v.set;
+      var g = el('g', { class: 'mx-range' + (r.hl ? ' is-hl' : '') }, s), y = AY - 22 - i * 16;
+      if (v.set === 'N' || v.set === 'Z') {
+        for (var z = Math.ceil(Math.max(a, v.set === 'N' ? 1 : -1e9)); z <= Math.floor(b) && z <= x1; z++) {
+          if (z < x0 || (op[0] && z === +r.from) || (op[1] && z === +r.to)) continue;
+          el('circle', { cx: X(z), cy: AY, r: 7, class: 'mx-nldot' }, g);
+        }
+        q.fade(g, key, 200, 600);
+      } else {
+        var bar = el('path', { d: 'M' + X(a) + ' ' + y + 'H' + X(b), class: 'mx-nlbar' }, g);
+        if (r.to == null) bar.setAttribute('marker-end', arrowHead(s, 'is-range'));
+        if (r.from == null) bar.setAttribute('marker-start', arrowHead(s, 'is-range'));
+        q.draw(bar, key, 800);
+        [[r.from, op[0]], [r.to, op[1]]].forEach(function (e, j) { if (e[0] == null) return; var c = el('circle', { cx: X(+e[0]), cy: y, r: 7, class: 'mx-nlend' + (e[1] ? ' is-open' : '') }, g); q.pop(c, key + 'e' + j, 60); el('path', { d: 'M' + X(+e[0]) + ' ' + (y + 7) + 'V' + AY, class: 'mx-nldrop' }, g); });
+      }
+      if (r.label) q.fade(txt(s, clamp((X(Math.max(a, x0)) + X(Math.min(b, x1))) / 2, 70, W - 70), y - 12, r.label, 'mx-tlabel'), key + 'l' + r.label, 0);
+    });
+    (v.pts || []).forEach(function (p) {
+      var c = el('circle', { cx: X(+p.v), cy: AY, r: 6.5, class: 'mx-pt' + (p.hl ? ' is-hl' : '') }, s);
+      q.pop(c, K + 'p' + p.v, 120);
+      if (p.label) q.fade(txt(s, X(+p.v), AY - 14, p.label, 'mx-plabel' + (p.hl ? ' is-hl' : '')), K + 'pl' + p.v + p.label, 0);
+    });
+    return s;
+  }
+  // A bar model: rows of parts, all to one scale, so a part's length is its size.
+  function barmodel(v, q) {
+    var rows = v.rows, W = 580, L = 120, Rm = 14, rh = 40, gapY = 30, T = 10, H = T + rows.length * (rh + gapY) + (v.total ? 30 : 0);
+    var s = svgBox(W, H, 'mx-barmodel'), K = 'bm' + rows.length + ':';
+    var tot = rows.map(function (r) { return sum(r.parts.map(function (p) { return +p.v; })); }), unit = (W - L - Rm) / (Math.max.apply(null, tot) || 1);
+    rows.forEach(function (r, i) {
+      var y = T + i * (rh + gapY), x = L, ru = v.scale === false ? (W - L - Rm) / (tot[i] || 1) : unit;
+      q.fade(txt(s, L - 10, y + rh / 2 + 5, r.label || '', 'mx-bmlabel', 'end'), K + 'rl' + i + r.label, 0);
+      r.parts.forEach(function (p, j) {
+        if (!(+p.v > 0)) return;
+        var w = Math.max(+p.v * ru, 2), g = el('g', { class: 'mx-bmpart mx-s' + (j % 6) + (p.hl ? ' is-hl' : '') }, s);
+        el('rect', { x: x, y: y, width: w, height: rh, rx: 4, class: 'mx-bmrect' }, g);
+        var lab = p.label != null ? String(p.label) : nice(+p.v), fits = lab.length * 7.6 < w - 8, endish = x + 2 + lab.length * 6.6 > W - 4;
+        txt(g, fits ? x + w / 2 : endish ? x + w : x + 2, fits ? y + rh / 2 + 5 : y + rh + 15, lab, 'mx-bmt' + (fits ? '' : ' is-out'), fits ? 'middle' : endish ? 'end' : 'start');
+        q.grow(g, K + 'p' + i + ',' + j + ':' + p.v + lab, 260, 'left', 520);
+        x += w;
+      });
+    });
+    if (v.total) q.rise(txt(s, W / 2, H - 8, v.total, 'mx-tlabel'), K + 'tot' + v.total, 100);
+    return s;
+  }
+  // The number systems as nested regions; each number drops into the smallest set it belongs to.
+  function nest(v, q) {
+    var ALL = { N: ['ℕ', 'Natural numbers'], Z: ['ℤ', 'Integers'], Q: ['ℚ', 'Rational numbers'], R: ['ℝ', 'Real numbers'] };
+    var sets = (v.sets || ['N', 'Z', 'Q', 'R']).filter(function (k) { return ALL[k]; }), order = ['N', 'Z', 'Q', 'R'];
+    sets.sort(function (a, b) { return order.indexOf(b) - order.indexOf(a); }); // outermost first
+    var W = 580, H = 92 + sets.length * 46, strip = 118, s = svgBox(W, H, 'mx-nest'), K = 'ns' + sets.join('') + ':', boxes = {};
+    sets.forEach(function (k, i) {
+      var b = { x: 8 + i * 14, y: 8 + i * 40, w: W - 16 - i * (strip + 14), h: H - 16 - i * 48 };
+      boxes[k] = b;
+      var g = el('g', { class: 'mx-nestset mx-s' + i }, s);
+      el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, class: 'mx-nestbox' }, g);
+      txt(g, b.x + 12, b.y + 24, ALL[k][0] + '  ' + ALL[k][1], 'mx-nestname', 'start');
+      q.fade(g, K + 'set' + k, 140, 420);
+    });
+    var count = {};
+    (v.items || []).forEach(function (it) {
+      var b = boxes[it.in] || boxes[sets[0]], idx = sets.indexOf(it.in), inner = boxes[sets[idx + 1]], n = count[it.in] = (count[it.in] || 0) + 1;
+      var xL = inner ? inner.x + inner.w + 8 : b.x + 16, xR = b.x + b.w - 8, x = inner ? (xL + xR) / 2 : b.x + 40 + (n - 1) * 70, y = inner ? b.y + 44 + (n - 1) * 30 : b.y + 58;
+      if (!inner && x > b.x + b.w - 30) { x = b.x + 40 + ((n - 1) % 4) * 70; y = b.y + 58 + Math.floor((n - 1) / 4) * 30; }
+      var g = el('g', { class: 'mx-nestitem' + (it.hl ? ' is-hl' : '') }, s);
+      el('rect', { x: x - 30, y: y - 17, width: 60, height: 26, rx: 13, class: 'mx-nchip' }, g);
+      txt(g, x, y + 2, it.v, 'mx-nchipt');
+      q.anim(g, K + 'it' + it.v + it.in, 260, [{ opacity: 0, transform: 'translateY(-26px)' }, { opacity: 1, transform: 'none' }], { duration: 520 });
+    });
+    return s;
+  }
+  // A function machine: the input goes in, each step works on it, the output comes out.
+  function machine(v, q) {
+    var st = v.steps, W = 580, H = 150, s = svgBox(W, H, 'mx-machine'), K = 'mc' + st.join('|') + ':';
+    var mx = 170, mw = 240, my = 30, mh = 90;
+    var box = el('g', { class: 'mx-mbox' }, s);
+    el('rect', { x: mx, y: my, width: mw, height: mh, rx: 16, class: 'mx-mbody' }, box);
+    txt(box, mx + mw / 2, my - 8, v.name ? v.name + '(' + (v.var || 'x') + ')' : 'the rule', 'mx-axlab');
+    var sw = (mw - 20) / st.length;
+    st.forEach(function (t, i) {
+      var g = el('g', { class: 'mx-mstep' }, box);
+      el('rect', { x: mx + 10 + i * sw + 3, y: my + 26, width: sw - 6, height: 38, rx: 8, class: 'mx-mstepbox' }, g);
+      txt(g, mx + 10 + i * sw + sw / 2, my + 51, t, 'mx-mstept');
+      q.fade(g, K + 'st' + i + t, 160);
+    });
+    q.fade(box, K + 'box', 0, 400);
+    var arrow = function (x1, x2, key) { var p = el('path', { d: 'M' + x1 + ' ' + (my + mh / 2) + 'H' + x2, class: 'mx-marrow' }, s); p.setAttribute('marker-end', arrowHead(s, '')); q.draw(p, key, 500); };
+    if (v.in != null) {
+      arrow(96, mx - 6, K + 'ain');
+      var gi = el('g', { class: 'mx-mio' }, s); el('rect', { x: 14, y: my + mh / 2 - 20, width: 78, height: 40, rx: 10, class: 'mx-nchip' }, gi); txt(gi, 53, my + mh / 2 + 6, v.in, 'mx-nchipt');
+      q.anim(gi, K + 'in' + v.in, 360, [{ opacity: 0, transform: 'translateX(-20px)' }, { opacity: 1, transform: 'none' }], { duration: 480 });
+    }
+    if (v.out != null) {
+      arrow(mx + mw + 6, W - 102, K + 'aout');
+      var go = el('g', { class: 'mx-mio is-out' }, s); el('rect', { x: W - 94, y: my + mh / 2 - 20, width: 80, height: 40, rx: 10, class: 'mx-nchip is-hl' }, go); txt(go, W - 54, my + mh / 2 + 6, v.out, 'mx-nchipt');
+      q.pop(go, K + 'out' + v.out, 200);
+    }
+    return s;
+  }
   var KINDS = {
     graph: [graph, ['x', 'y']], signs: [signs, ['x', 'signs']], shape: [shape, ['kind']], net: [net, ['kind']], trap: [trap, ['ys']],
     slots: [slots, ['boxes']], list: [listing, ['rows']], bag: [bag, ['groups']], dice: [dice, []], spinner: [spinner, ['sectors']], pscale: [pscale, ['marks']],
     tree: [tree, []], venn: [venn, []], dots: [dots, ['vals']], bars: [bars, ['vals']], pie: [pie, ['vals']], stem: [stem, ['rows']],
-    scatter: [scatter, ['x', 'y', 'pts']], normal: [normal, ['mean', 'sd']], ci: [ci, ['p', 'n']], table: [table, ['rows']], grid: [grid, ['rows', 'cols']]
+    scatter: [scatter, ['x', 'y', 'pts']], normal: [normal, ['mean', 'sd']], ci: [ci, ['p', 'n']], table: [table, ['rows']], grid: [grid, ['rows', 'cols']],
+    // The rest of the course (number, money, algebra, complex numbers, patterns, functions, the line and circle, trig and geometry)
+    plane: [plane, ['x', 'y']], argand: [argand, ['x', 'y']], fig: [fig, ['P']], pattern: [pattern, ['terms']], numline: [numline, ['x']],
+    barmodel: [barmodel, ['rows']], nest: [nest, ['items']], machine: [machine, ['steps']]
   };
   var SHAPES = ['cylinder', 'cone', 'sphere', 'hemisphere', 'cuboid', 'tri-prism', 'circle', 'sector', 'semicircle', 'rectangle', 'square', 'triangle', 'right-triangle', 'trapezium', 'parallelogram', 'composite'];
   // Problems with a spec (for tools/maths/tests/check.mjs): an unknown kind, a missing field, values that can't be drawn.
@@ -1362,6 +1727,41 @@
     if (v.t === 'tree' && !v.root && !v.levels) out.push('tree needs "root" (or "levels")');
     if (v.t === 'pscale' && (v.marks || []).some(function (m) { return !num(+m.v) || m.v < 0 || m.v > 1; })) out.push('pscale: each mark needs v from 0 to 1');
     if ((v.t === 'bars' || v.t === 'pie') && (v.vals || []).some(function (x) { return !num(x); })) out.push(v.t + ': vals must be numbers');
+    if ((v.t === 'plane' || v.t === 'argand') && v.x && v.y && !(num(v.x[0]) && num(v.x[1]) && v.x[1] > v.x[0] && num(v.y[0]) && num(v.y[1]) && v.y[1] > v.y[0])) out.push(v.t + ': x and y must be [low, high] numbers');
+    var pt = function (p) { return Array.isArray(p) && p.length === 2 && num(p[0]) && num(p[1]); };
+    if (v.t === 'plane') {
+      (v.pts || []).forEach(function (p) { if (!num(p.x) || !num(p.y)) out.push('plane: each point needs x and y'); });
+      (v.segs || []).forEach(function (s) { if (!pt(s.a) || !pt(s.b)) out.push('plane: each seg needs a and b as [x, y]'); });
+      (v.lines || []).forEach(function (l) { if (!(num(l.x) || (num(l.m) && num(l.c)))) out.push('plane: each line is {m, c} or {x}'); });
+      (v.circles || []).forEach(function (c) { if (!pt(c.c) || !(num(c.r) && c.r > 0)) out.push('plane: each circle needs c [h, k] and r'); });
+      if (v.rise && (!pt(v.rise.a) || !pt(v.rise.b))) out.push('plane: rise needs a and b as [x, y]');
+      (v.polys || []).forEach(function (p) { if (!Array.isArray(p.pts) || p.pts.length < 3 || !p.pts.every(pt)) out.push('plane: each poly needs 3+ points [x, y]'); });
+    }
+    if (v.t === 'argand') {
+      (v.pts || []).forEach(function (p) { if (!pt(p.z)) out.push('argand: each point needs z [real, imaginary]'); });
+      if (v.mod && !pt(v.mod.z)) out.push('argand: mod needs z');
+      if (v.turn && (!pt(v.turn.from) || !pt(v.turn.to))) out.push('argand: turn needs from and to');
+      if (v.add && (!pt(v.add.a) || !pt(v.add.b))) out.push('argand: add needs a and b');
+      if (v.conj && !pt(v.conj)) out.push('argand: conj is [real, imaginary]');
+    }
+    if (v.t === 'fig' && v.P) {
+      var P = v.P, has = function (n) { return P[n] && pt(P[n]); };
+      Object.keys(P).forEach(function (n) { if (!pt(P[n])) out.push('fig: point ' + n + ' must be [x, y]'); });
+      if (Object.keys(P).length > 30) out.push('fig: at most 30 points');
+      (v.polys || []).forEach(function (p) { if (!Array.isArray(p.pts) || p.pts.length < 3 || !p.pts.every(has)) out.push('fig: each poly needs 3+ point names from P'); });
+      (v.segs || []).forEach(function (s) { if (!has(s.a) || !has(s.b)) out.push('fig: seg ' + s.a + s.b + ' names a point not in P'); });
+      (v.angles || []).forEach(function (a) { if (!has(a.at) || !has(a.from) || !has(a.to)) out.push('fig: angle at ' + a.at + ' names a point not in P'); });
+      (v.arcs || []).concat(v.circles || []).forEach(function (a) { if (!has(a.c) || !(num(a.r) && a.r > 0)) out.push('fig: arcs and circles need c (a point name) and r'); });
+      (v.arcs || []).forEach(function (a) { if (!num(a.from) || !num(a.to)) out.push('fig: arcs need from and to (degrees)'); });
+    }
+    if (v.t === 'pattern' && (!Array.isArray(v.terms) || v.terms.length < 1 || v.terms.length > 10)) out.push('pattern: 1 to 10 terms');
+    if (v.t === 'pattern' && v.kind && !/^(num|dots|tiles)$/.test(v.kind)) out.push('pattern: kind is num, dots or tiles');
+    if (v.t === 'pattern' && /^(dots|tiles)$/.test(v.kind || '') && v.terms.some(function (t) { return num(t) && (t > 30 || t < 0); })) out.push('pattern: at most 30 dots or tiles a term');
+    if (v.t === 'numline' && !(v.x && num(v.x[0]) && num(v.x[1]) && v.x[1] > v.x[0])) out.push('numline: x must be [low, high]');
+    if (v.t === 'numline') (v.ranges || []).forEach(function (r) { if ((r.from != null && !num(r.from)) || (r.to != null && !num(r.to))) out.push('numline: from and to are numbers (or null)'); });
+    if (v.t === 'barmodel' && (!Array.isArray(v.rows) || !v.rows.length || v.rows.length > 4 || v.rows.some(function (r) { return !Array.isArray(r.parts) || !r.parts.length || r.parts.length > 6 || r.parts.some(function (p) { return !num(p.v) || p.v < 0; }); }))) out.push('barmodel: 1 to 4 rows of 1 to 6 parts, each with v >= 0');
+    if (v.t === 'nest' && (v.items || []).some(function (it) { return !/^[NZQR]$/.test(it.in); })) out.push('nest: in is N, Z, Q or R');
+    if (v.t === 'machine' && (!Array.isArray(v.steps) || !v.steps.length || v.steps.length > 5)) out.push('machine: 1 to 5 steps');
     return out;
   }
   function vis(v, seen) {

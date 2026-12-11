@@ -74,7 +74,25 @@
     ['normal: top 2.5%', { t: 'normal', mean: 60, sd: 10, shade: [80, null], label: '2.5%' }],
     ['ci: margin of error', { t: 'ci', p: .54, n: 1000, claim: .5, claimLabel: 'claim' }],
     ['table', { t: 'table', head: ['x', '0', '1', '2', '3'], rows: [['f(x)', '7', '5', '3', '1']], hl: [[0, 2]] }],
-    ['grid: 4 starters × 3 mains', { t: 'grid', rowsLabel: 'Starter', colsLabel: 'Main', rows: ['S1', 'S2', 'S3', 'S4'], cols: ['M1', 'M2', 'M3'], hl: [[1, 2]] }]
+    ['grid: 4 starters × 3 mains', { t: 'grid', rowsLabel: 'Starter', colsLabel: 'Main', rows: ['S1', 'S2', 'S3', 'S4'], cols: ['M1', 'M2', 'M3'], hl: [[1, 2]] }],
+    // The rest of the course
+    ['plane: slope of AB with its staircase', { t: 'plane', x: [-1, 7], y: [-1, 6], ticks: { x: 1, y: 1 }, pts: [{ x: 1, y: 2, label: 'A(1, 2)' }, { x: 5, y: 4, label: 'B(5, 4)', hl: true }], segs: [{ a: [1, 2], b: [5, 4] }], rise: { a: [1, 2], b: [5, 4], label: 'slope = 2/4 = ½' } }],
+    ['plane: two lines meet; a circle', { t: 'plane', x: [-6, 6], y: [-6, 6], ticks: { x: 1, y: 1 }, lines: [{ m: 2, c: -1, label: 'y = 2x − 1' }, { m: -1, c: 2, label: 'x + y = 2' }], circles: [{ c: [0, 0], r: 5, label: 'x² + y² = 25' }], pts: [{ x: 1, y: 1, label: '(1, 1)', hl: true }] }],
+    ['plane: area of a triangle', { t: 'plane', x: [-1, 7], y: [-1, 6], ticks: { x: 1, y: 1 }, polys: [{ pts: [[0, 0], [6, 1], [2, 5]] }], segs: [{ a: [0, 0], b: [6, 1], label: '√37' }], pts: [{ x: 0, y: 0, label: '(0, 0)' }, { x: 6, y: 1, label: '(6, 1)' }, { x: 2, y: 5, label: '(2, 5)' }] }],
+    ['argand: z₁, iz₁ and the modulus', { t: 'argand', x: [-4, 5], y: [-3, 5], ticks: { x: 1, y: 1 }, mod: { z: [3, 2], label: '|z₁| = √13' }, turn: { from: [3, 2], to: [-2, 3], label: '× i' }, pts: [{ z: [3, 2], label: 'z₁ = 3 + 2i' }, { z: [-2, 3], label: 'iz₁ = −2 + 3i', vec: true, hl: true }] }],
+    ['argand: adding, the conjugate', { t: 'argand', x: [-1, 6], y: [-4, 4], ticks: { x: 1, y: 1 }, add: { a: [3, 2], b: [1, -4] }, conj: [3, 2], pts: [{ z: [4, -2], label: 'z₁ + z₂', hl: true }] }],
+    ['fig: sine rule triangle', { t: 'fig', P: { A: [0, 0], B: [8, 0], C: [2.3, 4.8] }, polys: [{ pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'B', label: '8 cm' }, { a: 'B', b: 'C', label: 'x', hl: true }], angles: [{ at: 'A', from: 'B', to: 'C', label: '64°' }, { at: 'B', from: 'C', to: 'A', label: '40°' }] }],
+    ['fig: angle of elevation', { t: 'fig', P: { P: [0, 0], Q: [30, 0], T: [30, 18] }, ground: true, segs: [{ a: 'P', b: 'Q', label: '30 m' }, { a: 'Q', b: 'T', label: 'h', hl: true }, { a: 'P', b: 'T', dash: true }], angles: [{ at: 'P', from: 'Q', to: 'T', label: '31°' }, { at: 'Q', from: 'P', to: 'T', right: true }] }],
+    ['fig: bisecting an angle (construction)', { t: 'fig', P: { A: [0, 0], B: [6, 0], C: [4.2, 4.2], _1: [3, 0], _2: [2.12, 2.12], D: [5.6, 2.3] }, segs: [{ a: 'A', b: 'B' }, { a: 'A', b: 'C' }, { a: 'A', b: 'D', hl: true }], arcs: [{ c: 'A', r: 3, from: -5, to: 50 }, { c: '_1', r: 2.2, from: 40, to: 100 }, { c: '_2', r: 2.2, from: -20, to: 40 }] }],
+    ['fig: enlargement, centre O, scale factor 2', { t: 'fig', grid: 1, P: { O: [0, 0], A: [2, 1], B: [4, 1], C: [3, 3], "A'": [4, 2], "B'": [8, 2], "C'": [6, 6] }, polys: [{ pts: ['A', 'B', 'C'], faint: true }, { pts: ["A'", "B'", "C'"], hl: true }], segs: [{ a: 'O', b: "A'", dash: true }, { a: 'O', b: "B'", dash: true }, { a: 'O', b: "C'", dash: true }] }],
+    ['pattern: dots, differences, next term', { t: 'pattern', kind: 'dots', terms: [3, 7, 11, 15], names: ['T₁', 'T₂', 'T₃', 'T₄'], diffs: 1, rule: 'Tₙ = 4n − 1' }],
+    ['pattern: quadratic, second differences', { t: 'pattern', terms: [2, 6, 12, 20, 30, '?'], ask: [5], diffs: 2, hl: [4] }],
+    ['numline: −1 < x ≤ 4', { t: 'numline', x: [-3, 6], ticks: 1, ranges: [{ from: -1, to: 4, open: [true, false], label: '−1 < x ≤ 4' }] }],
+    ['numline: x ≥ 2, and x ∈ ℤ', { t: 'numline', x: [-4, 6], ticks: 1, ranges: [{ from: 2, to: null, label: 'x ≥ 2' }], pts: [{ v: -2.5, label: '−2.5', hl: true }] }],
+    ['barmodel: income tax', { t: 'barmodel', rows: [{ label: 'Gross pay', parts: [{ v: 44000, label: '€44,000 at 20%' }, { v: 6000, label: '€6,000 at 40%', hl: true }] }, { label: 'Tax', parts: [{ v: 8800, label: '€8,800' }, { v: 2400, label: '€2,400' }] }], total: 'Gross tax = €11,200' }],
+    ['barmodel: sharing in the ratio 3 : 2', { t: 'barmodel', scale: false, rows: [{ label: 'Anna', parts: [{ v: 1, label: '€40' }, { v: 1, label: '€40' }, { v: 1, label: '€40' }] }, { label: 'Ben', parts: [{ v: 1, label: '€40' }, { v: 1, label: '€40' }, { v: 0, label: '' }] }] }],
+    ['nest: number systems', { t: 'nest', sets: ['N', 'Z', 'Q', 'R'], items: [{ v: '7', in: 'N' }, { v: '−3', in: 'Z' }, { v: '¾', in: 'Q' }, { v: '0.5', in: 'Q' }, { v: '√2', in: 'R', hl: true }, { v: 'π', in: 'R' }] }],
+    ['machine: f(5)', { t: 'machine', name: 'f', steps: ['× 3', '− 4'], in: '5', out: '11' }]
   ];
   var STEPS = [
     ['Steps: one graph building up', [

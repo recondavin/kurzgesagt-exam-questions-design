@@ -1,0 +1,98 @@
+# The model question: how one maths question is explained and answered
+
+2025 Paper 1 Q8 ("Maximum profit", chapter 10) is the standard. Every other question is brought up to it.
+What the user asked for, in their words: a T for text and a pen symbol for drawing in the answer box; the Qwen
+"Steve Taylor" narration; "Shorter, more picture"; "Teacher talking you through"; "Show where the marks are";
+"Try first, then explain".
+
+The data lives in `tools/maths/questions/chNN.json`. `python3 tools/maths/build_maths.py` writes `maths/qN.js`,
+`node tools/maths/tests/check.mjs` checks it, and `node tools/maths/build_maths_narration.mjs` writes the
+narration lines.
+
+## Answering: T and pen
+
+Every answer box has two buttons at the top right: **T** (type) and the **pen** (draw). The choice is saved
+(localStorage `mx-answer-mode`), so it stays the same from part to part.
+
+- **T** gives the usual typed box or choices.
+- **The pen** gives a sheet of paper to write or draw on, with Undo, Clear and a Done button. It is squared
+  paper, or the part's own axes when the part has a `pad`. On a phone, the first tap opens it full screen.
+- **A graph with `pad.check`** is marked the way the marking scheme counts it:
+  - each point the curve goes through (green ring) or misses (red ring);
+  - whether the curve counts: it runs from start to end with no gap and passes through at least half the points.
+  - What's off is said in plain words, and the right curve shows dashed under yours.
+- **Anything else drawn** is marked by you: it shows the full-marks answer and asks "Does yours match?"
+- Parts that are only drawn (`answer.type` "none" with a `pad`) open on the pen, and T is switched off.
+
+## A part, field by field
+
+```jsonc
+{
+  "l": "(b)(i)", "q": "...", "marks": 15, "answer": {...}, "scheme": "...",   // as before
+  "ask": "Find Q′(x), then the x that gives the maximum second-year profit.",  // short, plain
+  "voice": "Part b. Fifteen marks across b one and b two ...",                  // the teacher's intro, spoken
+  "marking": {
+    "scale": "15D", "of": 15, "shared": "(b)(i) and (b)(ii)",                   // shared: when marks cover several parts
+    "from": "the 2025 marking scheme",
+    "levels": [ { "m": 4, "for": "1 step right ..." }, ..., { "m": 15, "for": "full marks" } ],
+    "lose": "−1 for ...",                                                        // optional
+    "voice": "So that's fifteen marks ..."                                        // spoken on the end card
+  },
+  "idea": { "title": "Maximum means slope zero", "text": "One short sentence.", "vis": {...}, "voice": "..." },
+  "steps": [
+    {
+      "say": "Set it equal to zero.",                    // on screen: a few words
+      "math": ["-3x+9.6=0"],
+      "vis": { "t": "graph", ... },                      // a picture for every step
+      "voice": "Step two. The top is where ...",         // what the teacher says
+      "try": {                                           // try first: asked before the step is shown
+        "q": "To find the top, set…",
+        "options": ["$Q'(x)=0$", "$Q(x)=0$", "$x=0$"],   // 2 to 4; vary where the right one sits
+        "a": 0,
+        "say": "Step two. To find the top, what do you set equal to zero?",  // spoken question
+        "vis": { ... }                                   // optional picture while asking
+      },
+      "mark": { "at": 8, "why": "Step 2: $Q'(x)=0$" }    // the marks bar fills to 8 with a red tick and this note
+    }
+  ],
+  "pad": {                                               // only for parts answered by drawing
+    "vis": { "t": "graph", "x": [0, 7.5], "y": [-4, 16.5], "ticks": { "x": 1, "y": 2 }, "xlab": "x", "ylab": "P(x)" },
+    "check": { "f": "-1.5x^2+10.5x-4", "from": 0, "to": 7, "pts": [[0, -4], [1, 5], ...] }
+  },
+  "tip": null
+}
+```
+
+## How it plays on the desk
+
+1. **The question card.** Open a part and the teacher reads `voice` (subtitles show until the audio exists).
+   The marks bar starts empty under the picture.
+2. **Have a go** in the answer box, with T or the pen.
+3. **Walk it through.** Each step with a `try` asks its question first. Pick an answer, or press Next to be
+   shown it.
+   - The right option gets ✓ and the wrong one ✗.
+   - Then the step opens: picture, a few words, the teacher's `voice`, and the marks bar fills to `mark.at`
+     with a red tick and `mark.why`.
+4. **The end card** shows the marking ladder (`marking.levels`, full marks highlighted, the `lose` row) and the
+   teacher reads `marking.voice`.
+
+## Writing the words
+
+- `say`, `ask`, `idea.text`: as short as possible. The picture and the voice carry the rest.
+- `voice` lines are spoken, so they have no `$`, `\`, `^`, `=`, `≤`, `≥`, `−` or `€`; the checker and
+  `build_maths_narration.mjs` reject them.
+  - Write symbols out: "Q dash of x", "minus three x plus nine point six", "euro".
+  - Talk like a teacher at the desk: "Step two.", "Not Q of x: that would find where the profit is zero."
+- Take the marks from the real marking scheme: the scale (5C, 10D, 15D), its levels and what each level needs.
+  `mark.at` must rise step by step and finish at or below full marks.
+- `pad.check.pts` are the points the scheme counts (the table values). Each must lie on `f`.
+
+## Narration
+
+1. `build_maths_narration.mjs` writes `tools/narration/maths_lines.json`. Clip ids are
+   `mx-<question id>-<part>-intro|<step>|<step>q|end`, plus the shared `mx-yes` ("That's it.") and `mx-no`
+   ("Not quite. Watch this.").
+2. `generate_narration.py` reads that file along with the other subjects.
+3. The audio is made in the user's own Qwen voice on their Windows machine with
+   `tools\narration\update_voice_windows.bat` (it pulls, generates, commits and pushes `assets/narration`).
+4. Until a clip exists, its words show as a subtitle; once it exists, the subtitle hides and the voice plays.

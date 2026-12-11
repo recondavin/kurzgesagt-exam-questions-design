@@ -966,6 +966,23 @@
     installEvents();
     buildUI();
     fitSceneToViewport();
-    window.ExamHyperFocus = { nextWhat: nextWhat, follow: follow, start: startTour, focus: focus, next: function () { move(1); }, previous: function () { move(-1); }, exit: exit, pictures: pictures, use: use, fit: fitSceneToViewport };
+    // say: a page plays its own clips (a list, one after the other), cutting off the clip playing now (a line waiting
+    // on that clip carries on, as if it had finished); say([]) just cuts it off. hasVoice: the voice is on and the clip
+    // is made.
+    var sayGen = 0;
+    var sayList = function (ids, done) {
+      ids = (Array.isArray(ids) ? ids : [ids]).filter(Boolean);
+      var gen = ++sayGen, token = narration.token;
+      if (narration.audio) narration.audio.pause();
+      narration.audio = null;
+      if (narration.finish) { var finish = narration.finish; narration.finish = null; finish(); }
+      (function next(n) {
+        if (gen !== sayGen || token !== narration.token) return;
+        if (n >= ids.length) { if (done) done(); return; }
+        playLine(ids[n], function () { next(n + 1); });
+      })(0);
+    };
+    window.ExamHyperFocus = { say: sayList, hasVoice: function (id) { return narration.on && Boolean(narration.versions[id]); }, voiceOn: function () { return narration.on; },
+      nextWhat: nextWhat, follow: follow, start: startTour, focus: focus, next: function () { move(1); }, previous: function () { move(-1); }, exit: exit, pictures: pictures, use: use, fit: fitSceneToViewport };
   };
 })();

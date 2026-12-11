@@ -173,6 +173,33 @@
     raw = raw.replace(/^[≈~]\s*|^(about|approx\.?|approximately)\s+/i, '').replace(/(^|[^\d.])(\d+)\s+(\d+)\s*\/\s*(\d+)(?![\d.])/g, '$1($2+$3/$4)')
     return comma ? raw.replace(/(\d),(\d{1,2})(?![\d.,])/g, '$1.$2') : raw;
   }
+  // A complex number typed as a + bi: [real, imaginary] (i is a letter here, so the sum must be straight in i).
+  function complexOf(s) {
+    var f = compile(tidy(String(s).replace(/^[a-z]\s*=\s*/i, ''), true).replace(/(\d)\s*j\b/g, '$1i'));
+    var a0 = f({ i: 0 }), a1 = f({ i: 1 }), a2 = f({ i: 2.5 });
+    if (!isFinite(a0) || !isFinite(a1) || Math.abs(a2 - (a0 + 2.5 * (a1 - a0))) > 1e-6 * Math.max(1, Math.abs(a2))) throw new Error('not a + bi');
+    return [a0, a1 - a0];
+  }
+  // An inequality, a chain ("-1 < x ≤ 4") or several joined by "or"/"and": returns test(value) → true/false.
+  function ineqOf(s, name) {
+    var t = String(s).replace(/\\le(q)?\b|≤|=</g, '<=').replace(/\\ge(q)?\b|≥|=>/g, '>=').replace(/\$|\\/g, '');
+    var ors = t.split(/\bor\b|∪/i).map(function (o) {
+      return o.split(/\band\b|,/i).map(function (piece) {
+        var bits = piece.split(/(<=|>=|<|>)/).map(function (b) { return b.trim(); });
+        if (bits.length < 3) throw new Error('no inequality');
+        var sides = [], ops = [];
+        bits.forEach(function (b, j) { if (j % 2) ops.push(b); else sides.push(compile(b)); });
+        return function (x) {
+          var o = {}; o[name] = x;
+          return ops.every(function (op, j) {
+            var l = sides[j](o), r = sides[j + 1](o), eps = 1e-9 * Math.max(1, Math.abs(r));
+            return op === '<' ? l < r - eps : op === '>' ? l > r + eps : op === '<=' ? l <= r + eps : l >= r - eps;
+          });
+        };
+      });
+    });
+    return function (x) { return ors.some(function (ands) { return ands.every(function (f) { return f(x); }); }); };
+  }
   function check(ans, input) {
     var raw = String(input == null ? '' : input).trim();
     if (!ans) return { error: 'no answer' };
@@ -218,7 +245,25 @@
         });
         return { ok: eq, show: show, note: eq ? '' : lineWhy(U, R) };
       }
-    } catch (e) { return { error: 'I couldn’t read that. Type just the answer, like ' + (ans.type === 'expr' ? '6x − 4' : ans.type === 'point' ? '(2, −5)' : ans.type === 'equation' ? 'y = 2x + 1' : ans.type === 'numbers' ? '1, 3' : '12.5') + '.' }; }
+      if (ans.type === 'complex') {
+        // value [real, imaginary]: "3 − 4i", "-4i + 3", "z = 3-4i", "i", "2i" (written as a + bi, no i² in it).
+        var zc = complexOf(raw), Tz = ans.tol || 1e-6, okRe = close(zc[0], ans.value[0], Tz), okIm = close(zc[1], ans.value[1], Tz);
+        return { ok: okRe && okIm, show: show, note: okRe && okIm ? '' : close(zc[0], ans.value[1], Tz) && close(zc[1], ans.value[0], Tz) ? 'You swapped them: the number on its own is the real part, the number with i the imaginary part.'
+          : okRe ? 'The real part is right; the part with i isn\'t. ' + numWhy(zc[1], ans.value[1], Tz) : okIm ? 'The part with i is right; the real part isn\'t. ' + numWhy(zc[0], ans.value[0], Tz) : 'Neither the real part nor the part with i is right.' };
+      }
+      if (ans.type === 'ineq') {
+        // value like "x<=3", "-1<x<=4", "x<-2 or x>3" (var: the letter). Right when it is true for exactly the same values.
+        var vn = (ans.var || 'x').toLowerCase(), Ui = ineqOf(raw, vn), Ri = ineqOf(ans.value, vn), ends = (String(ans.value).match(/-?\d+(\.\d+)?(\/\d+)?/g) || []).map(evalNum), xs2 = [-1e4, 1e4, 0];
+        ends.forEach(function (b) { xs2.push(b, b - 0.5, b + 0.5, b - 1e-3, b + 1e-3); });
+        ends.forEach(function (b, j) { if (j) xs2.push((b + ends[j - 1]) / 2); });
+        for (var g = -60; g <= 60; g += 0.25) xs2.push(g);
+        var off = xs2.filter(function (x) { return Ui(x) !== Ri(x); });
+        if (!off.length) return { ok: true, show: show, note: '' };
+        var atEnds = off.every(function (x) { return ends.some(function (b) { return close(x, b, 1e-9); }); });
+        var flipped = xs2.filter(function (x) { return !ends.some(function (b) { return close(x, b, 1e-9); }); }).every(function (x) { return Ui(x) !== Ri(x); });
+        return { ok: false, show: show, note: atEnds ? 'Nearly: check whether the end number itself is included (< or ≤).' : flipped ? 'The inequality points the wrong way.' : 'Those aren\'t the right values of ' + vn + '.' };
+      }
+    } catch (e) { return { error: 'I couldn’t read that. Type just the answer, like ' + (ans.type === 'expr' ? '6x − 4' : ans.type === 'point' ? '(2, −5)' : ans.type === 'equation' ? 'y = 2x + 1' : ans.type === 'numbers' ? '1, 3' : ans.type === 'complex' ? '3 − 4i' : ans.type === 'ineq' ? 'x ≤ 3' : '12.5') + '.' }; }
     return { ok: null, show: show };
   }
 

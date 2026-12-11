@@ -1,0 +1,327 @@
+[
+ {
+  "id": "mx-yes",
+  "text": "(a step's question, right)",
+  "say": "That's it."
+ },
+ {
+  "id": "mx-no",
+  "text": "(a step's question, wrong)",
+  "say": "Not quite. Watch this."
+ },
+ {
+  "id": "mx-2025p1q8-0-intro",
+  "text": "Find P(0) and explain what it means for the company.",
+  "say": "Part a one, for five marks. Find P of zero, then say what it means for the company. Have a go first."
+ },
+ {
+  "id": "mx-2025p1q8-0-0",
+  "text": "Put x=0 into P(x).",
+  "say": "Zero in for x. Anything times zero is zero, so the first two terms vanish, and you're left with minus four. Writing P of zero equals minus four already gets you three of the five marks."
+ },
+ {
+  "id": "mx-2025p1q8-0-0q",
+  "text": "What is P(0)?",
+  "say": "Before I show you. Put zero in for x. What do you get?"
+ },
+ {
+  "id": "mx-2025p1q8-0-1",
+  "text": "x=0: no phones. -4 million: a loss.",
+  "say": "x is the number of phones, so x equals zero means no phones are made. P is the profit in millions of euro, and it's negative, so it's a loss. If the company makes no phones, it loses four million euro. That sentence is the other two marks."
+ },
+ {
+  "id": "mx-2025p1q8-0-1q",
+  "text": "So what does P(0)=-4 mean?",
+  "say": "Now, what does minus four actually mean for the company?"
+ },
+ {
+  "id": "mx-2025p1q8-0-end",
+  "text": "How the marks go",
+  "say": "That's five marks: three for finding minus four, and two more for saying what it means. Don't stop at the number."
+ },
+ {
+  "id": "mx-2025p1q8-1-intro",
+  "text": "Complete the table of profit P(x) for x = 0 to 7.",
+  "say": "Part a two. Fill in the table. This part and the graph after it share ten marks, and the examiner counts items: six numbers in the table, eight points on the graph, and the curve. Fifteen items in all."
+ },
+ {
+  "id": "mx-2025p1q8-1-0",
+  "text": "Put each x into P(x). Start with x=2.",
+  "say": "Take x equals two. Square it first: four. Times minus one and a half is minus six. Ten and a half times two is twenty one. Minus six, plus twenty one, minus four, is eleven. Square before you multiply: that's where most slips happen."
+ },
+ {
+  "id": "mx-2025p1q8-1-0q",
+  "text": "What is P(2)?",
+  "say": "Try one yourself first. What's P of two?"
+ },
+ {
+  "id": "mx-2025p1q8-1-1",
+  "text": "Same for x=0,\\ 3,\\ 4,\\ 6,\\ 7.",
+  "say": "Zero gives minus four. Three gives fourteen, and four gives fourteen too. Six gives five, and seven gives minus four. That fills the table: six numbers, six of the fifteen items."
+ },
+ {
+  "id": "mx-2025p1q8-1-1q",
+  "text": "What is P(3)?",
+  "say": "Your turn again. What is P of three?"
+ },
+ {
+  "id": "mx-2025p1q8-1-2",
+  "text": "Check: up, then back down the same way.",
+  "say": "Quick check before you move on. The values go up and come back down in the same pattern: minus four, five, eleven, fourteen, then fourteen, eleven, five, minus four. A quadratic is symmetric, so if one number breaks the pattern, work it out again."
+ },
+ {
+  "id": "mx-2025p1q8-1-end",
+  "text": "How the marks go",
+  "say": "Six values in the table: six items, five marks so far. The graph in the next part brings the rest."
+ },
+ {
+  "id": "mx-2025p1q8-2-intro",
+  "text": "Draw the graph of P(x) for 0 ≤ x ≤ 7.",
+  "say": "Part a three. Draw the graph. The pen's ready, on the same axes as the paper. Plot your eight points from the table, join them with one smooth curve, then check it."
+ },
+ {
+  "id": "mx-2025p1q8-2-0",
+  "text": "For 0 ≤ x ≤ 7, x ∈ ℝ. Start at x=0, stop at x=7. Every x in between counts, so the points are joined by one smooth curve.",
+  "say": "Look at the end of the question. Zero is less than or equal to x, which is less than or equal to seven. That is where the graph starts and stops, both ends included. And x is any real number, decimals too, so the points get joined with one smooth curve, not left as dots."
+ },
+ {
+  "id": "mx-2025p1q8-2-1",
+  "text": "Read the scale: 1 per line across, 2 per line up.",
+  "say": "Across, each line is one, from zero to seven. Up the side, the numbers go up in twos, so each line is worth two, from minus four to sixteen. Get the scale wrong and every point is wrong."
+ },
+ {
+  "id": "mx-2025p1q8-2-1q",
+  "text": "Going up the side, what is each line worth?",
+  "say": "First, look at the numbers up the side. What's each line worth?"
+ },
+ {
+  "id": "mx-2025p1q8-2-2",
+  "text": "Each column of the table is a point.",
+  "say": "Your points come straight from the table. Each column is one point: the top number is how far across, the bottom number is how far up, or down. Eight columns, eight points."
+ },
+ {
+  "id": "mx-2025p1q8-2-3",
+  "text": "Plot (0,\\ -4), then (1,\\ 5).",
+  "say": "Start with zero, minus four. Zero across means you stay on the side axis, then go down to minus four. Now one, five. Across to one. Five isn't on a line, because the lines go up in twos, so it's halfway between four and six. A small, neat dot."
+ },
+ {
+  "id": "mx-2025p1q8-2-3q",
+  "text": "Where does (1,\\ 5) go?",
+  "say": "Where does the point one, five go? Careful with the scale."
+ },
+ {
+  "id": "mx-2025p1q8-2-4",
+  "text": "Plot the other six the same way.",
+  "say": "Do the other six the same way: across first, then up or down, then the dot. Two, eleven, and five, eleven, and six, five, sit halfway between lines too. That is eight points, and with the table, fourteen items."
+ },
+ {
+  "id": "mx-2025p1q8-2-5",
+  "text": "Join them: one smooth curve, x=0 to x=7.",
+  "say": "Freehand, one smooth curve. No ruler, and no straight lines from dot to dot. Start exactly at zero and stop exactly at seven. It's an upside-down U, because the x squared term is negative, and the top is just above fourteen, halfway between three and four. That curve is the fifteenth item, and the full ten marks."
+ },
+ {
+  "id": "mx-2025p1q8-2-5q",
+  "text": "How do you join the dots?",
+  "say": "Last thing. How do you join the dots?"
+ },
+ {
+  "id": "mx-2025p1q8-2-end",
+  "text": "How the marks go",
+  "say": "All fifteen items: ten marks. One dot wrong and it's nine, so check every dot against the table before you join them."
+ },
+ {
+  "id": "mx-2025p1q8-3-intro",
+  "text": "From your graph, find the x range for a profit of at least €6 million.",
+  "say": "Part a four, five marks. Use your graph to find where the profit is at least six million. Show your work on the graph: the lines you draw are worth marks."
+ },
+ {
+  "id": "mx-2025p1q8-3-0",
+  "text": "Draw a line across at 6.",
+  "say": "Profit goes up the side, so find six on that axis and draw a line straight across. It cuts the curve in two places. That line is work on the graph, and it's already worth marks."
+ },
+ {
+  "id": "mx-2025p1q8-3-0q",
+  "text": "A profit of €6 million: where does your line go?",
+  "say": "Profit of six million. Where do you draw your line?"
+ },
+ {
+  "id": "mx-2025p1q8-3-1",
+  "text": "Drop down from both crossings: about 1.2 and 5.8.",
+  "say": "From each crossing, drop a line straight down to the x axis and read it: about one point two, and about five point eight. Close estimates are fine: the question says estimate."
+ },
+ {
+  "id": "mx-2025p1q8-3-1q",
+  "text": "Reading down from the crossings, x is about…",
+  "say": "Drop down from each crossing. What do you read?"
+ },
+ {
+  "id": "mx-2025p1q8-3-2",
+  "text": "At least 6 is on or above the line: between them.",
+  "say": "At least six means six or more: on the line, or above it. The curve is above the line between the two crossings. So x is between one point two and five point eight. With your lines on the graph, that is all five marks."
+ },
+ {
+  "id": "mx-2025p1q8-3-2q",
+  "text": "'At least €6 million' means x is…",
+  "say": "At least six million. Is that between the crossings, or outside them?"
+ },
+ {
+  "id": "mx-2025p1q8-3-end",
+  "text": "How the marks go",
+  "say": "The right answer with no lines on the graph only gets three of the five. Always show the work on the graph."
+ },
+ {
+  "id": "mx-2025p1q8-4-intro",
+  "text": "Find Q′(x), then the x that gives the maximum second-year profit.",
+  "say": "Part b. Fifteen marks across b one and b two, and the scheme spells out four steps: differentiate, set it equal to zero, solve for x, then find the maximum value. Each step you get right moves you up."
+ },
+ {
+  "id": "mx-2025p1q8-4-0",
+  "text": "Maximum means slope zero. At the top the curve is flat, so the slope is zero: Q'(x)=0.",
+  "say": "Here's the idea. At the very top of the curve, it's flat for an instant. The slope there is zero, and the slope is the derivative. So the top is where Q dash of x equals zero."
+ },
+ {
+  "id": "mx-2025p1q8-4-1",
+  "text": "Differentiate: bring the power down.",
+  "say": "Step one, differentiate. Bring the power down and take one off. Two times minus one and a half is minus three, so minus three x. Nine point six x becomes nine point six. The number on its own, minus three and a half, disappears. Q dash of x is minus three x plus nine point six."
+ },
+ {
+  "id": "mx-2025p1q8-4-1q",
+  "text": "Differentiate -1.5x^2:",
+  "say": "Step one. What's the derivative of minus one and a half x squared?"
+ },
+ {
+  "id": "mx-2025p1q8-4-2",
+  "text": "Set it equal to zero.",
+  "say": "Step two. The top is where the slope is zero, so set Q dash of x equal to zero. Not Q of x: that would find where the profit is zero, a different question."
+ },
+ {
+  "id": "mx-2025p1q8-4-2q",
+  "text": "To find the top, set…",
+  "say": "Step two. To find the top, what do you set equal to zero?"
+ },
+ {
+  "id": "mx-2025p1q8-4-3",
+  "text": "Solve for x.",
+  "say": "Step three. Add three x to both sides: nine point six equals three x. Divide by three: x equals three point two. That's thirty two thousand phones."
+ },
+ {
+  "id": "mx-2025p1q8-4-3q",
+  "text": "-3x+9.6=0, so x=",
+  "say": "Step three. Solve it. What's x?"
+ },
+ {
+  "id": "mx-2025p1q8-4-end",
+  "text": "How the marks go",
+  "say": "Three steps of four: ten marks. The fourth step, the maximum value, is the next part."
+ },
+ {
+  "id": "mx-2025p1q8-5-intro",
+  "text": "Find the maximum value of Q(x).",
+  "say": "Part b two. Step four: the maximum profit itself."
+ },
+ {
+  "id": "mx-2025p1q8-5-0",
+  "text": "Put x=3.2 into Q(x), not Q'(x).",
+  "say": "Put three point two back into Q of x, the profit itself. Not into Q dash: that just gives you zero, the slope at the top."
+ },
+ {
+  "id": "mx-2025p1q8-5-0q",
+  "text": "Put 3.2 into which one?",
+  "say": "You've got x. Which one do you put it into?"
+ },
+ {
+  "id": "mx-2025p1q8-5-1",
+  "text": "Work it out: 11.86.",
+  "say": "Three point two squared is ten point two four. Times minus one and a half: minus fifteen point three six. Nine point six times three point two is thirty point seven two. Take away three and a half, and you get eleven point eight six. The maximum profit is eleven point eight six million euro."
+ },
+ {
+  "id": "mx-2025p1q8-5-1q",
+  "text": "Q(3.2)=",
+  "say": "Work it out. What is Q of three point two?"
+ },
+ {
+  "id": "mx-2025p1q8-5-end",
+  "text": "How the marks go",
+  "say": "All four steps: fifteen marks. See how the marks were spread over the steps: even if you can't finish, every step you write down counts."
+ },
+ {
+  "id": "mx-2025p1q8-6-intro",
+  "text": "Estimate R(2) from the graph, then work out R(2) + 3.",
+  "say": "Part c, fifteen marks shared with the next part. Read R of two off the graph, then add the extra three million."
+ },
+ {
+  "id": "mx-2025p1q8-6-0",
+  "text": "Up from 2 to the curve, then across: R(2)=8.",
+  "say": "R of two is the height of the curve when x is two. Go up from two on the x axis until you hit the curve, then across to the side. It reads eight."
+ },
+ {
+  "id": "mx-2025p1q8-6-0q",
+  "text": "From the graph, R(2) is…",
+  "say": "Read it off the graph. What is R of two?"
+ },
+ {
+  "id": "mx-2025p1q8-6-1",
+  "text": "Add the €3 million: 8+3=11.",
+  "say": "Add the extra funding: eight plus three is eleven. With the extra three million, making twenty thousand phones gives a profit of eleven million euro."
+ },
+ {
+  "id": "mx-2025p1q8-6-1q",
+  "text": "R(2)+3=",
+  "say": "Now add the funding. What is R of two, plus three?"
+ },
+ {
+  "id": "mx-2025p1q8-6-end",
+  "text": "How the marks go",
+  "say": "This part right is eight of the fifteen. Drawing the new graph gets the rest."
+ },
+ {
+  "id": "mx-2025p1q8-7-intro",
+  "text": "Draw the graph of y = R(x) + 3 for 0 ≤ x ≤ 6 on the same axes.",
+  "say": "Part c two. Draw y equals R of x plus three, on the same axes. Use the pen: the graph of R is already there."
+ },
+ {
+  "id": "mx-2025p1q8-7-0",
+  "text": "R(x) + 3: every point moves up 3. Same shape, 3 higher. Nothing moves sideways. Start at x=0, stop at x=6.",
+  "say": "Adding three to R of x adds three to every height. The whole curve lifts straight up by three: the same shape, and nothing moves sideways. It runs from zero to six, both ends included, as one smooth curve."
+ },
+ {
+  "id": "mx-2025p1q8-7-1",
+  "text": "Here each line up is 1, not 2.",
+  "say": "Careful: this graph's scale isn't the same as part a. Up the side, the lines go in ones, from minus four to fourteen. Across is one per line, from zero to six."
+ },
+ {
+  "id": "mx-2025p1q8-7-1q",
+  "text": "On this graph, each line up the side is worth…",
+  "say": "Careful. On this graph, what's each line up the side worth?"
+ },
+ {
+  "id": "mx-2025p1q8-7-2",
+  "text": "Read R at each whole x, then add 3.",
+  "say": "There's no table this time, so make one from the printed graph. Read R at zero, one, two, up to six, then add three to each. Minus four becomes minus one. Nine and a half at the top becomes twelve and a half."
+ },
+ {
+  "id": "mx-2025p1q8-7-2q",
+  "text": "R(3)=9.5, so the new point is…",
+  "say": "R of three is nine and a half. So where does the new point go?"
+ },
+ {
+  "id": "mx-2025p1q8-7-3",
+  "text": "Plot each new point 3 lines above the old one.",
+  "say": "Plot each new point exactly three lines straight above the old one. Zero, minus one. One, six and a half. Two, eleven. Three, twelve and a half, at the top. Then four, five and six, the same way. Seven points."
+ },
+ {
+  "id": "mx-2025p1q8-7-4",
+  "text": "Join them: one smooth curve, x=0 to x=6.",
+  "say": "Join them freehand: one smooth curve, from zero to six. The same upside-down U as R, three higher all the way along. Both parts right: fifteen marks."
+ },
+ {
+  "id": "mx-2025p1q8-7-4q",
+  "text": "How do you join the new dots?",
+  "say": "Last step. How do you join them?"
+ },
+ {
+  "id": "mx-2025p1q8-7-end",
+  "text": "How the marks go",
+  "say": "Both parts right: fifteen marks. One dot off, or a wobbly join, costs one, so check each dot is exactly three above the old one."
+ }
+]

@@ -221,6 +221,9 @@ def main():
     # The Biology desk's guide lines (made by tools/bio/build_bio_narration.mjs).
     if (HERE / "bio_lines.json").exists():
         lines += json.loads((HERE / "bio_lines.json").read_text(encoding="utf-8"))
+    # The Maths desk's teacher (made by tools/maths/build_maths_narration.mjs).
+    if (HERE / "maths_lines.json").exists():
+        lines += json.loads((HERE / "maths_lines.json").read_text(encoding="utf-8"))
     if args.only:
         lines = [line for line in lines if line["id"] in set(args.only)]
     OUT.mkdir(parents=True, exist_ok=True)

@@ -249,6 +249,100 @@ outside: reject) is written underneath (`verdict` replaces it). `pct: false` sho
 Table cells may use `$...$`. Prefer a scene that shows the situation (dice, bag, slots, dots, bars) over a table when
 there is one; use tables for tables of values being filled in, and frequency tables.
 
+### The rest of the course (number, arithmetic, algebra, complex numbers, patterns, functions, coordinate geometry,
+### trigonometry, geometry)
+
+Added with every Ordinary Level question (2026-12-11). Everything above still applies: a part's steps build one
+scene, repeat the whole spec with one thing added or changed, and the picture must be true to the question (work
+every coordinate out in Python). For functions and graphs use **graph** above (it also draws straight lines).
+
+**plane**: the coordinate plane (the line, the circle, transformations of points).
+```json
+{"t": "plane", "x": [-2, 8], "y": [-3, 7], "ticks": {"x": 1, "y": 1},
+ "pts": [{"x": 1, "y": 2, "label": "A(1, 2)"}, {"x": 5, "y": 4, "label": "B(5, 4)", "hl": true}],
+ "segs": [{"a": [1, 2], "b": [5, 4], "label": "|AB| = √20", "dash": false, "hl": true}],
+ "lines": [{"m": 0.5, "c": 1.5, "label": "y = ½x + 1½"}, {"x": 3, "label": "x = 3"}],
+ "circles": [{"c": [3, 1], "r": 5, "label": "radius 5"}],
+ "rise": {"a": [1, 2], "b": [5, 4], "label": "slope = 2/4 = ½"}}
+```
+- `x`, `y`: [low, high]; `ticks` the grid's scale (always give it). `pts` `{x, y, label?, hl?}`.
+- `segs`: line segments `{a: [x, y], b: [x, y], label?, dash?, hl?, arrow?}` (a distance, a side of a triangle, the
+  radius, a translation arrow with `arrow: true`).
+- `lines`: whole lines, `{m, c}` (y = mx + c) or `{x: k}` (upright), with `label?`, `hl?`.
+- `circles`: `{c: [h, k], r, label?, hl?}`; the centre is marked.
+- `rise`: the slope staircase between two points: run across, then rise up, each length labelled; `label` is the slope.
+- `polys`: `[{pts: [[x, y], ...], label?, hl?}]` a filled triangle or polygon (area of a triangle, images of a shape).
+
+**argand**: the Argand diagram (complex numbers).
+```json
+{"t": "argand", "x": [-5, 5], "y": [-5, 5], "ticks": {"x": 1, "y": 1},
+ "pts": [{"z": [3, 2], "label": "z₁ = 3 + 2i", "vec": true}, {"z": [-2, 3], "label": "iz₁", "vec": true, "hl": true}],
+ "mod": {"z": [3, 2], "label": "|z₁| = √13"}, "turn": {"from": [3, 2], "to": [-2, 3], "label": "× i: a quarter turn"},
+ "add": {"a": [3, 2], "b": [1, -4]}}
+```
+- `pts`: `{z: [real, imaginary], label?, vec?, hl?}`; `vec: true` draws the arrow from 0 to the point.
+- `mod`: the distance from 0 to a point, with its right-angled triangle (real across, imaginary up) and a label.
+- `turn`: an arc from one point round to another about 0 (multiplying by i turns 90° anticlockwise).
+- `add`: the parallelogram for z₁ + z₂ (both arrows, then the sum). `conj: [3, 2]` reflects a point in the real axis.
+
+**fig**: a geometry figure from named points: triangles for trigonometry, theorems, constructions, enlargements.
+```json
+{"t": "fig", "P": {"A": [0, 0], "B": [6, 0], "C": [2, 3.5]},
+ "polys": [{"pts": ["A", "B", "C"]}],
+ "segs": [{"a": "A", "b": "B", "label": "8 cm"}, {"a": "B", "b": "C", "label": "x", "hl": true}],
+ "angles": [{"at": "A", "from": "B", "to": "C", "label": "40°"}, {"at": "B", "from": "C", "to": "A", "right": true}],
+ "arcs": [{"c": "A", "r": 2.5, "from": 10, "to": 70}], "circles": [{"c": "A", "r": 3}], "grid": 1}
+```
+- `P`: every point by name, with coordinates you work out so the drawing has the question's real shape (lengths and
+  angles to scale). Names starting with `_` are not written. Names may be `A'`, `O`, `P₁`.
+- `polys`: filled shapes `{pts: [names], hl?, faint?}` (`faint` for the object when its image is the point).
+- `segs`: `{a, b, label?, hl?, dash?, ext?, arrow?}`; `ext: true` makes it a whole line (an axis of symmetry), `dash`
+  for construction lines and rays from a centre of enlargement.
+- `angles`: `{at, from, to, label?, hl?, right?}`: the angle at `at` between the rays to `from` and `to` (the smaller
+  one); `right: true` draws the square.
+- `arcs`: compass arcs `{c, r, from, to}` (centre point name, radius in the figure's units, degrees anticlockwise from
+  east): they sweep like a compass. `circles`: `{c, r, label?, hl?}`.
+- `grid`: a square grid of that size behind the figure (transformations on a grid). `ground: true` draws the ground
+  under the lowest points (angles of elevation).
+
+**pattern**: a pattern or sequence: the terms, the differences between them, and the next ones.
+```json
+{"t": "pattern", "terms": [3, 7, 11, 15], "names": ["T₁", "T₂", "T₃", "T₄"], "diffs": 1, "ask": [5], "kind": "dots", "hl": [3]}
+```
+- `terms`: the numbers (or short text like "?"); `names` under them; `diffs`: 1 shows the first differences (+4 +4
+  +4), 2 also the second differences (a quadratic pattern); `ask`: indices to show as "?" (still to find); `kind`:
+  `"num"` (numbers in boxes) or `"dots"` (that many dots, 30 at most) or `"tiles"` (squares); `hl`: indices to glow;
+  `rule`: a line written under it ("Tₙ = 4n − 1").
+
+**numline**: a number line: points, intervals and inequalities.
+```json
+{"t": "numline", "x": [-3, 6], "ticks": 1, "pts": [{"v": 2.5, "label": "2.5"}],
+ "ranges": [{"from": -1, "to": 4, "open": [true, false], "label": "−1 < x ≤ 4"}], "set": "Z"}
+```
+- `ranges`: `{from, to, open: [left open?, right open?], label?, hl?}`; leave `from` or `to` out (null) for an arrow
+  going on for ever. `set`: `"N"` or `"Z"` shows the answers as dots on the whole numbers only (x ∈ ℕ).
+
+**barmodel**: a bar cut into parts: percentages, VAT, tax bands, ratio shares, a bill.
+```json
+{"t": "barmodel", "rows": [
+  {"label": "Gross pay", "parts": [{"v": 44000, "label": "€44,000 at 20%"}, {"v": 6000, "label": "€6,000 at 40%", "hl": true}]},
+  {"label": "Tax", "parts": [{"v": 8800, "label": "€8,800"}, {"v": 2400, "label": "€2,400"}]}],
+ "total": "Gross tax = €11,200"}
+```
+Rows are drawn to the same scale (one value per unit across all rows), so a part's length is its size. Up to 4 rows,
+6 parts each. `scale: false` makes every row full width (ratio shares in boxes of equal size).
+
+**nest**: the number systems ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ as nested regions, with numbers dropping into their places.
+```json
+{"t": "nest", "sets": ["N", "Z", "Q", "R"], "items": [{"v": "−3", "in": "Z"}, {"v": "√2", "in": "R", "hl": true}]}
+```
+`in` is the smallest set the number is in (R means irrational here).
+
+**machine**: a function as a machine: an input goes in, the steps act on it, the output comes out.
+```json
+{"t": "machine", "name": "f", "steps": ["× 3", "− 4"], "in": "5", "out": "11"}
+```
+
 ## Choosing scenes (examples)
 
 - "Find the turning point / maximum / minimum": graph of the function; a step that sets f′(x) = 0 rides the dot to the
@@ -268,6 +362,20 @@ there is one; use tables for tables of values being filled in, and frequency tab
   spaces.
 - Data: `dots` (mean, median, mode, range on a list), `stem`, `bars` (and `level` to show a mean), `pie`, `scatter`,
   `normal` (empirical rule), `ci` (margin of error and hypothesis tests).
+- Number: `nest` for which number system a number is in, `numline` for placing, rounding and comparing numbers.
+- Arithmetic and money: `barmodel` for percentages, VAT, tax bands (gross → tax → tax credit → net), ratio shares and
+  bills; `bars` for a value year by year (compound interest, depreciation); `table` for a bill or a payslip.
+- Algebra: the working carries most of it; add a `graph` where a picture helps (the roots of a quadratic where the
+  curve cuts the x-axis, two lines crossing for simultaneous equations), `numline` for an inequality's answer, `grid`
+  (an area model) for multiplying out or factorising.
+- Complex numbers: `argand` (plotting, adding as a parallelogram, the modulus as a distance, × i as a quarter turn,
+  the conjugate as a reflection).
+- Patterns and sequences: `pattern` (the terms, the differences, the next term, the nth term in `rule`).
+- Functions: `machine` for f(3) and composite functions, `graph` for everything drawn (including transformations).
+- The line and the circle: `plane` (the points, the segment for distance or midpoint, `rise` for slope, `lines`, the
+  intersection, `circles` with centre and radius).
+- Trigonometry and geometry: `fig` (the triangle to scale with the known sides and angles, the one to find glowing;
+  `right` squares; a ladder or a building with `ground`; constructions with `arcs`; enlargements with dashed rays).
 - A question in another chapter's topic inside this chapter (e.g. a hypothesis test in a measure question) gets the
   scene for its own topic.
 
