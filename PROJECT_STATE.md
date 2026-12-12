@@ -567,8 +567,9 @@ The user sent a screen recording of 2026 CS Q14 on the desk and a list of seven 
 
 - The zoom into a part (2026-12-12; hyper-focus.js `whip`, the desk page's `body.hf-whipping` rule; Biology, Maths and CS desks). The user sent two shots of the zoom in progress: "when its zooming in, this applies to ALL questions it shouldnt blur the part ur supposed to be focusing on and it feels like the part of the desk is being cut off here".
   - The whip used to blur and stretch the whole paper while the camera moved. Now the paper is never blurred or stretched, so the part being zoomed into stays sharp the whole way. The camera's quick, soft-landing move is kept.
-  - The cut-off desk: the camera is moved by the graphics card, but the spotlight (the dark with a lit window round the part) is placed by script. While the page built the card, the window fell behind and showed a piece of desk floating in the dark. Now the dark is off for the whole move and closes in round the part once the camera lands, so the window can never be off the part.
-  - Checked on all three desks at laptop and narrow sizes: no blur in any frame of the move, the dark off in every frame of it, the spotlight on the part after landing, no errors.
+  - The cut-off desk: the camera is moved by the graphics card, but the spotlight (the dark with a lit window round the part) was placed by script. While the page built the card, the window fell behind and showed a piece of desk floating in the dark.
+  - Then the user asked: "and the background gradually gets darker AS its zooming in?" So the window is now put where the part will land and carried there by the graphics card too (a transform animation from where the part is now, with the camera's timing), and the dark deepens from where it was to full over the same move. The window can't fall behind, and the desk darkens as the camera zooms in.
+  - Checked on all three desks at laptop and narrow sizes: no blur in any frame of the move, the dark rising from 0 to 1 across it, the window on the part (0 px off) in every sampled frame, no errors.
 
 ## Computer Science, Higher Level (computer-science.html and the desk's #cs/N/QID)
 

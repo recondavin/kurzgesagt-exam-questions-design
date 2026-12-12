@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#BF7843">
 <link rel="icon" type="image/svg+xml" href="./assets/examiner/bro-icon.svg?v=1">
 <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png?v=2">
-<script src="./hyper-focus.js?v=pages-6"></script>
+<script src="./hyper-focus.js?v=pages-7"></script>
 <script src="./draw-it-diagrams.js?v=draw-2"></script>
 <script src="./mini-games-art.js?v=games-art-1"></script>
 <script src="./examiner-art.js?v=teacher-15"></script>
@@ -523,9 +523,9 @@
   @media (prefers-reduced-motion: reduce) {
     .hf-eye-frame--spotlight { transition-duration: .01s; }
   }
-  /* While a desk's camera moves into a part (hyper-focus.js whip), the dark round the part is off; it closes in once
-     the camera has landed, so the spotlight can never sit off the part and show a cut-off piece of desk. */
-  body.hf-whipping .hf-eye-frame, body.hf-whipping .hf-veil { opacity: 0 !important; transition: none !important; }
+  /* While a desk's camera moves into a part (hyper-focus.js whip), the dark round the part deepens with the zoom and
+     its window rides along on the part, both run by the script's own animation, so no CSS fade may cut in. */
+  body.hf-whipping .hf-eye-frame { transition: none !important; }
   .hf-focus-hidden-section { visibility: hidden !important; }
   .hf-guide {
     --hf-guide-copy-size: 17px;

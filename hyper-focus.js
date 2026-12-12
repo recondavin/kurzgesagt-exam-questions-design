@@ -517,7 +517,10 @@
     setBox(ui.panels[1], right, top, window.innerWidth - right, bottom - top);
     setBox(ui.panels[2], 0, bottom, window.innerWidth, window.innerHeight - bottom);
     setBox(ui.panels[3], 0, top, left, bottom - top);
-    setBox(ui.eye, left, top, right - left, bottom - top);
+    // While the camera whips into a part, the spotlight sits where the part will land and the graphics card carries it
+    // there with the camera (whip below); placing it here each frame would only put it behind.
+    if (whipBox) { var eyeStyle = ui.eye.style; eyeStyle.left = whipBox.l + 'px'; eyeStyle.top = whipBox.t + 'px'; eyeStyle.width = whipBox.w + 'px'; eyeStyle.height = whipBox.h + 'px'; }
+    else setBox(ui.eye, left, top, right - left, bottom - top);
     // Anchor the guide to the 16:9 desk scene, not to the browser viewport.
     // On a wide Chrome window the viewport continues into a grey gutter, while
     // the artwork ends much earlier. Viewport-relative `right: 20px` therefore
@@ -671,7 +674,10 @@
     var tx = focusX - localX * nextScale;
     var ty = focusY - localY * nextScale;
     var step = stepFor(activeId);
-    if (step && step.motion) whip(focusX - (targetRect.left + targetRect.width / 2), focusY - (targetRect.top + targetRect.height / 2), nextScale / currentScale);
+    // Where the part's lit window is now, and where it will be when the camera lands (12: layout's pad).
+    var from = { l: targetRect.left - 12, t: targetRect.top - 12, w: targetRect.width + 24, h: targetRect.height + 24 };
+    var to = { l: focusX - localWidth * nextScale / 2 - 12, t: focusY - localHeight * nextScale / 2 - 12, w: localWidth * nextScale + 24, h: localHeight * nextScale + 24 };
+    if (step && step.motion) whip(focusX - (targetRect.left + targetRect.width / 2), focusY - (targetRect.top + targetRect.height / 2), nextScale / currentScale, from, to);
     else scene.style.transition = '';
     scene.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + nextScale + ')';
     document.body.classList.add('hf-camera-active');
@@ -682,28 +688,46 @@
   // that starts slow, rushes and lands softly.
   // - The paper is never blurred or stretched on the way, so the part being zoomed into stays sharp the whole time
   //   (the user, of the blur there was: "it shouldnt blur the part ur supposed to be focusing on").
-  // - The dark round the part is off while the camera moves (body.hf-whipping, the page's CSS) and closes in once it
-  //   lands. The camera is moved by the graphics card but the spotlight by script, so while the page was busy building
-  //   the card the spotlight fell behind and showed a cut-off piece of desk floating in the dark.
-  function whip(dx, dy, zoom) {
+  // - The dark round the part deepens as the camera zooms in (the user: "the background gradually gets darker AS its
+  //   zooming in"), with the lit window riding along on the part.
+  // - The window is not placed by script while it moves: the camera runs on the graphics card, and while the page was
+  //   busy building the card a window placed by script fell behind and showed a cut-off piece of desk in the dark. So
+  //   the window is put where the part will land and carried there by the graphics card too, from where the part is
+  //   now, with the camera's own timing. Both moves are straight lines in the same progress, so it stays on the part.
+  function whip(dx, dy, zoom, from, to) {
     var scene = document.querySelector('[data-hf-scene]');
     if (!scene) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scene.style.transition = reduce ? '' : 'transform .62s cubic-bezier(.7,0,.16,1)';
     if (reduce || (Math.hypot(dx, dy) < 40 && Math.abs(Math.log(zoom || 1)) < 0.08)) return;
+    var eye = ui && ui.eye;
+    if (!eye || !eye.animate || !(to.w > 0 && to.h > 0)) return;
+    var dark = +getComputedStyle(eye).opacity || 0;
     document.body.classList.add('hf-whipping');
+    // A fade the page's CSS has just started would override this one; it is replaced, from where it had got to.
+    eye.getAnimations().forEach(function (a) { a.cancel(); });
+    whipBox = to;
+    layout();
+    eye.style.transformOrigin = '0 0';
+    eyeRide = eye.animate([
+      { transform: 'translate(' + (from.l - to.l) + 'px,' + (from.t - to.t) + 'px) scale(' + from.w / to.w + ',' + from.h / to.h + ')', opacity: dark },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 620, easing: 'cubic-bezier(.7,0,.16,1)' });
     clearTimeout(whipTimer);
     whipTimer = setTimeout(landed, 760);
   }
-  // The camera is down (its transform transition ended, or the time it takes has passed): the spotlight goes on the
-  // part, then the dark comes back round it.
+  // The camera is down (its transform transition ended, or the time it takes has passed): the window goes back to
+  // being placed on the part by layout.
   function landed() {
     clearTimeout(whipTimer);
-    if (!document.body.classList.contains('hf-whipping')) return;
+    if (!whipBox) return;
+    if (eyeRide && eyeRide.playState === 'running') { eyeRide.onfinish = landed; return; }
+    whipBox = null;
+    eyeRide = null;
     layout();
     document.body.classList.remove('hf-whipping');
   }
-  var whipTimer = 0;
+  var whipTimer = 0, whipBox = null, eyeRide = null;
 
   function resetCamera() {
     document.body.classList.remove('hf-camera-active');
