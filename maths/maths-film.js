@@ -12,11 +12,20 @@
 // Films are data, maths/films/<question id>.js: MathsFilms[id].parts[k] = [screen, ...], k the part's index. A screen
 // is { title, q, graph: {x, y, ticks, xlab, ylab}, dur, voice, voice2, acts }. Acts are timed in seconds from the
 // start of the screen (at, dur), and everything is drawn from the screen's clock, so replaying is exact. Kinds:
-// curve, ride, pt, drop, hline, vline, span, tex, cap, read, sign, ask, mark. Format: tools/maths/MODEL.md (Films).
+// curve, ride, pt, drop, hline, vline, span, tex, cap, read, sign, ask, mark, probe. Format: tools/maths/MODEL.md (Films).
+//
+// The graphs are live, not pictures (the user: "the whole thing the graphs should be graphable and interactive"):
+// - probe: once a screen's curve is drawn, drag along it (or hover, or the arrow keys) and a dot follows it with its
+//   values on both axes, the tangent and the slope where the screen is about slopes, and the live number;
+// - hline with drag: the line can be pulled up and down, and where it crosses the curve shows as you move it;
+// - Graph it: type any formula in t and it is drawn on the same axes (the probe reads it too, and it says how many of
+//   the screen's points it goes through), so a student can check their own derivative or their own curve.
+// Nothing moves while a screen is asking: try first.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var COL = { cyan: '#67E8F9', violet: '#A99CF7', pink: '#F07AB0', gold: '#F6D08B', white: '#ECECF4' };
+  var YOU = '#FF9F5A'; // the student's own curve (Graph it): a colour the films never use
   var W = 400, PL = 40, PR = 14, PT = 20, PB = 28;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var uid = 0;
@@ -47,13 +56,21 @@
     host.classList.add('mw-stage', 'is-embed');
     host.innerHTML =
       '<div class="mw-top"><div class="mw-prog">' + screens.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
+      '<button type="button" class="mw-fxbtn" data-mw-fx aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 C8 20 9 4 14 4 S19 12 21 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Graph it</button>' +
       '<button type="button" class="mw-replay" data-mw-replay aria-label="Play this screen again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 3.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
       '<div class="mw-head"><p class="mw-title"></p><p class="mw-q"></p></div>' +
       '<div class="mw-graph"></div>' +
+      '<div class="mw-fx" hidden><label class="mw-fx__lab" for="' + id + 'fx">y =</label><input id="' + id + 'fx" class="mw-fx__in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="a formula in t, like -4t + 5">' +
+      '<button type="button" class="mw-fx__x" data-mw-fxclear aria-label="Clear the formula">×</button><span class="mw-fx__say"></span></div>' +
+      '<span class="mw-sr" aria-live="polite"></span>' +
       '<div class="mw-low"><div class="mw-tex"></div><div class="mw-read"></div><div class="mw-sign" hidden></div><div class="mw-cap"></div><div class="mw-ask"></div></div>';
     var q = function (s) { return host.querySelector(s); };
     var progEl = q('.mw-prog'), titleEl = q('.mw-title'), qEl = q('.mw-q'), graphBox = q('.mw-graph'), texBox = q('.mw-tex'),
-      readEl = q('.mw-read'), signEl = q('.mw-sign'), capBox = q('.mw-cap'), askEl = q('.mw-ask');
+      readEl = q('.mw-read'), signEl = q('.mw-sign'), capBox = q('.mw-cap'), askEl = q('.mw-ask'),
+      fxBtn = q('.mw-fxbtn'), fxRow = q('.mw-fx'), fxIn = q('.mw-fx__in'), fxSay = q('.mw-fx__say'), srEl = q('.mw-sr');
+    // What the student is doing with the graph (ix), and their own formula (user), kept from screen to screen.
+    var ix = { px: null, show: false, drag: null, used: false, say: false }, user = { src: '', f: null };
+    function blocked() { return !!asking && asking.picked === undefined; }
 
     // ---------- the picture ----------
     function makeGraph(g) {
@@ -72,8 +89,9 @@
       sv('rect', { x: PL - 6, y: PT - 10, width: W - PL - PR + 12, height: H - PT - PB + 10 }, clip);
       var x0 = g.x[0], x1 = g.x[1], y0 = g.y[0], y1 = g.y[1];
       var kx = (W - PL - PR) / (x1 - x0), ky = (H - PT - PB) / (y1 - y0);
-      var G = { g: g, svg: svg, kx: kx, ky: ky, glow: 'url(#' + id + 'g)',
-        sx: function (x) { return PL + (x - x0) * kx; }, sy: function (y) { return H - PB - (y - y0) * ky; } };
+      var G = { g: g, svg: svg, kx: kx, ky: ky, H: H, glow: 'url(#' + id + 'g)', clip: 'url(#' + id + 'c)',
+        sx: function (x) { return PL + (x - x0) * kx; }, sy: function (y) { return H - PB - (y - y0) * ky; },
+        dx: function (px) { return x0 + (px - PL) / kx; }, dy: function (py) { return y0 + (H - PB - py) / ky; } };
       var tx = (g.ticks || {}).x || 1, ty = (g.ticks || {}).y || 1, i, v, grid = sv('g', {}, svg);
       for (i = Math.ceil(y0 / ty); (v = i * ty) <= y1 + 1e-9; i++) {
         if (Math.abs(v) < 1e-9) continue;
@@ -90,8 +108,11 @@
       if (g.xlab) sv('text', { x: W - PR, y: ax - 7, 'text-anchor': 'end', 'font-size': 12, fill: '#8a8ea6', class: 'mw-lab' }, svg).textContent = g.xlab;
       if (g.ylab) sv('text', { x: ay + 7, y: PT - 6, 'font-size': 12, fill: '#8a8ea6', class: 'mw-lab' }, svg).textContent = g.ylab;
       G.under = sv('g', { 'clip-path': 'url(#' + id + 'c)' }, svg);
+      G.user = sv('g', { 'clip-path': 'url(#' + id + 'c)' }, svg);
       G.mid = sv('g', {}, svg);
       G.over = sv('g', {}, svg);
+      G.top = sv('g', {}, svg);
+      G.hint = sv('text', { x: W - PR - 2, y: PT + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#8a8ea6', class: 'mw-lab mw-hint' }, svg);
       return G;
     }
     function pathFor(G, f, a, b) {
@@ -150,6 +171,7 @@
       },
       pt: function (a, c) {
         var G = c.G, cc = col(a.c), X = G.sx(a.x), Y = G.sy(a.y), g = sv('g', {}, G.over);
+        c.pts.push(a); c.snaps.push(a);
         var ring = a.ring ? sv('circle', { cx: X, cy: Y, r: 12, fill: 'none', stroke: cc, 'stroke-width': 1.8 }, g) : null;
         var dot = sv('circle', { cx: X, cy: Y, r: 0, fill: cc, stroke: '#0b0b14', 'stroke-width': 2, filter: G.glow }, g);
         var lab = a.label ? label(g, X, Y, a.label, cc, a.pos) : null;
@@ -164,6 +186,7 @@
       // Dashed lines from a point down to the time axis and across to the height axis, the values in gold.
       drop: function (a, c) {
         var G = c.G, X = G.sx(a.x), Y = G.sy(a.y), bx = G.sx(Math.max(G.g.x[0], 0)), by = G.sy(Math.max(G.g.y[0], 0)), g = sv('g', {}, G.mid);
+        c.snaps.push(a);
         var st = { stroke: COL.gold, 'stroke-width': 1.3, 'stroke-dasharray': '3 4', opacity: 0.8 };
         var v = sv('line', Object.assign({ x1: X, y1: Y, x2: X, y2: Y }, st), g), h = sv('line', Object.assign({ x1: X, y1: Y, x2: X, y2: Y }, st), g);
         var xl = a.xl != null ? sv('text', { x: X, y: by + 26, 'text-anchor': 'middle', 'font-size': 12, fill: COL.gold, class: 'mw-tick' }, g) : null;
@@ -178,13 +201,48 @@
           if (yl) yl.style.opacity = k;
         };
       },
+      // A level line. With drag ({ f, from, to, at, min, max, snap, name, read }): from drag.at it can be pulled up and
+      // down, and where it crosses f shows as it moves.
       hline: function (a, c) {
-        var G = c.G, Y = G.sy(a.y), x0 = PL, x1 = W - PR, cc = col(a.c), g = sv('g', {}, G.mid);
-        var l = sv('line', { x1: x0, y1: Y, x2: x0, y2: Y, stroke: cc, 'stroke-width': 1.6, opacity: 0.9 }, g);
-        var lab = a.label ? sv('text', { x: x1, y: Y + 17, 'text-anchor': 'end', 'font-size': 12.5, fill: cc, class: 'mw-lab' }, g) : null;
+        var G = c.G, x0 = PL, x1 = W - PR, cc = col(a.c), g = sv('g', {}, G.mid), d = a.drag;
+        a.yNow = a.y; a.moved = false; a.lastY = null; a.xs = [];
+        var l = sv('line', { x1: x0, y1: 0, x2: x0, y2: 0, stroke: cc, 'stroke-width': 1.6, opacity: 0.9 }, g);
+        var lab = a.label ? sv('text', { x: d ? x1 - 24 : x1, y: 0, 'text-anchor': 'end', 'font-size': 12.5, fill: cc, class: 'mw-lab' }, g) : null;
         if (lab) lab.textContent = a.label;
-        return function (t) { var k = io(prog(a, t, 1)); g.style.visibility = t >= a.at ? 'visible' : 'hidden'; l.setAttribute('x2', x0 + (x1 - x0) * k); if (lab) lab.style.opacity = k; };
+        var rings = d ? sv('g', {}, g) : null, grip = d ? sv('g', { class: 'mw-grip' }, g) : null;
+        if (d) {
+          sv('circle', { r: 9, fill: '#0d0d19', stroke: cc, 'stroke-width': 1.8 }, grip);
+          var vt = tagVis(g), ay = G.sx(Math.max(G.g.x[0], 0));
+          vt.r.setAttribute('fill', cc);
+          sv('path', { d: 'M-3.2 -2 L0 -5.2 L3.2 -2 M-3.2 2 L0 5.2 L3.2 2', fill: 'none', stroke: cc, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, grip);
+          c.levels.push(a);
+        }
+        return function (t) {
+          var k = io(prog(a, t, 1)), Y = G.sy(a.yNow);
+          g.style.visibility = t >= a.at ? 'visible' : 'hidden';
+          l.setAttribute('y1', Y); l.setAttribute('y2', Y); l.setAttribute('x2', x0 + (x1 - x0) * k);
+          if (lab) { lab.setAttribute('y', Y + 17); lab.style.opacity = a.moved ? 0 : k; }
+          if (!d) return;
+          vt.style.display = a.moved ? '' : 'none';
+          if (a.moved) { var vs = fx(a.yNow); setTag(vt, ay - 5 - (vs.length * 7 + 9) / 2, Y, vs); }
+          grip.style.display = t >= d.at && t >= a.at && !blocked() ? '' : 'none';
+          grip.setAttribute('transform', 'translate(' + (x1 - 9) + ' ' + Y + ')');
+          rings.style.display = a.moved ? '' : 'none';
+          if (!a.moved || a.lastY === a.yNow) return;
+          a.lastY = a.yNow;
+          a.xs = roots(d.f, a.yNow, d.from, d.to);
+          rings.innerHTML = '';
+          var ax = G.sy(Math.max(G.g.y[0], 0));
+          a.xs.forEach(function (x) {
+            var X = G.sx(x);
+            sv('line', { x1: X, y1: Y, x2: X, y2: ax, stroke: cc, 'stroke-width': 1.2, 'stroke-dasharray': '3 4', opacity: 0.8 }, rings);
+            sv('circle', { cx: X, cy: Y, r: 5.5, fill: '#0d0d19', stroke: cc, 'stroke-width': 2.2 }, rings);
+            sv('text', { x: X, y: ax + 26, 'text-anchor': 'middle', 'font-size': 12, fill: cc, class: 'mw-tick' }, rings).textContent = fx(x);
+          });
+        };
       },
+      // Drag along a curve once it is drawn: { f, from, to, at, slope, read(x, y, slope, fx), c }.
+      probe: function (a, c) { c.probes.push(a); return null; },
       vline: function (a, c) {
         var G = c.G, X = G.sx(a.x), y0 = G.sy(Math.max(G.g.y[0], 0)), cc = col(a.c), g = sv('g', {}, G.mid);
         var l = sv('line', { x1: X, y1: y0, x2: X, y2: y0, stroke: cc, 'stroke-width': 1.5, 'stroke-dasharray': '5 5', opacity: 0.85 }, g);
@@ -230,9 +288,18 @@
       askEl.className = 'mw-ask'; askEl.innerHTML = ''; host.classList.remove('is-asking');
       graphBox.hidden = !sc.graph;
       if (!sc.graph) graphBox.innerHTML = '';
-      var c = { sc: sc, G: sc.graph ? makeGraph(sc.graph) : null, ups: [], rides: [], texs: [], caps: [], reads: [], asks: [], marks: [], sign: null };
+      var c = { sc: sc, G: sc.graph ? makeGraph(sc.graph) : null, ups: [], rides: [], texs: [], caps: [], reads: [], asks: [], marks: [], sign: null, pts: [], snaps: [], probes: [], levels: [] };
       (sc.acts || []).forEach(function (a) { var up = KINDS[a.k] && KINDS[a.k](a, c); if (up) c.ups.push(up); });
       c.asks.sort(function (x, y) { return x.at - y.at; });
+      ix.px = null; ix.show = false; ix.drag = null;
+      var live = c.G && (c.probes.length || c.levels.length);
+      graphBox.classList.toggle('is-live', !!live);
+      graphBox.classList.toggle('has-level', !!(c.G && c.levels.length));
+      if (live) { graphBox.tabIndex = 0; graphBox.setAttribute('role', 'group'); graphBox.setAttribute('aria-label', 'Graph. Drag along the curve, or use the arrow keys' + (c.levels.length ? '; up and down move the line' : '') + '.'); }
+      else { graphBox.removeAttribute('tabindex'); graphBox.removeAttribute('role'); graphBox.removeAttribute('aria-label'); }
+      if (c.G && c.probes.length) c.pv = probeVis(c.G);
+      fxBtn.hidden = !(c.G && window.MathsRender && window.MathsRender.compile);
+      if (fxBtn.hidden) showFx(false);
       return c;
     }
     function pick(list, t) { var best = null; list.forEach(function (x) { if (x.at <= t && (!best || x.at >= best.at)) best = x; }); return best; }
@@ -244,9 +311,16 @@
       // The live number: the latest of the fixed readouts and the sliding dots.
       var rides = ctx.rides.filter(function (r) { return r.read; }).map(function (r) { return { at: r.at, text: function () { return r.read(r.cur.x, r.cur.y, r.cur.m, fx); } }; });
       var rb = pick(ctx.reads.concat(rides), t), txt = rb ? rb.text() : '';
+      // What the student is pointing at comes first: the probe's values, or where the line they moved crosses.
+      var pv = drawProbe(t), lv = ctx.levels.filter(function (l) { return l.moved; })[0];
+      if (pv) txt = pv.text;
+      else if (lv && t >= lv.drag.at) txt = lv.drag.read ? lv.drag.read(lv.yNow, lv.xs, fx) : (lv.drag.name || 'y') + ' = ' + fx(lv.yNow) + (lv.xs.length ? '  at  ' + lv.xs.map(function (x) { return fx(x); }).join(' and ') : '  never');
       if (readEl.textContent !== txt) readEl.textContent = txt;
+      if (ix.say) { ix.say = false; srEl.textContent = txt; }
+      hint(t);
+      if (user.f && !fxRow.hidden) { var ps = pointsSay(t); if (ps != null && fxSay.textContent !== ps) fxSay.textContent = ps; }
       if (ctx.sign) {
-        var r = pick(ctx.rides, t), m = r ? r.cur.m : null, on = t >= ctx.sign.at && m != null ? (Math.abs(m) < 0.12 ? 1 : m > 0 ? 0 : 2) : -1;
+        var r = pick(ctx.rides, t), m = pv && pv.pr.slope ? pv.m : r ? r.cur.m : null, on = (t >= ctx.sign.at || pv) && m != null ? (Math.abs(m) < 0.12 ? 1 : m > 0 ? 0 : 2) : -1;
         Array.prototype.forEach.call(signEl.children, function (s, i) { s.classList.toggle('on', i === on); });
       }
       var mk = pick(ctx.marks, t);
@@ -254,6 +328,203 @@
       var segs = progEl.children;
       for (var i = 0; i < segs.length; i++) segs[i].firstChild.style.width = (i < cur ? 100 : i > cur ? 0 : Math.min(100, t / ctx.sc.dur * 100)) + '%';
     }
+
+    // ---------- the graph, live ----------
+    // Where f(x) = c between a and b: sign changes, and touching points (the top of a curve).
+    function roots(f, c, a, b) {
+      var n = 240, out = [], prev = null, px = a;
+      for (var i = 0; i <= n; i++) {
+        var x = a + (b - a) * i / n, v = f(x) - c;
+        if (Math.abs(v) < 1e-9) out.push(x);
+        else if (prev != null && prev * v < 0) {
+          var lo = px, hi = x;
+          for (var j = 0; j < 40; j++) { var mid = (lo + hi) / 2, vm = f(mid) - c; if ((f(lo) - c) * vm <= 0) hi = mid; else lo = mid; }
+          out.push((lo + hi) / 2);
+        }
+        prev = v; px = x;
+      }
+      for (i = 1; i < n; i++) {
+        var xa = a + (b - a) * (i - 1) / n, xb = a + (b - a) * i / n, xc = a + (b - a) * (i + 1) / n, va = Math.abs(f(xa) - c), vb = Math.abs(f(xb) - c), vc = Math.abs(f(xc) - c);
+        if (vb <= va && vb <= vc && vb < 0.004) out.push(xb);
+      }
+      out.sort(function (p, q) { return p - q; });
+      return out.filter(function (x, k) { return !k || x - out[k - 1] > 0.02; });
+    }
+    function tagVis(g) { var t = sv('g', {}, g); t.r = sv('rect', { rx: 4, height: 17, fill: COL.gold }, t); t.t = sv('text', { 'font-size': 11.5, fill: '#0b0b14', 'text-anchor': 'middle', class: 'mw-tick' }, t); return t; }
+    function setTag(tg, cx, cy, s) {
+      if (tg.t.textContent !== s) tg.t.textContent = s;
+      var w = s.length * 7 + 9;
+      tg.r.setAttribute('x', cx - w / 2); tg.r.setAttribute('y', cy - 12); tg.r.setAttribute('width', w);
+      tg.t.setAttribute('x', cx); tg.t.setAttribute('y', cy + 1);
+    }
+    function probeVis(G) {
+      var g = sv('g', { class: 'mw-probe' }, G.top), st = { stroke: COL.gold, 'stroke-width': 1.2, 'stroke-dasharray': '3 4', opacity: 0.85 };
+      return { g: g, v: sv('line', st, g), h: sv('line', st, g),
+        tan: sv('line', { stroke: COL.gold, 'stroke-width': 2.2, 'stroke-linecap': 'round', filter: G.glow }, g),
+        udot: sv('circle', { r: 5, fill: YOU, stroke: '#0b0b14', 'stroke-width': 2 }, g),
+        dot: sv('circle', { r: 6.5, fill: '#F4F4F8', stroke: COL.cyan, 'stroke-width': 2.5, filter: G.glow }, g),
+        xt: tagVis(g), yt: tagVis(g) };
+    }
+    // The probe drawn where the student has it: a dot on the curve, its values on both axes, the tangent (on a slope
+    // screen), and their own formula's value at the same time. Returns what the live number says, or null.
+    function drawProbe(t) {
+      var P = ctx.pv;
+      if (!P) return null;
+      var pr = pick(ctx.probes, t), on = !!pr && ix.show && !blocked();
+      P.g.style.display = on ? '' : 'none';
+      if (!on) return null;
+      var G = ctx.G, x = Math.max(pr.from, Math.min(pr.to, ix.px == null ? (pr.from + pr.to) / 2 : ix.px));
+      ix.px = x;
+      var y = pr.f(x), m = slope(pr.f, x), X = G.sx(x), Y = G.sy(y), ax = G.sy(Math.max(G.g.y[0], 0)), ay = G.sx(Math.max(G.g.x[0], 0));
+      P.dot.setAttribute('cx', X); P.dot.setAttribute('cy', Y); P.dot.setAttribute('stroke', col(pr.c));
+      P.v.setAttribute('x1', X); P.v.setAttribute('x2', X); P.v.setAttribute('y1', Y); P.v.setAttribute('y2', ax);
+      P.h.setAttribute('x1', X); P.h.setAttribute('x2', ay); P.h.setAttribute('y1', Y); P.h.setAttribute('y2', Y);
+      setTag(P.xt, X, ax + 15, fx(x));
+      var ys = fx(y);
+      setTag(P.yt, ay - 5 - (ys.length * 7 + 9) / 2, Y, ys);
+      P.tan.style.display = pr.slope ? '' : 'none';
+      if (pr.slope) {
+        var ux = G.kx, uy = -G.ky * m, n = Math.sqrt(ux * ux + uy * uy), r = 44;
+        P.tan.setAttribute('x1', X - ux / n * r); P.tan.setAttribute('y1', Y - uy / n * r); P.tan.setAttribute('x2', X + ux / n * r); P.tan.setAttribute('y2', Y + uy / n * r);
+      }
+      var uy2 = user.f ? user.f(x) : NaN, has = isFinite(uy2) && uy2 >= G.g.y[0] - 1e-9 && uy2 <= G.g.y[1] + 1e-9;
+      P.udot.style.display = has ? '' : 'none';
+      if (has) { P.udot.setAttribute('cx', X); P.udot.setAttribute('cy', G.sy(uy2)); }
+      var text = pr.read ? pr.read(x, y, m, fx) : 'x = ' + fx(x) + '    y = ' + fx(y) + (pr.slope ? '    slope = ' + fx(m) : '');
+      if (isFinite(uy2)) text += '    yours = ' + fx(uy2);
+      return { pr: pr, x: x, y: y, m: m, text: text };
+    }
+    // "Drag along the curve" on the graph till the student has tried it once.
+    function hint(t) {
+      var G = ctx.G;
+      if (!G) return;
+      var lv = ctx.levels.filter(function (l) { return t >= l.drag.at && t >= l.at; })[0], pr = pick(ctx.probes, t);
+      var s = ix.used || blocked() ? '' : lv ? 'drag the line up or down' : pr ? 'drag along the curve' : '';
+      if (G.hint.textContent !== s) G.hint.textContent = s;
+    }
+    function used() { ix.used = true; }
+    function svgPoint(e) {
+      var G = ctx && ctx.G, m = G && G.svg.getScreenCTM && G.svg.getScreenCTM();
+      if (!m) return null;
+      var p = G.svg.createSVGPoint();
+      p.x = e.clientX; p.y = e.clientY;
+      return p.matrixTransform(m.inverse());
+    }
+    function liveLevels() { return ctx && !blocked() ? ctx.levels.filter(function (l) { return clock >= l.drag.at && clock >= l.at; }) : []; }
+    // Near enough to grab: 12 px of screen for a mouse, 24 for a finger.
+    function levelAt(p, e) {
+      var m = ctx.G.svg.getScreenCTM(), k = m && m.a ? m.a : 1, tol = (e && e.pointerType === 'touch' ? 24 : 12) / k;
+      return liveLevels().filter(function (l) { return Math.abs(ctx.G.sy(l.yNow) - p.y) < tol && p.x > PL - 12 && p.x < W - PR + 9 + tol; })[0];
+    }
+    function probeOn() { return ctx && !blocked() && pick(ctx.probes, clock); }
+    function inPlot(p) { return p.x >= PL - 8 && p.x <= W - PR + 8 && p.y >= PT - 12 && p.y <= ctx.G.H - PB + 8; }
+    function setLevel(l, y) {
+      var d = l.drag, G = ctx.G, lo = d.min != null ? d.min : G.g.y[0], hi = d.max != null ? d.max : G.g.y[1];
+      y = Math.round(Math.max(lo, Math.min(hi, y)) * 20) / 20;
+      (d.snap || []).forEach(function (s) { if (Math.abs(y - s) < 0.08) y = s; });
+      l.yNow = y; l.moved = true;
+    }
+    // The probe sticks to the times the screen has marked (the top, the catch...), so the exact values can be read.
+    function snapTo(x, pr, tolPx) {
+      var best = x, d0 = tolPx / ctx.G.kx;
+      ctx.snaps.forEach(function (s) { if (s.at <= clock && s.x >= pr.from - 1e-9 && s.x <= pr.to + 1e-9 && Math.abs(s.x - x) < d0) { d0 = Math.abs(s.x - x); best = s.x; } });
+      return best;
+    }
+    function pointTo(p) { if (ix.drag === 'probe') ix.px = snapTo(ctx.G.dx(p.x), probeOn(), 7); else if (ix.drag) setLevel(ix.drag, ctx.G.dy(p.y)); }
+    graphBox.addEventListener('pointerdown', function (e) {
+      if (!ctx || !ctx.G || e.button > 0) return;
+      var p = svgPoint(e);
+      if (!p) return;
+      var l = levelAt(p, e);
+      if (l) { ix.drag = l; ix.show = false; }
+      else if (probeOn() && inPlot(p)) { ix.drag = 'probe'; ix.show = true; }
+      else return;
+      used();
+      e.preventDefault();
+      try { graphBox.setPointerCapture(e.pointerId); } catch (err) {}
+      pointTo(p);
+    });
+    graphBox.addEventListener('pointermove', function (e) {
+      if (!ctx || !ctx.G) return;
+      var p = svgPoint(e);
+      if (!p) return;
+      if (ix.drag) { e.preventDefault(); pointTo(p); return; }
+      if (e.pointerType !== 'mouse') return;
+      var l = levelAt(p, e), pr = probeOn(), inside = inPlot(p);
+      graphBox.style.cursor = l ? 'ns-resize' : pr && inside ? 'crosshair' : '';
+      if (l) ix.show = false;
+      else if (pr && inside) { ix.show = true; ix.px = snapTo(ctx.G.dx(p.x), pr, 7); used(); }
+    });
+    function letGo() { ix.drag = null; }
+    graphBox.addEventListener('pointerup', letGo);
+    graphBox.addEventListener('pointercancel', letGo);
+    graphBox.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !ix.drag) ix.show = false; });
+    graphBox.addEventListener('keydown', function (e) {
+      if (!ctx || !ctx.G || e.altKey || e.ctrlKey || e.metaKey) return;
+      var k = e.key, pr = probeOn(), l = liveLevels()[0];
+      if (pr && /^(ArrowLeft|ArrowRight|Home|End)$/.test(k)) {
+        var step = (pr.to - pr.from) / (e.shiftKey ? 8 : 48), x = ix.px == null ? (pr.from + pr.to) / 2 : ix.px;
+        ix.show = true;
+        var nx = k === 'Home' ? pr.from : k === 'End' ? pr.to : x + (k === 'ArrowLeft' ? -step : step);
+        // A marked time on the way is a stop.
+        if (k === 'ArrowLeft' || k === 'ArrowRight') ctx.snaps.forEach(function (s) { if (s.at <= clock && (k === 'ArrowRight' ? s.x > x + 1e-6 && s.x < nx : s.x < x - 1e-6 && s.x > nx) && Math.abs(s.x - x) < Math.abs(nx - x)) nx = s.x; });
+        ix.px = nx;
+      } else if (l && (k === 'ArrowUp' || k === 'ArrowDown')) setLevel(l, l.yNow + (k === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 0.5 : 0.05));
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      used();
+      ix.say = true;
+    });
+    graphBox.addEventListener('blur', function () { if (!ix.drag) ix.show = false; });
+
+    // ---------- Graph it: the student's own formula on the same axes ----------
+    function showFx(open) {
+      fxRow.hidden = !open;
+      fxBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fxBtn.classList.toggle('is-on', open);
+    }
+    function setUser(src) {
+      user.src = src; user.f = null;
+      var s = String(src || '').trim(), say = '';
+      if (s) {
+        try {
+          var g = window.MathsRender.compile(s.replace(/^\s*(d\s*[a-z]\s*\/\s*d\s*[a-z]|[a-z]+\s*(\(\s*[a-z]\s*\))?\s*['’]?)\s*=\s*/i, ''));
+          g({ t: 1, x: 1 });
+          user.f = function (x) { var v = g({ t: x, x: x }); return isFinite(v) ? v : NaN; };
+        } catch (e) { say = /^var/.test(e.message) ? 'Use t for the time.' : 'Can’t read that yet.'; }
+      }
+      plotUser();
+      fxSay.textContent = say || (user.f ? pointsSay(clock) || '' : '');
+    }
+    function plotUser() {
+      var G = ctx && ctx.G;
+      if (!G) return;
+      G.user.innerHTML = '';
+      if (!user.f) return;
+      var a = G.g.x[0], b = G.g.x[1], n = 320, d = '', pen = false, span = G.g.y[1] - G.g.y[0];
+      for (var i = 0; i <= n; i++) {
+        var x = a + (b - a) * i / n, y = user.f(x);
+        if (!isFinite(y) || y < G.g.y[0] - span * 3 || y > G.g.y[1] + span * 3) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + G.sx(x).toFixed(2) + ' ' + G.sy(y).toFixed(2);
+        pen = true;
+      }
+      if (d) sv('path', { d: d, fill: 'none', stroke: YOU, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: G.glow }, G.user);
+    }
+    // How many of the screen's points (those shown so far) the student's curve goes through.
+    function pointsSay(t) {
+      if (!user.f || !ctx) return null;
+      var shown = ctx.pts.filter(function (p) { return p.at <= t; });
+      if (!shown.length) return '';
+      var hit = shown.filter(function (p) { return Math.abs(user.f(p.x) - p.y) < 0.06; }).length;
+      return 'Through ' + hit + ' of the ' + shown.length + ' point' + (shown.length > 1 ? 's' : '') + (hit === shown.length ? ' ✓' : '');
+    }
+    fxIn.addEventListener('input', function () { setUser(fxIn.value); });
+    fxIn.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (e.key === 'Escape') { e.preventDefault(); showFx(false); fxBtn.focus(); }
+      if (e.key === 'Enter') { e.preventDefault(); fxIn.blur(); }
+    });
 
     // ---------- a question to try first ----------
     function told() { if (opts.onScreen) opts.onScreen(cur, screens.length, screens[cur], !!asking && asking.picked === undefined); }
@@ -293,6 +564,7 @@
       if (i < 0 || i >= screens.length) return;
       cur = i; clock = 0; asking = null;
       ctx = build(i);
+      plotUser();
       render(0);
       told();
       if (opts.speak) opts.speak([cur + ':a']);
@@ -313,6 +585,8 @@
       var o = e.target.closest('[data-mw-opt]');
       if (o && !o.disabled) { answer(+o.getAttribute('data-mw-opt')); return; }
       if (e.target.closest('[data-mw-replay]')) go(cur);
+      if (e.target.closest('[data-mw-fx]')) { showFx(fxRow.hidden); if (!fxRow.hidden) fxIn.focus({ preventScroll: true }); }
+      if (e.target.closest('[data-mw-fxclear]')) { fxIn.value = ''; setUser(''); fxIn.focus({ preventScroll: true }); }
     }
     host.addEventListener('click', onClick);
     raf = requestAnimationFrame(tick);

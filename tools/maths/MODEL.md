@@ -133,6 +133,27 @@ place of the step list. 2022 P1 Q10 (the hurling ball), parts (a)(i)-(iv) and (b
   - `ask`: try first. The screen stops at it until it's answered (or Show me, or Next). `right` and `wrong` say why.
   - `mark`: `{ m, why }`, what the part is worth at that moment of the working. It fills the marks bar with a red
     tick, so the marks land where the scheme gives them. Take `m` from the part's `marking` levels.
+  - `probe`: `{ at, f, from, to, slope, read(x, y, slope, fx), c }`. From `at` the curve is live (see below).
+  - `hline` with `drag: { f, from, to, at, min, max, snap, name, read(y, crossings, fx) }`: a level line the student
+    can pull up and down, from `drag.at`.
+- **The graphs are live** (the user: "the graphs should be graphable and interactive"). Once a screen has drawn its
+  curve, the student can work the graph themselves. While a screen is asking, none of this works, so try-first stays
+  honest.
+  - *Along the curve.* Hover, drag or tap on the graph, or focus it and use the arrow keys (Shift for big steps, Home
+    and End). A dot follows the curve, with its values in gold tags on both axes and in the live number. On a slope
+    screen (`slope: true`) the tangent shows, the slope is the live number and the up/flat/down row follows it. The dot
+    stops on the times the screen has marked with a `pt` or `drop` (the top at 1.25 s, the catch at 2.4 s), so the
+    exact values can be read.
+  - *A level line.* Pull the line (or use up/down on the focused graph). Where it crosses the curve shows as rings
+    with their times, and the live number says it ("h = 3.00 m → t = 0.44 s or t = 2.06 s", or "it never gets that
+    high"). It snaps to `snap` values (3.2 m in (a)(iii)). A finger has a wider grab zone than a mouse.
+  - *Graph it.* The button above the panel opens `y =` with a box. Any formula in t (`1.2 + 5t - 2t^2`, `h = ...`,
+    `dh/dt = -4t + 5`) is drawn in orange on the same axes, the dot shows its value too ("yours = ..."), and the line
+    under the box says how many of the screen's points it goes through ("Through 3 of the 3 points ✓"). A letter
+    other than t says "Use t for the time."
+  - The film's colours (cyan, violet, pink, gold) are its own; orange is only ever the student's curve.
+  - Give every graph screen a `probe` once its curve is drawn, and a dragged `hline` wherever the working asks "when
+    is it this high" (or any other level).
 - **Voice.** Each screen has `voice` (as it opens; on a screen that asks, it ends on the question) and `voice2` (after
   the question, after "That's it" or "Not quite"). `build_maths_narration.mjs` adds them as
   `mx-<id>-<part>-f<screen>` and `-f<screen>b`. Until a clip is made, its words are the subtitle under the panel.

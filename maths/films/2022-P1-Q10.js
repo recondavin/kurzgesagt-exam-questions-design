@@ -4,6 +4,7 @@
 // Each screen: voice (the teacher, as it opens; a screen that asks stops there) and voice2 (after you answer, with
 // "That's it" or "Not quite" first). mark: what the part is worth at that moment of the working, from the 2022 marking
 // scheme (Q10: (a)(i) and (a)(ii) 5B, (a)(iii) 10D, (a)(iv) 10C, (b) 10D), filling the marks bar under the film.
+// Every graph is live once its curve is drawn: drag along it, pull the 3.2 m line, or Graph it (your own formula).
 // Maths checked: h(0) = 1.2, h(2.4) = 1.68, h = 3.2 at t = 1/2 and 2, dh/dt = -4t + 5 = 0 at t = 1.25 (h = 4.325);
 // (b): k(t) = -(t - 2)^2 + 5 = -t^2 + 4t + 1 through (0, 1), (2, 5), (4, 1), landing at t = 2 + sqrt5 = 4.24.
 (function () {
@@ -14,6 +15,15 @@
   var GOLD = '#F6D08B';
   var gold = function (s) { return '\\textcolor{' + GOLD + '}{' + s + '}'; };
   var slopeRead = function (t, y, m, fx) { return 'slope  dh/dt = ' + fx(m) + ' m/s'; };
+  // Once a screen's curve is drawn the student can drag along it (maths-film.js probe), or pull the 3.2 m line.
+  var readH = function (t, y, m, fx) { return 't = ' + fx(t) + ' s    h = ' + fx(y) + ' m'; };
+  var readHM = function (t, y, m, fx) { return 't = ' + fx(t) + ' s    slope = ' + fx(m) + ' m/s'; };
+  var readK = function (t, y, m, fx) { return 't = ' + fx(t) + ' s    height = ' + fx(y) + ' m'; };
+  var probeH = function (at, slope) { return { k: 'probe', at: at, f: h, from: 0, to: 2.4, slope: !!slope, read: slope ? readHM : readH }; };
+  var level = function (at) {
+    return { f: h, from: 0, to: 2.4, at: at, min: 0, max: 5, snap: [3.2], name: 'h',
+      read: function (y, xs, fx) { return 'h = ' + fx(y) + ' m  →  ' + (xs.length ? xs.map(function (x) { return 't = ' + fx(x) + ' s'; }).join('  or  ') : y > 3 ? 'it never gets that high' : 'it never gets that low: hit at 1.2 m, caught at 1.68 m'); } };
+  };
   var LAND = 2 + Math.sqrt(5);
   var films = window.MathsFilms = window.MathsFilms || {};
   films['2022-P1-Q10'] = { parts: {
@@ -28,7 +38,8 @@
             read: function (t, y, m, fx) { return 't = ' + fx(t) + ' s     h = ' + fx(y) + ' m'; } },
           { k: 'cap', at: 1.4, s: 'The ball on the left only goes up and down. The curve spreads that out over time.' },
           { k: 'pt', at: 6.3, x: 2.4, y: h(2.4), c: 'cyan', label: 'caught', pos: 'r' },
-          { k: 'cap', at: 6.5, s: 'Across: time. Up: height.' }
+          { k: 'cap', at: 6.5, s: 'Across: time. Up: height.' },
+          probeH(6.3)
         ],
         voice: 'Here is the formula. t is the seconds since Keith hit the ball, and h is its height in metres. The ball on the left only goes up and down. The curve spreads that out over time, until it is caught.' },
       { title: 'The hit', q: 'How high was it at the start?', graph: A, dur: 6,
@@ -44,7 +55,8 @@
           { k: 'tex', at: 3.2, s: 'h(0)=' + gold('1.2') + '\\ \\text{m}' },
           { k: 'read', at: 3.2, s: 'h = 1.2 m' },
           { k: 'cap', at: 3.3, s: '1.2 m off the ground when it was hit.' },
-          { k: 'mark', at: 3.4, m: 5, why: '$1.2$ m' }
+          { k: 'mark', at: 3.4, m: 5, why: '$1.2$ m' },
+          probeH(3.4)
         ],
         voice: 'At the moment it is hit, what is t?',
         voice2: 'No time has passed, so t is zero. Put zero in: every term with a t is zero, and you are left with one point two metres.' }
@@ -67,7 +79,8 @@
           { k: 'tex', at: 5.4, s: '=-11.52+12+1.2=' + gold('1.68') + '\\ \\text{m}' },
           { k: 'read', at: 5.4, s: 'h = 1.68 m' },
           { k: 'cap', at: 5.6, s: 'Caught at 1.68 m.' },
-          { k: 'mark', at: 5.8, m: 5, why: '$1.68$ m' }
+          { k: 'mark', at: 5.8, m: 5, why: '$1.68$ m' },
+          probeH(5.8)
         ],
         voice: 'It was caught after two point four seconds, so put two point four in. Square first. What is two point four squared?',
         voice2: 'Five point seven six. Times minus two is minus eleven point five two. Add twelve, add one point two: one point six eight metres.' }
@@ -78,7 +91,7 @@
       { title: 'Over halfway', q: 'When was it 3.2 m high?', graph: A, dur: 8,
         acts: [
           { k: 'curve', at: 0, f: h, from: 0, to: 2.4, c: 'cyan', faint: true },
-          { k: 'hline', at: 0.4, dur: 1.1, y: 3.2, c: 'violet', label: 'h = 3.2' },
+          { k: 'hline', at: 0.4, dur: 1.1, y: 3.2, c: 'violet', label: 'h = 3.2', drag: level(6.4) },
           { k: 'tex', at: 0.4, s: 'h=3.2' },
           { k: 'cap', at: 0.4, s: 'Draw the line at 3.2 m.' },
           { k: 'ride', at: 1.7, dur: 4.2, f: h, from: 0, to: 2.4, ball: true, c: 'cyan', read: function (t, y, m, fx) { return 'h = ' + fx(y) + ' m'; } },
@@ -89,14 +102,15 @@
           { k: 'ask', at: 6.2, q: 'Over halfway its height was decreasing. Which time?', options: ['the first', 'the second'], a: 1,
             right: 'Falling is the second crossing.', wrong: 'The first time it was still rising. Falling is the second.' },
           { k: 'pt', at: 6.3, x: 2, y: 3.2, c: 'gold', ring: true },
-          { k: 'cap', at: 6.4, s: 'Two crossings, so the algebra gives two answers. Keep the second.' }
+          { k: 'cap', at: 6.4, s: 'Two crossings, so the algebra gives two answers. Keep the second.' },
+          probeH(6.4)
         ],
         voice: 'Over halfway the ball was three point two metres high. Draw that line, and watch the ball. It crosses once on the way up, and once on the way down. Its height was decreasing. Which time is that?',
         voice2: 'The second one. So the algebra will give you two answers, and you keep the second.' },
       { title: 'Find both times', q: 'Set it equal to 3.2 and solve.', graph: A, dur: 10.5,
         acts: [
           { k: 'curve', at: 0, f: h, from: 0, to: 2.4, c: 'cyan', faint: true },
-          { k: 'hline', at: 0, dur: 0, y: 3.2, c: 'violet', label: 'h = 3.2' },
+          { k: 'hline', at: 0, dur: 0, y: 3.2, c: 'violet', label: 'h = 3.2', drag: level(9.0) },
           { k: 'pt', at: 0, dur: 0, x: 0.5, y: 3.2, c: 'violet' },
           { k: 'pt', at: 0, dur: 0, x: 2, y: 3.2, c: 'violet' },
           { k: 'tex', at: 0, s: '-2t^2+5t+1.2=3.2' }, { k: 'cap', at: 0, s: 'Height equals 3.2.' },
@@ -114,7 +128,8 @@
           { k: 'drop', at: 8.1, dur: 0.8, x: 2, y: 3.2, xl: '2' },
           { k: 'pt', at: 8.9, x: 2, y: 3.2, c: 'gold', ring: true },
           { k: 'read', at: 8.9, s: 't = 2 s' },
-          { k: 'mark', at: 9.0, m: 10, why: 'solved, and $t=2$ picked' }
+          { k: 'mark', at: 9.0, m: 10, why: 'solved, and $t=2$ picked' },
+          probeH(9.0)
         ],
         voice: 'Set the height equal to three point two. Take three point two from both sides, then times by minus one so the t squared is positive. Now factorise. Which is it?',
         voice2: 'Two t minus one, times t minus two. So t is a half, or two. A half is on the way up. It was falling, so the answer is two seconds. Say why you picked it: find both and pick neither, and you lose a mark.' }
@@ -134,7 +149,8 @@
           { k: 'tex', at: 4.5, s: '\\frac{dh}{dt}=0\\ \\text{at the top}' },
           { k: 'cap', at: 4.5, s: 'At the top it stops climbing: the slope is zero.' },
           { k: 'ride', at: 5.6, dur: 3.0, f: h, from: 1.25, to: 2.4, tangent: true, c: 'cyan', read: slopeRead },
-          { k: 'cap', at: 5.8, s: 'Then it falls: the slope goes negative.' }
+          { k: 'cap', at: 5.8, s: 'Then it falls: the slope goes negative.' },
+          probeH(8.6, true)
         ],
         voice: 'The slope of this curve, d h by d t, is how fast the ball is climbing. At the very top, what is the slope?',
         voice2: 'Watch it. It climbs fast at first, then slower and slower, and at the very top, for a moment, it is not climbing at all. The slope is zero. Then it falls, and the slope goes negative.' },
@@ -153,7 +169,8 @@
           { k: 'drop', at: 5.4, dur: 0.8, x: 1.25, y: h(1.25), xl: '1.25' },
           { k: 'read', at: 6.3, s: 'highest after 1.25 s' },
           { k: 'mark', at: 6.4, m: 10, why: '$t=1.25$ s' },
-          { k: 'cap', at: 7.2, s: 'Show the differentiation: no marks without it.' }
+          { k: 'cap', at: 7.2, s: 'Show the differentiation: no marks without it.' },
+          probeH(6.4, true)
         ],
         voice: 'Differentiate. Bring the power down, and take one off the power. What does minus two t squared become?',
         voice2: 'Minus four t. Five t becomes five, and the one point two goes. At the top the slope is zero, so minus four t plus five equals zero. Four t is five, so t is one point two five seconds. And show the differentiation: the right answer without it gets nothing.' }
@@ -196,7 +213,8 @@
           { k: 'pt', at: 3.6, x: LAND, y: 0, c: 'violet' },
           { k: 'read', at: 3.6, s: 'lands just after 4 s' },
           { k: 'cap', at: 3.9, s: 'Stop at $(4,\\ 1)$ and you lose a mark.' },
-          { k: 'mark', at: 4.0, m: 10, why: 'the curve, down to the ground' }
+          { k: 'mark', at: 4.0, m: 10, why: 'the curve, down to the ground' },
+          { k: 'probe', at: 3.6, f: k, from: 0, to: LAND, c: 'violet', read: readK }
         ],
         voice: 'Join the three points with one smooth curve. Where does it stop?',
         voice2: 'Nobody caught it, so it keeps falling until it hits the ground, just after four seconds. Stop at four, one and you lose a mark.' }

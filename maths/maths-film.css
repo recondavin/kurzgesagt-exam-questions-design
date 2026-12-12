@@ -84,3 +84,31 @@ body.maths-desk .hf-guide .mw-opt .katex { font-size: 1em; }
   body.maths-desk .hf-guide .mw-graph svg { max-height: 40dvh; }
 }
 @media (prefers-reduced-motion: reduce) { body.maths-desk .hf-guide .mw-ask.on { animation: none; } body.maths-desk .hf-guide .mw-tex > div { transition: none; transform: none; } }
+
+/* The graphs are live: drag along the curve (a dot, its values on both axes, the tangent on a slope screen), pull a
+   level line, or graph your own formula. */
+body.maths-desk .hf-guide .mw-graph.is-live { touch-action: pan-y; border-radius: 10px; outline: none; }
+body.maths-desk .hf-guide .mw-graph.has-level { touch-action: none; }
+body.maths-desk .hf-guide .mw-graph.is-live svg { cursor: crosshair; }
+body.maths-desk .hf-guide .mw-graph.is-live:focus-visible { box-shadow: inset 0 0 0 2px rgba(103, 232, 249, .7); }
+body.maths-desk .hf-guide .mw-graph .mw-grip { cursor: ns-resize; }
+body.maths-desk .hf-guide .mw-graph text.mw-hint { animation: mw-breathe 2.2s ease-in-out infinite; }
+@keyframes mw-breathe { 50% { opacity: .45; } }
+body.maths-desk .hf-guide .mw-fxbtn { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border: 1px solid #3a3d57; border-radius: 99px; background: rgba(255, 255, 255, .04); color: #B9BCCF; cursor: pointer; font-size: 13px !important; }
+body.maths-desk .hf-guide .mw-fxbtn[hidden] { display: none; }
+body.maths-desk .hf-guide .mw-fxbtn svg { width: 15px; height: 15px; color: #FF9F5A; }
+body.maths-desk .hf-guide .mw-fxbtn:hover, body.maths-desk .hf-guide .mw-fxbtn:focus-visible, body.maths-desk .hf-guide .mw-fxbtn.is-on { border-color: #FF9F5A; color: #ECECF4; outline: none; }
+body.maths-desk .hf-guide .mw-fx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 4cqw 0; }
+body.maths-desk .hf-guide .mw-fx[hidden] { display: none; }
+/* Nothing on the graph moves while a question is waiting. */
+body.maths-desk .hf-guide .mw-stage.is-asking .mw-fxbtn, body.maths-desk .hf-guide .mw-stage.is-asking .mw-fx { visibility: hidden; }
+body.maths-desk .hf-guide .mw-fx__lab:not(#hf-weight) { font-style: italic !important; font-size: 16px; color: #FF9F5A; }
+body.maths-desk .hf-guide .mw-stage .mw-fx .mw-fx__in:not(#hf-weight) { flex: 1 1 140px; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid #3a3d57; border-radius: 10px; background: rgba(255, 255, 255, .05); color: #ECECF4; font-family: KaTeX_Typewriter, ui-monospace, monospace !important; font-size: 16px !important; }
+body.maths-desk .hf-guide .mw-fx__in:focus { border-color: #FF9F5A; outline: none; }
+body.maths-desk .hf-guide .mw-fx__in::placeholder { color: #6b6f88; }
+body.maths-desk .hf-guide .mw-fx__x { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #8a8ea6; cursor: pointer; font-size: 18px !important; }
+body.maths-desk .hf-guide .mw-fx__x:hover { color: #ECECF4; background: rgba(255, 255, 255, .07); }
+body.maths-desk .hf-guide .mw-fx__say { flex: 1 0 100%; min-height: 1.2em; font-size: 14px !important; color: #FF9F5A; text-align: center; }
+body.maths-desk .hf-guide .mw-fx__say:empty { display: none; }
+body.maths-desk .hf-guide .mw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { body.maths-desk .hf-guide .mw-graph text.mw-hint { animation: none; } }

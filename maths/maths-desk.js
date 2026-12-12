@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var PAGE = 'maths.html';
-  var V = 'maths-15';
+  var V = 'maths-16';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -899,7 +899,8 @@
       if (current && e.target.closest('.hf-guide [data-hf-next]') && nextInstead()) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
     document.addEventListener('keydown', function (e) {
-      if (current && e.key === 'ArrowRight' && !/INPUT|TEXTAREA/.test(e.target.tagName) && !e.altKey && !e.ctrlKey && !e.metaKey && nextInstead()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      // (The arrow keys on a film's graph move along the curve instead: maths-film.js.)
+      if (current && e.key === 'ArrowRight' && !/INPUT|TEXTAREA/.test(e.target.tagName) && !(e.target.closest && e.target.closest('.mw-graph.is-live')) && !e.altKey && !e.ctrlKey && !e.metaKey && nextInstead()) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
     document.addEventListener('click', function (e) {
       if (!current) return;
