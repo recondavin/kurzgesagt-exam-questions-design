@@ -540,7 +540,12 @@ The user: "do one for how a student can build an essay for a comparative higher 
   - `tools/maths/build_maths_narration.mjs` writes `tools/narration/maths_lines.json`, which `generate_narration.py` reads.
   - The audio still has to be made: run `tools\narration\update_voice_windows.bat` on the user's Windows machine after this is pushed.
 
-  The other questions are brought up to the same standard next. The every-Ordinary-Level-question job (`tools/maths/BRIEF-ALL.md`: sample/pilot papers, chapters 15-25 in the hub) is paused with 207 drafts outside the repo, to be redone to this standard.
+  The other questions are brought up to the same standard next.
+- Films (2026-12-12; the user sent a TikTok, "All of Calculus I in 60 seconds", and asked: "try build one question in this style and get me to understand one i probably havent seen before", "in this style that he did"): `maths-watch.html?q=2022-P1-Q10` explains the hurling ball, parts (a)(i)-(iv) and (b), in ten screens and about two minutes.
+  - The look is his: a dark portrait screen, gradient serif titles, glowing curves, a dot riding the curve with its tangent, typewriter readouts. It is original and carries no branding of his.
+  - It keeps "try first": four screens stop and ask.
+  - Player: `maths/watch/watch.js` and `watch.css`; film: `maths/watch/films/2022-P1-Q10.js`. The format is in `tools/maths/MODEL.md` (Films).
+  - Not linked from the hub or the desk yet. The every-Ordinary-Level-question job (`tools/maths/BRIEF-ALL.md`: sample/pilot papers, chapters 15-25 in the hub) is paused with 207 drafts outside the repo, to be redone to this standard.
 
 ## Desk walkthrough improvements (2026-12-09, all subjects)
 

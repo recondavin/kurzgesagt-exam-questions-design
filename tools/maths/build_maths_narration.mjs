@@ -39,7 +39,20 @@ for (const f of fs.readdirSync(QDIR).filter(f => /^ch\d+\.json$/.test(f)).sort()
     if (any) questions++;
   }
 }
+// The films (maths-watch.html, maths/watch/films/<id>.js): one line a screen, mw-<question id>-<screen>
+// (maths/watch/watch.js clipId()). A film is a script that sets window.MathsFilm, so it is run with a stand-in window.
+import vm from 'vm';
+const FDIR = path.join(ROOT, 'maths/watch/films');
+let films = 0;
+for (const f of (fs.existsSync(FDIR) ? fs.readdirSync(FDIR) : []).filter(f => /\.js$/.test(f)).sort()) {
+  const box = { window: {}, Math };
+  vm.runInNewContext(fs.readFileSync(path.join(FDIR, f), 'utf8'), box);
+  const film = box.window.MathsFilm;
+  if (!film) continue;
+  films++;
+  film.screens.forEach((sc, i) => add('mw-' + film.id.toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + i, (sc.title || '') + ': ' + (sc.q || ''), sc.voice));
+}
 if (bad.length) { console.log('Spoken lines with maths markup or symbols (write them as speech):\n  ' + bad.join('\n  ')); process.exit(1); }
 fs.writeFileSync(OUT, JSON.stringify(lines, null, 1) + '\n');
 const words = lines.reduce((n, l) => n + l.say.split(/\s+/).length, 0);
-console.log(`${questions} question${questions === 1 ? '' : 's'}, ${lines.length} narrated lines (${words} words) in tools/narration/maths_lines.json`);
+console.log(`${questions} question${questions === 1 ? '' : 's'}, ${films} film${films === 1 ? '' : 's'}, ${lines.length} narrated lines (${words} words) in tools/narration/maths_lines.json`);

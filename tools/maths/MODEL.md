@@ -96,3 +96,33 @@ Every answer box has two buttons at the top right: **T** (type) and the **pen** 
 3. The audio is made in the user's own Qwen voice on their Windows machine with
    `tools\narration\update_voice_windows.bat` (it pulls, generates, commits and pushes `assets/narration`).
 4. Until a clip exists, its words show as a subtitle; once it exists, the subtitle hides and the voice plays.
+
+## Films (maths-watch.html)
+
+The user showed a 60-second calculus explainer and asked for "one question in this style that he did". 2022 P1 Q10
+(the hurling ball) is the first: `maths-watch.html?q=2022-P1-Q10`.
+
+- **The look.** A dark portrait screen, the same on a phone and a laptop. One idea a screen:
+  - a gradient serif title and a plain question;
+  - one big picture where the motion makes the point;
+  - one line of maths, a live number in typewriter type, and a short caption.
+- **The data.** Each film is `maths/watch/films/<question id>.js`, which sets `window.MathsFilm`, and
+  `maths/watch/watch.js` plays it.
+  - A screen is `{ part, title, q, graph: {x, y, ticks, xlab, ylab}, dur, voice, layout: 'title', end, acts }`.
+  - Acts are timed in seconds from the start of the screen (`at`, `dur`). Everything is drawn from the screen's clock,
+    so pause, back and replay are exact.
+- **Act kinds.**
+  - `curve`: drawn in.
+  - `ride`: a dot sliding along a curve. Options: `tangent`, `ball` (the height on the upright axis), `trace`, and
+    `read(x, y, slope, fx)` for the live number.
+  - `pt`: a point, with an optional label and ring.
+  - `drop`: dashed lines from a point to both axes, with gold values.
+  - `hline`, `vline`.
+  - `span`: equal stretches either side of a mirror line.
+  - `tex`, `cap`, `read`: the maths, caption and fixed number. The latest one shows.
+  - `sign`: positive / zero / negative, driven by the latest ride.
+  - `ask`: try first. The screen stops until it's answered, or until a tap shows the answer.
+  - `minis`: the small pictures on the title and closing screens.
+- **Controls.** Tap to go on, tap the left side to go back, Space to pause; the arrow keys step and 1–4 answer.
+- **Voice.** `build_maths_narration.mjs` adds each screen's `voice` as `mw-<id>-<screen>`. A screen waits for its
+  clip to finish before moving on.

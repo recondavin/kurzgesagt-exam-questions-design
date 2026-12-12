@@ -323,5 +323,55 @@
   "id": "mx-2025p1q8-7-end",
   "text": "How the marks go",
   "say": "Both parts right: fifteen marks. One dot off, or a wobbly join, costs one, so check each dot is exactly three above the old one."
+ },
+ {
+  "id": "mw-2022p1q10-0",
+  "text": "The hurling ball: One formula, four ideas.",
+  "say": "Leaving Cert twenty twenty two, paper one, question ten. A hurling ball, one formula, and four ideas."
+ },
+ {
+  "id": "mw-2022p1q10-1",
+  "text": "The formula: What is it describing?",
+  "say": "Keith hits the ball. t is the seconds since, and h is the height in metres. Watch the ball on the left: it only goes up and down. The curve spreads that out over time, until it is caught at two point four seconds."
+ },
+ {
+  "id": "mw-2022p1q10-2",
+  "text": "The hit: How high was it at the start?",
+  "say": "Part a one, five marks. How high was the ball when it was hit? At the hit, no time has passed, so t is zero. Put zero in. Every term with a t disappears, and you are left with one point two metres."
+ },
+ {
+  "id": "mw-2022p1q10-3",
+  "text": "The catch: How high was it at 2.4 seconds?",
+  "say": "Part a two. It was caught after two point four seconds, so put two point four in. Square first: two point four squared is five point seven six. Minus two times that is minus eleven point five two, plus twelve, plus one point two. One point six eight metres."
+ },
+ {
+  "id": "mw-2022p1q10-4",
+  "text": "Over halfway: When was it 3.2 m high?",
+  "say": "Part a three, ten marks. Over the halfway line it was three point two metres high, and falling. Draw the line at three point two. The ball crosses it twice: once on the way up, and once on the way down. So the algebra will give two answers, and you pick the falling one."
+ },
+ {
+  "id": "mw-2022p1q10-5",
+  "text": "Over halfway: Find both times.",
+  "say": "Set the height equal to three point two. Take three point two from both sides, then multiply by minus one so the t squared is positive. Factorise: two t minus one, times t minus two. So t is a half, or two. A half is on the way up. It was falling, so the answer is two seconds."
+ },
+ {
+  "id": "mw-2022p1q10-6",
+  "text": "The top: Where does it turn?",
+  "say": "Part a four, ten marks. The slope of the curve, d h by d t, is how fast the ball is climbing. Early on it climbs fast, then slower and slower, and at the very top, for a moment, it is not climbing at all. The slope is zero. Then it falls, and the slope goes negative."
+ },
+ {
+  "id": "mw-2022p1q10-7",
+  "text": "Slope zero: Differentiate, then solve.",
+  "say": "Differentiate. Bring the power down and take one off: minus two t squared becomes minus four t. Five t becomes five, and the one point two disappears. At the top the slope is zero, so minus four t plus five equals zero. Four t is five, so t is one point two five seconds. And show the differentiation: the scheme gives no marks without it."
+ },
+ {
+  "id": "mw-2022p1q10-8",
+  "text": "A new hit: Draw it from three facts.",
+  "say": "Part b, ten marks. A different hit, and no formula, just facts. One metre high when hit: that is the point zero, one. Greatest height five metres, after two seconds: that is two, five. Now the trick. A parabola is symmetric about its top. Two seconds before the top it was at one metre, so two seconds after the top, at four seconds, it is at one metre again. Join the three points with a smooth curve, and carry it down to the ground."
+ },
+ {
+  "id": "mw-2022p1q10-9",
+  "text": "That’s the hurling ball.: ",
+  "say": "That is the hurling ball. Put t in. Two crossings, pick the one that fits. Slope zero at the top. And mirror the top. Now try it on the paper."
  }
 ]
