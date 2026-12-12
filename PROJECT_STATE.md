@@ -541,11 +541,15 @@ The user: "do one for how a student can build an essay for a comparative higher 
   - The audio still has to be made: run `tools\narration\update_voice_windows.bat` on the user's Windows machine after this is pushed.
 
   The other questions are brought up to the same standard next.
-- Films (2026-12-12; the user sent a TikTok, "All of Calculus I in 60 seconds", and asked: "try build one question in this style and get me to understand one i probably havent seen before", "in this style that he did"): `maths-watch.html?q=2022-P1-Q10` explains the hurling ball, parts (a)(i)-(iv) and (b), in ten screens and about two minutes.
-  - The look is his: a dark portrait screen, gradient serif titles, glowing curves, a dot riding the curve with its tangent, typewriter readouts. It is original and carries no branding of his.
-  - It keeps "try first": four screens stop and ask.
-  - Player: `maths/watch/watch.js` and `watch.css`; film: `maths/watch/films/2022-P1-Q10.js`. The format is in `tools/maths/MODEL.md` (Films).
-  - Not linked from the hub or the desk yet. The every-Ordinary-Level-question job (`tools/maths/BRIEF-ALL.md`: sample/pilot papers, chapters 15-25 in the hub) is paused with 207 drafts outside the repo, to be redone to this standard.
+- Films (2026-12-12; the user sent a TikTok, "All of Calculus I in 60 seconds", and asked: "try build one question in this style and get me to understand one i probably havent seen before", "in this style that he did").
+  - The first try, a standalone portrait film page (`maths-watch.html`), was rejected: "not like that you just copied his videi mean it shows an actual exam question and displays something like that". Asked where it should go, the user chose "On the desk". The standalone page is removed.
+  - Now: on the desk, 2022 P1 Q10 (the hurling ball), parts (a)(i)-(iv) and (b) show "How to do it" as animated screens in the card, beside the real paper with the part lit up. Part (c), percentages, keeps its steps.
+  - The look is his: a dark panel, gradient serif titles, glowing curves, a dot riding the curve with its tangent and a live number, one line of maths at a time. It is original and carries no branding of his.
+  - It keeps try first (each part's film stops and asks: t at the hit, 2.4 squared, which crossing, the factors, the slope at the top, the derivative of -2t squared, the third point, where the curve stops), the marks bar (filled at the scheme's steps from the 2022 marking scheme: 5B, 5B, 10D, 10C, 10D), and the teacher (two lines a screen, subtitles till the voice is made).
+  - Part (b) now has the pen: three points and the curve to the ground, marked against the real curve.
+  - Player `maths/maths-film.js` and `maths/maths-film.css`; film `maths/films/2022-P1-Q10.js`; the desk loads them for the ids in `FILMS` (maths-desk.js). The format is in `tools/maths/MODEL.md` (Films).
+  - The voice: run `tools\narration\update_voice_windows.bat` on the user's Windows machine after this is pushed (92 lines).
+  - The every-Ordinary-Level-question job (`tools/maths/BRIEF-ALL.md`: sample/pilot papers, chapters 15-25 in the hub) is paused with 207 drafts outside the repo, to be redone to this standard.
 
 ## Desk walkthrough improvements (2026-12-09, all subjects)
 

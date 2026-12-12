@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var PAGE = 'maths.html';
-  var V = 'maths-14';
+  var V = 'maths-15';
   var loaded = {}, current = null, started = false;
   var R = function () { return window.MathsRender; };
 
@@ -43,6 +43,18 @@
     css('maths/maths-desk.css');
     return ['lib/katex/katex.min.js', 'maths/maths-render.js', 'maths/maths-scenes.js', 'maths/papers.js', 'maths/q' + ch + '.js']
       .reduce(function (p, f) { return p.then(function () { return script(f); }); }, Promise.resolve());
+  }
+  // A question with a film (maths/films/<id>.js, played by maths/maths-film.js): the parts it covers show "How to do it"
+  // as animated screens instead of the step list.
+  var FILMS = ['2022-P1-Q10'];
+  function loadFilm(qid) {
+    if (FILMS.indexOf(qid) < 0) return Promise.resolve();
+    css('maths/maths-film.css');
+    return script('maths/maths-film.js').then(function () { return script('maths/films/' + qid + '.js'); });
+  }
+  function filmOf(k) {
+    var F = current && window.MathsFilmPlayer && (window.MathsFilms || {})[current.qid];
+    return (F && F.parts && F.parts[k]) || null;
   }
   function whenDeskReady() {
     return new Promise(function (done) {
@@ -114,6 +126,7 @@
     if (window.DeskRefs) window.DeskRefs.show(v && v.refs, v && v.img, host && host.parentNode, V);
   }
   function rest() {
+    stopFilm();
     if (window.DeskRefs) window.DeskRefs.hide();
     // Back on the page of the part you were on, that part marked, the Focus button carrying on there (desk-parts.js).
     if (current && window.DeskParts) { window.DeskParts.rest(current.at); return; }
@@ -493,7 +506,7 @@
   function guideSteps(ch, q) {
     var parts = q.parts || [];
     return parts.map(function (p, k) {
-      var list = stepsOf(p), n = list.length, a = p.answer || {}, first = list[0] && list[0].idea ? 1 : 0;
+      var list = stepsOf(p), n = list.length, a = p.answer || {}, first = list[0] && list[0].idea ? 1 : 0, film = filmOf(k);
       // Try first, then explain (the user's "Try first, then explain"): a step with a question (s.try) asks it before
       // it shows anything; pick an answer, or Show me (or Next), and the step's working, picture and words follow.
       var steps = '<ul class="hf-bullets hf-bullets--steps mx-steps">' + list.map(function (s, i) {
@@ -514,14 +527,14 @@
         id: 'question-maths-' + k, target: 'question-maths', focus: current.P.parts && current.P.parts[k] ? 'question-maths-p' + k : null,
         // Built again each time the part opens: a part still to fix gets its answer box as "do it yourself now".
         enter: function () {
-          part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); keepRefs(k);
+          stopFilm(); part(k); current.at = k; current.ended[k] = current.nudged[k] = false; this.visual = visual(); keepRefs(k);
           // The card is on the page just after this: its pen gets ready, and the teacher starts the part.
           setTimeout(function () { armPads(document.querySelector('.hf-guide')); refreshSubs(); }, 0);
-          if (p.voice) setTimeout(function () { if (current && current.at === k && !document.querySelector('.hf-guide .mx-stage:not(.hf-pending)')) say(clip(k, 'intro')); }, 900);
+          if (p.voice) setTimeout(function () { if (current && current.at === k && !document.querySelector('.hf-guide :is(.mx-stage, .mx-film):not(.hf-pending)')) say(clip(k, 'intro')); }, 900);
         },
         motion: '.geography-page-shell', kicker: '', title: q.topic || 'Question ' + q.q, summary: 'Part ' + p.l, label: 'Part ' + p.l, summaryStill: true, spotlight: true,
         // The clips the card's lines play as they come in: one per step (its question first, when it asks one).
-        voice: [null, null].concat(list.map(function (s, i) { return s.try ? (s.try.say ? clip(k, i + 'q') : null) : s.voice ? clip(k, i) : null; })),
+        voice: film ? [null, null] : [null, null].concat(list.map(function (s, i) { return s.try ? (s.try.say ? clip(k, i + 'q') : null) : s.voice ? clip(k, i) : null; })),
         prose: '', points: [], visual: ''
       };
       // What you have to do, in one plain line (the question itself is on the paper beside it, lit up); a part
@@ -529,7 +542,7 @@
       function visual() {
         return (p.ask ? '<div class="mx-q mx-q--ask" data-hf-still>' + R().inline(p.ask) + (p.marks ? ' <span class="mx-q__marks">' + p.marks + ' marks</span>' : '') + subHtml(clip(k, 'intro'), p.voice) + '</div>'
           : '<div class="mx-q" data-hf-still>' + R().inline(p.q) + (p.marks ? ' <b>(' + p.marks + ')</b>' : '') + subHtml(clip(k, 'intro'), p.voice) + '</div>') + tryHtml(p, k) +
-          (n ? '<div class="mx-stage" data-hf-still data-hf-gate="' + pageName(list, 0) + '" data-hf-stage="How to do it" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
+          (film ? filmHtml(film, k, p) : n ? '<div class="mx-stage" data-hf-still data-hf-gate="' + pageName(list, 0) + '" data-hf-stage="How to do it" data-mx-stage="' + k + '"><div class="mx-pace">' + list.map(function (s, i) {
             return '<span class="mx-pace__seg' + (i ? '' : ' is-now') + '" data-mx-seg="' + i + '"></span>';
           }).join('') + '</div><div class="mx-visbox"></div><p class="mx-sub mx-stage__sub" hidden></p><div class="mx-boardhost"></div>' + meterHtml(p) + '</div>' + steps : '') + end;
       }
@@ -538,6 +551,61 @@
       return step;
     });
   }
+  // ---------- "How to do it" as a film ----------
+  // The user, shown a 60-second calculus explainer: "i mean it shows an actual exam question and displays something like
+  // that". So the real paper stays lit up beside the card, and the card plays the method in that style: a dark panel, a
+  // coloured title, one picture where the motion makes the point (a dot sliding along the curve, its tangent, a live
+  // number), one line of maths at a time. It keeps try first (a screen stops and asks), the marks bar (filled as the
+  // working earns marks) and the teacher (each screen's lines, clips mx-<id>-<part>-f<screen> and -f<screen>b).
+  // Next moves the film on (its small line names the next screen, or Show me while a screen asks); after the last
+  // screen it opens the answer card as usual.
+  function filmHtml(film, k, p) {
+    return '<div class="mx-film" data-hf-still data-hf-gate="' + esc(film[0].title) + '" data-hf-stage="How to do it" data-mx-film="' + k + '">' +
+      meterHtml(p) + '<div class="mx-film__player"></div><p class="mx-sub mx-stage__sub" hidden></p></div>';
+  }
+  function startFilm(node) {
+    stopFilm();
+    var k = +node.getAttribute('data-mx-film'), screens = filmOf(k), host = node.querySelector('.mx-film__player');
+    if (!screens || !host) return;
+    var nb = document.querySelector('.hf-guide [data-hf-next]');
+    var f = current.film = { k: k, live: true, gate: nb ? nb.getAttribute('data-hf-now') || '' : '' };
+    document.body.classList.add('mx-film-on');
+    f.player = window.MathsFilmPlayer.mount(host, screens, {
+      // The teacher: a screen's line as it opens (i:a), and after its question (yes or no, then i:b). Till its clip is
+      // made (or with the voice off), the line is a subtitle under the film.
+      speak: function (list) {
+        if (current.film !== f) return;
+        var ids = [], line = null, lines = false;
+        list.forEach(function (x) {
+          var m = /^(\d+):([ab])$/.exec(x || '');
+          if (x === 'yes' || x === 'no') ids.push('mx-' + x);
+          if (!m) return;
+          lines = true;
+          var sc = screens[+m[1]], text = sc && (m[2] === 'b' ? sc.voice2 : sc.voice), id = clip(k, 'f' + m[1] + (m[2] === 'b' ? 'b' : ''));
+          if (text) { ids.push(id); line = { id: id, text: text }; }
+        });
+        say(ids);
+        if (lines) setSub(node, line ? line.id : '', line ? line.text : '');
+      },
+      onScreen: function (i, n, sc, asks) {
+        if (current.film !== f || !f.live || !HF().nextWhat) return;
+        HF().nextWhat(asks ? 'Show me' : i < n - 1 ? screens[i + 1].title : f.gate);
+      },
+      onMark: function (mk) { if (current.film === f) setMeter(node, mk); },
+      onAsk: function (box) { follow(box); }
+    });
+    var content = node.closest('.hf-guide__content');
+    if (content) content.scrollTop = Math.max(0, node.offsetTop - 8);
+  }
+  function stopFilm() {
+    var f = current && current.film;
+    if (!f) return;
+    f.live = false;
+    document.body.classList.remove('mx-film-on');
+    if (f.player) f.player.destroy();
+    current.film = null;
+  }
+
   // A page of a part's card opens (hyper-focus.js 'hf-page'): the board shows that step.
   function stageFor(node) { var v = node.closest('.hf-guide__visual'); return v && v.querySelector('.mx-stage'); }
   function showStep(stage, i, shown) {
@@ -792,7 +860,7 @@
     var r = parse();
     if (!r) { if (started) location.reload(); return; }
     started = true;
-    loadChapter(r.ch).then(whenDeskReady).then(function () { show(r.ch, r.qid); });
+    loadChapter(r.ch).then(function () { return loadFilm(r.qid); }).then(whenDeskReady).then(function () { show(r.ch, r.qid); });
   }
   function init() {
     route();
@@ -803,14 +871,17 @@
       var t = e.target;
       if (!t.hasAttribute) return;
       // A new page cuts off the teacher's last line (the part's start, or a step's explanation still going).
-      if (t.hasAttribute('data-mx-stage') || t.hasAttribute('data-mx-step') || t.hasAttribute('data-mx-end')) say([]);
+      if (t.hasAttribute('data-mx-stage') || t.hasAttribute('data-mx-step') || t.hasAttribute('data-mx-end') || t.hasAttribute('data-mx-film')) say([]);
       // Showing the method: the answer box has done its job, so the question stays in view above the working.
-      if (t.hasAttribute('data-mx-stage')) { var vis = t.closest('.hf-guide__visual'), box = vis && vis.querySelector('.mx-try'); if (box) box.classList.add('is-put-away'); showStep(t, 0); }
+      if (t.hasAttribute('data-mx-stage') || t.hasAttribute('data-mx-film')) { var vis = t.closest('.hf-guide__visual'), box = vis && vis.querySelector('.mx-try'); if (box) box.classList.add('is-put-away'); }
+      if (t.hasAttribute('data-mx-stage')) showStep(t, 0);
+      else if (t.hasAttribute('data-mx-film')) startFilm(t);
       else if (t.hasAttribute('data-mx-step')) showStep(stageFor(t), +t.getAttribute('data-mx-step'));
       else if (t.hasAttribute('data-mx-end')) {
         var st = stageFor(t), k = +t.getAttribute('data-mx-end'), p = current.q.parts[k];
         if (st) st.querySelectorAll('[data-mx-seg]').forEach(function (g) { g.classList.remove('is-now'); g.classList.add('is-done'); });
         current.ended[k] = true;
+        if (current.film) { current.film.live = false; document.body.classList.remove('mx-film-on'); }
         fixPanel(k);
         refreshSubs();
         if (p.marking && p.marking.voice) setTimeout(function () { if (current && current.at === k) say(clip(k, 'end')); }, 250);
@@ -819,6 +890,7 @@
     // Next pressed (or the right arrow) on a step still asking its question: it shows the step instead (as Show me
     // does). On a part still to fix: the fix first, once.
     var nextInstead = function () {
+      if (current.film && current.film.live && current.film.player && current.film.player.next()) return true;
       var li = asking();
       if (li) { reveal(li, null); return true; }
       return hold();

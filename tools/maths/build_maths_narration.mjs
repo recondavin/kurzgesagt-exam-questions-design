@@ -1,7 +1,8 @@
 // Lists every line the Maths desk's teacher says (maths/maths-desk.js: the part's start, each step, a step's question,
 // how the marks go) in tools/narration/maths_lines.json, which tools/narration/generate_narration.py voices with the
 // narrator's voice. The clip names are the ones the desk asks for (maths-desk.js clip()):
-//   mx-<question id, letters and digits only>-<part>-intro | -<step> | -<step>q | -end, and mx-yes / mx-no.
+//   mx-<question id, letters and digits only>-<part>-intro | -<step> | -<step>q | -end | -f<screen> | -f<screen>b,
+//   and mx-yes / mx-no.
 // A step's number counts the part's idea first, when it has one. The spoken words must be plain speech: no maths
 // markup or symbols the voice would read out wrong ($, \, ≤, −, €, ^, =).
 // Run: node tools/maths/build_maths_narration.mjs
@@ -39,18 +40,25 @@ for (const f of fs.readdirSync(QDIR).filter(f => /^ch\d+\.json$/.test(f)).sort()
     if (any) questions++;
   }
 }
-// The films (maths-watch.html, maths/watch/films/<id>.js): one line a screen, mw-<question id>-<screen>
-// (maths/watch/watch.js clipId()). A film is a script that sets window.MathsFilm, so it is run with a stand-in window.
+// The films ("How to do it" as animated screens on the desk, maths/films/<question id>.js, played by
+// maths/maths-film.js): each screen's line as it opens, mx-<id>-<part>-f<screen>, and after its question,
+// -f<screen>b (maths-desk.js startFilm). A film is a script that sets window.MathsFilms, so it is run with a stand-in
+// window.
 import vm from 'vm';
-const FDIR = path.join(ROOT, 'maths/watch/films');
+const FDIR = path.join(ROOT, 'maths/films');
 let films = 0;
 for (const f of (fs.existsSync(FDIR) ? fs.readdirSync(FDIR) : []).filter(f => /\.js$/.test(f)).sort()) {
   const box = { window: {}, Math };
   vm.runInNewContext(fs.readFileSync(path.join(FDIR, f), 'utf8'), box);
-  const film = box.window.MathsFilm;
-  if (!film) continue;
-  films++;
-  film.screens.forEach((sc, i) => add('mw-' + film.id.toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + i, (sc.title || '') + ': ' + (sc.q || ''), sc.voice));
+  for (const [qid, film] of Object.entries(box.window.MathsFilms || {})) {
+    films++;
+    for (const [k, screens] of Object.entries(film.parts || {})) {
+      screens.forEach((sc, i) => {
+        add(name(qid, k, 'f' + i), (sc.title || '') + ': ' + (sc.q || ''), sc.voice);
+        add(name(qid, k, 'f' + i + 'b'), (sc.title || '') + ', after its question', sc.voice2);
+      });
+    }
+  }
 }
 if (bad.length) { console.log('Spoken lines with maths markup or symbols (write them as speech):\n  ' + bad.join('\n  ')); process.exit(1); }
 fs.writeFileSync(OUT, JSON.stringify(lines, null, 1) + '\n');

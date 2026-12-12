@@ -70,7 +70,7 @@ body.maths-desk .hf-guide .mx-fix .mx-try { margin: 0; }
 body.maths-desk .hf-guide .mx-fix.is-nudged { animation: mx-nudge .5s ease; }
 @keyframes mx-nudge { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { body.maths-desk .hf-guide .mx-fix.is-nudged { animation: none; } }
-body.maths-desk .hf-guide .hf-guide__visual.is-redo > :is(.mx-try, .mx-stage, .mx-steps) { display: none !important; }
+body.maths-desk .hf-guide .hf-guide__visual.is-redo > :is(.mx-try, .mx-stage, .mx-steps, .mx-film) { display: none !important; }
 body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-end > :not(.mx-fix) { display: none !important; }
 body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-end { padding: 0; background: none; box-shadow: none; }
 body.maths-desk .hf-guide .hf-guide__visual.is-redo .mx-fix { margin: 0; }

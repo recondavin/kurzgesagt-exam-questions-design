@@ -1,0 +1,86 @@
+/* The "How to do it" film in a Maths desk card (maths/maths-film.js): a dark panel beside the lit-up exam paper, one
+   idea a screen. A coloured serif title, the plain question, one big picture (a glowing curve, a dot sliding along it,
+   its tangent, a live number), one line of maths at a time, a short caption, a question to try. Sizes are in cqw (the
+   panel's own width), so it is the same picture in the laptop card and on a phone.
+   The card sets Nunito 800 on everything with !important at (1,1,1); every font here is !important at (1,4,1) or more. */
+body.maths-desk .hf-guide .mx-film { margin: 4px 0 12px; }
+/* The marks bar sits on top of the film, so it is in view while the working earns the marks. */
+body.maths-desk .hf-guide .mx-film > .mx-meter { position: sticky; z-index: 3; top: -10px; margin: -6px 0 2px; padding: 6px 0 6px; background: #060606; }
+body.maths-desk .hf-guide .mx-film > .mx-meter .mx-meter__why { font-size: calc(21px * var(--hf-s, 1)); }
+body.maths-desk .hf-guide .mx-film > .mx-sub { margin: 0 0 10px; }
+body.maths-desk .hf-guide .mw-stage { position: relative; container-type: inline-size; overflow: hidden; margin: 0 0 12px; padding: 0 0 10px; border-radius: 18px; color: #ECECF4;
+  background: radial-gradient(80% 60% at 50% 40%, #16172d 0%, #0d0d19 62%, #08080f 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); user-select: none; -webkit-user-select: none; }
+body.maths-desk .hf-guide .mw-stage :is(p, div) { margin: 0; }
+body.maths-desk .hf-guide .mw-stage:not(#hf-weight), body.maths-desk .hf-guide .mw-stage *:not(.katex):not(.katex *):not(#hf-weight) { font-family: KaTeX_Main, 'Times New Roman', serif !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+
+/* Progress (one segment a screen) and play-again. */
+body.maths-desk .hf-guide .mw-top { position: absolute; z-index: 1; top: 4px; left: 4cqw; right: 6px; display: flex; align-items: center; gap: 2cqw; }
+body.maths-desk .hf-guide .mw-prog { flex: 1; display: flex; gap: 1.2cqw; }
+body.maths-desk .hf-guide .mw-prog i { flex: 1; height: 3px; border-radius: 9px; background: rgba(255, 255, 255, .13); overflow: hidden; }
+body.maths-desk .hf-guide .mw-prog i b { display: block; height: 100%; width: 0; background: rgba(255, 255, 255, .78); }
+body.maths-desk .hf-guide .mw-replay { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #8a8ea6; cursor: pointer; }
+body.maths-desk .hf-guide .mw-replay:hover, body.maths-desk .hf-guide .mw-replay:focus-visible { color: #ECECF4; background: rgba(255, 255, 255, .07); outline: none; }
+body.maths-desk .hf-guide .mw-replay svg { width: 19px; height: 19px; }
+
+body.maths-desk .hf-guide .mw-head { padding: 26px 5cqw 0; text-align: center; }
+body.maths-desk .hf-guide .mw-title:not(#hf-weight) { display: inline-block; font-size: clamp(19px, 5.4cqw, 26px) !important; font-weight: 700 !important; line-height: 1.15; color: #8fd8ff;
+  background: linear-gradient(90deg, #67E8F9, #A78BFA 55%, #F472B6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+body.maths-desk .hf-guide .mw-q:not(#hf-weight) { margin-top: 0.8cqw; font-size: clamp(14px, 3.7cqw, 18px) !important; line-height: 1.3; color: #ECECF4; }
+body.maths-desk .hf-guide .mw-q .katex { font-size: 1.05em; }
+
+body.maths-desk .hf-guide .mw-graph { margin: 1.4cqw 1.6cqw 0; }
+body.maths-desk .hf-guide .mw-graph[hidden] { display: none; }
+/* On a short screen the picture gets smaller, so the maths and the caption under it stay in view with it. */
+body.maths-desk .hf-guide .mw-graph svg { display: block; width: 100%; height: auto; max-height: max(140px, 100dvh - 700px); margin: 0 auto; overflow: visible; }
+body.maths-desk .hf-guide .mw-graph text:not(#hf-weight) { font-family: KaTeX_Typewriter, ui-monospace, monospace !important; font-weight: 400 !important; }
+body.maths-desk .hf-guide .mw-graph text.mw-lab:not(#hf-weight) { font-family: KaTeX_Main, 'Times New Roman', serif !important; font-style: italic !important; }
+
+/* The lower block: the maths, the live number, positive/zero/negative, the caption, a question to try. Fixed heights,
+   so nothing jumps when a line arrives. */
+body.maths-desk .hf-guide .mw-low { padding: 1cqw 4cqw 0; }
+body.maths-desk .hf-guide .mw-tex { position: relative; height: max(40px, 8.5cqw); }
+body.maths-desk .hf-guide .mw-tex > div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(1.4cqw); transition: opacity .35s ease, transform .35s ease; white-space: nowrap; }
+body.maths-desk .hf-guide .mw-tex > div.on { opacity: 1; transform: none; }
+body.maths-desk .hf-guide .mw-tex .katex-display { margin: 0; }
+body.maths-desk .hf-guide .mw-tex .katex { font-size: clamp(16px, 4.5cqw, 23px); color: #F3F3FA; }
+body.maths-desk .hf-guide .mw-read:not(#hf-weight) { height: max(22px, 5cqw); text-align: center; font-family: KaTeX_Typewriter, ui-monospace, monospace !important; font-size: clamp(12.5px, 3cqw, 15px) !important; line-height: max(22px, 5cqw); color: #F6D08B; white-space: pre; }
+body.maths-desk .hf-guide .mw-sign { display: flex; justify-content: center; gap: 9cqw; height: max(30px, 6.4cqw); font-size: clamp(14px, 3.5cqw, 17px); }
+body.maths-desk .hf-guide .mw-sign[hidden] { display: none; }
+body.maths-desk .hf-guide .mw-sign span { position: relative; opacity: .42; transition: opacity .2s; }
+body.maths-desk .hf-guide .mw-sign span.on { opacity: 1; }
+body.maths-desk .hf-guide .mw-sign span::after { content: ''; position: absolute; left: 50%; top: 1.55em; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #F6D08B; opacity: 0; transition: opacity .2s; }
+body.maths-desk .hf-guide .mw-sign span.on::after { opacity: 1; }
+body.maths-desk .hf-guide .mw-cap { position: relative; min-height: 2.8em; font-size: clamp(14px, 3.5cqw, 17px); line-height: 1.4; }
+body.maths-desk .hf-guide .mw-cap > div { position: absolute; inset: 0 0 auto; text-align: center; color: #B9BCCF; opacity: 0; transition: opacity .35s ease; }
+body.maths-desk .hf-guide .mw-cap > div.on { position: relative; opacity: 1; }
+body.maths-desk .hf-guide .mw-cap .katex { font-size: 1em; color: #ECECF4; }
+
+body.maths-desk .hf-guide .mw-ask { display: none; margin-top: 2.4cqw; text-align: center; }
+body.maths-desk .hf-guide .mw-ask.on { display: block; animation: mw-up .3s ease both; }
+/* While a screen asks, its question takes the caption's place; once answered, only what it says stays. */
+body.maths-desk .hf-guide .mw-stage.is-asking :is(.mw-read, .mw-cap) { display: none; }
+body.maths-desk .hf-guide .mw-ask.is-done { margin-top: 0; }
+body.maths-desk .hf-guide .mw-ask.is-done .mw-ask__opts { display: none; }
+body.maths-desk .hf-guide .mw-ask.is-done .mw-ask__q:not(#hf-weight) { margin: 0; font-size: clamp(13.5px, 3.3cqw, 16px) !important; color: #B9BCCF; }
+body.maths-desk .hf-guide .mw-ask__q:not(#hf-weight) { margin: 0 0 2cqw; font-size: clamp(14.5px, 3.7cqw, 18px) !important; line-height: 1.35; color: #ECECF4; }
+body.maths-desk .hf-guide .mw-ask__q b:not(#hf-weight) { font-weight: 700 !important; color: #67E8F9; }
+body.maths-desk .hf-guide .mw-ask__q b.is-no:not(#hf-weight) { color: #F472B6; }
+body.maths-desk .hf-guide .mw-ask__opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4cqw 3cqw; transition: opacity .4s; }
+body.maths-desk .hf-guide .mw-opt:not(#hf-weight) { min-width: 16cqw; min-height: 40px; padding: 5px 4.4cqw; border: 1px solid #3a3d57; border-radius: 99px; background: rgba(255, 255, 255, .04); font-size: clamp(15px, 3.8cqw, 18px) !important; line-height: 1.2; color: #ECECF4; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+body.maths-desk .hf-guide .mw-opt:hover:not(:disabled), body.maths-desk .hf-guide .mw-opt:focus-visible { border-color: #8a8ea6; outline: none; }
+body.maths-desk .hf-guide .mw-opt:disabled { cursor: default; }
+body.maths-desk .hf-guide .mw-opt--skip { border-style: dashed; color: #8a8ea6; }
+body.maths-desk .hf-guide .mw-opt.is-right { border-color: #67E8F9; color: #67E8F9; background: rgba(103, 232, 249, .09); }
+body.maths-desk .hf-guide .mw-opt.is-wrong { border-color: #F472B6; color: #F472B6; }
+body.maths-desk .hf-guide .mw-opt.is-off { opacity: .35; }
+body.maths-desk .hf-guide .mw-opt.is-right::before { content: '✓ '; }
+body.maths-desk .hf-guide .mw-opt.is-wrong::before { content: '✗ '; }
+body.maths-desk .hf-guide .mw-opt .katex { font-size: 1em; }
+@keyframes mw-up { from { opacity: 0; transform: translateY(8px); } }
+/* On a phone the card is a sheet under the paper, too short for the picture: while the film plays it takes the whole
+   screen (the paper comes back with the answer card). */
+@media (max-width: 819px) {
+  body.maths-desk.mx-film-on .hf-guide { max-height: calc(100dvh - 24px) !important; }
+  body.maths-desk .hf-guide .mw-graph svg { max-height: 40dvh; }
+}
+@media (prefers-reduced-motion: reduce) { body.maths-desk .hf-guide .mw-ask.on { animation: none; } body.maths-desk .hf-guide .mw-tex > div { transition: none; transform: none; } }

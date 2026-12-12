@@ -13304,7 +13304,23 @@
             }
           ],
           "tip": null,
-          "ask": "Find the height of the ball when Keith hit it (t = 0)."
+          "ask": "Find the height of the ball when Keith hit it (t = 0).",
+          "voice": "Part a one, five marks. How high was the ball when Keith hit it? Have a go first.",
+          "marking": {
+            "scale": "5B",
+            "of": 5,
+            "levels": [
+              {
+                "m": 2,
+                "for": "Work of merit: $t=0$ put in"
+              },
+              {
+                "m": 5,
+                "for": "$h(0)=1.2$ m. The answer on its own gets all 5"
+              }
+            ],
+            "voice": "Five marks. Putting zero in gets two. One point two gets all five, even with no work shown."
+          }
         },
         {
           "l": "(a)(ii)",
@@ -13404,7 +13420,23 @@
             }
           ],
           "tip": null,
-          "ask": "Find the height of the ball when it was caught after 2.4 seconds."
+          "ask": "Find the height of the ball when it was caught after 2.4 seconds.",
+          "voice": "Part a two, five marks. The ball was caught after two point four seconds. How high was it then? Have a go.",
+          "marking": {
+            "scale": "5B",
+            "of": 5,
+            "levels": [
+              {
+                "m": 2,
+                "for": "Work of merit: $2.4$ put in for $t$"
+              },
+              {
+                "m": 5,
+                "for": "$h(2.4)=1.68$ m"
+              }
+            ],
+            "voice": "Putting two point four in is worth two marks, even if the sum goes wrong after it. Square first, and it is all five."
+          }
         },
         {
           "l": "(a)(iii)",
@@ -13590,7 +13622,32 @@
             }
           ],
           "tip": "Two answers? Use the extra information (here 'decreasing') to choose one, and say why.",
-          "ask": "Find when the ball, on its way down, was 3.2 m high over halfway."
+          "ask": "Find when the ball, on its way down, was 3.2 m high over halfway.",
+          "voice": "Part a three, ten marks. Over halfway the ball was three point two metres high, and falling. How many seconds after the hit was that? Have a go first.",
+          "marking": {
+            "scale": "10D",
+            "of": 10,
+            "levels": [
+              {
+                "m": 3,
+                "for": "1 step: $h=3.2$ written, or some work of merit"
+              },
+              {
+                "m": 5,
+                "for": "2 steps: everything on one side, $=0$"
+              },
+              {
+                "m": 8,
+                "for": "3 steps: factorised, or the formula used"
+              },
+              {
+                "m": 10,
+                "for": "All 4: solved, and $t=2$ picked because it was falling"
+              }
+            ],
+            "lose": "Both times found, but $t=2$ not picked out",
+            "voice": "Four steps, and each one moves you up: three, five, eight, ten. Find both times but do not pick the falling one, and you lose a mark."
+          }
         },
         {
           "l": "(a)(iv)",
@@ -13747,7 +13804,27 @@
             }
           ],
           "tip": null,
-          "ask": "Find dh/dt, then how long the ball took to reach its greatest height."
+          "ask": "Find dh/dt, then how long the ball took to reach its greatest height.",
+          "voice": "Part a four, ten marks. Differentiate, then find how long the ball took to reach its greatest height. Have a go.",
+          "marking": {
+            "scale": "10C",
+            "of": 10,
+            "levels": [
+              {
+                "m": 3,
+                "for": "Some correct differentiation, or $\\frac{dh}{dt}=0$ written"
+              },
+              {
+                "m": 7,
+                "for": "$\\frac{dh}{dt}=-4t+5$, set equal to $0$"
+              },
+              {
+                "m": 10,
+                "for": "$t=1.25$ seconds"
+              }
+            ],
+            "voice": "No differentiation, no marks, even with the right answer. Differentiate and set it to zero, and that is seven before you solve."
+          }
         },
         {
           "l": "(b)",
@@ -13915,7 +13992,74 @@
             }
           ],
           "tip": "Symmetry gives you a free third point on any quadratic.",
-          "ask": "Write three points on y = k(t), then draw it until the ball hits the ground."
+          "ask": "Write three points on y = k(t), then draw it until the ball hits the ground.",
+          "voice": "Part b, ten marks. A new hit, and no formula this time. Write down three points, then draw the curve with the pen, all the way down to the ground.",
+          "marking": {
+            "scale": "10D",
+            "of": 10,
+            "levels": [
+              {
+                "m": 3,
+                "for": "One point written or plotted"
+              },
+              {
+                "m": 5,
+                "for": "3 of the 7 items: 3 points written, the same 3 plotted, the curve"
+              },
+              {
+                "m": 8,
+                "for": "4 items and a curve that fits, or all 6 points with no curve"
+              },
+              {
+                "m": 10,
+                "for": "All 7: three points written, plotted, and the curve down to the ground"
+              }
+            ],
+            "lose": "The curve not carried down to the $t$-axis",
+            "voice": "Seven items: three points written, the same three plotted, and the curve. All six points with no curve is eight. Stop the curve short of the ground and you lose one."
+          },
+          "pad": {
+            "vis": {
+              "t": "graph",
+              "x": [
+                0,
+                5
+              ],
+              "y": [
+                0,
+                6
+              ],
+              "ticks": {
+                "x": 1,
+                "y": 1
+              },
+              "xlab": "t",
+              "ylab": "k(t)"
+            },
+            "check": {
+              "f": "-x^2+4x+1",
+              "from": 0,
+              "to": 4.236,
+              "pts": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4.2360679775,
+                  0
+                ]
+              ]
+            }
+          }
         },
         {
           "l": "(c)(i)",

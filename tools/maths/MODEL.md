@@ -97,32 +97,42 @@ Every answer box has two buttons at the top right: **T** (type) and the **pen** 
    `tools\narration\update_voice_windows.bat` (it pulls, generates, commits and pushes `assets/narration`).
 4. Until a clip exists, its words show as a subtitle; once it exists, the subtitle hides and the voice plays.
 
-## Films (maths-watch.html)
+## Films: "How to do it" as animation, on the desk
 
-The user showed a 60-second calculus explainer and asked for "one question in this style that he did". 2022 P1 Q10
-(the hurling ball) is the first: `maths-watch.html?q=2022-P1-Q10`.
+The user showed a 60-second calculus explainer and asked for "one question in this style that he did". A standalone
+portrait film was rejected ("not like that you just copied his video i mean it shows an actual exam question and
+displays something like that"). So the film plays in the desk card, beside the real paper with the part lit up, in
+place of the step list. 2022 P1 Q10 (the hurling ball), parts (a)(i)-(iv) and (b), is the first.
 
-- **The look.** A dark portrait screen, the same on a phone and a laptop. One idea a screen:
+- **The look.** A dark panel the card's width, one idea a screen:
   - a gradient serif title and a plain question;
-  - one big picture where the motion makes the point;
+  - one picture where the motion makes the point (a glowing curve, a dot sliding along it with its tangent, the ball
+    on the height axis);
   - one line of maths, a live number in typewriter type, and a short caption.
-- **The data.** Each film is `maths/watch/films/<question id>.js`, which sets `window.MathsFilm`, and
-  `maths/watch/watch.js` plays it.
-  - A screen is `{ part, title, q, graph: {x, y, ticks, xlab, ylab}, dur, voice, layout: 'title', end, acts }`.
+  It is original and carries no branding of his. On a short screen the picture shrinks, so the maths, the caption and
+  the marks bar above the panel stay in view with it.
+- **The flow.** The part opens on Have a go as usual. Next opens the film ("How to do it"). Next then moves screen
+  to screen (its small line names the next screen, or says Show me while a screen asks). After the last screen, Next
+  opens The answer card with the marks ladder.
+- **The data.** `maths/films/<question id>.js` sets `window.MathsFilms[id] = { parts: { <part index>: [screens] } }`.
+  `maths/maths-film.js` plays it (`MathsFilmPlayer.mount`); `maths/maths-film.css` styles it. The desk loads both for
+  the ids in `FILMS` (maths-desk.js). A part with no screens keeps the step list.
+  - A screen is `{ title, q, graph: {x, y, ticks, xlab, ylab}, dur, voice, voice2, acts }`.
   - Acts are timed in seconds from the start of the screen (`at`, `dur`). Everything is drawn from the screen's clock,
-    so pause, back and replay are exact.
+    so play-again is exact.
 - **Act kinds.**
-  - `curve`: drawn in.
+  - `curve`: drawn in (`faint` for a background curve).
   - `ride`: a dot sliding along a curve. Options: `tangent`, `ball` (the height on the upright axis), `trace`, and
     `read(x, y, slope, fx)` for the live number.
-  - `pt`: a point, with an optional label and ring.
-  - `drop`: dashed lines from a point to both axes, with gold values.
-  - `hline`, `vline`.
+  - `pt`: a point, with an optional label (`pos` r, l, t, b) and ring.
+  - `drop`: dashed lines from a point to both axes, with gold values (`xl`, `yl`).
+  - `hline`, `vline` (`ly`: the label's height).
   - `span`: equal stretches either side of a mirror line.
   - `tex`, `cap`, `read`: the maths, caption and fixed number. The latest one shows.
   - `sign`: positive / zero / negative, driven by the latest ride.
-  - `ask`: try first. The screen stops until it's answered, or until a tap shows the answer.
-  - `minis`: the small pictures on the title and closing screens.
-- **Controls.** Tap to go on, tap the left side to go back, Space to pause; the arrow keys step and 1–4 answer.
-- **Voice.** `build_maths_narration.mjs` adds each screen's `voice` as `mw-<id>-<screen>`. A screen waits for its
-  clip to finish before moving on.
+  - `ask`: try first. The screen stops at it until it's answered (or Show me, or Next). `right` and `wrong` say why.
+  - `mark`: `{ m, why }`, what the part is worth at that moment of the working. It fills the marks bar with a red
+    tick, so the marks land where the scheme gives them. Take `m` from the part's `marking` levels.
+- **Voice.** Each screen has `voice` (as it opens; on a screen that asks, it ends on the question) and `voice2` (after
+  the question, after "That's it" or "Not quite"). `build_maths_narration.mjs` adds them as
+  `mx-<id>-<part>-f<screen>` and `-f<screen>b`. Until a clip is made, its words are the subtitle under the panel.
