@@ -671,35 +671,37 @@
     var tx = focusX - localX * nextScale;
     var ty = focusY - localY * nextScale;
     var step = stepFor(activeId);
-    if (step && step.motion) whip(step.motion, focusX - (targetRect.left + targetRect.width / 2), focusY - (targetRect.top + targetRect.height / 2), nextScale);
+    if (step && step.motion) whip(focusX - (targetRect.left + targetRect.width / 2), focusY - (targetRect.top + targetRect.height / 2), nextScale / currentScale);
     else scene.style.transition = '';
     scene.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + nextScale + ')';
     document.body.classList.add('hf-camera-active');
     trackLayoutFor(950);
   }
 
-  // A step can ask for a whip into its target (the Biology desk: like a news explainer zooming into a line of a
-  // document): a quicker move that starts slow, rushes and lands softly, with the paper (step.motion, a selector)
-  // blurred and stretched along the way it travels, most in the middle of the move. Plain CSS blur and scale, which
-  // the graphics card draws, so phones keep up; it starts in the same frame as the camera.
-  function whip(selector, dx, dy, scale) {
-    var scene = document.querySelector('[data-hf-scene]'), paper = document.querySelector(selector);
-    if (!scene || !paper) return;
+  // A step can ask for a whip into its target (step.motion: the Biology, Maths and CS desks): a quicker camera move
+  // that starts slow, rushes and lands softly.
+  // - The paper is never blurred or stretched on the way, so the part being zoomed into stays sharp the whole time
+  //   (the user, of the blur there was: "it shouldnt blur the part ur supposed to be focusing on").
+  // - The dark round the part is off while the camera moves (body.hf-whipping, the page's CSS) and closes in once it
+  //   lands. The camera is moved by the graphics card but the spotlight by script, so while the page was busy building
+  //   the card the spotlight fell behind and showed a cut-off piece of desk floating in the dark.
+  function whip(dx, dy, zoom) {
+    var scene = document.querySelector('[data-hf-scene]');
+    if (!scene) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scene.style.transition = reduce ? '' : 'transform .62s cubic-bezier(.7,0,.16,1)';
-    var travel = Math.hypot(dx, dy);
-    if (reduce || travel < 40 || !paper.animate) return;
-    // The blur is drawn before the camera's scale, so it is given in the paper's own pixels.
-    var across = Math.abs(dx) >= Math.abs(dy), blur = Math.min(14, travel * 0.03) / Math.max(0.2, scale), stretch = 1 + Math.min(0.06, travel / 9000);
-    paper.animate([
-      { filter: 'blur(0px)', scale: '1 1' },
-      { filter: 'blur(' + blur.toFixed(1) + 'px)', scale: across ? stretch + ' 1' : '1 ' + stretch, offset: 0.5 },
-      { filter: 'blur(0px)', scale: '1 1' }
-    ], { duration: 620, easing: 'linear' });
-    // While it travels the page can be seen rushing past (the page's own CSS lifts the dark for body.hf-whipping).
+    if (reduce || (Math.hypot(dx, dy) < 40 && Math.abs(Math.log(zoom || 1)) < 0.08)) return;
     document.body.classList.add('hf-whipping');
     clearTimeout(whipTimer);
-    whipTimer = setTimeout(function () { document.body.classList.remove('hf-whipping'); }, 380);
+    whipTimer = setTimeout(landed, 760);
+  }
+  // The camera is down (its transform transition ended, or the time it takes has passed): the spotlight goes on the
+  // part, then the dark comes back round it.
+  function landed() {
+    clearTimeout(whipTimer);
+    if (!document.body.classList.contains('hf-whipping')) return;
+    layout();
+    document.body.classList.remove('hf-whipping');
   }
   var whipTimer = 0;
 
@@ -934,7 +936,7 @@
     // The spotlight follows the camera for a set time; when a camera move runs longer, put it on the target once the
     // move has ended (otherwise it stays where the target was part way through).
     document.addEventListener('transitionend', function (event) {
-      if (event.propertyName === 'transform' && event.target.matches && event.target.matches('[data-hf-scene]')) scheduleLayout();
+      if (event.propertyName === 'transform' && event.target.matches && event.target.matches('[data-hf-scene]')) { landed(); scheduleLayout(); }
     }, true);
     new MutationObserver(sync).observe(document.querySelector('x-dc') || document.body, { childList: true, subtree: true });
   }

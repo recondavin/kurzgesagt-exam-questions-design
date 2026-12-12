@@ -68,10 +68,9 @@ body .am-root .bio-paper .am-type__box { font-family: Nunito, system-ui, sans-se
 body .bio-shade { position: absolute; z-index: 46; pointer-events: none; opacity: 0; transition: opacity .45s ease; background: #FFFFFF;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 body.hf-active .bio-shade.is-on { opacity: 1; }
-/* During a whip between parts the dark round the spotlight lifts, so the blurred page is seen rushing past, and comes
-   back as the camera lands. */
+/* During a whip between parts the dark round the spotlight is off (the page's CSS, body.hf-whipping), so the page is
+   seen moving, and it closes in once the camera lands. */
 body.bio-desk .hf-eye-frame--spotlight { transition: opacity .3s ease; }
-body.bio-desk.hf-whipping .hf-eye-frame--spotlight { opacity: .45; }
 @media (prefers-reduced-motion: reduce) { body .bio-shade { transition-duration: .01s; } }
 
 /* The quick check at the end of each part's slide (bio-desk.js): four answers (or true / false), then right or not

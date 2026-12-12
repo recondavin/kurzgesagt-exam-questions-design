@@ -4,7 +4,6 @@ body.maths-desk .hf-guide .hf-guide__summary:not(#hf-weight) { margin: 0 0 calc(
   font: 600 calc(15px * var(--hf-s, 1)) Fredoka, Nunito, sans-serif !important; letter-spacing: .02em; }
 body.maths-desk .hf-guide .hf-guide__summary::before { display: none; }
 body.maths-desk .hf-eye-frame--spotlight { transition: opacity .3s ease; }
-body.maths-desk.hf-whipping .hf-eye-frame--spotlight { opacity: .45; }
 /* The desk page sets Verdana on everything; maths reads in the site's own type. */
 body.maths-desk .hf-guide :is(.mx-q, .mx-try, .mx-try__lead, .mx-try__say, .mx-try__hint, .mx-steps li, .mx-steps li span, .mx-end p, .mx-table) { font-family: Nunito, system-ui, sans-serif !important; }
 /* The guide forces one font, weight and style on everything in it; KaTeX needs its own back. */
