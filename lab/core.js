@@ -146,7 +146,8 @@
       set font(v) { opts.font = v; layout(); },
       get font() { return opts.font; }
     };
-    new ResizeObserver(() => layout()).observe(el);
+    let lastW = -1;
+    new ResizeObserver(() => { const w = el.clientWidth; if (w !== lastW) { lastW = w; layout(); } }).observe(el);
     requestAnimationFrame(layout);
     return api;
   };

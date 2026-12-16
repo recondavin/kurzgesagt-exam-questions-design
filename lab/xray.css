@@ -1,0 +1,129 @@
+/* Prototype 1: X-ray */
+.proto--xray .xr-desk { position: absolute; inset: 0; padding: 10px 10px 0; }
+.proto--xray .xr-wrap { position: relative; touch-action: none; -webkit-touch-callout: none; cursor: crosshair; }
+.proto--xray .xr-paper { z-index: 0; }
+.proto--xray .xr-reach { position: absolute; left: 0; right: 0; top: 100%; height: 96px; }
+
+/* the foot of the paper, where the professor writes his hints */
+.proto--xray .xr-foot { height: 50px; padding: 2px 14px 0; overflow: hidden; transition: height .45s var(--ease), opacity .3s; }
+.proto--xray .xr-foot.gone { height: 0; opacity: 0; }
+.proto--xray .xr-foot .pnote { font-size: 19px; line-height: 1.02; align-items: center; transition: opacity .25s, transform .25s; }
+.proto--xray .xr-foot .pnote .prof { width: 30px; }
+.proto--xray .xr-foot .pnote.out { opacity: 0; transform: translateY(-4px); }
+
+/* layers over the paper */
+.proto--xray .xr-veil, .proto--xray .xr-fx, .proto--xray .xr-tap { position: absolute; inset: 0; pointer-events: none; }
+.proto--xray .xr-veil { background: rgba(14, 27, 46, .07); opacity: 0; transition: opacity .3s; border-radius: 2px; }
+.proto--xray .xr-scanning .xr-veil { opacity: 1; }
+.proto--xray .xr-seen { opacity: .5; }
+
+/* red tap notes: the rest of the question steps back so the note reads */
+.proto--xray .xr-paper.xr-dim .qw { opacity: .26; }
+.proto--xray .xr-paper.xr-dim .qw.xr-on { opacity: 1; }
+
+/* the X-ray film, seen only through the lens */
+.proto--xray .xr-film {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; visibility: hidden; border-radius: 2px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 35%, #173357 0%, #0E1B2E 62%, #091322 100%);
+  clip-path: inset(50% 50% 50% 50%);
+}
+.proto--xray .xr-film.on { visibility: visible; }
+.proto--xray .xr-film::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(143, 211, 255, .075) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 211, 255, .075) 1px, transparent 1px);
+  background-size: 20px 20px; background-position: -1px -1px;
+}
+.proto--xray .xr-film .qp { position: absolute; left: 0; top: 0; width: 100%; background: transparent; box-shadow: none; }
+.proto--xray .xr-film .qw { filter: invert(1) sepia(.45) hue-rotate(168deg) saturate(1.5) brightness(1.04); mix-blend-mode: screen; opacity: .24; }
+.proto--xray .xr-film .qp.anim .qw { transition: left .5s var(--ease), top .5s var(--ease), width .5s var(--ease), height .5s var(--ease), background-size .5s var(--ease), background-position .5s var(--ease), opacity .25s; }
+.proto--xray .xr-film .qw.xr-hot { opacity: 1; }
+.proto--xray .xr-film .qw.off { opacity: 0; }
+.proto--xray .xr-hotglow { position: absolute; border-radius: 40px; background: radial-gradient(closest-side, rgba(255, 214, 110, .34), rgba(255, 214, 110, 0)); opacity: 0; transition: opacity .25s; }
+.proto--xray .xr-hotglow.on { opacity: 1; }
+.proto--xray .xr-fnotes { position: absolute; inset: 0; }
+.proto--xray .xr-fstatic { opacity: 1; }
+
+/* the lens rim: an instrument, lifted off the page */
+.proto--xray .xr-rim {
+  position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden; will-change: transform, width, height;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 231, 160, .9), inset 0 0 28px rgba(0, 0, 0, .55), 0 0 0 1px rgba(14, 27, 46, .45), 0 12px 30px rgba(14, 27, 46, .42), 0 0 26px rgba(255, 214, 120, .22);
+}
+.proto--xray .xr-rim.on { visibility: visible; }
+.proto--xray .xr-rim::after {
+  content: ''; position: absolute; left: 8%; right: 8%; top: 50%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 231, 160, .65), transparent);
+  animation: xrScan 1.9s ease-in-out infinite alternate;
+}
+.proto--xray .xr-rim::before {
+  content: 'X-RAY'; position: absolute; right: 26px; bottom: -8px; padding: 3px 7px 2px; border-radius: 6px;
+  background: #0E1B2E; color: #FFE39A; font: 700 9px/1 var(--ui); letter-spacing: .2em; box-shadow: 0 0 0 1px rgba(255, 231, 160, .6);
+}
+@keyframes xrScan { from { top: 12%; } to { top: 88%; } }
+
+/* notes */
+.proto--xray .xr-n { position: absolute; width: max-content; font: 600 19px/1.04 var(--hand); pointer-events: none; transition: opacity .18s; }
+.proto--xray .xr-n.out { opacity: 0; }
+.proto--xray .xr-n sup { font-size: .64em; line-height: 0; vertical-align: .5em; }
+.proto--xray .xr-n--film { padding: 3px 8px 4px; border-radius: 14px; color: #FFE39A; background: rgba(9, 19, 34, .86); box-shadow: 0 0 14px 8px rgba(9, 19, 34, .86); text-shadow: 0 0 6px rgba(255, 200, 90, .25); }
+.proto--xray .xr-n--film.xr-n--quiet { color: #A9BCD2; }
+.proto--xray .xr-n--red { padding: 3px 8px 4px; border-radius: 14px; color: var(--red); background: rgba(251, 248, 239, .93); box-shadow: 0 0 12px 8px rgba(251, 248, 239, .93); }
+.proto--xray .xr-sk { display: block; margin-top: 3px; overflow: visible; }
+.proto--xray .xr-sk-t { opacity: 0; animation: xrFade .35s ease-out forwards; }
+.proto--xray .xr-band { opacity: .45; }
+@keyframes xrFade { to { opacity: 1; } }
+
+/* glints */
+.proto--xray .xr-glint {
+  position: absolute; border-radius: 3px; mix-blend-mode: multiply;
+  background: linear-gradient(100deg, rgba(255, 228, 92, 0) 0 35%, rgba(255, 228, 92, .95) 47% 53%, rgba(255, 228, 92, 0) 65%);
+  background-size: 300% 100%; animation: xrGlint .75s ease-out forwards;
+}
+.proto--xray .xr-glint--call { background: rgba(255, 228, 92, .9); animation: xrCall 1.6s ease-in-out forwards; }
+@keyframes xrGlint { from { background-position: 100% 0; } 75% { opacity: 1; } to { background-position: 0 0; opacity: 0; } }
+@keyframes xrCall { 0% { opacity: 0; transform: scaleX(.2); transform-origin: left; } 18% { opacity: 1; transform: none; } 40% { opacity: .35; } 60% { opacity: 1; } 100% { opacity: 0; } }
+.proto--xray .xr-sweep {
+  position: absolute; left: -6px; right: -6px; top: 0; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 90, .95) 20%, rgba(255, 236, 160, 1) 50%, rgba(255, 214, 90, .95) 80%, transparent);
+  box-shadow: 0 0 12px 3px rgba(255, 214, 90, .45);
+}
+
+/* the answer sheet */
+.proto--xray .xr-sheet {
+  position: absolute; left: 6px; right: 6px; top: 0; z-index: 6; display: flex; flex-direction: column;
+  background: var(--paper); border-radius: 12px 12px 0 0; will-change: transform;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 -2px 4px rgba(60, 30, 5, .12), 0 -16px 34px -10px rgba(60, 30, 5, .5);
+}
+.proto--xray .xr-sheet.anim { transition: transform .45s var(--ease); }
+.proto--xray .xr-head { position: relative; flex: none; height: 46px; cursor: grab; touch-action: none; }
+.proto--xray .xr-grab { position: absolute; left: 50%; top: 8px; width: 44px; height: 4px; margin-left: -22px; border-radius: 2px; background: rgba(19, 35, 58, .26); }
+.proto--xray .xr-headlab { position: absolute; left: 14px; top: 17px; }
+.proto--xray .xr-head .xmark { position: absolute; right: 10px; top: 2px; padding: 6px 10px 4px; font-size: 28px; }
+.proto--xray .xr-sheet:not(.up) .xr-head::after {
+  content: ''; position: absolute; left: 50%; top: 18px; width: 9px; height: 9px; margin-left: -5px;
+  border-left: 2px solid rgba(19, 35, 58, .35); border-top: 2px solid rgba(19, 35, 58, .35); transform: rotate(45deg);
+}
+.proto--xray .xr-sbody { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 18px; -webkit-overflow-scrolling: touch; }
+.proto--xray .xr-box {
+  border: 1.5px solid #2B2B2B; padding: 2px 0;
+  background-color: #FFFEFA;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 19.5px 19.5px; background-position: -1px -1px;
+}
+.proto--xray .xr-sec { height: 34px; display: flex; align-items: center; padding-top: 6px; }
+.proto--xray .xr-cut .qw { filter: contrast(1.4) brightness(1.06); }
+.proto--xray .xr-ln { position: relative; display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 2px 2px 2px 10px; cursor: text; transition: background .2s; }
+.proto--xray .xr-ln.on { background: rgba(29, 63, 154, .07); box-shadow: inset 3px 0 0 var(--pen); }
+.proto--xray .xr-ln-lab { flex: none; display: flex; align-items: center; }
+.proto--xray .xr-ln-lab[hidden] { display: none; }
+.proto--xray .xr-ln-t { flex: 1; min-width: 0; font: 600 25px/1.06 var(--hand); color: var(--pen); overflow-wrap: anywhere; }
+.proto--xray .xr-ln-t .ph { font-size: 22px; color: rgba(29, 63, 154, .38); }
+.proto--xray .xr-ln-mk { position: relative; flex: none; width: 30px; height: 36px; }
+.proto--xray .xr-ln-n { padding: 0 34px 8px 12px; font: 600 19px/1.06 var(--hand); color: var(--red); }
+.proto--xray .xr-end { min-height: 8px; padding: 10px 2px 0; }
+.proto--xray .xr-end .pnote { font-size: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .proto--xray .xr-rim::after { animation: none; }
+}
