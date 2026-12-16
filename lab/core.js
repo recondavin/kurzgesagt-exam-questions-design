@@ -303,7 +303,7 @@
     { v: 0, note: 'x = 0 is no phones at all. Set Q′(x) = 0 and solve that.' }
   ];
   const WRONG_V = [
-    { v: 0, note: 'Q′(3.2) is the slope at the top, which is always 0. The profit is Q(3.2).' },
+    { v: 0, qp: true, note: 'Q′(3.2) is the slope at the top, which is always 0. The profit is Q(3.2).' },
     { v: 50.26, note: 'Square 3.2 first, then multiply by −1.5.' },
     { v: 42.58, note: '−1.5 × 10.24 is negative.' },
     { v: 11.9, tol: 0.06, note: 'Close. Don’t round on the way: keep every digit until the end.' },
@@ -356,7 +356,7 @@
         if (same(v, 11.86, 4e-4)) return { ok: true, step: 'value', kind: 'value', value: v, note: '' };
         const wx = WRONG_X.find((d) => same(v, d.v, 1e-3));
         if (wx) return { ok: false, step: 'solve', kind: 'xbad', value: v, note: wx.note };
-        const wv = WRONG_V.find((d) => Math.abs(v - d.v) <= (d.tol || 0.01));
+        const wv = WRONG_V.find((d) => !d.qp && Math.abs(v - d.v) <= (d.tol || 0.01));
         if (wv) return { ok: false, step: 'value', kind: 'vbad', value: v, note: wv.note };
         return { ok: false, step: null, kind: 'num', value: v, note: 'Where does ' + fmtN(v) + ' come from? Write the line it comes from.' };
       }
@@ -369,7 +369,7 @@
         if (callQp && allSame) return { ok: false, step: 'value', kind: 'slope', value: last, note: WRONG_V[0].note };
         if (!allSame) {
           // the student's arithmetic slipped between two sides
-          const wv = WRONG_V.find((d) => Math.abs(last - d.v) <= (d.tol || 0.01));
+          const wv = WRONG_V.find((d) => !d.qp && Math.abs(last - d.v) <= (d.tol || 0.01));
           return { ok: false, step: 'value', kind: 'arith', value: last, note: wv ? wv.note : 'The two sides aren’t equal. Check the arithmetic: square first, then multiply.' };
         }
         if (Math.abs(last - 11.86) <= 0.006) {
@@ -379,7 +379,7 @@
           return { ok: true, step: 'value', kind: 'value', value: last, note: '' };
         }
         if (Math.abs(last - 3.2) <= 1e-4) return { ok: true, step: 'solve', kind: 'xcalc', value: last, note: '' };
-        const wv = WRONG_V.find((d) => Math.abs(last - d.v) <= (d.tol || 0.01));
+        const wv = WRONG_V.find((d) => !d.qp && Math.abs(last - d.v) <= (d.tol || 0.01));
         return { ok: false, step: 'value', kind: 'vbad', value: last, note: wv ? wv.note : 'Put the x you found into Q(x), the profit.' };
       }
       // An equation in x: find what x it gives
@@ -737,7 +737,7 @@
     document.getElementById('reset').addEventListener('click', () => { menu.hidden = true; L.reset(); });
     document.addEventListener('keydown', (e) => {
       if (L.keypad.isOpen || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (/^[1-6]$/.test(e.key) && !/input|textarea/i.test(document.activeElement.tagName)) { const p = protos[+e.key - 1]; if (p) L.show(p.id); }
+      if (/^[1-6]$/.test(e.key) && document.getElementById('sel').contains(document.activeElement)) { const p = protos[+e.key - 1]; if (p) L.show(p.id); }
     });
     window.addEventListener('hashchange', () => L.show(location.hash.slice(1)));
     L.show(location.hash.slice(1) || protos[0].id);
