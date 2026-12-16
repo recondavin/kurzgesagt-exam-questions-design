@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1B2E">
+<title>Question lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab/lab.css?v=1">
+<link rel="stylesheet" href="lab/xray.css?v=1">
+<link rel="stylesheet" href="lab/disassembly.css?v=1">
+<link rel="stylesheet" href="lab/blueprint.css?v=1">
+<link rel="stylesheet" href="lab/ghost.css?v=1">
+<link rel="stylesheet" href="lab/branches.css?v=1">
+<link rel="stylesheet" href="lab/reverse.css?v=1">
+</head>
+<body>
+<!-- Six prototypes of the exam-question screen, all on 2025 Paper 1 Q8 (b). The existing desk is untouched:
+     the menu links to it. -->
+<div id="lab">
+  <header id="sel">
+    <div id="tabs" role="tablist" aria-label="Prototypes"></div>
+    <button id="more" type="button" aria-label="About this prototype" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+    </button>
+    <div id="menu" hidden>
+      <p class="menu-k">2025 Paper 1 · Q8 (b) · 15 marks</p>
+      <h2 id="about-h"></h2>
+      <p id="about-t"></p>
+      <button id="reset" type="button">Start this one again</button>
+      <a href="Geography Questions.dc.html#maths/10/2025-P1-Q8">Open the current desk</a>
+    </div>
+  </header>
+  <main id="stage"></main>
+  <div id="kp"></div>
+</div>
+<script src="lab/core.js?v=1"></script>
+<script src="lab/xray.js?v=1"></script>
+<script src="lab/disassembly.js?v=1"></script>
+<script src="lab/blueprint.js?v=1"></script>
+<script src="lab/ghost.js?v=1"></script>
+<script src="lab/branches.js?v=1"></script>
+<script src="lab/reverse.js?v=1"></script>
+<script>Lab.boot();</script>
+</body>
+</html>

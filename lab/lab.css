@@ -1,0 +1,109 @@
+/* Question lab: shared look. Desk wood, cream paper, navy ink, the examiner's red pen, the student's blue pen. */
+:root {
+  --paper: #FBF8EF; --paper2: #F2ECDC; --rule: #DCD3BD; --grid: #E8E1CF;
+  --ink: #13233A; --ink2: #515D6E; --ink3: #8A93A0;
+  --red: #BF1A2C; --hl: #FFE45C; --pen: #1D3F9A; --mint: #23805A; --night: #0E1B2E;
+  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --ui: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --kph: 196px; --selh: 48px;
+  --ease: cubic-bezier(.3, .7, .2, 1);
+}
+@media (max-height: 660px) { :root { --kph: 172px; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  background: #A9653A url(../assets/cartoon-desk.svg) center / cover no-repeat;
+  color: var(--ink); font-family: var(--ui); -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+}
+button { font: inherit; color: inherit; }
+#lab { position: fixed; inset: 0; display: flex; flex-direction: column; width: 100%; max-width: 520px; margin: 0 auto; }
+@media (min-width: 600px) { #lab { box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 30px 80px rgba(40,18,0,.45); } }
+
+/* ---------- selector ---------- */
+#sel { position: relative; z-index: 50; flex: none; height: calc(var(--selh) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0; display: flex; align-items: center; gap: 4px; background: rgba(14, 27, 46, .94); color: #F7F2E4; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#tabs { flex: 1; min-width: 0; display: flex; gap: 2px; align-items: center; }
+.tab { position: relative; flex: 0 1 auto; min-width: 34px; height: 36px; padding: 0 8px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 18px; background: transparent; color: #B9C3CF; cursor: pointer; transition: background .25s var(--ease), color .25s; white-space: nowrap; overflow: hidden; }
+.tab-n { font: 800 15px/1 var(--ui); }
+.tab-l { max-width: 0; opacity: 0; font: 700 14px/1 var(--ui); transition: max-width .35s var(--ease), opacity .25s; overflow: hidden; }
+.tab:hover { color: #fff; }
+.tab.on { flex: 1 1 auto; background: #F7F2E4; color: var(--ink); padding: 0 12px 0 10px; }
+.tab.on .tab-n { color: var(--red); }
+.tab.on .tab-l { max-width: 160px; opacity: 1; }
+.tab:focus-visible, #more:focus-visible, .kp-k:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; }
+#more { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; color: #DCE3EA; cursor: pointer; display: grid; place-items: center; }
+#more[aria-expanded="true"] { background: rgba(255,255,255,.12); }
+#menu { position: absolute; top: calc(100% + 6px); right: 8px; width: min(320px, calc(100vw - 16px)); padding: 16px 18px 14px; background: var(--paper); color: var(--ink); border-radius: 4px; box-shadow: 0 18px 50px rgba(20, 10, 0, .45); animation: menuIn .22s var(--ease); }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } }
+#menu .menu-k { margin: 0; font: 600 12px/1.2 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+#menu h2 { margin: 6px 0 4px; font: 800 20px/1.15 var(--ui); }
+#menu p#about-t { margin: 0 0 12px; font: 400 15px/1.45 var(--ui); color: var(--ink2); }
+#menu a, #menu button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--ink); font: 600 15px var(--ui); text-decoration: none; cursor: pointer; text-align: left; }
+#menu a::after { content: '↗'; margin-left: auto; color: var(--red); }
+
+/* ---------- stage ---------- */
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.proto { position: absolute; inset: 0; display: none; }
+.proto.on { display: block; animation: protoIn .28s var(--ease); }
+@keyframes protoIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- the paper ---------- */
+.qp { position: relative; background: var(--paper); border-radius: 2px; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55); }
+.qp-in { position: relative; }
+.qp.anim .qp-in { transition: height .5s var(--ease); }
+.qw { position: absolute; display: block; background-image: url(../assets/maths/papers/2025-p1-p21.webp); background-repeat: no-repeat; mix-blend-mode: multiply; }
+.qp.anim .qw { transition: left .5s var(--ease), top .5s var(--ease), width .5s var(--ease), height .5s var(--ease), background-size .5s var(--ease), background-position .5s var(--ease), opacity .3s; }
+.qw.off { opacity: 0; pointer-events: none; }
+.qcut { position: relative; display: inline-block; vertical-align: middle; }
+.qcut .qw { mix-blend-mode: multiply; }
+
+/* ---------- handwriting ---------- */
+.hand { font-family: var(--hand); font-weight: 600; color: var(--pen); }
+.inkw { position: relative; }
+.inkw .ch { opacity: 0; transition: opacity .14s ease-out; }
+.inkw .ch.on { opacity: 1; }
+.mn { display: inline-block; transform: scaleX(1.25); }
+.pr { margin: 0 .04em 0 .02em; }
+.op { font-family: var(--ui); font-weight: 400; font-size: .8em; }
+.nib { position: absolute; width: 26px; height: 26px; margin: -24px 0 0 -3px; pointer-events: none; z-index: 3; transition: left .07s linear, top .07s linear, opacity .3s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 23 L6 15 L19 2 L24 7 L11 20 Z' fill='%2313233A'/%3E%3Cpath d='M3 23 L6 15 L11 20 Z' fill='%23C9B48A'/%3E%3Cpath d='M3 23 L4.6 19 L7 21.4 Z' fill='%2313233A'/%3E%3C/svg%3E") no-repeat; }
+.nib.away { opacity: 0; }
+.inkl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; background: var(--pen); vertical-align: -.18em; animation: caret 1s steps(2, start) infinite; }
+@keyframes caret { to { visibility: hidden; } }
+.ph { color: var(--ink3); font-weight: 500; }
+
+/* the professor and his notes */
+.prof { display: block; height: auto; -webkit-user-drag: none; filter: drop-shadow(0 2px 2px rgba(40, 20, 0, .25)); }
+.pnote { display: flex; align-items: flex-start; gap: 6px; font: 600 21px/1.08 var(--hand); color: var(--red); }
+.pnote .prof { flex: none; width: 34px; margin-top: -2px; }
+.pnote-t { padding-top: 4px; }
+.pnote--ink { color: var(--ink); }
+.pnote--blue { color: var(--pen); }
+
+/* the examiner's mark */
+.xmark { position: relative; display: inline-flex; align-items: baseline; gap: 1px; padding: 8px 12px 6px; font: 700 30px/1 var(--hand); color: var(--red); }
+.xmark-of { font-size: 18px; opacity: .85; }
+.xmark-ring { position: absolute; inset: 0; }
+.xmark.bump { animation: bump .5s var(--ease); }
+@keyframes bump { 30% { transform: scale(1.18) rotate(-4deg); } }
+
+/* ---------- keypad ---------- */
+#kp { position: relative; z-index: 40; flex: none; height: 0; overflow: hidden; background: var(--night); transition: height .3s var(--ease); }
+#lab.kp-open #kp { height: calc(var(--kph) + env(safe-area-inset-bottom)); }
+.kp-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: calc((var(--kph) - 34px) / 4); gap: 6px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+.kp-k { white-space: nowrap; display: grid; place-items: center; border: 0; border-radius: 10px; background: #1F3150; color: #F3EEE2; font: 500 21px/1 var(--ui); cursor: pointer; touch-action: manipulation; transition: transform .08s, background .15s; }
+.kp-num { background: #2D4469; font-weight: 600; }
+.kp-fn { font: 700 21px/1 var(--hand); color: var(--hl); }
+.kp-go { background: var(--red); font: 700 16px/1 var(--ui); }
+.kp-del { background: #162540; }
+.kp-k.down { transform: scale(.92); background: #3C5A88; }
+.kp-go.down { background: #9A1222; }
+
+/* ---------- small shared bits ---------- */
+.lab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--ink); color: #F7F2E4; font: 700 15px/1 var(--ui); cursor: pointer; transition: transform .12s, background .2s; }
+.lab-btn:active { transform: scale(.96); }
+.lab-btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.lab-btn--red { background: var(--red); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
