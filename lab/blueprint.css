@@ -99,7 +99,7 @@
 .proto--blueprint .bp-strip.fall { opacity: 0; transition: transform .9s cubic-bezier(.5, 0, .9, .5), opacity .7s .15s; pointer-events: none; }
 .proto--blueprint .bp-strip.morph {
   z-index: 6; padding: 0; border-color: transparent; background: transparent; box-shadow: none; color: var(--ink2); pointer-events: none;
-  transition: transform .8s var(--ease), width .8s var(--ease), height .8s var(--ease), padding .8s var(--ease), color .4s, background .16s, border-color .16s, box-shadow .16s;
+  transition: transform .8s var(--ease), width .8s var(--ease), height .8s var(--ease), padding .8s var(--ease), color .4s, background .1s, border-color .1s, box-shadow .1s;
 }
 .proto--blueprint .bp-strip.morph .st { opacity: 0; transition: opacity .3s; }
 .proto--blueprint .bp-strip.morph .lt { opacity: 1; transition: opacity .45s .3s; }
@@ -171,6 +171,7 @@
   font: 700 24px/1 var(--hand); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
 }
 .proto--blueprint .bp-yn button:active { color: var(--red); }
+.proto--blueprint .bp-mg { position: absolute; right: calc(100% + 18px); bottom: 7px; width: 74px; font: 600 16px/1 var(--hand); color: var(--red); text-align: right; }
 .proto--blueprint .bp-end { padding: 14px 12px 4px 98px; }
 
 /* the question's words can be tapped when a line asks for the unit */

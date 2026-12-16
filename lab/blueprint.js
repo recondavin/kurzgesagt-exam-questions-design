@@ -140,6 +140,7 @@
       const pileN = STRIPS.length - arr.filter(Boolean).length;
       // choose a slot height that leaves the pile room
       let slotH = 46, gap = 8;
+      if (S.why) whyEl.style.width = (W - 38 - 16) + 'px';
       const whyH = S.why ? whyEl.offsetHeight + 8 : 0;
       const foot = pileN > 4 ? 14 : FOOT;
       const need = (sh, gp) => HEAD + 6 * sh + 5 * gp + whyH + 12 + (pileN ? Math.ceil(pileN / 2) * 36 : 0) + foot;
@@ -530,8 +531,15 @@
       if (S.free) {
         if (!j.ok) { reject(r, j.note); return; }
         const marked = ['diff', 'zero', 'solve', 'value'].includes(j.step);
+        const fresh = marked && !S.steps.has(j.step);
         commit(r, marked ? 'done' : 'mid', marked ? 'red' : 'pencil');
         if (marked) credit(j.step);
+        if (fresh) {
+          // the examiner names the step in the margin, as on a marked script
+          const mg = h('span', 'bp-mg');
+          r.el.appendChild(mg);
+          L.ink.write(mg, L.MARKS.stepName[j.step], { cps: 30, pen: false });
+        }
         if (j.step === 'solve') S.x = 3.2;
         if (j.step === 'value') S.v = 11.86;
         if (S.steps.size === 4) return finish();
