@@ -38,6 +38,9 @@
   // put a value in for x in the student's own expression: "−3x + 9.6" with 3.2 -> "−3(3.2) + 9.6"
   const subX = (expr, v) => String(expr).replace(/x/g, '(' + v + ')');
   const PH = '<span class="ph">tap to write</span>';
+  // handwriting html in which a maths token (−3x, 2×(−1.5)) never breaks across lines
+  const hw = (t) => String(t).split(/(\s+)/).map((k) => (!k || /^\s+$/.test(k)) ? k : (k.length > 1 && /[−=+×÷]/.test(k) ? '<span class="nw">' + L.fmt(k) + '</span>' : L.fmt(k))).join('');
+  let gid = 0;
 
   L.register({
     id: 'branches', n: 5, name: 'Branching Paths', short: 'Branches',
@@ -186,6 +189,7 @@
         const c = b.rows.find((r) => r.state === 'chosen');
         if (c && b.locked) pth(b, `M${EX},${c.y} C${EX - 36},${c.y + 10} ${TX},${H - 36} ${TX},${H}`, 'k-trunk', a.cont ? 420 : 0, a.cont ? 260 : 0);
         const dd = b.rows.find((r) => r.state === 'dead' && r.cons);
+        b.el.classList.toggle('has-dead', !!dd);
         if (dd) drawCons(b, dd, EX, CLF, a);
       }
       function drawCons(b, r, fromX, CL, a) {
@@ -199,7 +203,7 @@
 
       async function enterFork(node) {
         const b = forkBlock(node);
-        b.rows.forEach((r, k) => L.ink.write(r.t, r.o.label, { cps: 44, pen: false, delay: 260 + k * 130 }));
+        b.rows.forEach((r, k) => L.ink.write(r.t, hw(r.o.label), { cps: 44, pen: false, delay: 260 + k * 130, html: true }));
         rowCls(b);
         b.draw({ trunk: true, branches: true });
         requestAnimationFrame(() => b.ask.classList.add('in'));
@@ -240,7 +244,7 @@
         b.draw({ bar: true, redden: true });
         L.sound('bad'); L.buzz(14);
         if (ring) ringTag(ring);
-        const n = L.note(nb, note, { color: 'red', size: 32, cps: 40 });
+        const n = L.note(nb, hw(note), { color: 'red', size: 32, cps: 40, html: true });
         S.focus = r.cons; follow(r.cons);
         await n.done;
         if (!S.alive) return;
@@ -345,7 +349,7 @@
       function inlineNote(b, r, text) {
         clearInline(b);
         const n = h('div', 'br-inote'); r.row.after(n);
-        L.ink.write(n, text, { cps: 46, pen: false });
+        L.ink.write(n, hw(text), { cps: 46, pen: false, html: true });
         b.draw({});
         setTimeout(() => follow(n), 40);
       }
@@ -413,7 +417,7 @@
         let t = start || 0;
         const ps = list.map((txt) => {
           const d = h('div', 'br-cl'); cons.appendChild(d);
-          const p = L.ink.write(d, txt, { cps: 34, pen: false, delay: t });
+          const p = L.ink.write(d, hw(txt), { cps: 34, pen: false, delay: t, html: true });
           t += (txt.length / 34) * 1000 + 160;
           return p;
         });
@@ -427,29 +431,44 @@
         const xr = [-0.5, 7.6], yr = o.yr || [-6, 15];
         const X = (x) => 8 + (x - xr[0]) / (xr[1] - xr[0]) * (W - 16);
         const Y = (y) => Hh - 6 - (y - yr[0]) / (yr[1] - yr[0]) * (Hh - 12);
-        const P = (d, cls, dur, dl) => L.ink.path(svg, d, { color: 'currentColor', w: 1.8, dur, delay: start + dl, cls });
-        const T = (x, y, txt, dl, cls) => { const e = sv('text', { x, y, class: 'g-t ' + (cls || '') }, svg); e.textContent = txt; e.style.animationDelay = (start + dl) + 'ms'; return e; };
+        const cid = 'brg' + (++gid);
+        const defs = sv('defs', {}, svg);
+        sv('rect', { x: 0, y: 0, width: W, height: Hh }, sv('clipPath', { id: cid }, defs));
+        const P = (d, cls, dur, dl, clip) => {
+          const dashed = /g-dash|g-thin/.test(cls);
+          const e = L.ink.path(svg, d, { color: 'currentColor', w: 1.8, dur: dashed ? 0 : dur, delay: start + dl, cls: cls + (dashed ? ' g-fade' : '') });
+          if (dashed) e.style.animationDelay = (start + dl) + 'ms';
+          if (clip) e.setAttribute('clip-path', 'url(#' + cid + ')');
+          return e;
+        };
+        const T = (x, y, txt, dl, cls, anchor) => { const e = sv('text', { x, y, class: 'g-t ' + (cls || ''), 'text-anchor': anchor || 'start' }, svg); e.textContent = txt; e.style.animationDelay = (start + dl) + 'ms'; return e; };
         const D = (x, y, cls, dl, rad) => { const e = sv('circle', { cx: X(x), cy: Y(y), r: rad || 3.4, class: 'g-pop ' + cls }, svg); e.style.animationDelay = (start + dl) + 'ms'; return e; };
         P(`M${X(xr[0])},${Y(0)} L${X(xr[1])},${Y(0)}`, 'g-axis', 260, 0);
         P(`M${X(0)},${Y(yr[0])} L${X(0)},${Y(yr[1])}`, 'g-axis', 260, 60);
         T(X(xr[1]) - 8, Y(0) - 4, 'x', 200, 'g-ax');
         const pts = [];
         for (let x = 0; x <= 7.0001; x += 0.25) pts.push([X(x), Y(L.Q(x))]);
-        P(L.smooth(pts), 'g-curve', 640, 220);
+        P(L.smooth(pts), 'g-curve', 640, 220, true);
         const t = 900;
         if (o.roots) o.roots.forEach((rx, i) => { D(rx, 0, 'g-pt', t + i * 140); L.ink.ring(svg, { left: X(rx) - 4, top: Y(0) - 4, width: 8, height: 8 }, { color: 'currentColor', cls: 'g-ring', w: 1.5, delay: start + t + 120 + i * 140, dur: 360 }); });
         if (o.pts) o.pts.forEach((p, i) => D(p[0], p[1], 'g-blue', t + i * 110));
         if (o.q) T(X(o.q.x), Y(o.q.y), '?', t + 500, 'g-big');
-        if (o.vline != null) P(`M${X(o.vline)},${Y(yr[0])} L${X(o.vline)},${Y(yr[1])}`, 'g-dash', 300, t);
-        if (o.hline) { P(`M${X(0)},${Y(o.hline.y)} L${X(7.3)},${Y(o.hline.y)}`, 'g-dash', 360, t + 100); }
+        if (o.vline != null) P(`M${X(o.vline)},${Y(yr[0])} L${X(o.vline)},${Y(yr[1])}`, 'g-dash', 300, t, true);
+        if (o.hline) { P(`M${X(0)},${Y(o.hline.y)} L${X(7.3)},${Y(o.hline.y)}`, 'g-dash', 360, t + 100, true); }
         if (o.hollow) D(o.hollow[0], o.hollow[1], 'g-hollow', t + 380, 3.8);
-        if (o.pt) { D(o.pt.x, o.pt.y, 'g-pt', t + 320, 3.8); if (o.pt.label) T(Math.min(W - 60, X(o.pt.x) + 8), Math.max(14, Math.min(Hh - 4, Y(o.pt.y) + (o.pt.below ? 16 : -6))), o.pt.label, t + 420); }
+        if (o.pt) {
+          D(o.pt.x, o.pt.y, 'g-pt', t + 320, 3.8);
+          if (o.pt.label) {
+            if (o.pt.left) T(X(o.pt.x) - 9, Math.min(Hh - 4, Y(o.pt.y) + 5), o.pt.label, t + 420, '', 'end');
+            else T(Math.min(W - 60, X(o.pt.x) + 8), Math.max(14, Math.min(Hh - 4, Y(o.pt.y) + (o.pt.below ? 16 : -7))), o.pt.label, t + 420);
+          }
+        }
         if (o.tangent) {
           const x0 = o.tangent.x, y0 = L.Q(x0), m = L.Qp(x0), dx = 0.95;
-          P(`M${X(x0 - dx)},${Y(y0 - m * dx)} L${X(x0 + dx)},${Y(y0 + m * dx)}`, 'g-tan', 360, t);
+          P(`M${X(x0 - dx)},${Y(y0 - m * dx)} L${X(x0 + dx)},${Y(y0 + m * dx)}`, 'g-tan', 360, t, true);
           D(x0, y0, 'g-pt', t + 300);
-          const ly = Y(y0) + (m > 0.5 ? 18 : -10);
-          T(Math.max(4, Math.min(W - 64, X(x0) + (x0 > 4.5 ? -62 : 10))), Math.max(14, Math.min(Hh - 4, ly)), o.tangent.label, t + 380);
+          const nearTop = Y(y0) < 40;
+          T(Math.max(30, Math.min(W - 30, X(x0) + (x0 < 1 ? 26 : 0))), nearTop ? Y(y0) + 24 : 15, o.tangent.label, t + 380, '', 'middle');
         }
         if (o.label) T(o.label.x, o.label.y, o.label.text, t + 300);
         return t + 700;
@@ -495,7 +514,7 @@
           quiet: { label: 'or I’ll write it myself', solo: true, then: () => go('SOLO') }
         }),
         C: () => ({
-          ask: 'Q′(x) is the slope. Now what?',
+          ask: 'You have the slope. Now what?',
           opts: [
             { label: 'Put x = 0 into Q′(x)', note: 'That’s the slope at the very start: still going uphill. The top isn’t at the start.',
               cons(c) { const l = lines(c, ['Q′(0) = ' + subX(S.d, 0) + ' = 9.6']); const t = graph(c, { tangent: { x: 0, label: 'uphill' } }, l.t); return Promise.all([l.done, after(t)]); } },
@@ -511,7 +530,7 @@
           ]
         }),
         E: () => ({
-          ask: 'Is x = ' + S.xs + ' allowed?',
+          ask: 'Is that value allowed?',
           opts: [
             { label: 'Yes, it’s between 0 and 7', ok: true, then: () => go('F') },
             { label: 'No', ring: 'range', note: 'Look where it lands. Then read the range on the paper again.',
@@ -519,13 +538,13 @@
           ]
         }),
         F: () => ({
-          ask: 'The maximum value of Q(x) is…',
+          ask: 'The maximum value is…',
           opts: [
             { label: 'Q′(' + S.xs + ')', note: '= 0: that’s the slope at the top. A best profit of nothing?',
               cons(c) { const l = lines(c, ['Q′(' + S.xs + ') = ' + subX(S.d, S.xs) + ' = 0']); const t = graph(c, { tangent: { x: S.x, label: 'slope 0' } }, l.t); return Promise.all([l.done, after(t)]); } },
             { label: 'Q(' + S.xs + ')', ok: true, confirm: ['maxVal'], then: () => go('G') },
             { label: 'Q(7)', note: 'x = 7 is the most phones, not the most profit. That’s a loss of 9.8 million.',
-              cons(c) { const l = lines(c, ['Q(7) = −1.5(7)² + 9.6(7) − 3.5', '= −9.8']); const t = graph(c, { yr: [-12, 15], pt: { x: 7, y: -9.8, label: 'a loss', below: false } }, l.t); return Promise.all([l.done, after(t)]); } }
+              cons(c) { const l = lines(c, ['Q(7) = −1.5(7)² + 9.6(7) − 3.5', '= −9.8']); const t = graph(c, { yr: [-12, 15], pt: { x: 7, y: -9.8, label: 'a loss', left: true } }, l.t); return Promise.all([l.done, after(t)]); } }
           ]
         }),
         H: () => ({
@@ -565,7 +584,8 @@
           hilite(['valx']);
           const b = typeBlock('', judgeD, async (res, r) => {
             S.x = res.value; S.xs = num(res.value); S.steps.add('solve'); marks();
-            S.work.push({ text: 'x = ' + spaced(res.shown), el: r.row, box: 'i' });
+            const plain = /^−?[0-9.]+$/.test(res.shown);
+            S.work.push({ text: 'x = ' + spaced(res.shown) + (plain ? '' : ' = ' + S.xs), el: r.row, box: 'i' });
             b.ok = true; b.draw({ ext: true });
             await wait(620); go('E');
           });
@@ -712,14 +732,16 @@
         const clone = cv.cloneNode(true); clone.classList.add('br-clone'); clone.setAttribute('inert', '');
         clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
         th.appendChild(clone);
-        const thl = h('div', 'br-thumbl', S.dead ? 'your route, ' + S.dead + ' dead end' + (S.dead === 1 ? '' : 's') : 'your route');
+        const thl = h('div', 'br-thumbl', 'your route');
         clean.append(th, thl);
         const noteHost = h('div', 'br-endnote'); clean.appendChild(noteHost);
         sheet.appendChild(clean);
         const k = 76 / cv.offsetWidth;
         clone.style.width = cv.offsetWidth + 'px';
         clone.style.transform = `scale(${k})`;
-        th.style.height = Math.min(118, Math.max(60, cv.scrollHeight * k)) + 'px';
+        const thH = Math.min(118, Math.max(60, cv.scrollHeight * k));
+        th.style.height = thH + 'px';
+        thl.style.top = (10 + thH + 6) + 'px';
         // fly each line from where it was written on the route to its place in the answer box
         items.forEach(({ w, e }) => {
           const a = w.el.getBoundingClientRect(), z = e.getBoundingClientRect();
@@ -738,7 +760,7 @@
         if (!S.alive) return;
         const msg = S.solo ? (S.steps.size === 4 ? 'All four steps, on your own. That’s 15.' : 'Hand it up when it says everything. Steps missing cost marks.')
           : (S.dead ? S.dead + (S.dead === 1 ? ' dead end' : ' dead ends') + ' on the way. Tap your route to look back at them.' : 'Straight there. Not one dead end.');
-        L.note(noteHost, msg, { color: 'red', size: 32 });
+        L.note(noteHost, hw(msg), { color: 'red', size: 32, html: true });
         th.addEventListener('click', () => openMap(true));
       }
       const mapBack = h('button', 'lab-btn br-mapback', 'Back to the working'); mapBack.type = 'button';

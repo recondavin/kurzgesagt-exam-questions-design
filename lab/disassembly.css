@@ -4,9 +4,17 @@
 .proto--disassembly .dz-top .qp { touch-action: none; cursor: grab; }
 
 /* the bench: squared paper on the desk */
-.proto--disassembly .dz-bench {
-  position: relative; flex: 1; min-height: 0; margin: 8px; overflow: hidden; border-radius: 2px;
+.proto--disassembly .dz-benchwrap {
+  position: relative; flex: 1; min-height: 0; margin: 8px; border-radius: 2px; overflow: hidden;
   background-color: #FCFAF2;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55);
+}
+.proto--disassembly .dz-bench {
+  position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.proto--disassembly .dz-bench::-webkit-scrollbar { display: none; }
+.proto--disassembly .dz-canvas {
+  position: relative; width: 100%; min-height: 100%; transform-origin: 0 0; transition: transform .32s var(--ease);
   background-image:
     linear-gradient(rgba(29, 63, 154, .10) 1px, transparent 1px),
     linear-gradient(90deg, rgba(29, 63, 154, .10) 1px, transparent 1px),
@@ -14,9 +22,7 @@
     linear-gradient(90deg, rgba(29, 63, 154, .045) 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
   background-position: -1px -1px;
-  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55);
 }
-.proto--disassembly .dz-canvas { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; transition: transform .32s var(--ease); }
 .proto--disassembly .dz-fly { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
 
 /* cut lines on the paper */

@@ -17,7 +17,7 @@
 .proto--branches .br-strip { flex: none; position: relative; height: 32px; display: flex; align-items: center; padding: 0 8px 0 12px; border-bottom: 1.5px solid #2B2F36; }
 .proto--branches .br-fold { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 4px; border: 0; background: none; font: 600 11.5px/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); cursor: pointer; transition: opacity .3s; }
 .proto--branches .br-fold.is-off { opacity: 0; pointer-events: none; }
-.proto--branches .br-mark { position: absolute; right: 2px; bottom: -3px; padding: 6px 10px 4px; font-size: 25px; background: transparent; }
+.proto--branches .br-mark { position: absolute; right: 10px; bottom: -3px; padding: 6px 10px 4px; font-size: 25px; background: transparent; }
 .proto--branches .br-mark .xmark-of { font-size: 15px; }
 
 /* the answer space: squared paper that scrolls with the route */
@@ -122,8 +122,7 @@
 
 /* the end: the working a marker sees, and the route kept as a map */
 .proto--branches .br-clean { position: absolute; inset: 0; z-index: 5; overflow-y: auto; scrollbar-width: none; padding: 12px 12px 24px 16px; opacity: 0; pointer-events: none; transition: opacity .45s;
-  background: var(--paper) linear-gradient(rgba(120, 104, 70, .11) 1px, transparent 1px) -1px -1px / 20px 20px, var(--paper) linear-gradient(90deg, rgba(120, 104, 70, .11) 1px, transparent 1px) -1px -1px / 20px 20px; }
-.proto--branches .br-clean { background-color: var(--paper); background-image: linear-gradient(rgba(120, 104, 70, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 104, 70, .11) 1px, transparent 1px); background-size: 20px 20px; }
+  background-color: var(--paper); background-image: linear-gradient(rgba(120, 104, 70, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 104, 70, .11) 1px, transparent 1px); background-size: 20px 20px; background-position: -1px -1px; }
 .proto--branches .br-clean.on { opacity: 1; pointer-events: auto; }
 .proto--branches .br-clean::-webkit-scrollbar { display: none; }
 .proto--branches .br-cleanh { margin-right: 96px; font: 700 11.5px/1.35 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
@@ -134,9 +133,8 @@
 .proto--branches .br-thumb { position: absolute; top: 10px; right: 10px; width: 78px; padding: 0; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); overflow: hidden; cursor: zoom-in; box-shadow: 0 8px 16px -10px rgba(40, 20, 0, .55); transition: transform .15s; }
 .proto--branches .br-thumb:active { transform: scale(.96); }
 .proto--branches .br-thumb .br-clone { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
-.proto--branches .br-thumbl { position: absolute; top: 4px; right: 94px; display: none; }
-.proto--branches .br-thumbl { display: block; position: static; margin: 14px 0 0; font: 600 12px/1.3 var(--ui); color: var(--ink2); }
-.proto--branches .br-endnote { margin-top: 6px; }
+.proto--branches .br-thumbl { position: absolute; right: 10px; width: 78px; text-align: center; font: 600 11px/1.2 var(--ui); color: var(--ink2); pointer-events: none; }
+.proto--branches .br-endnote { margin-top: 12px; }
 .proto--branches .br-endnote .pnote { font-size: 20.5px; }
 .proto--branches .br-sheet.is-done .br-scroll { opacity: 0; pointer-events: none; }
 .proto--branches .br-sheet.is-map .br-scroll { opacity: 1; pointer-events: auto; }
@@ -144,3 +142,6 @@
 .proto--branches .br-sheet.is-map .br-clean { opacity: 0; pointer-events: none; }
 .proto--branches .br-mapback { position: absolute; z-index: 6; left: 50%; bottom: 12px; transform: translateX(-50%); display: none; box-shadow: 0 8px 20px -8px rgba(14, 27, 46, .6); }
 .proto--branches .br-sheet.is-map .br-mapback { display: inline-flex; }
+.proto--branches .nw { white-space: nowrap; }
+.proto--branches .br-fork.has-dead .k-pencil, .proto--branches .br-fork.has-dead .k-quiet { opacity: .4; }
+.proto--branches .g-fade { opacity: 0; animation: brIn .4s ease forwards; }

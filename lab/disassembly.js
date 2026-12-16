@@ -60,28 +60,29 @@
     about: 'Drag what you need out of the real question onto the bench. Its own words are the tools: drop “Find Q′(x)” on the formula to differentiate it, “maximum” on Q′(x), x back into the formula. Or pick up the pen and just write it.',
     mount(root) {
       const S = { steps: new Set(), comps: [], out: {}, active: null, note: null, noteT: 0, canvasH: 0, off: 0, alive: true, settled: false, hint: null, timers: [] };
-      root._dz = S;
       const later = (fn, ms) => { const t = setTimeout(() => { if (S.alive) fn(); }, ms); S.timers.push(t); return t; };
 
       const wrap = L.h('div', 'dz');
       const top = L.h('div', 'dz-top');
+      const bwrap = L.h('div', 'dz-benchwrap');
       const bench = L.h('div', 'dz-bench');
       const canvas = L.h('div', 'dz-canvas');
       const fly = L.h('div', 'dz-fly');
       bench.appendChild(canvas);
-      wrap.append(top, bench);
+      bwrap.appendChild(bench);
+      wrap.append(top, bwrap);
       root.append(wrap, fly);
 
       const paper = L.paper(top, { font: 14.5, pad: [11, 14] });
       const cuts = L.h('div', 'dz-cuts');
       paper.el.appendChild(cuts);
       const markHost = L.h('div', 'dz-mark');
-      bench.appendChild(markHost);
+      bwrap.appendChild(markHost);
       const marks = L.marks(markHost);
       const pen = L.h('button', 'dz-pen', '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 6.1l3.4 3.4" stroke="currentColor" stroke-width="1.8"/></svg><span>Write a line</span>');
       pen.type = 'button';
       pen.setAttribute('aria-label', 'Write a line of working yourself');
-      bench.appendChild(pen);
+      bwrap.appendChild(pen);
 
       PIECES.forEach((p) => { p.words = p.keys.map((k) => paper.word(k)); p.cutEls = []; });
       const pieceOf = (id) => PIECES.find((p) => p.id === id);
@@ -216,35 +217,52 @@
       function obstacles() {
         const o = [];
         if (markHost.offsetWidth) o.push({ x: markHost.offsetLeft, y: markHost.offsetTop, w: markHost.offsetWidth, h: markHost.offsetHeight });
-        if (!S.settled) o.push({ x: pen.offsetLeft, y: pen.offsetTop, w: pen.offsetWidth, h: pen.offsetHeight });
+        if (!S.settled) o.push({ x: pen.offsetLeft, y: pen.offsetTop + bench.scrollTop, w: pen.offsetWidth, h: pen.offsetHeight });
         return o;
       }
-      function findSpot(w, h, px, py, skip) {
-        const W = canvas.clientWidth, H = S.canvasH || bench.clientHeight;
+      function findSpot(w, h, px, py, skip, down) {
+        const W = canvas.clientWidth, H = S.base || bench.clientHeight;
         const boxes = S.comps.filter((c) => c !== skip && c.el.parentNode === canvas).map((c) => ({ x: c.x, y: c.y, w: c.w, h: c.h })).concat(obstacles());
         const free = (x, y) => boxes.every((b) => x + w + 6 <= b.x || x >= b.x + b.w + 6 || y + h + 4 <= b.y || y >= b.y + b.h + 4);
         px = clamp(px, 8, Math.max(8, W - w - 8));
         py = clamp(py, 6, Math.max(6, H - h - 6));
         for (let dy = 0; py + dy + h <= H - 4; dy += 6) if (free(px, py + dy)) return [px, py + dy];
+        if (down) return [px, py, true];
         for (let dy = 6; py - dy >= 4; dy += 6) if (free(px, py - dy)) return [px, py - dy];
         for (let y = 6; y + h <= H - 4; y += 8) for (let x = 8; x + w <= W - 8; x += 12) if (free(x, y)) return [x, y];
         return [px, py, true];
       }
       // No room left: close the gaps, top to bottom, keeping each piece's left edge
-      function pack() {
-        const list = S.comps.filter((c) => c.el.parentNode === canvas).sort((a, b) => a.y - b.y);
-        let y = 6;
-        list.forEach((c) => { measure(c); if (c.y !== y) place(c, c.x, y, true); y += c.h + 6; });
+      function pack(skip) {
+        const list = S.comps.filter((c) => c !== skip && c.el.parentNode === canvas).sort((a, b) => a.y - b.y);
+        let y = 6, shift = 0;
+        list.forEach((c) => { measure(c); if (c.y > y) { shift = Math.max(shift, c.y - y); place(c, c.x, y, true); } y = Math.max(y, c.y + c.h + 6); });
+        return shift;
+      }
+      function contentBottom(skip) {
+        return S.comps.filter((c) => c !== skip && c.el.parentNode === canvas).reduce((m, c) => Math.max(m, c.y + c.h), 0);
+      }
+      // The bench grows (and scrolls) only if the working no longer fits
+      function grow() {
+        const base = S.base || bench.clientHeight;
+        const need = contentBottom() + 60;
+        canvas.style.height = Math.max(base, need) + 'px';
       }
       // Put a new component near (px, py) and bring it in
       function settleNew(c, px, py) {
         c.el.style.visibility = 'hidden';
         measure(c);
-        const [x, y, full] = findSpot(c.w, c.h, px, py, c);
+        let [x, y, full] = findSpot(c.w, c.h, px, py, c, true);
+        if (full) {
+          // no room: close the gaps, then try again just below where it belongs
+          const shift = pack(c);
+          [x, y, full] = findSpot(c.w, c.h, px, py - shift, c, true);
+          if (full) { x = clamp(px, 8, Math.max(8, canvas.clientWidth - c.w - 8)); y = contentBottom(c) + 8; }
+        }
         place(c, x, y);
         c.el.style.visibility = '';
         c.el.classList.add('dz-in');
-        if (full) pack();
+        grow();
         return c;
       }
       // Push anything overlapping c out of its way (downwards)
@@ -253,8 +271,12 @@
         S.comps.forEach((o) => {
           if (o === c || o.el.parentNode !== canvas) return;
           const hit = !(o.x + o.w + 4 <= c.x || o.x >= c.x + c.w + 4 || o.y + o.h + 4 <= c.y || o.y >= c.y + c.h + 4);
-          if (hit) { const [x, y, full] = findSpot(o.w, o.h, o.x, c.y + c.h + 8, o); place(o, x, y, true); if (full) later(pack, 30); }
+          if (hit) {
+            const [x, y, full] = findSpot(o.w, o.h, o.x, c.y + c.h + 8, o);
+            if (full) place(o, o.x, Math.max(o.y, c.y + c.h + 8), true); else place(o, x, y, true);
+          }
         });
+        grow();
       }
 
       function dragComp(c) {
@@ -295,7 +317,7 @@
       function wiggle(el) { el.classList.remove('dz-wig'); void el.offsetWidth; el.classList.add('dz-wig'); }
 
       /* ---------- dropping ---------- */
-      function inBench(pt) { const r = bench.getBoundingClientRect(); return pt.x >= r.left && pt.x <= r.right && pt.y >= r.top && pt.y <= r.bottom; }
+      function inBench(pt) { const r = bwrap.getBoundingClientRect(); return pt.x >= r.left && pt.x <= r.right && pt.y >= r.top && pt.y <= r.bottom; }
       function targetAt(pt, item) {
         let hit = null;
         S.comps.forEach((c) => {
@@ -309,7 +331,6 @@
         return null;
       }
       function drop(item, pt, cancel) {
-        if (window.DZ_DEBUG) console.log('drop', item.kind, JSON.stringify(pt), cancel, (targetAt(pt, item) || {}).kind);
         hover(null);
         if (cancel) { back(item); return; }
         const t = targetAt(pt, item);
@@ -329,7 +350,7 @@
         }
         measure(c);
         const x = clamp(pt.x - C.left - item.off.x, 6, canvas.clientWidth - c.w - 6);
-        const y = clamp(pt.y - C.top - item.off.y, 4, (S.canvasH || bench.clientHeight) - c.h - 4);
+        const y = clamp(pt.y - C.top - item.off.y, 4, canvas.offsetHeight - c.h - 4);
         place(c, x, y);
         c.el.classList.remove('up');
         wiggle(c.el);
@@ -649,8 +670,7 @@
         sl.setAttribute('role', 'button'); sl.setAttribute('aria-label', 'Your line of working');
         el.appendChild(sl);
         const c = addComp('line', el);
-        const H = S.canvasH || bench.clientHeight;
-        settleNew(c, 12, H - 120);
+        settleNew(c, 12, Math.max(8, contentBottom(c) + 8));
         slotFor(c, sl, (v) => {
           const r = L.math.judge(v);
           if (r.ok && r.step === 'sub') return { ok: false, more: true, note: 'Right. Now work it out.' };
@@ -787,9 +807,9 @@
         if (anchor && anchor.el && anchor.el.parentNode === canvas) { ax = anchor.x; ay = anchor.y; ah = anchor.h; }
         if (o.slot) ax = anchor.x + o.slot.el.offsetLeft - 6;
         const nw = n.el.offsetWidth, nh = n.el.offsetHeight;
-        const vis = bench.clientHeight + S.off;
+        const vis = bench.scrollTop + bench.clientHeight;
         let y = ay + ah + 4;
-        if (y + nh > Math.max(vis, S.canvasH) - 4) y = ay - nh - 4;
+        if (y + nh > vis - 4 && ay - nh - 4 >= bench.scrollTop) y = ay - nh - 4;
         n.el.style.left = clamp(ax, 6, Math.max(6, W - nw - 6)) + 'px';
         n.el.style.top = Math.max(4, y) + 'px';
         S.note = n;
@@ -829,7 +849,7 @@
         S.settled = true;
         L.keypad.close();
         clearNote();
-        bench.classList.add('dz-done');
+        bwrap.classList.add('dz-done');
         // pieces of the paper go home
         S.comps.filter((c) => c.piece).forEach((c) => goHome({ kind: c.kind, piece: c.piece, el: c.el, comp: c }, c.kind !== 'second' && c.kind !== 'formula'));
         const pick = (k) => S.comps.find((c) => c.kind === k && c.done);
@@ -858,10 +878,12 @@
             y += r.h + 4;
           }
         });
-        const H = S.canvasH || bench.clientHeight;
+        const H = S.base || bench.clientHeight;
         const need = y + 40;
-        S.scale = need > H ? Math.max(0.72, H / need) : 1;
-        pan();
+        S.scale = need > H ? Math.max(0.74, H / need) : 1;
+        canvas.style.height = Math.max(H, need) + 'px';
+        canvas.style.transform = S.scale !== 1 ? `scale(${S.scale})` : '';
+        bench.scrollTo({ top: 0, behavior: 'smooth' });
         later(() => {
           [qp, eq, x, v].filter(Boolean).forEach((c, i) => later(() => tickOn(c), i * 140));
           const n = L.note(canvas, 'All four steps. That’s the full 15.', { color: 'red', cps: 34 });
@@ -873,23 +895,20 @@
 
       /* ---------- pan the bench so the line you're writing stays in view ---------- */
       function pan() {
-        if (!S.alive) return;
-        const bh = bench.clientHeight;
-        let off = 0;
+        if (!S.alive || S.settled) return;
         const a = S.active && S.active.comp;
-        if (a && L.keypad.isOpen && bh < S.canvasH) {
-          off = Math.min(a.y + a.h + 64 - bh, a.y - 6, S.canvasH - bh);
-          off = Math.max(0, off);
-        }
-        S.off = off;
-        const sc = S.scale && S.scale !== 1 ? ` scale(${S.scale})` : '';
-        canvas.style.transform = (off ? `translateY(${-off}px)` : '') + sc;
+        if (!a) return;
+        const bh = bench.clientHeight, st = bench.scrollTop;
+        let top = st;
+        if (a.y + a.h + 56 > st + bh) top = a.y + a.h + 56 - bh;
+        if (a.y - 6 < top) top = Math.max(0, a.y - 6);
+        if (Math.abs(top - st) > 1) bench.scrollTo({ top, behavior: L.reduce ? 'auto' : 'smooth' });
       }
       const ro = new ResizeObserver(() => {
-        if (!L.keypad.isOpen || !S.canvasH) {
-          S.canvasH = bench.clientHeight;
-          canvas.style.height = S.canvasH + 'px';
-          S.comps.forEach((c) => { if (c.el.parentNode !== canvas) return; measure(c); const x = clamp(c.x, 4, Math.max(4, canvas.clientWidth - c.w - 4)), y = clamp(c.y, 4, Math.max(4, S.canvasH - c.h - 4)); if (x !== c.x || y !== c.y) place(c, x, y); });
+        if (!L.keypad.isOpen || !S.base) {
+          S.base = bench.clientHeight;
+          S.comps.forEach((c) => { if (c.el.parentNode !== canvas) return; measure(c); const x = clamp(c.x, 4, Math.max(4, canvas.clientWidth - c.w - 4)); if (x !== c.x) place(c, x, c.y); });
+          if (!S.settled) grow();
         }
         pan();
       });
