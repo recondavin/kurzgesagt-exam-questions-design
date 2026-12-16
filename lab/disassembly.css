@@ -1,0 +1,115 @@
+/* Prototype 2: Disassembly. The paper on top, a squared workbench below, pieces of the paper as slips. */
+.proto--disassembly .dz { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.proto--disassembly .dz-top { position: relative; z-index: 2; flex: none; padding: 8px 8px 0; }
+.proto--disassembly .dz-top .qp { touch-action: none; cursor: grab; }
+
+/* the bench: squared paper on the desk */
+.proto--disassembly .dz-bench {
+  position: relative; flex: 1; min-height: 0; margin: 8px; overflow: hidden; border-radius: 2px;
+  background-color: #FCFAF2;
+  background-image:
+    linear-gradient(rgba(29, 63, 154, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 63, 154, .10) 1px, transparent 1px),
+    linear-gradient(rgba(29, 63, 154, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 63, 154, .045) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55);
+}
+.proto--disassembly .dz-canvas { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; transition: transform .32s var(--ease); }
+.proto--disassembly .dz-fly { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+
+/* cut lines on the paper */
+.proto--disassembly .dz-cuts { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.proto--disassembly .dz-cut { position: absolute; border-radius: 3px; outline: 1.5px dashed rgba(19, 35, 58, .5); outline-offset: 1px; opacity: 0; transition: opacity .3s, background .2s; }
+.proto--disassembly .qp.dz-touch .dz-cut, .proto--disassembly .qp.dz-flash .dz-cut { opacity: 1; }
+.proto--disassembly .qp.dz-flash .dz-cut { animation: dzFlash 2.6s ease-in-out; }
+@keyframes dzFlash { 0%, 100% { opacity: 0; } 18%, 70% { opacity: 1; } }
+.proto--disassembly .dz-cut.hole { opacity: 1; outline-color: rgba(19, 35, 58, .3); background: rgba(110, 70, 20, .07); box-shadow: inset 0 1px 3px rgba(60, 30, 5, .35), inset 0 -1px 0 rgba(255, 255, 255, .8); animation: none; }
+.proto--disassembly .dz-cut.over { opacity: 1; outline: 2px solid var(--red); background: rgba(255, 228, 92, .45); }
+.proto--disassembly .dz-cut.nudge { animation: dzNudge .5s var(--ease); opacity: 1; }
+@keyframes dzNudge { 30% { transform: translateY(-3px); } 60% { transform: translateY(1px); } }
+.proto--disassembly .qw.dz-gone:not(.off) { opacity: .1; }
+.proto--disassembly .qw.dz-used { box-shadow: inset 0 -2px 0 rgba(29, 63, 154, .55); }
+
+/* components on the bench */
+.proto--disassembly .dz-comp { position: absolute; z-index: 2; touch-action: none; cursor: grab; }
+.proto--disassembly .dz-canvas .dz-comp.dz-glide, .proto--disassembly .dz-fly .dz-comp.dz-glide { transition: left .32s var(--ease), top .32s var(--ease); }
+.proto--disassembly .dz-fly .dz-comp { z-index: 31; pointer-events: none; }
+.proto--disassembly .dz-fly .dz-comp.dz-home { transition: left .45s var(--ease), top .45s var(--ease), opacity .45s; }
+.proto--disassembly .dz-comp.dz-in { animation: dzIn .42s var(--ease); }
+@keyframes dzIn { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+.proto--disassembly .dz-comp.dz-wig { animation: dzWig .38s var(--ease); }
+@keyframes dzWig { 35% { transform: scale(1.04) rotate(-1deg); } 70% { transform: scale(.99) rotate(.4deg); } }
+.proto--disassembly .dz-comp.dz-out { transition: opacity .35s, transform .35s; opacity: 0; transform: scale(.94); }
+
+/* a slip of the exam paper, with a perforated edge */
+.proto--disassembly .dz-pc { filter: drop-shadow(0 1.5px 1.5px rgba(60, 30, 5, .28)) drop-shadow(0 4px 6px rgba(60, 30, 5, .12)); transition: filter .2s; }
+.proto--disassembly .dz-slip {
+  position: relative; display: block; padding: 4px 7px; background: var(--paper);
+  transform: rotate(var(--r, 0deg)); transition: transform .22s var(--ease);
+  -webkit-mask: radial-gradient(circle 1.6px at 3px 0, transparent 97%, #000) 0 0 / 6px 51% repeat-x, radial-gradient(circle 1.6px at 3px 100%, transparent 97%, #000) 0 100% / 6px 51% repeat-x;
+          mask: radial-gradient(circle 1.6px at 3px 0, transparent 97%, #000) 0 0 / 6px 51% repeat-x, radial-gradient(circle 1.6px at 3px 100%, transparent 97%, #000) 0 100% / 6px 51% repeat-x;
+}
+.proto--disassembly .dz-slip .qcut { display: block; }
+.proto--disassembly .dz-pc.up { filter: drop-shadow(0 10px 10px rgba(40, 20, 0, .3)) drop-shadow(0 2px 2px rgba(40, 20, 0, .2)); }
+.proto--disassembly .dz-pc.up .dz-slip { transform: rotate(-3deg) scale(1.08); }
+.proto--disassembly .dz-comp.dz-over { z-index: 3; }
+.proto--disassembly .dz-pc.dz-over .dz-slip, .proto--disassembly .dz-ink.dz-over, .proto--disassembly .dz-deriv.dz-over { background-color: rgba(255, 228, 92, .55); }
+.proto--disassembly .dz-ink.dz-over, .proto--disassembly .dz-deriv.dz-over { box-shadow: 0 0 0 2px var(--red); }
+.proto--disassembly .dz-pc.dz-over { filter: drop-shadow(0 0 0 var(--red)) drop-shadow(0 0 2px var(--red)); }
+
+/* your working, in your pen, straight onto the bench */
+.proto--disassembly .dz-ink { max-width: calc(100% - 16px); padding: 2px 6px; border-radius: 8px; font: 600 25px/1.2 var(--hand); color: var(--pen); white-space: normal; overflow-wrap: anywhere; transition: background-color .2s, box-shadow .2s; }
+.proto--disassembly .dz-fly .dz-ink { background: rgba(252, 250, 242, .92); box-shadow: 0 10px 22px -8px rgba(40, 20, 0, .45); transform: rotate(-1.5deg) scale(1.04); }
+.proto--disassembly .dz-txt { white-space: nowrap; }
+.proto--disassembly .dz-fz { display: inline-block; }
+.proto--disassembly .dz-fz--z { transition: opacity .35s, transform .35s var(--ease), max-width .4s var(--ease); max-width: 3em; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+.proto--disassembly .dz-fz--z.gone { opacity: 0; transform: translateY(8px) scale(.6); max-width: 0; }
+.proto--disassembly .dz-aside { font-size: 22px; color: var(--ink); padding-left: 1.2em; }
+.proto--disassembly .dz-tickl { overflow: visible; }
+
+/* slots you fill */
+.proto--disassembly .dz-slot { position: relative; display: inline-block; min-width: 2.4em; min-height: 1.3em; padding: 2px 6px 0; border-bottom: 2px dashed rgba(29, 63, 154, .5); border-radius: 4px 4px 0 0; color: var(--pen); text-align: left; vertical-align: baseline; cursor: text; transition: background .2s, border-color .2s; }
+.proto--disassembly .dz-slot::before { content: ''; position: absolute; inset: -8px -4px; }
+.proto--disassembly .dz-slot.on { border-bottom: 2px solid var(--pen); background: rgba(29, 63, 154, .08); }
+.proto--disassembly .dz-slot.ok { border-bottom-color: transparent; background: none; }
+.proto--disassembly .dz-slot.bad { border-bottom-color: var(--red); animation: dzShake .4s; }
+@keyframes dzShake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.proto--disassembly .dz-slot--wide { min-width: 9em; }
+.proto--disassembly .dz-slot .caret { background: var(--pen); }
+
+/* differentiating: three terms, three slots */
+.proto--disassembly .dz-deriv { display: grid; grid-template-columns: auto auto auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: end; justify-items: center; padding: 4px 6px 6px; border-radius: 8px; font: 600 25px/1.2 var(--hand); color: var(--pen); transition: background-color .2s, box-shadow .2s; }
+.proto--disassembly .dz-deriv .dz-lab { grid-row: 2; grid-column: 1; white-space: nowrap; }
+.proto--disassembly .dz-term { grid-row: 1; display: flex; flex-direction: column; align-items: center; transition: opacity .3s, transform .35s var(--ease); }
+.proto--disassembly .dz-slip--sm { filter: drop-shadow(0 1.5px 1.5px rgba(60, 30, 5, .25)); padding: 3px 5px; }
+.proto--disassembly .dz-down { display: block; margin: 1px 0 -2px; }
+.proto--disassembly .dz-deriv .dz-slot { grid-row: 2; min-width: 2.3em; }
+.proto--disassembly .dz-fusing .dz-slot { border-bottom-color: transparent; }
+
+/* number line */
+.proto--disassembly .dz-nl { display: inline-block; vertical-align: middle; margin: -6px 0 0 30px; overflow: visible; }
+.proto--disassembly .dz-nlt { font: 600 15px var(--hand); fill: var(--ink); text-anchor: middle; }
+.proto--disassembly .dz-nlt--x { fill: var(--pen); font-size: 16px; animation: dzIn .4s var(--ease) .7s both; }
+.proto--disassembly .dz-nld { fill: var(--pen); animation: dzDot .55s cubic-bezier(.3, 1.6, .5, 1) .55s both; transform-box: fill-box; transform-origin: center; }
+@keyframes dzDot { from { opacity: 0; transform: translateY(-16px) scale(.4); } }
+
+/* notes */
+.proto--disassembly .dz-note { position: absolute; z-index: 6; max-width: calc(100% - 16px); font-size: 19px; line-height: 1.05; pointer-events: none; transition: opacity .35s; text-shadow: 0 0 3px #FCFAF2, 0 0 3px #FCFAF2, 0 0 2px #FCFAF2; }
+.proto--disassembly .dz-note .prof { width: 28px; }
+.proto--disassembly .dz-note.fade { opacity: 0; }
+.proto--disassembly .dz-hint { max-width: 230px; font-size: 21px; }
+.proto--disassembly .dz-note--end { font-size: 21px; }
+
+/* the mark and the pen */
+.proto--disassembly .dz-mark { position: absolute; top: 8px; right: 12px; z-index: 5; pointer-events: none; }
+.proto--disassembly .dz-mark .xmark { font-size: 27px; }
+.proto--disassembly .dz-pen { position: absolute; left: 8px; bottom: 8px; z-index: 5; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border: 1.5px solid rgba(19, 35, 58, .22); border-radius: 20px; background: rgba(252, 250, 242, .94); color: var(--ink); font: 600 14px/1 var(--ui); cursor: pointer; transition: opacity .2s, transform .12s; }
+.proto--disassembly .dz-pen:active { transform: scale(.96); }
+.proto--disassembly .dz-pen svg { color: var(--pen); }
+#lab.kp-open .proto--disassembly .dz-pen, .proto--disassembly .dz-done .dz-pen { opacity: 0; pointer-events: none; }
+
+/* the settled answer box labels from the paper */
+.proto--disassembly .dz-label { position: absolute; z-index: 1; animation: dzIn .4s var(--ease) both; }
+.proto--disassembly .dz-label .qcut { display: block; }
