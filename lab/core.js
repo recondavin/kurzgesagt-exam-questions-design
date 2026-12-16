@@ -395,6 +395,13 @@
       const rs = roots(q);
       if (rs === 'all') return { ok: false, step: null, kind: 'eqall', note: 'Both sides are the same, so that line doesn’t tell you x.' };
       const bareX = segs.some((g) => g.op === 'x');
+      if (rs.length === 1 && segs.length > 2) {
+        // every part of a chain must agree at the x it gives (x = 9.6 ÷ 3 = 3.2, not (x) = 0x = 3.2)
+        const at = segs.map((g) => ev(g, rs[0]));
+        if (!at.every((v) => Math.abs(v - at[0]) <= 1e-6 * Math.max(1, Math.abs(v)))) {
+          return { ok: false, step: bareX ? 'solve' : 'zero', kind: 'chain', note: 'The parts of that line aren’t all equal. Check each step.' };
+        }
+      }
       if (rs.length === 1 && Math.abs(rs[0] - 3.2) < 1e-6) {
         const solved = bareX && segs.filter((g) => hasX(g)).length === 1;
         return { ok: true, step: solved ? 'solve' : 'zero', kind: solved ? 'x' : 'linear', value: 3.2, note: '' };

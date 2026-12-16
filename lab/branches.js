@@ -460,7 +460,7 @@
           D(o.pt.x, o.pt.y, 'g-pt', t + 320, 3.8);
           if (o.pt.label) {
             if (o.pt.left) T(X(o.pt.x) - 9, Math.min(Hh - 4, Y(o.pt.y) + 5), o.pt.label, t + 420, '', 'end');
-            else T(Math.min(W - 60, X(o.pt.x) + 8), Math.max(14, Math.min(Hh - 4, Y(o.pt.y) + (o.pt.below ? 16 : -7))), o.pt.label, t + 420);
+            else T(Math.min(W - 60, X(o.pt.x) + 8), Math.max(14, Math.min(Hh - 4, Y(o.pt.y) + (o.pt.below ? 18 : -10))), o.pt.label, t + 420);
           }
         }
         if (o.tangent) {
@@ -552,8 +552,8 @@
         H: () => ({
           ask: 'So 11.86 means…',
           opts: [
-            { label: '11.86 phones', ring: 'eur', note: 'Q(x) is the profit, not the phones. Read the brackets after it on the paper.', cons() { return after(200); } },
-            { label: '€11.86', ring: 'eur', note: 'That would buy you lunch. Read the brackets after “profit” on the paper.', cons() { return after(200); } },
+            { label: '11.86 phones', ring: 'eur', note: 'Q(x) is the profit, not the phones. Read the brackets after it on the paper.', cons(c) { return lines(c, ['the best profit is 11.86 phones?']).done; } },
+            { label: '€11.86', ring: 'eur', note: 'That would buy you lunch. Read the brackets after “profit” on the paper.', cons(c) { return lines(c, ['the best profit is €11.86?']).done; } },
             { label: '€11.86 million', ok: true, confirm: ['maxVal'], then: async () => {
               const a = await autoLine('Max profit = €11.86 million');
               if (!S.alive) return;
@@ -674,7 +674,7 @@
         return {
           ok: false, show: rhs, note: res.note + ' Your point should sit on the curve.',
           cons(c) {
-            const lo = Math.min(-6, val - 3), hi = Math.max(15, val + 3);
+            const lo = Math.min(-6, val - 4), hi = Math.max(15, val + 6);
             const t = graph(c, { yr: [lo, hi], vline: S.x, hline: { y: val }, pt: { x: S.x, y: val, label: 'yours: ' + num(val), below: val < 5 }, hollow: [S.x, L.Q(S.x)] }, 0);
             return after(t);
           }
@@ -758,6 +758,7 @@
           e.style.transform = 'none';
         });
         mk.set(L.math.marksFor(S.steps));
+        if (root.clientHeight > 640) { S.unfold = true; fitPaper(); }
         await wait(900 + items.length * 90);
         if (!S.alive) return;
         const msg = S.solo ? (S.steps.size === 4 ? 'All four steps, on your own. That’s 15.' : 'Hand it up when it says everything. Steps missing cost marks.')
