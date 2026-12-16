@@ -83,6 +83,7 @@
 .proto--disassembly .dz-slot.bad { border-bottom-color: var(--red); animation: dzShake .4s; }
 @keyframes dzShake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
 .proto--disassembly .dz-slot--wide { min-width: 9em; }
+.proto--disassembly .dz-slot.ok { min-width: 0; }
 .proto--disassembly .dz-slot .caret { background: var(--pen); }
 
 /* differentiating: three terms, three slots */
@@ -102,8 +103,9 @@
 @keyframes dzDot { from { opacity: 0; transform: translateY(-16px) scale(.4); } }
 
 /* notes */
-.proto--disassembly .dz-note { position: absolute; z-index: 6; max-width: calc(100% - 16px); font-size: 19px; line-height: 1.05; pointer-events: none; transition: opacity .35s; text-shadow: 0 0 3px #FCFAF2, 0 0 3px #FCFAF2, 0 0 2px #FCFAF2; }
+.proto--disassembly .dz-note { position: absolute; z-index: 6; max-width: min(272px, calc(100% - 16px)); font-size: 19px; line-height: 1.05; pointer-events: none; transition: opacity .35s; text-shadow: 0 0 3px #FCFAF2, 0 0 3px #FCFAF2, 0 0 2px #FCFAF2; }
 .proto--disassembly .dz-note .prof { width: 28px; }
+.proto--disassembly .dz-note--over { padding: 4px 10px 6px 6px; border-radius: 10px; background: rgba(252, 250, 242, .96); box-shadow: 0 8px 20px -10px rgba(40, 20, 0, .45), 0 0 0 1px rgba(191, 26, 44, .12); }
 .proto--disassembly .dz-note.fade { opacity: 0; }
 .proto--disassembly .dz-hint { max-width: 230px; font-size: 21px; }
 .proto--disassembly .dz-note--end { font-size: 21px; }

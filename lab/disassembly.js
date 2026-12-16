@@ -45,6 +45,18 @@
     C: { want: () => 0, wrong: [], other: 'A number on its own never changes: its slope is 0.' }
   };
 
+  // Typed working shown with room round = + − (the way it's written on paper)
+  function pretty(v) {
+    let out = '';
+    for (const ch of String(v)) {
+      const t = out.replace(/\s+$/, '');
+      if (ch === '=') { out = t + ' = '; continue; }
+      if ((ch === '+' || ch === '−') && /[0-9x)²]$/.test(t)) { out = t + ' ' + ch + ' '; continue; }
+      out += ch;
+    }
+    return out.replace(/\s+$/, v.endsWith('=') ? ' ' : '');
+  }
+
   function judgeTerm(t, v) {
     const segs = L.math.read(v);
     if (!segs || segs.length !== 1) return { ok: false, note: 'I can’t read that. Just the term, like you’d write it.' };
@@ -701,11 +713,11 @@
         sl.el.classList.remove('bad');
         L.keypad.open({
           value: sl.value,
-          onChange(v) { sl.value = v; L.typed(sl.el, v, ''); measure(sl.comp); },
+          onChange(v) { sl.value = v; L.typed(sl.el, pretty(v), ''); measure(sl.comp); },
           onEnter(v) { submit(sl, v); },
           onClose() {
             sl.el.classList.remove('on');
-            if (!sl.done) sl.el.innerHTML = sl.value ? L.fmt(sl.value) : '';
+            if (!sl.done) sl.el.innerHTML = sl.value ? L.fmt(pretty(sl.value)) : '';
             if (S.active === sl) S.active = null;
             if (S.alive) { paper.show(ALL); later(pan, 320); }
           }
@@ -720,7 +732,7 @@
           sl.done = true;
           sl.el.classList.remove('on', 'bad');
           sl.el.classList.add('ok');
-          sl.el.innerHTML = L.fmt(res.show || v);
+          sl.el.innerHTML = L.fmt(pretty(res.show || v));
           measure(sl.comp);
           L.sound('good'); L.buzz(12);
           if (sl.comp.kind !== 'deriv') tickOn(sl.comp);
@@ -802,16 +814,25 @@
         clearNote();
         const n = L.note(canvas, text, { color: 'red', prof: o.prof !== false, cps: 40 });
         n.el.classList.add('dz-note');
-        const W = canvas.clientWidth;
-        let ax = 10, ay = 8, ah = 0;
+        const W = canvas.clientWidth, st = bench.scrollTop, bh = bench.clientHeight;
+        let ax = 10, ay = st + 8, ah = 0;
         if (anchor && anchor.el && anchor.el.parentNode === canvas) { ax = anchor.x; ay = anchor.y; ah = anchor.h; }
         if (o.slot) ax = anchor.x + o.slot.el.offsetLeft - 6;
         const nw = n.el.offsetWidth, nh = n.el.offsetHeight;
-        const vis = bench.scrollTop + bench.clientHeight;
-        let y = ay + ah + 4;
-        if (y + nh > vis - 4 && ay - nh - 4 >= bench.scrollTop) y = ay - nh - 4;
-        n.el.style.left = clamp(ax, 6, Math.max(6, W - nw - 6)) + 'px';
-        n.el.style.top = Math.max(4, y) + 'px';
+        const boxes = S.comps.filter((c) => c.el.parentNode === canvas).map((c) => ({ x: c.x, y: c.y, w: c.w, h: c.h }));
+        boxes.push({ x: markHost.offsetLeft - 6, y: st + markHost.offsetTop - 4, w: markHost.offsetWidth + 12, h: markHost.offsetHeight + 8 });
+        const clear = (x, y) => boxes.every((b) => x + nw <= b.x || x >= b.x + b.w || y + nh <= b.y || y >= b.y + b.h);
+        const inView = (y) => y >= st + 2 && y + nh <= st + bh - 2;
+        const fitX = (x) => clamp(x, 6, Math.max(6, W - nw - 6));
+        const cands = [[ax, ay + ah + 4], [ax, ay - nh - 4], [8, ay + ah + 4], [8, ay - nh - 4]];
+        for (let y = ay + ah + 10; y < st + bh - nh; y += 12) cands.push([8, y]);
+        let pick = cands.map(([x, y]) => [fitX(x), y]).find(([x, y]) => inView(y) && clear(x, y));
+        if (!pick) {
+          pick = [fitX(ax), ay + ah + 4 + nh > st + bh ? Math.max(st + 4, ay - nh - 4) : ay + ah + 4];
+          n.el.classList.add('dz-note--over');
+        }
+        n.el.style.left = pick[0] + 'px';
+        n.el.style.top = pick[1] + 'px';
         S.note = n;
         S.noteT = later(clearNote, o.keep ? 9000 : 4800);
         return n;
