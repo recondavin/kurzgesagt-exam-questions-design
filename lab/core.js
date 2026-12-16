@@ -572,7 +572,7 @@
     ['4', '5', '6', '×', '÷', '='],
     ['1', '2', '3', '0', '.', '↵']
   ];
-  let kp = null, kopts = null, ktok = [];
+  let kp = null, kopts = null, ktok = [], caretSq = false;
   function buildKeypad() {
     kp = document.getElementById('kp');
     if (!kp) { kp = h('div'); kp.id = 'kp'; document.getElementById('lab').appendChild(kp); }
@@ -605,6 +605,8 @@
         if (ktok[ktok.length - 1] === 'Q') { ktok[ktok.length - 1] = 'Q′'; emit(); e.preventDefault(); }
         return;
       }
+      if (k === '2' && caretSq) { caretSq = false; e.preventDefault(); return; } // '^2' typed: the ² is already in
+      caretSq = e.key === '^';
       if (/^[0-9.x+−×÷=()²Q↵⌫]$/.test(k) || k === '↵' || k === '⌫') { e.preventDefault(); press(k); }
     });
   }

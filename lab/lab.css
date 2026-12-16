@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; }
 #kp { position: relative; z-index: 40; flex: none; height: 0; overflow: hidden; background: var(--night); transition: height .3s var(--ease); }
 #lab.kp-open #kp { height: calc(var(--kph) + env(safe-area-inset-bottom)); }
 .kp-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: calc((var(--kph) - 34px) / 4); gap: 6px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
-.kp-k { white-space: nowrap; display: grid; place-items: center; border: 0; border-radius: 10px; background: #1F3150; color: #F3EEE2; font: 500 21px/1 var(--ui); cursor: pointer; touch-action: manipulation; transition: transform .08s, background .15s; }
+.kp-k { white-space: nowrap; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: #1F3150; color: #F3EEE2; font: 500 21px/1 var(--ui); cursor: pointer; touch-action: manipulation; transition: transform .08s, background .15s; }
 .kp-num { background: #2D4469; font-weight: 600; }
 .kp-fn { font: 700 21px/1 var(--hand); color: var(--hl); }
 .kp-go { background: var(--red); font: 700 16px/1 var(--ui); }
