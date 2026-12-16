@@ -467,8 +467,10 @@
           const x0 = o.tangent.x, y0 = L.Q(x0), m = L.Qp(x0), dx = 0.95;
           P(`M${X(x0 - dx)},${Y(y0 - m * dx)} L${X(x0 + dx)},${Y(y0 + m * dx)}`, 'g-tan', 360, t, true);
           D(x0, y0, 'g-pt', t + 300);
-          const nearTop = Y(y0) < 40;
-          T(Math.max(30, Math.min(W - 30, X(x0) + (x0 < 1 ? 26 : 0))), nearTop ? Y(y0) + 24 : 15, o.tangent.label, t + 380, '', 'middle');
+          // put the words where the tangent isn't: under it near the top of the box, else along the top
+          const nearTop = Y(y0) < 40, side = m > 0.5 ? 1 : m < -0.5 ? -1 : 0;
+          const lx = nearTop ? X(x0) + side * 34 : X(x0) - side * 30;
+          T(Math.max(30, Math.min(W - 30, lx)), nearTop ? Y(y0) + 24 : 15, o.tangent.label, t + 380, '', 'middle');
         }
         if (o.label) T(o.label.x, o.label.y, o.label.text, t + 300);
         return t + 700;
@@ -701,7 +703,7 @@
           b.draw({});
           activate(b, nr);
         });
-        const head = h('div', 'br-solohead', 'Your working. Each line is checked when you press Done.');
+        const head = h('div', 'br-solohead', 'Your working, checked line by line');
         b.el.appendChild(head);
         const r = addLine(b, '');
         b.draw({ trunk: true });
