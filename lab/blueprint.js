@@ -56,8 +56,9 @@
     root.appendChild(qwrap);
     let base = ['fn', 'qi', 'qii'];
     let open = false;
-    const paper = L.paper(qwrap, { paras: base, font: 15, pad: [10, 12], onLayout: () => placeSheet() });
-    const fold = h('button', 'bp-fold', '<span>Whole question</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+    const paper = L.paper(qwrap, { paras: base, onLayout: () => placeSheet() });
+    paper.el.classList.add('has-fold');
+    const fold = h('button', 'lab-fold', 'Whole question');
     fold.type = 'button';
     fold.setAttribute('aria-expanded', 'false');
     qwrap.appendChild(fold);
@@ -69,7 +70,8 @@
       open = v;
       qwrap.classList.toggle('open', open);
       fold.setAttribute('aria-expanded', open);
-      fold.querySelector('span').textContent = open ? 'Fold it' : 'Whole question';
+      fold.textContent = open ? 'Fold it' : 'Whole question';
+      fold.classList.toggle('up', open);
       paper.show(open ? ['b', 'fn', 'where', 'qi', 'qii'] : base);
     }
     const outside = (e) => { if (open && !qwrap.contains(e.target)) setOpen(false); };
@@ -77,7 +79,7 @@
     let baseH = 0;
     function placeSheet() {
       if (!open) baseH = paper.height;
-      sheet.style.top = (8 + baseH + 18) + 'px';
+      sheet.style.top = (10 + baseH + 12 + 10) + 'px';   // desk margin, paper, its fold label, the gap
     }
     function setBase(p) {
       if (p.join() === base.join()) return;

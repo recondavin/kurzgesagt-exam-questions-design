@@ -1,22 +1,19 @@
 /* Prototype 6: Reverse Classroom. You mark the professor's answer. */
-.proto--reverse.on { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 10px; }
+.proto--reverse.on { display: flex; flex-direction: column; gap: var(--gut); padding: var(--gut); }
 .proto--reverse .rv-top { position: relative; flex: none; z-index: 2; }
-.proto--reverse .rv-top .qp { cursor: pointer; padding-bottom: 12px; transform: rotate(-.35deg); }
-.proto--reverse .rv-fold { position: absolute; right: 10px; bottom: 6px; display: flex; align-items: center; gap: 4px; font: 600 10.5px/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); pointer-events: none; }
-.proto--reverse .rv-fold::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
-.proto--reverse .qp.open .rv-fold::after { transform: translateY(2px) rotate(225deg); }
-#lab.kp-open .proto--reverse .rv-fold { display: none; }
+.proto--reverse .rv-top .qp { cursor: pointer; }
+#lab.kp-open .proto--reverse .lab-fold { display: none; }   /* the paper can't be unfolded while you type */
 .proto--reverse .qw { transition: left .5s var(--ease), top .5s var(--ease), width .5s var(--ease), height .5s var(--ease), background-size .5s var(--ease), background-position .5s var(--ease), opacity .3s, background-color .4s; }
 .proto--reverse .qw.rv-hl { background-color: var(--hl); background-blend-mode: multiply; }
 
 /* his answer sheet */
-.proto--reverse .rv-sheet { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--paper); border-radius: 2px; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55); overflow: hidden; }
+.proto--reverse .rv-sheet { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--sq), var(--paper); border-radius: 2px; box-shadow: var(--lift); overflow: hidden; }
 .proto--reverse .rv-pages { position: relative; flex: 1; min-height: 0; }
 /* both pages stay laid out (so his writing can carry on and be measured); only one shows */
 .proto--reverse .rv-page { position: absolute; inset: 0; display: flex; flex-direction: column; transition: opacity .3s, transform .4s var(--ease), visibility 0s; }
 .proto--reverse .rv-mine, .proto--reverse .rv-sheet.solo .rv-his { visibility: hidden; opacity: 0; transform: translateX(16px); pointer-events: none; transition: opacity .2s, transform .3s var(--ease), visibility 0s .3s; }
 .proto--reverse .rv-sheet.solo .rv-mine { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .3s, transform .4s var(--ease), visibility 0s; }
-.proto--reverse .rv-head { flex: none; display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 6px 12px 0 10px; }
+.proto--reverse .rv-head { flex: none; display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 6px 10px 0 12px; }
 .proto--reverse .rv-head .prof { width: 36px; }
 .proto--reverse .rv-title { flex: 1; min-height: 1em; font: 700 27px/1 var(--hand); color: var(--ink); }
 .proto--reverse .rv-title.mine { padding-left: 2px; color: var(--pen); }
@@ -25,12 +22,11 @@
 .proto--reverse .rv-mark .xmark { font-size: 27px; padding: 7px 11px 5px; }
 .proto--reverse .rv-lines { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
 .proto--reverse .rv-lines::-webkit-scrollbar { display: none; }
-.proto--reverse .rv-in { position: relative; min-height: 100%; padding: 0 8px 14px 32px; }
-.proto--reverse .rv-in::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 1.5px; background: rgba(191, 26, 44, .32); }
+.proto--reverse .rv-in { position: relative; min-height: 100%; padding: 0 14px 14px; }
 .proto--reverse .rv-arrows { z-index: 3; }
 
 /* a line of working */
-.proto--reverse .rv-line { position: relative; display: flex; align-items: center; min-height: clamp(36px, 5vh, 44px); margin: 0 -6px; padding: 0 6px; border-radius: 6px; cursor: pointer; background: linear-gradient(var(--grid), var(--grid)) 6px 100% / calc(100% - 12px) 1px no-repeat; transition: transform .28s var(--ease), box-shadow .28s var(--ease), background-color .28s, opacity .35s; }
+.proto--reverse .rv-line { position: relative; display: flex; align-items: center; min-height: clamp(36px, 5vh, 44px); margin: 0 -6px; padding: 0 6px; border-radius: 6px; cursor: pointer; transition: transform .28s var(--ease), box-shadow .28s var(--ease), background-color .28s, opacity .35s; }
 .proto--reverse .rv-txt { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .2em; row-gap: 0; padding: 1px 0; font: 600 clamp(22.5px, 3.1vh, 26px)/1.1 var(--hand); color: var(--ink); }
 .proto--reverse .rv-tok { display: inline-block; padding: 5px 1px 4px; border-radius: 4px; transition: background-color .2s; }
 .proto--reverse .rv-line.lift { z-index: 2; transform: translateY(-3px); background-color: #FFFEF9; box-shadow: 0 10px 22px -10px rgba(60, 30, 5, .55), 0 0 0 1px rgba(19, 35, 58, .07); }
@@ -76,7 +72,7 @@
 #lab.kp-open .proto--reverse .rv-head .prof { width: 28px; }
 
 /* write it yourself */
-.proto--reverse .rv-srow { position: relative; display: grid; padding: 3px 0; background: linear-gradient(var(--grid), var(--grid)) 0 100% / 100% 1px no-repeat; cursor: text; }
+.proto--reverse .rv-srow { position: relative; display: grid; padding: 3px 0; cursor: text; }
 .proto--reverse .rv-srow .rv-typed { display: block; padding: 7px 0 4px; background: none; box-shadow: none; }
 .proto--reverse .rv-srow.on .rv-typed { padding-left: 8px; background: rgba(29, 63, 154, .06); box-shadow: inset 0 -2px 0 var(--pen); }
 .proto--reverse .rv-srow.set { cursor: default; }

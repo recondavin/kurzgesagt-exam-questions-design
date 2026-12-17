@@ -37,10 +37,13 @@
   const EM = 41;        // the scan's 12 pt type is about 41 page px
 
   /* Lab.paper(host, {paras, font, minChars, onLayout})
-     Builds the question from the scan. font: the size in css px the type should read at (default 16.5).
+     Builds the question from the scan. font: the size in css px the type should read at (default L.FONT).
      Returns { el, words, layout(), scale(), byTag(tag), rectOf(tag, relativeTo), show(paras) }. */
+  // one question paper for all six: the same type size and the same margins
+  L.FONT = 15.5;
+  L.PAD = [12, 14];
   L.paper = function (host, opts) {
-    opts = Object.assign({ paras: ['b', 'fn', 'where', 'qi', 'qii'], font: 16.5, minM: 620, pad: [14, 16] }, opts || {});
+    opts = Object.assign({ paras: ['b', 'fn', 'where', 'qi', 'qii'], font: L.FONT, minM: 620, pad: L.PAD }, opts || {});
     const el = h('div', 'qp');
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', opts.paras.map((p) => L.TEXT[p]).join(' '));

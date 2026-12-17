@@ -1,29 +1,21 @@
 /* Prototype 4: Ghost Working */
-.proto--ghost .gh { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 10px 10px 0; }
+.proto--ghost .gh { position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--gut); }
 .proto--ghost .gh-q { position: relative; z-index: 3; flex: none; }
 .proto--ghost .gh-q .qp { cursor: pointer; }
 .proto--ghost .gh-psvg { z-index: 2; }
 .proto--ghost .qw.gh-lit::after { content: ''; position: absolute; inset: 8% -2px; background: var(--hl); mix-blend-mode: multiply; border-radius: 2px; animation: ghLit .5s var(--ease); }
 @keyframes ghLit { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* the fold tab under the question */
-.proto--ghost .gh-crease { position: absolute; left: 50%; bottom: -15px; z-index: 4; transform: translateX(-50%); min-height: 30px; padding: 0 14px 2px; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 0 0 12px 12px; background: var(--paper2); color: var(--ink2); font: 600 12.5px/1 var(--ui); letter-spacing: .01em; cursor: pointer; box-shadow: 0 6px 10px -6px rgba(60, 30, 5, .45); transition: opacity .25s; }
-.proto--ghost .gh-crease::after { content: ''; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); transition: transform .3s var(--ease); }
-.proto--ghost .gh-crease.up::after { transform: rotate(-135deg); margin-top: 3px; }
-.proto--ghost .gh-crease[hidden] { display: flex; opacity: 0; pointer-events: none; }
-
 /* the examiner's mark, stamped on the corner where the question meets the working */
 .proto--ghost .gh-mk { position: absolute; right: 12px; top: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .5s; }
 .proto--ghost .gh-mk.on { opacity: 1; }
 .proto--ghost .gh-mk .xmark { padding: 8px 11px 6px; font-size: 27px; }
 
-/* the working sheet: an exercise-book page with a red margin */
-.proto--ghost .gh-sheet { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 12px; background: var(--paper); border-radius: 2px 2px 0 0; box-shadow: 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55); overflow: hidden; --rl: rgba(29, 63, 154, .15); }
-.proto--ghost .gh-sheet::before { content: ''; position: absolute; left: 50px; top: 0; bottom: 0; width: 1.5px; background: rgba(191, 26, 44, .42); z-index: 2; pointer-events: none; }
-.proto--ghost .gh-sheet::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44px; z-index: 3; pointer-events: none; background: linear-gradient(var(--paper) 50%, rgb(251 248 239 / 0)); }
+/* the working sheet: the same squared paper as the others */
+.proto--ghost .gh-sheet { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: var(--gut); background: var(--sq), var(--paper); border-radius: 2px; box-shadow: var(--lift); overflow: hidden; }
+.proto--ghost .gh-sheet::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44px; z-index: 3; pointer-events: none; background: var(--sq), linear-gradient(var(--paper) 50%, rgb(251 248 239 / 0)); }
 .proto--ghost .gh-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 44px 12px 0 60px; scrollbar-width: none; overscroll-behavior: contain; }
 .proto--ghost .gh-scroll::-webkit-scrollbar { display: none; }
-.proto--ghost .gh-ruled { margin-left: -60px; padding-left: 60px; margin-right: -12px; padding-right: 12px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--rl) 35px, var(--rl) 36px); }
 .proto--ghost .gh-fill { height: 100%; min-height: 160px; }
 
 /* lines */
@@ -50,7 +42,7 @@
 /* the attempt that went wrong */
 .proto--ghost .gh-line.bad .gh-you { color: #3B4E86; }
 
-/* notes in red pen, squeezed between the ruled lines */
+/* notes in red pen */
 .proto--ghost .gh-note { position: relative; z-index: 2; padding: 0 0 8px; font: 600 19.5px/1.12 var(--hand); color: var(--red); transition: opacity .35s; }
 .proto--ghost .gh-note[hidden] { display: none; }
 .proto--ghost .gh-note.dim { opacity: .45; }

@@ -6,6 +6,10 @@
   --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
   --ui: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --kph: 196px; --selh: 48px;
+  /* one frame for all six: the desk margin, the paper's lift, the squared answer paper */
+  --gut: 10px;
+  --lift: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55);
+  --sq: linear-gradient(var(--grid) 1px, transparent 1px) -1px -1px / 18px 18px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px -1px / 18px 18px;
   --ease: cubic-bezier(.3, .7, .2, 1);
 }
 @media (max-height: 660px) { :root { --kph: 172px; } }
@@ -48,7 +52,14 @@ button { font: inherit; color: inherit; }
 @keyframes protoIn { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- the paper ---------- */
-.qp { position: relative; background: var(--paper); border-radius: 2px; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55); }
+.qp { position: relative; background: var(--paper); border-radius: 2px; box-shadow: var(--lift); }
+/* the one fold label: bottom right of the question paper */
+.qp.has-fold { padding-bottom: 12px; }
+.lab-fold { position: absolute; right: 10px; bottom: 4px; z-index: 4; display: inline-flex; align-items: center; gap: 5px; height: 14px; padding: 0; border: 0; background: none; font: 600 10.5px/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); cursor: pointer; transition: opacity .25s; }
+.lab-fold::before { content: ''; position: absolute; inset: -14px -10px -4px; }
+.lab-fold::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+.lab-fold.up::after { transform: translateY(2px) rotate(225deg); }
+.lab-fold[hidden], .lab-fold.is-off { display: inline-flex; opacity: 0; pointer-events: none; }
 .qp-in { position: relative; }
 .qp.anim .qp-in { transition: height .5s var(--ease); }
 .qw { position: absolute; display: block; background-image: url(../assets/maths/papers/2025-p1-p21.webp); background-repeat: no-repeat; mix-blend-mode: multiply; }

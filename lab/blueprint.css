@@ -6,22 +6,12 @@
 }
 
 /* the question */
-.proto--blueprint .bp-q { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 6; }
+.proto--blueprint .bp-q { position: absolute; top: var(--gut); left: var(--gut); right: var(--gut); z-index: 6; }
 .proto--blueprint .bp-q .qp { transition: box-shadow .3s var(--ease); }
 .proto--blueprint .bp-q.open .qp { box-shadow: 0 2px 3px rgba(60, 30, 5, .2), 0 26px 60px -10px rgba(20, 8, 0, .7); }
-.proto--blueprint .bp-fold {
-  position: absolute; left: 10px; bottom: -13px; z-index: 2; height: 26px; padding: 0 10px 0 12px;
-  display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 13px;
-  background: var(--ink); color: #F3EEE2; font: 600 12px/1 var(--ui); cursor: pointer;
-  box-shadow: 0 3px 8px rgba(20, 10, 0, .3);
-}
-.proto--blueprint .bp-fold::before { content: ''; position: absolute; inset: -8px -6px; }
-.proto--blueprint .bp-fold svg { transition: transform .3s var(--ease); }
-.proto--blueprint .bp-q.open .bp-fold svg { transform: rotate(180deg); }
 .proto--blueprint .bp-mark { display: none; margin-left: auto; margin-right: 2px; transform: rotate(-5deg) scale(.8); transform-origin: right center; pointer-events: none; }
 .proto--blueprint .bp-whead .bp-mark { display: block; }
 .proto--blueprint .bp-whead { position: sticky; top: -2px; z-index: 2; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 6px 0 12px; background: var(--paper); box-shadow: 0 1px 0 var(--rule); }
-.proto--blueprint .bp-whead::before { content: ''; position: absolute; top: 0; bottom: 0; left: 87px; width: 1.5px; background: rgba(191, 26, 44, .38); }
 .proto--blueprint .bp-wt { font: 700 11px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); padding: 3px 0 2px; border-bottom: 1px solid var(--ink3); }
 .proto--blueprint .bp-wq { font: 600 12px/1 var(--ui); color: var(--ink3); white-space: nowrap; }
 .proto--blueprint .nw { white-space: nowrap; }
@@ -29,23 +19,22 @@
 
 /* the drafting sheet */
 .proto--blueprint .bp-sheet {
-  position: absolute; left: 8px; right: 8px; bottom: 8px; top: 140px; overflow: hidden; border-radius: 2px;
+  position: absolute; left: var(--gut); right: var(--gut); bottom: var(--gut); top: 140px; overflow: hidden; border-radius: 2px;
   background:
     linear-gradient(rgba(190, 214, 250, .065) 1px, transparent 1px) 0 0 / 12px 12px,
     linear-gradient(90deg, rgba(190, 214, 250, .065) 1px, transparent 1px) 0 0 / 12px 12px,
     linear-gradient(rgba(190, 214, 250, .11) 1px, transparent 1px) 0 0 / 60px 60px,
     linear-gradient(90deg, rgba(190, 214, 250, .11) 1px, transparent 1px) 0 0 / 60px 60px,
     radial-gradient(120% 80% at 30% 0%, #183560 0%, var(--bp) 45%, var(--bp2) 100%);
-  box-shadow: 0 2px 3px rgba(40, 20, 0, .3), 0 18px 40px -16px rgba(30, 12, 0, .7);
+  box-shadow: var(--lift);
   transition: top .5s var(--ease);
   --sh: 30px;
 }
 .proto--blueprint .bp-frame { position: absolute; inset: 4px; border: 1px solid rgba(206, 224, 250, .22); pointer-events: none; transition: opacity .6s; }
 .proto--blueprint .bp-cream {
-  position: absolute; inset: 0; z-index: 1; background: var(--paper);
+  position: absolute; inset: 0; z-index: 1; background: var(--sq), var(--paper);
   clip-path: inset(0 0 100% 0); transition: clip-path .95s cubic-bezier(.4, 0, .2, 1);
 }
-.proto--blueprint .bp-cream::before { content: ''; position: absolute; top: 0; bottom: 0; left: 87px; width: 1.5px; background: rgba(191, 26, 44, .38); }
 .proto--blueprint .bp-sheet.dev .bp-cream { clip-path: inset(0 0 0 0); }
 .proto--blueprint .bp-sheet.dev .bp-frame,
 .proto--blueprint .bp-sheet.dev .bp-head,

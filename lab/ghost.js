@@ -83,9 +83,10 @@
       wrap.append(qBox, sheet);
       root.appendChild(wrap);
 
-      const paper = L.paper(qBox, { pad: [12, 14] });
+      const paper = L.paper(qBox);
+      paper.el.classList.add('has-fold');
       const pSvg = L.ink.layer(paper.el, 'gh-psvg');
-      const crease = h('button', 'gh-crease', 'the whole question');
+      const crease = h('button', 'lab-fold', 'Whole question');
       crease.type = 'button';
       qBox.appendChild(crease);
       const mkHost = h('div', 'gh-mk');
@@ -110,7 +111,7 @@
         const all = paras.length === 5;
         crease.hidden = !started || ended || unitsOn;
         mkHost.classList.toggle('on', started);
-        crease.textContent = all ? 'fold it away' : 'the whole question';
+        crease.textContent = all ? 'Fold it' : 'Whole question';
         crease.classList.toggle('up', all);
         if (!same) L.ink.clear(pSvg);
       }

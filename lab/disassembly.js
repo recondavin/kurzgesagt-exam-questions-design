@@ -85,7 +85,7 @@
       wrap.append(top, bwrap);
       root.append(wrap, fly);
 
-      const paper = L.paper(top, { font: 14.5, pad: [11, 14] });
+      const paper = L.paper(top);
       const cuts = L.h('div', 'dz-cuts');
       paper.el.appendChild(cuts);
       const markHost = L.h('div', 'dz-mark');

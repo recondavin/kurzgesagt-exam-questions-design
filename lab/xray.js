@@ -118,7 +118,7 @@
       root.appendChild(desk);
 
       // the paper you read, and the same paper again as X-ray film for the lens
-      const paper = L.paper(wrap, { font: 16.5 });
+      const paper = L.paper(wrap);
       paper.el.classList.add('xr-paper');
       const foot = h('div', 'xr-foot');
       paper.el.appendChild(foot);
@@ -131,7 +131,7 @@
       film.setAttribute('aria-hidden', 'true');
       const glow = h('div', 'xr-hotglow');
       film.appendChild(glow);
-      const fpaper = L.paper(film, { font: 16.5 });
+      const fpaper = L.paper(film);
       const fStatic = L.ink.layer(film, 'xr-fstatic');
       const fActive = L.ink.layer(film);
       const fNotes = h('div', 'xr-fnotes');
@@ -485,12 +485,12 @@
       const footH = () => (folded || footGone ? 0 : 50);
 
       /* ---------- folding the paper while you type ---------- */
-      function baseFont() { return root.clientWidth >= 380 ? 17.5 : 16.5; }
+      function baseFont() { return L.FONT; }
       function fold(on) {
         if (folded === on) return;
         folded = on;
         foot.classList.toggle('gone', on || footGone);
-        const f = on ? 14.5 : baseFont();
+        const f = baseFont();
         [paper, fpaper].forEach((p) => { p.font = f; p.show(on ? FOLDED : ALL); });
       }
 
@@ -505,10 +505,10 @@
         lines.forEach((ln) => { ln.lab.innerHTML = ''; if (ln.label) ln.lab.appendChild(cut(ln.label)); ln.lab.hidden = !ln.label; });
       }
       function geo() {
-        const H = root.clientHeight;
+        const H = root.clientHeight - 10;           // the desk shows under the sheet too
         const peekY = H - PEEK;
         const wrapB = 10 + paper.height + footH();
-        const upY = Math.min(wrapB + 8, peekY - 40);
+        const upY = Math.min(wrapB + 10, peekY - 40);
         return { H, peekY, upY };
       }
       function placeSheet(animate) {
@@ -659,7 +659,7 @@
           buildLabels();
           const g = geo();
           const contentH = head.offsetHeight + end.offsetTop + end.offsetHeight + 18;
-          if (g.H - (10 + paper.height + footH()) - 8 >= contentH) sheetState = 'up';
+          if (g.H - (10 + paper.height + footH()) - 10 >= contentH) sheetState = 'up';
           placeSheet(false);
           later(sweep, 500);
         }

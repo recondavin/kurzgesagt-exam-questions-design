@@ -52,15 +52,14 @@
       /* ---------- the sheet: question on top, answer space under it ---------- */
       const col = h('div', 'br-col'); root.appendChild(col);
       const qHost = h('div', 'br-q'); col.appendChild(qHost);
-      const stageW = (document.getElementById('stage') || root).clientWidth || 360;
-      const paper = L.paper(qHost, { font: stageW < 380 ? 15 : 16, pad: [12, 14] });
+      const paper = L.paper(qHost);
       const qin = paper.el.querySelector('.qp-in');
       const hlLayer = h('div', 'br-hl'); qin.insertBefore(hlLayer, qin.firstChild);
       const qInk = L.ink.layer(paper.el, 'br-qink');
-      const strip = h('div', 'br-strip'); col.appendChild(strip);
-      const fold = h('button', 'br-fold'); fold.type = 'button'; strip.appendChild(fold);
-      const mk = L.marks(strip); mk.el.classList.add('br-mark');
+      paper.el.classList.add('has-fold');
+      const fold = h('button', 'lab-fold'); fold.type = 'button'; qHost.appendChild(fold);   // a tap anywhere on the question folds it, so no listener of its own
       const sheet = h('div', 'br-sheet'); col.appendChild(sheet);
+      const mk = L.marks(sheet); mk.el.classList.add('br-mark');
       const scroll = h('div', 'br-scroll'); sheet.appendChild(scroll);
       const cv = h('div', 'br-cv'); scroll.appendChild(cv);
       const blocks = [];
@@ -74,14 +73,14 @@
         const full = paras.length === 5;
         fold.classList.toggle('is-off', !S.started);
         fold.setAttribute('aria-expanded', String(full));
-        fold.innerHTML = (full ? 'Fold the question' : 'Whole question') + '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="' + (full ? 'M2 8 L6 4 L10 8' : 'M2 4 L6 8 L10 4') + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        fold.textContent = full ? 'Fold it' : 'Whole question';
+        fold.classList.toggle('up', full);
       }
       function toggleFold() {
         if (!S.started) return;
         S.unfold = paper.shown().length !== 5; S.ringUnfold = false;
         fitPaper();
       }
-      fold.addEventListener('click', toggleFold);
       qHost.addEventListener('click', toggleFold);
 
       /* highlighter on the paper: it follows the words when the question re-wraps */
@@ -743,7 +742,7 @@
         clone.style.transform = `scale(${k})`;
         const thH = Math.min(118, Math.max(60, cv.scrollHeight * k));
         th.style.height = thH + 'px';
-        thl.style.top = (10 + thH + 6) + 'px';
+        thl.style.top = (48 + thH + 6) + 'px';   // under the mark
         // fly each line from where it was written on the route to its place in the answer box
         items.forEach(({ w, e }) => {
           const a = w.el.getBoundingClientRect(), z = e.getBoundingClientRect();

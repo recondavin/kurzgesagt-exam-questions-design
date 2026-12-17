@@ -63,8 +63,9 @@
       /* ---------- the question ---------- */
       const top = h('div', 'rv-top');
       root.appendChild(top);
-      const paper = L.paper(top, { paras: ['fn', 'qi', 'qii'], font: 15.5, pad: [10, 14] });
-      const fold = h('span', 'rv-fold', 'Whole question');
+      const paper = L.paper(top, { paras: ['fn', 'qi', 'qii'] });
+      const fold = h('span', 'lab-fold', 'Whole question');
+      paper.el.classList.add('has-fold');
       paper.el.appendChild(fold);
       paper.el.addEventListener('click', () => {
         if (L.keypad.isOpen) return;
@@ -77,7 +78,8 @@
         else p = ['fn', 'qi', 'qii'];
         if (extra) extra.forEach((x) => { if (!p.includes(x)) p.push(x); });
         paper.show(p);
-        fold.textContent = st.folded ? 'Whole question' : 'Fold it up';
+        fold.textContent = st.folded ? 'Whole question' : 'Fold it';
+        fold.classList.toggle('up', !st.folded);
         paper.el.classList.toggle('open', !st.folded);
       }
       function highlight(tag, on) {

@@ -1,13 +1,13 @@
 /* Prototype 2: Disassembly. The paper on top, a squared workbench below, pieces of the paper as slips. */
 .proto--disassembly .dz { position: absolute; inset: 0; display: flex; flex-direction: column; }
-.proto--disassembly .dz-top { position: relative; z-index: 2; flex: none; padding: 8px 8px 0; }
+.proto--disassembly .dz-top { position: relative; z-index: 2; flex: none; padding: var(--gut) var(--gut) 0; }
 .proto--disassembly .dz-top .qp { touch-action: none; cursor: grab; }
 
 /* the bench: squared paper on the desk */
 .proto--disassembly .dz-benchwrap {
-  position: relative; flex: 1; min-height: 0; margin: 8px; border-radius: 2px; overflow: hidden;
-  background-color: #FCFAF2;
-  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 3px rgba(60, 30, 5, .18), 0 14px 34px -14px rgba(60, 30, 5, .55);
+  position: relative; flex: 1; min-height: 0; margin: var(--gut); border-radius: 2px; overflow: hidden;
+  background-color: var(--paper);
+  box-shadow: var(--lift);
 }
 .proto--disassembly .dz-bench {
   position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
@@ -15,13 +15,7 @@
 .proto--disassembly .dz-bench::-webkit-scrollbar { display: none; }
 .proto--disassembly .dz-canvas {
   position: relative; width: 100%; min-height: 100%; transform-origin: 0 0; transition: transform .32s var(--ease);
-  background-image:
-    linear-gradient(rgba(29, 63, 154, .10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 63, 154, .10) 1px, transparent 1px),
-    linear-gradient(rgba(29, 63, 154, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 63, 154, .045) 1px, transparent 1px);
-  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
-  background-position: -1px -1px;
+  background: var(--sq);
 }
 .proto--disassembly .dz-fly { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
 
