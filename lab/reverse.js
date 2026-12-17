@@ -1,7 +1,7 @@
 /* Prototype 6: Reverse Classroom.
    The professor writes his answer to Q8 (b) in front of you, confidently wrong. You mark it: tap the line where
-   it goes wrong, ring the exact bit, rewrite the line. He redoes the rest from your fix, with his next bad habit
-   in it. His real mark (15D scale) climbs as you fix him. Or write it yourself on a blank sheet. */
+   it goes wrong, then pick what it should say from four. He redoes the rest from your fix, with his next bad
+   habit in it. His real mark (15D scale) climbs as you fix him. Or write it yourself on a blank sheet. */
 (function () {
   'use strict';
   const L = window.Lab;
@@ -44,21 +44,43 @@
   const R4 = [
     { t: ['Max profit:', '€11.86'], kind: 'bad', bad: [1], fix: 'unit' }
   ];
-  const UNITS = [
-    { s: '€11.86 million', ok: true },
-    { s: '€11,860', note: 'Q(x) is in millions of euro. It says so in the question.' },
-    { s: '11.86 phones', note: 'Q(x) is the profit, not phones. x counts the phones.' }
-  ];
+  // The four choices for each slip: one right, three that are wrong for a reason he says out loud.
+  const OPTS = {
+    diff: [
+      { t: ['Q′(x)', '=', '−3x', '+', '9.6'], ok: true },
+      { t: ['Q′(x)', '=', '−3x²', '+', '9.6'], note: 'Bring the power down and take one off it: x² goes to x, not x².' },
+      { t: ['Q′(x)', '=', '−3x'], note: '9.6x differentiates to 9.6. It doesn’t vanish.' },
+      { t: ['Q′(x)', '=', '−3x', '+', '9.6', '−', '3.5'], note: 'The −3.5 on its own differentiates to 0.' }
+    ],
+    x: [
+      { t: ['−3x', '=', '−9.6'], ok: true },
+      { t: ['3x', '=', '−9.6'], note: 'You changed one sign and not the other.' },
+      { t: ['x', '=', '9.6', '−', '3'], note: 'The 3 multiplies x. Undo it by dividing, not taking away.' },
+      { t: ['x', '=', '−9.6', '÷', '3'], note: 'That gives x = −3.2, and x has to be between 0 and 7.', hl: 'range' }
+    ],
+    value: [
+      { t: ['Q(3.2)', '=', '−1.5(3.2)²', '+', '9.6(3.2)', '−', '3.5'], ok: true, calc: 11.86 },
+      { t: ['Q(3.2)', '=', '−3(3.2)', '+', '9.6'], note: 'That’s still Q′, the slope, with a new name. The profit comes from Q(x).' },
+      { t: ['Q(3.2)', '=', '−1.5(3.2)', '+', '9.6(3.2)', '−', '3.5'], note: 'The square went missing. It’s 3.2², not 3.2.' },
+      { t: ['Q(0)', '=', '−3.5'], note: 'That’s the profit if you make no phones. The best is at x = 3.2.' }
+    ],
+    unit: [
+      { t: ['€11.86 million'], ok: true },
+      { t: ['€11,860'], note: 'Q(x) is in millions of euro. It says so in the question.', hl: 'eur' },
+      { t: ['11.86 phones'], note: 'Q(x) is the profit, not phones. x counts the phones.', hl: 'eur' },
+      { t: ['€11.86 thousand'], note: 'Thousands are for x, the phones. Q(x) is in millions of euro.', hl: 'eur' }
+    ]
+  };
   const MARK = { 1: 4, 2: 8, 3: 10, 4: 15, 5: 15 };
   const SAY_REDO = ['Ah. Fine. Let me redo the rest.', 'Hm. Alright, from there then.', 'Yes, yes. The rest follows.'];
 
   L.register({
     id: 'reverse', n: 6, name: 'Reverse Classroom', short: 'Reverse',
-    about: 'The professor answers the question and gets it wrong. You mark him: tap the line where it goes wrong, ring the exact bit and rewrite it. He redoes the rest from your fix, with his next mistake in it.',
+    about: 'The professor answers the question and gets it wrong. You mark him: tap the line where it goes wrong, then pick what it should say from four. He redoes the rest from your fix, with his next mistake in it.',
     mount(root) {
       let gen = 0;            // bumps on destroy so running animations stop
       let fast = false;       // tap while he writes = finish writing at once
-      const st = { round: 1, phase: 'writing', lifted: null, tries: 0, editing: null, folded: true, mode: 'his' };
+      const st = { round: 1, phase: 'writing', folded: true, mode: 'his', busy: false };
 
       /* ---------- the question ---------- */
       const top = h('div', 'rv-top');
@@ -135,7 +157,7 @@
         el.appendChild(txt);
         const svg = L.ink.layer(el);
         const o = { el, txt, svg, spec, mine: !!mine };
-        el.addEventListener('click', (e) => onLineTap(o, e));
+        el.addEventListener('click', () => onLineTap(o));
         return o;
       }
       function tokHtml(t) { return t.map((s, i) => '<span class="rv-tok" data-i="' + i + '">' + L.fmt(s) + '</span>').join(''); }
@@ -235,74 +257,26 @@
         mark.set(MARK[1]); markBox.classList.add('on');
         st.phase = 'marking';
         scroller.scrollTo({ top: 0, behavior: L.reduce ? 'auto' : 'smooth' });
-        say('You’re marking. Tap the first wrong line.');
+        say('You’re marking. Tap the line where it first goes wrong.');
       }
 
-      /* ---------- marking ---------- */
-      function lift(o) {
-        if (st.lifted && st.lifted !== o) st.lifted.el.classList.remove('lift');
-        st.lifted = o;
-        o.el.classList.add('lift');
-        st.tries = 0;
-        L.sound('tick'); L.buzz(6);
-        say('Now tap the exact bit that’s wrong.');
-      }
-      function drop() {
-        if (st.lifted) st.lifted.el.classList.remove('lift');
-        st.lifted = null;
-      }
-      async function onLineTap(o, e) {
+      /* ---------- marking: tap the wrong line, then pick what it should say ---------- */
+      async function onLineTap(o) {
         if (st.mode !== 'his' || st.phase !== 'marking' || st.busy) return;
-        if (o.mine) {
-          drop();
-          await profSays('That’s your line. It’s right.', o.el, { color: 'blue' });
-          return;
-        }
-        if (st.lifted !== o) { lift(o); return; }
-        const tok = e.target.closest('.rv-tok');
-        if (!tok) return;
-        flag(o, +tok.dataset.i, tok);
-      }
-      async function flag(o, i, tok) {
+        if (o.mine) { await profSays('That’s your line. It’s right.', o.el, { color: 'blue' }); return; }
         const spec = o.spec;
+        if (spec.kind === 'bad') return caught(o);
         st.busy = true;
-        const r = L.union([tok], o.el);
-        if (spec.kind === 'bad' && spec.bad.includes(i)) {
-          L.ink.ring(o.svg, r, { w: 2.4 });
-          L.sound('snap'); L.buzz(14);
-          o.el.classList.add('caught');
-          await dropNote();
-          await L.wait(380);
-          st.busy = false;
-          if (spec.fix === 'unit') return askUnit(o, tok);
-          return edit(o);
-        }
-        if (spec.kind === 'bad') {
-          // right line, wrong bit
-          st.tries++;
-          const ring = L.ink.ring(o.svg, r, { color: 'var(--ink3)', w: 1.6, dur: 360 });
-          setTimeout(() => { ring.style.transition = 'opacity .5s'; ring.style.opacity = '0'; setTimeout(() => ring.remove(), 600); }, 900);
-          if (st.tries >= 2) {
-            await profSays('This line, yes. Rewrite it then.', o.el);
-            st.busy = false;
-            if (spec.fix === 'unit') return askUnit(o, o.txt.querySelector('.rv-tok[data-i="' + spec.bad[0] + '"]'));
-            return edit(o);
-          }
-          await profSays('Right line. Which bit, exactly?', o.el);
-          st.busy = false;
-          return;
-        }
-        const pencil = L.ink.ring(o.svg, r, { color: 'var(--ink3)', w: 1.6, dur: 360 });
-        setTimeout(() => { pencil.style.transition = 'opacity .5s'; pencil.style.opacity = '0'; setTimeout(() => pencil.remove(), 600); }, 1400);
+        L.sound('tick');
         if (spec.special) {
           if (spec.hl) { refold(['where']); highlight(spec.hl, true); setTimeout(() => { highlight(spec.hl, false); refold(); }, 4200); }
           await profSays(spec.special, o.el);
           pointUp(o);
         } else if (spec.kind === 'follow') {
-          await profSays('That follows from the line above. Look higher up.', o.el, { color: 'ink' });
+          await profSays('That line only follows from the one above it. The mistake is higher up.', o.el, { color: 'ink' });
           pointUp(o);
         } else {
-          await profSays('That one’s fine. Check it yourself: ' + spec.check, o.el, { color: 'ink' });
+          await profSays('That one’s right. Check: ' + spec.check, o.el, { color: 'ink' });
         }
         st.busy = false;
       }
@@ -319,78 +293,63 @@
         setTimeout(() => all.forEach((n) => { n.style.transition = 'opacity .6s'; n.style.opacity = '0'; setTimeout(() => n.remove(), 700); }), 2600);
         return p;
       }
-
-      /* ---------- rewriting a line ---------- */
-      function edit(o) {
-        drop();
-        st.phase = 'editing';
-        const row = h('div', 'rv-edit');
-        const typed = h('div', 'rv-typed hand');
-        const cancel = h('button', 'rv-cancel', 'Cancel');
-        cancel.type = 'button';
-        row.appendChild(typed); row.appendChild(cancel);
-        inner.insertBefore(row, o.el.nextSibling);
-        const note = h('div', 'rv-why');
-        row.appendChild(note);
-        expand(row);
-        st.editing = { o, row };
-        say('Rewrite that line.');
-        L.typed(typed, '', 'Rewrite the line');
-        let committed = false;
-        cancel.addEventListener('click', () => L.keypad.close());
-        L.keypad.open({
-          value: '',
-          onChange(v) { L.typed(typed, v, 'Rewrite the line'); note.textContent = ''; row.classList.remove('no'); },
-          onEnter(v) {
-            if (!v.trim()) return;
-            const r = L.math.judge(v);
-            const fix = o.spec.fix;
-            let ok = false; let why = '';
-            if (fix === 'diff') ok = r.ok && r.step === 'diff';
-            else if (fix === 'x') ok = r.ok && (r.step === 'zero' || r.step === 'solve') && (r.value == null || Math.abs(r.value - 3.2) < 1e-6);
-            else if (fix === 'value') ok = r.ok && r.step === 'value';
-            if (!ok) {
-              if (r.ok) why = 'True, but it isn’t what this line needs. What should this line say?';
-              else why = r.note || 'Not that either. Check it again.';
-              L.sound('bad'); L.buzz(20);
-              row.classList.remove('no'); void row.offsetWidth; row.classList.add('no');
-              note.textContent = '';
-              L.ink.write(note, why, { cps: 50, pen: false });
-              requestAnimationFrame(() => scrollTo(row));
-              return;
-            }
-            committed = true;
-            L.keypad.close();
-            accept(o, row, v, r);
-          },
-          onClose() {
-            refold();
-            if (committed) return;
-            st.editing = null;
-            collapse(row, 220);
-            o.el.classList.remove('caught');
-            L.ink.clear(o.svg);
-            st.phase = 'marking';
-            say('Tap the first wrong line.');
-          }
-        });
-        refold();
-        setTimeout(() => scrollTo(row), 340);
+      async function caught(o) {
+        st.busy = true;
+        await dropNote();
+        L.sound('snap'); L.buzz(14);
+        o.el.classList.add('caught');
+        L.ink.under(o.svg, L.union([o.txt], o.el), { w: 2.2 });
+        await L.wait(280);
+        st.busy = false;
+        choose(o);
       }
 
-      async function accept(o, row, v, r) {
+      /* ---------- the four choices under the line you caught ---------- */
+      function choose(o) {
+        st.phase = 'choosing';
+        say('What should this line say? Pick one.');
+        const row = h('div', 'rv-opts');
+        OPTS[o.spec.fix].slice().sort(() => Math.random() - 0.5).forEach((c, k) => {
+          const b = h('button', 'rv-opt', '<span class="rv-optk">' + 'ABCD'[k] + '</span><span class="rv-optt">' + L.fmt(c.t.join(' ')) + '</span>');
+          b.type = 'button';
+          b.addEventListener('click', async () => {
+            if (st.busy || b.disabled) return;
+            st.busy = true;
+            if (!c.ok) {
+              L.sound('bad'); L.buzz(20);
+              b.classList.add('x'); b.disabled = true;
+              if (c.hl) { refold(['where']); highlight(c.hl, true); setTimeout(() => { highlight(c.hl, false); refold(); }, 4200); }
+              await profSays('No. ' + c.note, row);
+              st.busy = false;
+              return;
+            }
+            b.classList.add('ok');
+            L.sound('good'); L.buzz([10, 40, 10]);
+            await dropNote();
+            await L.wait(380);
+            await collapse(row, 220);
+            if (o.spec.fix === 'unit') fixUnit(o, c); else accept(o, c);
+          });
+          row.appendChild(b);
+        });
+        inner.insertBefore(row, o.el.nextSibling);
+        expand(row);
+        setTimeout(() => scrollTo(row), 300);
+      }
+
+      async function accept(o, c) {
         const g = gen;
-        st.busy = true; st.phase = 'writing';
-        st.editing = null;
-        L.sound('good'); L.buzz([10, 40, 10]);
-        // his line struck out, yours takes its place
+        st.phase = 'writing';
+        say('Right. He’s redoing the rest from your line…', 'quiet');
+        // his line struck out, the right one takes its place
+        L.ink.clear(o.svg);
         L.ink.strike(o.svg, L.union([o.txt], o.el), { w: 2.2 });
         o.el.classList.add('gone');
-        const mine = lineEl({ t: toks(v), kind: 'mine' }, true);
-        mine.txt.innerHTML = tokHtml(mine.spec.t);
-        if (r && r.kind === 'subst') L.calc(mine.txt, r.value);   // the calculator works the substitution out
-        inner.insertBefore(mine.el, row);
-        row.remove();
+        const mine = lineEl({ t: c.t, kind: 'mine' }, true);
+        mine.txt.innerHTML = tokHtml(c.t);
+        if (c.calc != null) L.calc(mine.txt, c.calc);   // the calculator works the substitution out
+        inner.insertBefore(mine.el, o.el.nextSibling);
+        expand(mine.el);
         lines.splice(lines.indexOf(o) + 1, 0, mine);
         await L.wait(420);
         await collapse(o.el, 300);
@@ -412,52 +371,27 @@
         mark.set(MARK[st.round]);
         let next = [];
         if (st.round === 2) next = r2();
-        if (st.round === 3) next = r3(r.step === 'solve');
+        if (st.round === 3) next = r3(false);
         if (st.round === 4) next = R4;
         await writeAll(next, mine.el, g);
         if (g !== gen) return;
         await signOff(g, st.round === 4 ? 'Fifteen out of fifteen. Happy now?' : 'There. Done.');
         fast = false;
         st.busy = false; st.phase = 'marking';
-        say(st.round === 4 ? 'Read his last line again.' : 'Mark it again: the first wrong line?');
+        say(st.round === 4 ? 'One more. Tap the line that’s still wrong.' : 'Tap the line where it goes wrong now.');
       }
 
       /* ---------- the last slip: how to say it ---------- */
-      function askUnit(o, tok) {
-        drop();
-        st.phase = 'editing';
-        say('How should he have said it?');
-        const row = h('div', 'rv-units');
-        UNITS.slice().sort(() => Math.random() - 0.5).forEach((u) => {
-          const b = h('button', 'rv-unit', L.fmt(u.s));
-          b.type = 'button';
-          b.addEventListener('click', async () => {
-            if (st.busy) return;
-            if (!u.ok) {
-              L.sound('bad'); L.buzz(20);
-              b.classList.add('x');
-              refold(['where']); highlight('eur', true);
-              setTimeout(() => { highlight('eur', false); refold(); }, 4200);
-              await profSays(u.note, row, { color: 'ink' });
-              return;
-            }
-            st.busy = true;
-            L.sound('good');
-            await dropNote();
-            const tk = tok || o.txt.querySelector('.rv-tok[data-i="1"]');
-            L.ink.strike(o.svg, L.union([tk], o.el), { w: 2.2 });
-            const fixEl = h('span', 'rv-fixw');
-            o.txt.appendChild(fixEl);
-            await collapse(row, 220);
-            await L.ink.write(fixEl, u.s, { cps: 24 });
-            mark.set(15);
-            finish();
-          });
-          row.appendChild(b);
-        });
-        inner.insertBefore(row, o.el.nextSibling);
-        expand(row);
-        setTimeout(() => scrollTo(row), 300);
+      async function fixUnit(o, c) {
+        say('Right.', 'quiet');
+        L.ink.clear(o.svg);
+        const tk = o.txt.querySelector('.rv-tok[data-i="1"]');
+        L.ink.strike(o.svg, L.union([tk], o.el), { w: 2.2 });
+        const fixEl = h('span', 'rv-fixw');
+        o.txt.appendChild(fixEl);
+        await L.ink.write(fixEl, c.t.join(' '), { cps: 24 });
+        mark.set(15);
+        finish();
       }
 
       async function finish() {
