@@ -376,6 +376,7 @@
         r.ans.innerHTML = '';
         const shown = h('span', 'br-done'); shown.innerHTML = L.fmt(spaced(res.show || v)); shown.classList.add('inkw');
         r.ans.appendChild(shown);
+        if (res.ok && res.calc != null) L.calc(r.ans, res.calc);   // a right substitution: the calculator gives the value
         if (res.ok) {
           r.state = 'ok'; lineCls(r);
           L.sound('good'); L.buzz(10);
@@ -596,7 +597,7 @@
         }
         if (id === 'G') {
           const b = typeBlock('', judgeG, async (res, r) => {
-            S.work.push({ text: (r.prefix === '=' ? '= ' : 'Q(' + S.xs + ') = ') + spaced(res.shown), el: r.row, box: 'ii' });
+            S.work.push({ text: (r.prefix === '=' ? '= ' : 'Q(' + S.xs + ') = ') + spaced(res.shown) + (res.calc != null ? ' = ' + String(+res.calc.toFixed(4)) : ''), el: r.row, box: 'ii' });
             if (res.more) {
               await wait(380);
               const nr = addLine(b, '=');
@@ -665,8 +666,7 @@
       function judgeG(v) {
         const rhs = strip0(v, /^Q\([0-9.]+\)=/);
         const res = L.math.judge('Q(' + S.xs + ')=' + rhs);
-        if (res.ok && res.step === 'value') return { ok: true, shown: rhs, show: rhs };
-        if (res.ok && res.step === 'sub') return { ok: true, more: true, shown: rhs, show: rhs };
+        if (res.ok && res.step === 'value') return { ok: true, shown: rhs, show: rhs, calc: res.kind === 'subst' ? res.value : null };
         if (res.kind === 'syntax') return { inline: res.note };
         if (res.kind === 'slope') return { inline: res.note };
         const val = res.value;
@@ -686,11 +686,11 @@
         S.solo = true; hilite([]);
         const b = typeBlock('br-solo', (v) => {
           const res = L.math.judge(v);
-          if (res.ok) return { ok: true, step: res.step, show: v };
+          if (res.ok) return { ok: true, step: res.step, show: v, calc: res.kind === 'subst' ? res.value : null };
           return { inline: res.note || 'Not quite. Check that line again.' };
         }, async (res, r) => {
           if (['diff', 'zero', 'solve', 'value'].includes(res.step)) { S.steps.add(res.step); marks(); }
-          S.work.push({ text: spaced(res.show), el: r.row, box: 'solo' });
+          S.work.push({ text: spaced(res.show) + (res.calc != null ? ' = ' + String(+res.calc.toFixed(4)) : ''), el: r.row, box: 'solo' });
           if (!b.foot) {
             b.foot = h('div', 'br-foot');
             const up = h('button', 'lab-btn lab-btn--ghost br-handup', 'Hand it up'); up.type = 'button';

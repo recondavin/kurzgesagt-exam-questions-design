@@ -376,7 +376,7 @@
         if (Math.abs(last - 11.86) <= 0.006) {
           const lastSeg = segs[segs.length - 1];
           const plain = lastSeg.op === 'n' || (lastSeg.op === 'neg' && lastSeg.a.op === 'n');
-          if (!plain) return { ok: true, step: 'sub', kind: 'subst', value: last, note: 'Right x, right function. Now work it out.' };
+          if (!plain) return { ok: true, step: 'value', kind: 'subst', value: last, note: '' }; // a calculator is allowed: the right substitution is the step
           return { ok: true, step: 'value', kind: 'value', value: last, note: '' };
         }
         if (Math.abs(last - 3.2) <= 1e-4) return { ok: true, step: 'solve', kind: 'xcalc', value: last, note: '' };
@@ -415,6 +415,16 @@
     },
     // Marks for a set of steps done (15D scale)
     marksFor(set) { const n = ['diff', 'zero', 'solve', 'value'].filter((s) => set.has(s)).length; return L.MARKS.ladder[n]; }
+  };
+
+  /* The calculator's answer after a right substitution (Lab.calc(host, 11.86)): the exam allows a calculator,
+     so the student writes the method and the screen works it out, shown as a calculator read-out. */
+  L.calc = function (host, value) {
+    const v = String(+(+value).toFixed(4));
+    const c = h('span', 'calc', '<svg viewBox="0 0 12 16" width="10" height="13" aria-hidden="true"><rect x=".75" y=".75" width="10.5" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.8" y="2.8" width="6.4" height="3" rx=".6" fill="currentColor"/><circle cx="3.8" cy="9" r=".9" fill="currentColor"/><circle cx="8.2" cy="9" r=".9" fill="currentColor"/><circle cx="3.8" cy="12.4" r=".9" fill="currentColor"/><circle cx="8.2" cy="12.4" r=".9" fill="currentColor"/></svg><span>= ' + v + '</span>');
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'calculator: ' + v);
+    host.appendChild(c);
+    return c;
   };
 
   // Typed text -> display HTML for handwriting (Caveat): minus as a dash, superscripts kept

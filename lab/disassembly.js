@@ -661,8 +661,7 @@
         L.sound('snap');
         slotFor(c, o.sl, (v) => {
           const r = L.math.judge('Q(3.2)=' + v);
-          if (r.ok && r.step === 'value') return { ok: true };
-          if (r.ok && r.step === 'sub') return { ok: false, more: true, note: 'Right. Now work it out.' };
+          if (r.ok && r.step === 'value') return { ok: true, calc: r.kind === 'subst' ? r.value : null };
           return { ok: false, note: r.note || 'Put 3.2 in for every x in Q(x).' };
         }, () => { c.done = true; step('value'); });
         later(() => openSlot(c.slots[0]), 400);
@@ -685,9 +684,8 @@
         settleNew(c, 12, Math.max(8, contentBottom(c) + 8));
         slotFor(c, sl, (v) => {
           const r = L.math.judge(v);
-          if (r.ok && r.step === 'sub') return { ok: false, more: true, note: 'Right. Now work it out.' };
           if (r.ok && r.step === 'given') return { ok: true, plain: true };
-          if (r.ok) return { ok: true, res: r };
+          if (r.ok) return { ok: true, res: r, calc: r.kind === 'subst' ? r.value : null };
           return { ok: false, note: r.note || 'Check that line.' };
         }, (v, out) => {
           c.done = true;
@@ -733,6 +731,7 @@
           sl.el.classList.remove('on', 'bad');
           sl.el.classList.add('ok');
           sl.el.innerHTML = L.fmt(pretty(res.show || v));
+          if (res.calc != null) L.calc(sl.el, res.calc);   // a right substitution: the calculator gives the value
           measure(sl.comp);
           L.sound('good'); L.buzz(12);
           if (sl.comp.kind !== 'deriv') tickOn(sl.comp);

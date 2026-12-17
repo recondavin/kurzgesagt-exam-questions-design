@@ -348,8 +348,7 @@
             else if (fix === 'x') ok = r.ok && (r.step === 'zero' || r.step === 'solve') && (r.value == null || Math.abs(r.value - 3.2) < 1e-6);
             else if (fix === 'value') ok = r.ok && r.step === 'value';
             if (!ok) {
-              if (r.ok && r.kind === 'subst') why = 'Right function. Now work it out to the end.';
-              else if (r.ok) why = 'True, but it isn’t what this line needs. What should this line say?';
+              if (r.ok) why = 'True, but it isn’t what this line needs. What should this line say?';
               else why = r.note || 'Not that either. Check it again.';
               L.sound('bad'); L.buzz(20);
               row.classList.remove('no'); void row.offsetWidth; row.classList.add('no');
@@ -387,6 +386,7 @@
         o.el.classList.add('gone');
         const mine = lineEl({ t: toks(v), kind: 'mine' }, true);
         mine.txt.innerHTML = tokHtml(mine.spec.t);
+        if (r && r.kind === 'subst') L.calc(mine.txt, r.value);   // the calculator works the substitution out
         inner.insertBefore(mine.el, row);
         row.remove();
         lines.splice(lines.indexOf(o) + 1, 0, mine);
@@ -534,7 +534,7 @@
               L.ink.tick(svg, -14, 20, { w: 2.6 });
               mMark.set(L.math.marksFor(done));
             }
-            if (r.kind === 'subst') L.ink.write(why, r.note, { cps: 50, pen: false });
+            if (r.kind === 'subst') L.calc(typed, r.value);
             L.sound('good');
             if (L.math.marksFor(done) < 15) {
               const nx = soloRow();

@@ -73,6 +73,8 @@ button { font: inherit; color: inherit; }
 @keyframes caret { to { visibility: hidden; } }
 .ph { color: var(--ink3); font-weight: 500; }
 
+.calc { display: inline-flex; align-items: center; gap: 5px; margin: 0 .5em 0 .35em; padding: .22em .55em .22em .45em; border-radius: 6px; background: #DCE3D0; box-shadow: inset 0 0 0 1px rgba(19, 35, 58, .18); color: #1F2B21; font: 600 .58em/1.1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: .01em; vertical-align: .18em; white-space: nowrap; animation: calcIn .45s var(--ease) both; }
+@keyframes calcIn { from { opacity: 0; transform: translateX(-6px) scale(.92); } }
 /* the professor and his notes */
 .prof { display: block; height: auto; -webkit-user-drag: none; filter: drop-shadow(0 2px 2px rgba(40, 20, 0, .25)); }
 .pnote { display: flex; align-items: flex-start; gap: 6px; font: 600 21px/1.08 var(--hand); color: var(--red); }

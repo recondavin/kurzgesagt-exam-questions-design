@@ -45,7 +45,7 @@
     },
     value: {
       3: { rows: VROWS, ghost: '= 11.86', note: 'your x goes into Q, not Q′', ring: 'Q(3.2)' },
-      2: { rows: VROWS, prefix: '= ' },
+      2: { rows: [VROWS[0]], prefix: '+ ' },          // he starts the substitution; the calculator does the sum
       1: { prefix: 'Q(3.2) = ' },
       0: {}
     }
@@ -302,7 +302,6 @@
         const done = new Set([...mine, ...his]);
         let ok = false, note = '', miss = true;
         if (r.kind === 'syntax') { note = r.note; miss = false; }
-        else if (r.ok && r.step === 'sub') { note = 'Right x, right function. Now work it out.'; miss = false; }
         else if (r.ok && line.lv === 0 && STEPS.includes(r.step) && !done.has(r.step)) { ok = true; line.step = r.step; }
         else if (r.ok && r.step === line.step) ok = true;
         else if (r.ok && r.step === 'given') { note = 'That’s Q(x) from the paper. Keep going.'; miss = false; }
@@ -311,7 +310,7 @@
         else note = r.note || 'Not quite. Check that line.';
         // the checker's "slope at the top" note is only for a line that used Q′
         if (!r.ok && /slope at the top/.test(note) && !/Q′/.test(mathOf(line) + v)) note = 'The two sides aren’t equal. Check the arithmetic: square first, then multiply.';
-        if (ok) { await byStudent(line, g); return; }
+        if (ok) { await byStudent(line, g, r); return; }
         L.sound(miss ? 'bad' : 'tick');
         L.buzz(miss ? 20 : 6);
         if (miss) { line.misses++; line.first = false; line.el.classList.add('bad'); }
@@ -364,11 +363,12 @@
         if (!alive(g)) return;
         next(mode === 'solo' ? 0 : 2);
       }
-      async function byStudent(line, g) {
+      async function byStudent(line, g, r) {
         line.waiting = false;
         line.el.classList.remove('wait', 'bad');
         L.keypad.close();
         line.you.innerHTML = L.fmt(spaced(line.typed));
+        if (r && r.kind === 'subst') L.calc(line.you, r.value);   // a right substitution: the calculator gives the value
         line.note.hidden = true; line.note.innerHTML = '';
         L.ink.clear(line.svg);
         tickEnd(line);

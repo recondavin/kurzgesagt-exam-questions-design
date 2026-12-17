@@ -514,7 +514,7 @@
       marks.set(L.math.marksFor(S.steps));
     }
     const EXPECT = { diff: ['diff'], zero: ['zero'], solve: ['solve'], sub: ['value'] };
-    const MID = { diff: ['given'], solve: ['zero'], sub: ['sub'] };
+    const MID = { diff: ['given'], solve: ['zero'] };
     const ELSEWHERE = {
       diff: 'Right, but that belongs further down. What is Q′(x)?',
       zero: 'Right, but write the equation you’re solving first.',
@@ -533,6 +533,7 @@
         const marked = ['diff', 'zero', 'solve', 'value'].includes(j.step);
         const fresh = marked && !S.steps.has(j.step);
         commit(r, marked ? 'done' : 'mid', marked ? 'red' : 'pencil');
+        if (j.kind === 'subst') L.calc(r.txt, j.value);
         if (marked) credit(j.step);
         if (fresh) {
           // the examiner names the step in the margin, as on a marked script
@@ -549,6 +550,7 @@
       }
       if (j.ok && EXPECT[id].includes(j.step)) {
         commit(r, 'done', 'red');
+        if (j.kind === 'subst') L.calc(r.txt, j.value);   // the calculator works the substitution out
         credit(j.step);
         if (j.step === 'solve') S.x = 3.2;
         if (j.step === 'value') S.v = 11.86;

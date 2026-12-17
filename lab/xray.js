@@ -551,6 +551,8 @@
       function render(ln) {
         const on = active === ln;
         ln.t.innerHTML = (ln.txt ? L.fmt(pretty(ln.txt)) : (ln.ph && !on ? '<span class="ph">' + ln.ph + '</span>' : '')) + (on ? '<span class="caret"></span>' : '');
+        // a right substitution: the calculator works it out
+        if (ln.res && ln.res.ok && ln.res.kind === 'subst' && ln.judged === ln.txt) L.calc(ln.t, ln.res.value);
       }
       function activate(ln) {
         if (active === ln) return;
@@ -601,6 +603,7 @@
         const r = L.math.judge(v);
         L.ink.clear(ln.svg);
         ln.res = r; ln.judged = v;
+        render(ln);
         ln.row.classList.toggle('ok', !!r.ok);
         ln.row.classList.toggle('bad', !r.ok);
         if (r.ok) L.ink.tick(ln.svg, 16, 22, { color: RED });
